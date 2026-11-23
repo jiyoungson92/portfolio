@@ -1,0 +1,30 @@
+/* Card — token variables only (see tokens/component/card.json). */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  overflow: hidden;
+  background-color: var(--card-background);
+  border: var(--card-border-width) solid var(--card-border-color);
+  border-radius: var(--card-radius);
+}
+
+.media {
+  background-color: var(--card-media-background);
+}
+
+.media > img,
+.media > svg,
+.media > video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-gap);
+  padding: var(--card-padding);
+}

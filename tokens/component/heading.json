@@ -1,0 +1,21 @@
+{
+  "heading": {
+    "color": { "$type": "color", "$value": "{color.text.primary}" },
+    "font-family": { "$type": "fontFamily", "$value": "{font.family.display}" },
+    "font-weight": { "$type": "fontWeight", "$value": "{font.weight.display}" },
+    "size": {
+      "$type": "dimension",
+      "display-lg": { "$value": "{font.size.display.lg}" },
+      "display-md": { "$value": "{font.size.display.md}" },
+      "display-sm": { "$value": "{font.size.display.sm}" },
+      "title-lg": { "$value": "{font.size.title.lg}" },
+      "title-md": { "$value": "{font.size.title.md}" },
+      "title-sm": { "$value": "{font.size.title.sm}" }
+    },
+    "line-height": {
+      "$type": "number",
+      "display": { "$value": "{font.line-height.display}" },
+      "title": { "$value": "{font.line-height.title}" }
+    }
+  }
+}

@@ -6,18 +6,55 @@ Things Claude guessed, invented or couldn't do. Review and answer the questions.
 
 | What | Why | Question |
 | --- | --- | --- |
+| `color.border.strong` is 2.52:1 on the page background | Below the 3:1 needed for meaningful UI boundaries (e.g. input borders). No component uses it yet. | Darken it (e.g. to `gray.500`, about 3.9:1) when the final style is set, or now? |
+| Card border `border.subtle` on `surface` is 1.23:1 | Treated as decorative: the card is also set apart by its surface background, so WCAG 1.4.11 doesn't require 3:1. | OK to treat the card border as decorative? |
+| Primary disabled label uses `color.text.secondary` | White on the gray disabled background is 1.69:1 and hard to read. Disabled controls are exempt from contrast rules, but a readable label is nicer. I reused an existing role instead of adding `color.text.disabled`. | Keep, or add a dedicated `color.text.disabled` semantic token? |
+| Focus doesn't change button colors (no `focus` state tokens) | Focus only adds the ring; the button keeps its default colors on focus. | OK, or should focus also change the background? |
+| `button.font-family` added | Not in the approved token list, but the native `<button>` doesn't inherit the page font, so it needs one. It references `font.family.body`. | None. Logged because it wasn't in the plan. |
+| `/dev` page has two `<h1>`s | The page title plus the "Level 1 heading" sample. Only matters on this temporary page. | None. Step 4에서 Storybook으로 대체 후 삭제. |
+| `/dev` page layout uses `calc(var(--space-24) * 3)` for the card column width | No layout or container-width tokens exist yet. Page CSS uses semantic and primitive tokens directly. | Add layout tokens (content width, columns) in Step 5 with the real pages? |
+| Card media uses `width: 100%; height: auto` | Reset values for images, allowed by the reset exception (`auto` is not in the list but works the same way). | OK to treat `auto` as a reset value? |
+| `data-theme` must be set on `<html>` | Component tokens like `--button-primary-background-default: var(--color-interactive-default)` resolve on `:root`. Setting `data-theme="dark"` on a subtree would not switch component colors. | Fine, since the switching method is a deferred decision anyway? |
+| Hover is not shown statically on `/dev` | Hover and focus need a pointer or keyboard; the page says "hover and press Tab". Storybook (Step 4) can force states. | None. |
 
-## To do (decided, not done yet)
+## Step 3 contrast check (light mode, current temporary values)
 
-| What | Decision | Why |
-| --- | --- | --- |
-| No semantic tokens for spacing, radius, motion | Step 3에서 컴포넌트와 함께 만들기 | Role names make more sense once components exist. |
-| No "text on interactive" color (e.g. button label) | Step 3에서 `color.text.on-interactive` 만들기 | Buttons in Step 3 will need it. |
+Rules: text 4.5:1, large text 3:1, non-text UI (focus ring, control borders) 3:1, disabled exempt. Calculated with the WCAG relative-luminance formula from the token hex values.
+
+| Kind | Foreground | Background | Ratio | Needed | Result | Used for |
+| --- | --- | --- | --- | --- | --- | --- |
+| text | `text.primary` (#171717) | `background.page` (#ffffff) | 17.93:1 | 4.5:1 | ✓ pass | Body text |
+| text | `text.primary` (#171717) | `background.surface` (#f7f7f7) | 16.73:1 | 4.5:1 | ✓ pass | Body text on Card |
+| text | `text.primary` (#171717) | `background.subtle` (#ededed) | 15.31:1 | 4.5:1 | ✓ pass | |
+| text | `text.secondary` (#5c5c5c) | `background.page` (#ffffff) | 6.69:1 | 4.5:1 | ✓ pass | Text tone=secondary |
+| text | `text.secondary` (#5c5c5c) | `background.surface` (#f7f7f7) | 6.24:1 | 4.5:1 | ✓ pass | Secondary text on Card |
+| text | `text.secondary` (#5c5c5c) | `background.subtle` (#ededed) | 5.71:1 | 4.5:1 | ✓ pass | |
+| text | `text.on-interactive` (#ffffff) | `interactive.default` (#2f5bb3) | 6.43:1 | 4.5:1 | ✓ pass | Primary button |
+| text | `text.on-interactive` (#ffffff) | `interactive.hover` (#24478c) | 8.92:1 | 4.5:1 | ✓ pass | Primary button hover |
+| text | `interactive.default` (#2f5bb3) | `background.page` (#ffffff) | 6.43:1 | 4.5:1 | ✓ pass | Secondary button |
+| text | `interactive.default` (#2f5bb3) | `background.surface` (#f7f7f7) | 6.00:1 | 4.5:1 | ✓ pass | Secondary button inside Card |
+| text | `interactive.hover` (#24478c) | `background.subtle` (#ededed) | 7.62:1 | 4.5:1 | ✓ pass | Secondary button hover |
+| text | `accent.default` (#3b6fd6) | `background.page` (#ffffff) | 4.74:1 | 4.5:1 | ✓ pass | Accent as text (if used) |
+| non-text | `focus.ring` (#3b6fd6) | `background.page` (#ffffff) | 4.74:1 | 3:1 | ✓ pass | Focus ring |
+| non-text | `focus.ring` (#3b6fd6) | `background.surface` (#f7f7f7) | 4.42:1 | 3:1 | ✓ pass | Focus ring inside Card |
+| non-text | `interactive.default` (#2f5bb3) | `background.page` (#ffffff) | 6.43:1 | 3:1 | ✓ pass | Secondary button border |
+| non-text | `border.strong` (#a3a3a3) | `background.page` (#ffffff) | 2.52:1 | 3:1 | ✗ fail | Strong border (not used yet) |
+| non-text | `border.subtle` (#e0e0e0) | `background.surface` (#f7f7f7) | 1.23:1 | 3:1 | ✗ fail (decorative) | Card border |
+| disabled | `text.secondary` (#5c5c5c) | `interactive.disabled` (#c7c7c7) | 3.96:1 | — | exempt | Primary disabled |
+| disabled | `interactive.disabled` (#c7c7c7) | `background.page` (#ffffff) | 1.69:1 | — | exempt | Secondary disabled |
+
+Dark mode is not checked: dark values are a copy of light.
+
+Keyboard check (browser pane, `/dev`): Tab moves focus to the first Button (`:focus-visible` true) and shows a 2px solid `#3b6fd6` ring with a 2px offset. The next Tab skips disabled buttons. Measured heights: md 44px, sm 32px.
 
 ## Resolved
 
 | What | Decision | Status | Why |
 | --- | --- | --- | --- |
+| No semantic tokens for spacing, radius, motion | Step 3에서 컴포넌트와 함께 만들기 | 해결됨 (`tokens/semantic/spacing.json`, `shape.json`, `motion.json`) | Created together with the components. |
+| No "text on interactive" color | Step 3에서 `color.text.on-interactive` 만들기 | 해결됨 (light and dark color files) | Used by the primary Button label. |
+| Whole card as a link | Don't build it now | 해결됨 (deferred in `docs/decisions.md`) | Card stays a static container. |
+| Temporary `/dev` page | Step 4에서 Storybook으로 대체 후 삭제 | 해결됨 (recorded in `docs/decisions.md`) | The page is `noindex`. |
 | **모든 primitive는 임시 값, 스타일 확정 후 교체 예정** (all primitives are temporary) | 그대로 유지 (keep) | 해결됨 | Replace after the first loop; tracked in `docs/decisions.md`. |
 | Dark mode values are a copy of light | 그대로 유지 (keep) | 해결됨 | An empty `$value` breaks the build. Real dark values come when dark mode is designed. |
 | Accent hue is blue | 그대로 유지 (keep) | 해결됨 | Placeholder until the final style. |

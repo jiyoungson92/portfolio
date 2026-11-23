@@ -1,5 +1,7 @@
 # src/components/
 
-Reusable UI components for the portfolio and design system.
+Reusable UI components: Button, Heading, Text, Card.
 
-Empty for now. Components may only use values from `tokens/`, with no hard-coded colors, spacing or fonts. Import them with the `@/components/...` alias.
+Each lives in its own folder (`{Name}.tsx`, `{Name}.module.css`, `index.ts`) and uses only its component tokens (`--button-…`, `--card-…`). No hard-coded colors, spacing or fonts. Import with the `@/components/{Name}` alias.
+
+APIs and rules: `docs/components.md`. Naming: `docs/naming.md`.

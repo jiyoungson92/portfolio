@@ -1,16 +1,19 @@
 // Builds src/styles/tokens.css from the DTCG JSON in tokens/.
-// Run with: npm run tokens
+// Run with: npm run tokens (also runs automatically before dev and build)
 //
-// Two Style Dictionary passes share the same primitives:
-//   1. base  -> :root                 (all primitives + semantic typography + light colors)
-//   2. dark  -> [data-theme="dark"]   (only the semantic colors from color.dark.json)
-// The results are joined into one CSS file.
+// 1. Check reference direction: component -> semantic -> primitive. Fails the build otherwise.
+// 2. Two Style Dictionary passes share the same primitives:
+//    base -> :root                (primitives + semantic (light colors) + component)
+//    dark -> [data-theme="dark"]  (only the semantic colors from color.dark.json)
+// 3. The results are joined into one CSS file.
 
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import StyleDictionary from "style-dictionary";
 
 const OUTPUT = "src/styles/tokens.css";
+const TIERS = ["primitive", "semantic", "component"];
+const DARK_FILE = "tokens/semantic/color.dark.json";
 
 const HEADER = [
   "/**",
@@ -19,9 +22,75 @@ const HEADER = [
   " */",
 ].join("\n");
 
-// Units (see docs/tokens.md): tokens are authored in px. Font sizes and spacing
-// are output in rem (16px = 1rem) so they follow the browser's font-size setting.
-// Other dimensions (radius, future border widths) stay in px.
+// ---------------------------------------------------------------------------
+// Source files per tier
+// ---------------------------------------------------------------------------
+const listJson = async (dir) => {
+  const entries = await readdir(dir, { recursive: true });
+  return entries.filter((f) => f.endsWith(".json")).map((f) => path.join(dir, f)).sort();
+};
+const files = Object.fromEntries(
+  await Promise.all(TIERS.map(async (tier) => [tier, await listJson(`tokens/${tier}`)])),
+);
+
+// ---------------------------------------------------------------------------
+// Reference-direction check (docs/naming.md, docs/tokens.md)
+//   semantic  -> must reference a primitive
+//   component -> must reference a semantic
+// ---------------------------------------------------------------------------
+const ALLOWED_TARGET = { semantic: "primitive", component: "semantic" };
+const REFERENCE = /^\{([^{}]+)\}$/;
+
+const collectTokens = (node, trail, out) => {
+  if (node && typeof node === "object" && "$value" in node) {
+    out.push({ path: trail.join("."), value: node.$value });
+    return;
+  }
+  for (const [key, child] of Object.entries(node ?? {})) {
+    if (!key.startsWith("$")) collectTokens(child, [...trail, key], out);
+  }
+};
+
+const tierOf = new Map(); // token path -> tier
+const tokensByTier = { primitive: [], semantic: [], component: [] };
+for (const tier of TIERS) {
+  for (const file of files[tier]) {
+    const found = [];
+    collectTokens(JSON.parse(await readFile(file, "utf8")), [], found);
+    for (const token of found) {
+      tierOf.set(token.path, tier);
+      tokensByTier[tier].push({ ...token, file });
+    }
+  }
+}
+
+const errors = [];
+for (const tier of ["semantic", "component"]) {
+  for (const { path: tokenPath, value, file } of tokensByTier[tier]) {
+    const match = typeof value === "string" ? REFERENCE.exec(value) : null;
+    if (!match) {
+      errors.push(`${file}: ${tokenPath} must be a single reference like {…}, got ${JSON.stringify(value)}`);
+      continue;
+    }
+    const target = match[1];
+    const targetTier = tierOf.get(target);
+    if (!targetTier) errors.push(`${file}: ${tokenPath} references unknown token {${target}}`);
+    else if (targetTier !== ALLOWED_TARGET[tier])
+      errors.push(
+        `${file}: ${tier} token ${tokenPath} references ${targetTier} {${target}}; ${tier} tokens may only reference ${ALLOWED_TARGET[tier]} tokens`,
+      );
+  }
+}
+if (errors.length) {
+  console.error(`✗ Token reference check failed (${errors.length}):\n  ${errors.join("\n  ")}`);
+  process.exit(1);
+}
+console.log("✓ Reference direction OK (component → semantic → primitive)");
+
+// ---------------------------------------------------------------------------
+// Units (docs/tokens.md): authored in px. Font sizes and spacing are output in
+// rem (16px = 1rem). Small fixed values (radius, size, border widths) stay px.
+// ---------------------------------------------------------------------------
 const ROOT_FONT_SIZE_PX = 16;
 const isRemScale = (token) =>
   token.$type === "dimension" &&
@@ -54,21 +123,16 @@ const cssPlatform = (options, filter) => ({
   ],
 });
 
-const PRIMITIVES = "tokens/primitive/**/*.json";
-
 const base = new StyleDictionary({
-  source: [PRIMITIVES, "tokens/semantic/typography.json", "tokens/semantic/color.light.json"],
+  source: [...files.primitive, ...files.semantic.filter((f) => f !== DARK_FILE), ...files.component],
   platforms: { css: cssPlatform({ selector: ":root" }) },
   log: { verbosity: "default" },
 });
 
 const dark = new StyleDictionary({
-  source: [PRIMITIVES, "tokens/semantic/typography.json", "tokens/semantic/color.dark.json"],
+  source: [...files.primitive, DARK_FILE],
   platforms: {
-    css: cssPlatform(
-      { selector: '[data-theme="dark"]' },
-      (token) => token.filePath.endsWith("semantic/color.dark.json"),
-    ),
+    css: cssPlatform({ selector: '[data-theme="dark"]' }, (token) => token.filePath.endsWith(DARK_FILE)),
   },
   log: { verbosity: "default" },
 });

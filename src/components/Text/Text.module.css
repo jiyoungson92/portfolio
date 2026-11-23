@@ -1,0 +1,28 @@
+/* Text — token variables only (see tokens/component/text.json). */
+
+.text {
+  margin: 0;
+  font-family: var(--text-font-family);
+  font-weight: var(--text-font-weight);
+  line-height: var(--text-line-height);
+}
+
+.lg {
+  font-size: var(--text-size-lg);
+}
+
+.md {
+  font-size: var(--text-size-md);
+}
+
+.sm {
+  font-size: var(--text-size-sm);
+}
+
+.primary {
+  color: var(--text-color-primary);
+}
+
+.secondary {
+  color: var(--text-color-secondary);
+}
