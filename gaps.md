@@ -6,18 +6,50 @@ Things Claude guessed, invented or couldn't do. Review and answer the questions.
 
 | What | Why | Question |
 | --- | --- | --- |
+| `color.accent.default` as normal-size text fails on `surface` (4.42:1) and `subtle` (4.05:1) | Found when re-checking all three backgrounds. It passes on `page` (4.74:1) and passes 3:1 for large text. No component uses it as text yet. | Restrict accent to large text and non-text use (and add a rule to `docs/naming.md`), or darken it now? |
 
-## To do (decided, not done yet)
+## Step 3 contrast check (light mode, current temporary values)
 
-| What | Decision | Why |
-| --- | --- | --- |
-| No semantic tokens for spacing, radius, motion | Step 3에서 컴포넌트와 함께 만들기 | Role names make more sense once components exist. |
-| No "text on interactive" color (e.g. button label) | Step 3에서 `color.text.on-interactive` 만들기 | Buttons in Step 3 will need it. |
+Rules: text 4.5:1, large text 3:1, non-text UI (focus ring, control borders) 3:1, disabled exempt. Calculated with the WCAG relative-luminance formula from the token hex values. Recalculated after `border.strong` → `gray.500` and the new `color.text.disabled`.
+
+| Kind | Foreground | Background | Ratio | Needed | Result | Used for |
+| --- | --- | --- | --- | --- | --- | --- |
+| text | `text.primary` (#171717) | `page` / `surface` / `subtle` | 17.93 / 16.73 / 15.31 | 4.5:1 | ✓ pass | Body text, headings |
+| text | `text.secondary` (#5c5c5c) | `page` / `surface` / `subtle` | 6.69 / 6.24 / 5.71 | 4.5:1 | ✓ pass | Text tone=secondary |
+| text | `interactive.default` (#2f5bb3) | `page` / `surface` / `subtle` | 6.43 / 6.00 / 5.49 | 4.5:1 | ✓ pass | Secondary button label |
+| text | `interactive.hover` (#24478c) | `page` / `surface` / `subtle` | 8.92 / 8.32 / 7.62 | 4.5:1 | ✓ pass | Secondary button hover label |
+| text | `accent.default` (#3b6fd6) | `page` / `surface` / `subtle` | 4.74 / 4.42 / 4.05 | 4.5:1 | ✗ fail on surface, subtle (large text 3:1 ✓) | Accent as text (not used yet) |
+| text | `text.on-interactive` (#ffffff) | `interactive.default` / `interactive.hover` | 6.43 / 8.92 | 4.5:1 | ✓ pass | Primary button label |
+| non-text | `focus.ring` (#3b6fd6) | `page` / `surface` / `subtle` | 4.74 / 4.42 / 4.05 | 3:1 | ✓ pass | Focus ring |
+| non-text | `border.strong` (#808080) | `page` / `surface` / `subtle` | 3.95 / 3.69 / 3.37 | 3:1 | ✓ pass (was 2.52 with gray.400) | UI boundaries |
+| non-text | `interactive.default` (#2f5bb3) | `page` / `surface` / `subtle` | 6.43 / 6.00 / 5.49 | 3:1 | ✓ pass | Secondary button border |
+| non-text | `interactive.hover` (#24478c) | `subtle` | 7.62 | 3:1 | ✓ pass | Secondary button border, hover |
+| decorative | `border.subtle` (#e0e0e0) | `surface` | 1.23 | — | decorative (no requirement) | Card border |
+| disabled | `text.disabled` (#5c5c5c) | `interactive.disabled` | 3.96 | — | exempt | Primary disabled label |
+| disabled | `interactive.disabled` (#c7c7c7) | `page` | 1.69 | — | exempt | Secondary disabled label and border |
+
+Dark mode is not checked: dark values are a copy of light.
+
+Keyboard check (browser pane, `/dev`): Tab moves focus to the first Button (`:focus-visible` true) and shows a 2px solid `#3b6fd6` ring with a 2px offset. The next Tab skips disabled buttons. Measured heights: md 44px, sm 32px.
 
 ## Resolved
 
 | What | Decision | Status | Why |
 | --- | --- | --- | --- |
+| `color.border.strong` was 2.52:1 on the page background | Fix now: `gray.400` → `gray.500` | 해결됨 (now 3.95 / 3.69 / 3.37:1 on page / surface / subtle) | Semantic rule added to `docs/naming.md`: border.strong은 UI 경계용, 배경 대비 3:1 이상. |
+| Card border `border.subtle` on `surface` is 1.23:1 | OK to treat as decorative | 해결됨 | Re-check if the card becomes a link (added to the deferred card-link item in `docs/decisions.md`). |
+| Primary disabled label reused `color.text.secondary` | Add `color.text.disabled` | 해결됨 (`button.primary.text.disabled` → `{color.text.disabled}` → `gray.600`) | A dedicated role, so disabled text can change without touching secondary text. |
+| Focus doesn't change button colors | Keep | 해결됨 | Focus adds only the ring. |
+| `button.font-family` added beyond the plan | Keep | 해결됨 | Native buttons don't inherit the page font. |
+| `/dev` page has two `<h1>`s | Keep | 해결됨 | The page is deleted in Step 4. |
+| No layout tokens (content width, columns) | Step 8에서 실제 페이지를 만들 때 정하기 | 해결됨 (deferred in `docs/decisions.md`) | The /dev page keeps `calc(var(--space-24) * 3)` until then. |
+| `auto` wasn't in the reset exceptions | Add it | 해결됨 (`CLAUDE.md` now lists 0, none, inherit, 100%, auto) | Card media uses `height: auto`. |
+| `data-theme` must be set on `<html>` | Keep | 해결됨 | Documented in `docs/tokens.md`. |
+| Hover not shown statically on `/dev` | Keep | 해결됨 | Storybook (Step 4) can force states. |
+| No semantic tokens for spacing, radius, motion | Step 3에서 컴포넌트와 함께 만들기 | 해결됨 (`tokens/semantic/spacing.json`, `shape.json`, `motion.json`) | Created together with the components. |
+| No "text on interactive" color | Step 3에서 `color.text.on-interactive` 만들기 | 해결됨 (light and dark color files) | Used by the primary Button label. |
+| Whole card as a link | Don't build it now | 해결됨 (deferred in `docs/decisions.md`) | Card stays a static container. |
+| Temporary `/dev` page | Step 4에서 Storybook으로 대체 후 삭제 | 해결됨 (recorded in `docs/decisions.md`) | The page is `noindex`. |
 | **모든 primitive는 임시 값, 스타일 확정 후 교체 예정** (all primitives are temporary) | 그대로 유지 (keep) | 해결됨 | Replace after the first loop; tracked in `docs/decisions.md`. |
 | Dark mode values are a copy of light | 그대로 유지 (keep) | 해결됨 | An empty `$value` breaks the build. Real dark values come when dark mode is designed. |
 | Accent hue is blue | 그대로 유지 (keep) | 해결됨 | Placeholder until the final style. |

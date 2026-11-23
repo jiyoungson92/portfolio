@@ -1,0 +1,27 @@
+{
+  "radius": {
+    "$type": "dimension",
+    "control": { "$value": "{radius.md}", "$description": "Small interactive controls such as buttons" },
+    "container": { "$value": "{radius.lg}", "$description": "Large containers such as cards" }
+  },
+  "size": {
+    "$type": "dimension",
+    "control": {
+      "min-height": {
+        "sm": { "$value": "{size.32}", "$description": "Minimum touch target for small controls" },
+        "md": { "$value": "{size.44}", "$description": "Minimum touch target for medium controls" }
+      }
+    }
+  },
+  "border-width": {
+    "$type": "dimension",
+    "default": { "$value": "{border-width.1}", "$description": "Default border" }
+  },
+  "focus": {
+    "ring": {
+      "$type": "dimension",
+      "width": { "$value": "{border-width.2}", "$description": "Focus ring thickness" },
+      "offset": { "$value": "{border-width.2}", "$description": "Gap between element and focus ring" }
+    }
+  }
+}

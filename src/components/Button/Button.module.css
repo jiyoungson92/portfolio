@@ -1,0 +1,76 @@
+/* Button — token variables only (see tokens/component/button.json). */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  border-style: solid;
+  border-width: var(--button-border-width);
+  border-radius: var(--button-radius);
+  font-family: var(--button-font-family);
+  font-weight: var(--button-font-weight);
+  line-height: var(--button-line-height);
+  cursor: pointer;
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--button-transition-duration);
+  transition-timing-function: var(--button-transition-easing);
+}
+
+.button:focus-visible {
+  outline: var(--button-focus-ring-width) solid var(--button-focus-ring-color);
+  outline-offset: var(--button-focus-ring-offset);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+}
+
+/* Sizes */
+.md {
+  min-height: var(--button-min-height-md);
+  padding: var(--button-padding-y-md) var(--button-padding-x-md);
+  font-size: var(--button-font-size-md);
+}
+
+.sm {
+  min-height: var(--button-min-height-sm);
+  padding: var(--button-padding-y-sm) var(--button-padding-x-sm);
+  font-size: var(--button-font-size-sm);
+}
+
+/* Primary: border matches the background so both variants have the same size. */
+.primary {
+  background-color: var(--button-primary-background-default);
+  border-color: var(--button-primary-background-default);
+  color: var(--button-primary-text-default);
+}
+
+.primary:hover:not(:disabled) {
+  background-color: var(--button-primary-background-hover);
+  border-color: var(--button-primary-background-hover);
+}
+
+.primary:disabled {
+  background-color: var(--button-primary-background-disabled);
+  border-color: var(--button-primary-background-disabled);
+  color: var(--button-primary-text-disabled);
+}
+
+/* Secondary */
+.secondary {
+  background-color: var(--button-secondary-background-default);
+  border-color: var(--button-secondary-border-default);
+  color: var(--button-secondary-text-default);
+}
+
+.secondary:hover:not(:disabled) {
+  background-color: var(--button-secondary-background-hover);
+  border-color: var(--button-secondary-border-hover);
+  color: var(--button-secondary-text-hover);
+}
+
+.secondary:disabled {
+  border-color: var(--button-secondary-border-disabled);
+  color: var(--button-secondary-text-disabled);
+}

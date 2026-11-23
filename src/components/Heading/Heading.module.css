@@ -1,0 +1,38 @@
+/* Heading — token variables only (see tokens/component/heading.json). */
+
+.heading {
+  margin: 0;
+  color: var(--heading-color);
+  font-family: var(--heading-font-family);
+  font-weight: var(--heading-font-weight);
+}
+
+.display-lg {
+  font-size: var(--heading-size-display-lg);
+  line-height: var(--heading-line-height-display);
+}
+
+.display-md {
+  font-size: var(--heading-size-display-md);
+  line-height: var(--heading-line-height-display);
+}
+
+.display-sm {
+  font-size: var(--heading-size-display-sm);
+  line-height: var(--heading-line-height-display);
+}
+
+.title-lg {
+  font-size: var(--heading-size-title-lg);
+  line-height: var(--heading-line-height-title);
+}
+
+.title-md {
+  font-size: var(--heading-size-title-md);
+  line-height: var(--heading-line-height-title);
+}
+
+.title-sm {
+  font-size: var(--heading-size-title-sm);
+  line-height: var(--heading-line-height-title);
+}

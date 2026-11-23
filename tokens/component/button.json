@@ -1,0 +1,140 @@
+{
+  "button": {
+    "$description": "Button component tokens. Colors follow button.{variant}.{property}.{state}; see docs/naming.md.",
+    "primary": {
+      "$type": "color",
+      "background": {
+        "default": {
+          "$value": "{color.interactive.default}"
+        },
+        "hover": {
+          "$value": "{color.interactive.hover}"
+        },
+        "disabled": {
+          "$value": "{color.interactive.disabled}"
+        }
+      },
+      "text": {
+        "default": {
+          "$value": "{color.text.on-interactive}"
+        },
+        "disabled": {
+          "$value": "{color.text.disabled}"
+        }
+      }
+    },
+    "secondary": {
+      "$type": "color",
+      "background": {
+        "default": {
+          "$value": "{color.background.page}"
+        },
+        "hover": {
+          "$value": "{color.background.subtle}"
+        }
+      },
+      "text": {
+        "default": {
+          "$value": "{color.interactive.default}"
+        },
+        "hover": {
+          "$value": "{color.interactive.hover}"
+        },
+        "disabled": {
+          "$value": "{color.interactive.disabled}"
+        }
+      },
+      "border": {
+        "default": {
+          "$value": "{color.interactive.default}"
+        },
+        "hover": {
+          "$value": "{color.interactive.hover}"
+        },
+        "disabled": {
+          "$value": "{color.interactive.disabled}"
+        }
+      }
+    },
+    "min-height": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{size.control.min-height.sm}"
+      },
+      "md": {
+        "$value": "{size.control.min-height.md}"
+      }
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{space.control.padding-x.sm}"
+      },
+      "md": {
+        "$value": "{space.control.padding-x.md}"
+      }
+    },
+    "padding-y": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{space.control.padding-y.sm}"
+      },
+      "md": {
+        "$value": "{space.control.padding-y.md}"
+      }
+    },
+    "font-size": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{font.size.body.sm}"
+      },
+      "md": {
+        "$value": "{font.size.body.md}"
+      }
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{font.family.body}"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font.weight.body-strong}"
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{font.line-height.control}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.default}"
+    },
+    "focus-ring": {
+      "color": {
+        "$type": "color",
+        "$value": "{color.focus.ring}"
+      },
+      "width": {
+        "$type": "dimension",
+        "$value": "{focus.ring.width}"
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{focus.ring.offset}"
+      }
+    },
+    "transition": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.interaction.duration}"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.interaction.easing}"
+      }
+    }
+  }
+}

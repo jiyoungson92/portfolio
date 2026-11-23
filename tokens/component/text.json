@@ -1,0 +1,18 @@
+{
+  "text": {
+    "font-family": { "$type": "fontFamily", "$value": "{font.family.body}" },
+    "font-weight": { "$type": "fontWeight", "$value": "{font.weight.body}" },
+    "line-height": { "$type": "number", "$value": "{font.line-height.body}" },
+    "size": {
+      "$type": "dimension",
+      "lg": { "$value": "{font.size.body.lg}" },
+      "md": { "$value": "{font.size.body.md}" },
+      "sm": { "$value": "{font.size.body.sm}" }
+    },
+    "color": {
+      "$type": "color",
+      "primary": { "$value": "{color.text.primary}" },
+      "secondary": { "$value": "{color.text.secondary}" }
+    }
+  }
+}
