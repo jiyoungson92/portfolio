@@ -8,5 +8,10 @@
 | **최종 스타일** (final style) | After the first loop (Step 2–7) is done | All primitive values are temporary. Replace them with the final style values then. |
 | **Dark 전환 방식** (how dark mode is switched) | dark 값을 디자인할 때 결정 (when dark values are designed). 후보: OS 설정 기본 + 토글로 덮어쓰기 (candidate: follow the OS setting by default, with a toggle to override) | Dark is applied only with `[data-theme="dark"]`. Dark values are a copy of light. |
 | **카드 전체 링크** (whole card as a link) | When a real page needs clickable cards (e.g. project list, Step 5+) | `Card` is a static container. Put a normal link (e.g. on the heading) inside it. Needs a decision on the accessible pattern (link on the heading with a stretched hit area, focus style, nested links). 카드가 링크가 되면 카드 테두리의 장식 취급(`border.subtle`, 1.23:1)도 다시 검토 (re-check whether the card border can stay decorative). |
-| **/dev 확인 페이지** (temporary /dev page) | Step 4 | Step 4에서 Storybook으로 대체 후 삭제 (replace with Storybook in Step 4, then delete). The page is `noindex`. |
-| **레이아웃 토큰** (layout tokens: content width, columns, breakpoints) | Step 8에서 실제 페이지를 만들 때 정하기 (decide in Step 8 when building the real pages) | Page CSS uses spacing tokens; the temporary /dev page uses `calc(var(--space-24) * 3)` for its column width. |
+| **레이아웃 토큰** (layout tokens: content width, columns, breakpoints) | Step 8에서 실제 페이지를 만들 때 정하기 (decide in Step 8 when building the real pages) | Page CSS uses spacing tokens. The Storybook token docs use `calc(var(--space-24) * n)` for column widths. |
+
+## 해결된 결정 (Resolved decisions)
+
+| Decision | Outcome | Status |
+| --- | --- | --- |
+| **/dev 확인 페이지** (temporary /dev page) | Step 4에서 Storybook으로 대체 후 삭제 (replaced by Storybook in Step 4, then deleted) | 해결됨 (Step 4: `src/app/dev/` removed) |

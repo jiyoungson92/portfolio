@@ -12,7 +12,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "tokens": "node scripts/build-tokens.mjs"
+    "tokens": "node scripts/build-tokens.mjs",
+    "prestorybook": "npm run tokens",
+    "storybook": "storybook dev -p 6006",
+    "prebuild-storybook": "npm run tokens",
+    "build-storybook": "storybook build"
   },
   "dependencies": {
     "next": "16.4.6",
@@ -20,12 +24,19 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
+    "@storybook/addon-a11y": "10.6.8",
+    "@storybook/addon-docs": "10.6.8",
+    "@storybook/addon-mcp": "10.6.8",
+    "@storybook/nextjs-vite": "10.6.8",
     "@types/node": "^26.6.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "storybook": "10.6.8",
+    "storybook-addon-pseudo-states": "10.6.8",
     "style-dictionary": "5.8.0",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vite": "8.3.8"
   }
 }

@@ -1,0 +1,68 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+import { ColorGrid, FontSizeList, RadiusGrid, SpacingList, TypeValueList, flatten } from "./TokenDocs";
+import primitiveColor from "../../tokens/primitive/color.json";
+import primitiveType from "../../tokens/primitive/typography.json";
+import primitiveSpacing from "../../tokens/primitive/spacing.json";
+import primitiveRadius from "../../tokens/primitive/radius.json";
+import semanticColor from "../../tokens/semantic/color.light.json";
+import semanticType from "../../tokens/semantic/typography.json";
+import semanticSpacing from "../../tokens/semantic/spacing.json";
+import semanticShape from "../../tokens/semantic/shape.json";
+
+<Meta title="Foundations/Tokens" />
+
+# Tokens
+
+Everything here is read from `tokens/*.json` and drawn with the built CSS variables (`src/styles/tokens.css`), so it always matches the site.
+Each item shows the **token path**, its **CSS variable** and its **value** (a raw value for primitives, a `{reference}` for semantic tokens).
+
+> All primitive values are temporary. See `docs/tokens.md` and `docs/decisions.md`.
+
+## Color
+
+### Semantic (use these)
+
+<ColorGrid tokens={flatten(semanticColor)} />
+
+### Primitive
+
+<ColorGrid tokens={flatten(primitiveColor)} />
+
+## Typography
+
+### Semantic sizes
+
+<FontSizeList tokens={flatten(semanticType, "font.size")} />
+
+### Semantic line height, weight and family
+
+<TypeValueList tokens={flatten(semanticType, "font.line-height")} property="lineHeight" />
+<TypeValueList tokens={flatten(semanticType, "font.weight")} property="fontWeight" />
+<TypeValueList tokens={flatten(semanticType, "font.family")} property="fontFamily" />
+
+### Primitive
+
+<FontSizeList tokens={flatten(primitiveType, "font.size")} />
+<TypeValueList tokens={flatten(primitiveType, "font.line-height")} property="lineHeight" />
+<TypeValueList tokens={flatten(primitiveType, "font.weight")} property="fontWeight" />
+<TypeValueList tokens={flatten(primitiveType, "font.family")} property="fontFamily" />
+
+## Spacing
+
+### Semantic
+
+<SpacingList tokens={flatten(semanticSpacing)} />
+
+### Primitive (4px scale)
+
+<SpacingList tokens={flatten(primitiveSpacing)} />
+
+## Radius
+
+### Semantic
+
+<RadiusGrid tokens={flatten(semanticShape, "radius")} />
+
+### Primitive
+
+<RadiusGrid tokens={flatten(primitiveRadius)} />

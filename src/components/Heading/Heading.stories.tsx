@@ -1,0 +1,53 @@
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { Heading, type HeadingLevel, type HeadingSize } from "./Heading";
+
+const LEVELS: HeadingLevel[] = [1, 2, 3, 4, 5, 6];
+const SIZES: HeadingSize[] = ["display-lg", "display-md", "display-sm", "title-lg", "title-md", "title-sm"];
+
+const meta = {
+  title: "Components/Heading",
+  component: Heading,
+  args: { level: 2, children: "Section heading" },
+  argTypes: {
+    level: { control: "inline-radio", options: LEVELS },
+    size: { control: "select", options: [undefined, ...SIZES] },
+  },
+} satisfies Meta<typeof Heading>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+
+/** Each level with its default size (no `size` prop). */
+export const Levels: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div style={{ display: "grid", gap: "var(--space-4)" }}>
+      {LEVELS.map((level) => (
+        <Heading key={level} level={level}>
+          Level {level} heading
+        </Heading>
+      ))}
+    </div>
+  ),
+};
+
+/** Every visual size, all rendered as `h2`: level and size are independent. */
+export const Sizes: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div style={{ display: "grid", gap: "var(--space-4)" }}>
+      {SIZES.map((size) => (
+        <Heading key={size} level={2} size={size}>
+          h2 at size {size}
+        </Heading>
+      ))}
+    </div>
+  ),
+};
+
+/** A page-title `h1` that looks smaller than the default. */
+export const LevelDiffersFromSize: Story = {
+  args: { level: 1, size: "title-lg", children: "h1 that looks like title-lg" },
+};
