@@ -47,6 +47,7 @@ Generated and ignored: `.next/`, `storybook-static/`, `node_modules/`.
 | `npm run build` | Production build | `npm run tokens` (`prebuild`) |
 | `npm run start` | Serve the production build | |
 | `npm run lint` | ESLint | |
+| `npm run typecheck` | Generates Next.js route types (`next typegen`), then `tsc --noEmit` | |
 | `npm run tokens` | `tokens/*.json` → `src/styles/tokens.css`, fails on wrong reference direction | |
 | `npm run storybook` | Storybook dev, http://localhost:6006 (+ `/mcp`, `/manifests/components.json`) | `npm run tokens` |
 | `npm run build-storybook` | Static Storybook in `storybook-static/` | `npm run tokens` |
@@ -54,7 +55,7 @@ Generated and ignored: `.next/`, `storybook-static/`, `node_modules/`.
 | `npm run check:ci` | Same without the Storybook build (CI builds it in an earlier step) | |
 | `npm run test:checks` | Tests that each check fails when it should (`node --test`) | |
 
-Type check: `npx tsc --noEmit`.
+Type check: `npm run typecheck` (route types are generated first, so it also works on a fresh clone).
 
 ## Figma export plugin
 
@@ -71,4 +72,4 @@ Exports the Figma file's variables and components as JSON (`figma-plugin/`, read
 
 ## Checks before a PR
 
-`npm run lint`, `npx tsc --noEmit`, `npm run build`, `npm run check`, and the a11y panel for changed stories (`docs/accessibility.md`). CI runs the same on every PR (`docs/checks.md`).
+`npm run lint`, `npm run typecheck`, `npm run build`, `npm run check`, and the a11y panel for changed stories (`docs/accessibility.md`). CI runs the same on every PR (`docs/checks.md`).

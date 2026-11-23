@@ -31,8 +31,8 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Type check
-        run: npx tsc --noEmit
+      - name: Type check (generates Next.js route types first)
+        run: npm run typecheck
 
       - name: Build (Next.js, runs the token build first)
         run: npm run build

@@ -58,7 +58,7 @@ If the MCP server is unavailable, read `http://localhost:6006/manifests/componen
 
 - Accessibility checks from `docs/accessibility.md` → "Checking" (a11y panel, keyboard).
 - Manifest (`/manifests/components.json` or MCP `docs-show`): correct `import` path, all props with descriptions, new stories listed.
-- `npm run lint`, `npx tsc --noEmit`, `npm run build`, and `npm run check` (builds Storybook; contract, hard-coded values, contrast). A contract failure for the new component is expected until Figma is synced: report it, don't hide it.
+- `npm run lint`, `npm run typecheck`, `npm run build`, and `npm run check` (builds Storybook; contract, hard-coded values, contrast). A contract failure for the new component is expected until Figma is synced: report it, don't hide it.
 
 ## 7. Docs and gaps
 

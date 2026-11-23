@@ -56,6 +56,6 @@ To add a rule: add `{ id, fg, bg, kind, rule }` (bg can be `"$backgrounds"`). Ne
 
 ## CI
 
-`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`: Node from `.nvmrc` → `npm ci` → lint → type check → build → Storybook build → `npm run check:ci`.
+`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`: Node from `.nvmrc` → `npm ci` → lint → type check (`npm run typecheck`) → build → Storybook build → `npm run check:ci`.
 
 **Merging is not blocked by CI.** On this private repository with a free GitHub account, branch protection and rulesets are not available: the GitHub API answers 403 "Upgrade to GitHub Pro or make this repository public to enable this feature." Until that changes, check the CI result on the PR before merging. Changing repository settings needs the owner's OK.

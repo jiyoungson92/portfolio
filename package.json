@@ -12,6 +12,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
     "tokens": "node scripts/build-tokens.mjs",
     "prestorybook": "npm run tokens",
     "storybook": "storybook dev -p 6006",
