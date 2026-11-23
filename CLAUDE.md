@@ -16,7 +16,7 @@
 
 | 작업 | 읽을 문서 |
 | --- | --- |
-| 컴포넌트 추가, variant·size·상태 추가 | `/add-component` skill (읽을 문서 목록과 절차는 skill 안에) |
+| 컴포넌트 추가, variant·size·상태 추가 | `/add-component` (직접 실행 전용). 절차와 읽을 문서: `.claude/skills/add-component/SKILL.md` |
 | 토큰 추가·이름 짓기 (색, 간격, 타이포 등) | `docs/naming.md`, `docs/tokens.md` (색이면 `docs/accessibility.md`의 대비 규칙도) |
 | 명도 대비, 포커스, 터치 영역, 키보드 | `docs/accessibility.md` |
 | 호버·포커스·비활성 등 상태 | `docs/states.md` |

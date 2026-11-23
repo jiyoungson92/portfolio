@@ -4,8 +4,4 @@ Open questions: things Claude guessed, invented or couldn't do. Answered items m
 
 | What | Why | Question |
 | --- | --- | --- |
-| Root `README.md` is still the create-next-app default | Step 5 polished the folder READMEs and docs, not the root README. | Rewrite it as a short project intro that points to `CLAUDE.md` and `docs/`? |
-| `prefers-reduced-motion` has no policy | Only hover color transitions exist (150ms). `docs/motion.md` marks it as not decided. | Decide now (e.g. turn off transitions when reduced motion is set) or when motion is designed? |
-| `docs/branching.md` names `fix/`, `docs/`, `refactor` and the commit format | Written from what we've done so far (`setup/`, `feat/`, `chore:`/`feat:`/`fix:`/`docs:` commits). `fix/` and `docs/` branches haven't been used yet. | OK as the convention? |
-| `docs/content.md` says every meaningful image needs alt text | A WCAG baseline, not something you decided explicitly. It lives in `docs/accessibility.md`. | OK to keep as a rule? |
-| The `add-component` skill runs automatically when a request matches | Skills load on description match by default; `/add-component` also works. | Keep auto, or make it manual-only (`disable-model-invocation: true`)? |
+| The reduced-motion principle isn't applied in code yet | Button fades its colors on hover (150ms, `button.transition.*`). No CSS checks `prefers-reduced-motion` yet. You decided the principle only, not which motion is essential. | Should hover color transitions count as non-essential and be turned off under reduced motion now, or wait until motion is designed? |

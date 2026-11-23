@@ -14,8 +14,12 @@
 - Components use their component tokens (e.g. `button.transition.*`), which reference `motion.interaction.*`.
 - Only color-type properties transition today (`background-color`, `border-color`, `color`).
 
+## Reduced motion
+
+Principle: `docs/accessibility.md` → "Reduced motion".
+
 ## Not decided (ask first)
 
-- `prefers-reduced-motion` policy
+- Concrete motion values beyond the temporary tokens above, and which motion counts as essential under reduced motion
 - Page transitions, entrance animations, scroll effects
 - When to use `medium` and `long`

@@ -2,6 +2,16 @@
 
 Resolved items and past check results moved out of `gaps.md` (Step 5). Open questions stay in `gaps.md`; current rules are in the topic docs.
 
+## Resolved items (Step 5)
+
+| What | Decision | Status | Why |
+| --- | --- | --- | --- |
+| Root `README.md` was the create-next-app default | Rewrite: short human intro, how to run, links to `CLAUDE.md` and `docs/` | 해결됨 | No rules repeated in it. |
+| No `prefers-reduced-motion` policy | Principle only: reduce → turn off non-essential motion | 해결됨 (`docs/accessibility.md`; `docs/motion.md` links to it) | Concrete motion values are still not decided. |
+| Branch prefixes and commit format in `docs/branching.md` | Confirmed as written | 해결됨 (`docs/decisions.md`) | |
+| Alt-text rule for meaningful images | Keep | 해결됨 (`docs/accessibility.md`) | |
+| `add-component` skill ran automatically on a matching request | Only when typed as `/add-component` (`disable-model-invocation: true`) | 해결됨 (`docs/decisions.md`) | |
+
 ## Resolved items (Steps 1–4)
 
 | What | Decision | Status | Why |

@@ -2,6 +2,7 @@
 name: add-component
 description: Add a new UI component, or add a variant, size or state to an existing component (e.g. "add a ghost variant to Button", "create a Badge component"). Covers tokens, component code, Storybook stories, a11y and manifest checks, docs, gaps.md and the review summary.
 argument-hint: "[ComponentName] [new | variant NAME | size NAME | state NAME]"
+disable-model-invocation: true
 ---
 
 # Add a component or extend one

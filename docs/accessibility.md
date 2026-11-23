@@ -62,6 +62,11 @@ Calculated with the WCAG relative-luminance formula from the token hex values (l
 
 Tokens: `size.control.min-height.{sm,md}` (px, not rem).
 
+## Reduced motion
+
+- **`prefers-reduced-motion: reduce`일 때 꼭 필요하지 않은 모션은 끈다.** (When the user prefers reduced motion, turn off motion that isn't essential.)
+- Concrete motion values and which motion counts as essential are not decided yet (`docs/motion.md`).
+
 ## Keyboard and semantics
 
 - Use native elements first: `<button>` for actions, `<a>` / `next/link` for navigation. Don't put click handlers on `div`s.
