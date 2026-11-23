@@ -6,3 +6,5 @@
 - Never hard-code colors, spacing or fonts. Tokens come in Step 2.
 - Work on branches, never directly on main.
 - After every task, add anything you guessed, invented or couldn't do to gaps.md as a table (what / why / question for me).
+- 토큰은 tokens/의 JSON만 수정하고 npm run tokens로 빌드. 생성된 tokens.css는 직접 수정 금지. 디자인 값은 docs/tokens.md 참고.
+- 보류된 결정은 docs/decisions.md 참고. 검토 시점이 된 결정이 있으면 작업을 시작하기 전에 나에게 먼저 물어볼 것.

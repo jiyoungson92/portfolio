@@ -1,0 +1,29 @@
+{
+  "color": {
+    "$type": "color",
+    "background": {
+      "page": { "$value": "{color.gray.0}" },
+      "surface": { "$value": "{color.gray.50}" },
+      "subtle": { "$value": "{color.gray.100}" }
+    },
+    "text": {
+      "primary": { "$value": "{color.gray.900}" },
+      "secondary": { "$value": "{color.gray.600}" }
+    },
+    "border": {
+      "strong": { "$value": "{color.gray.400}" },
+      "subtle": { "$value": "{color.gray.200}" }
+    },
+    "interactive": {
+      "default": { "$value": "{color.blue.600}" },
+      "hover": { "$value": "{color.blue.700}" },
+      "disabled": { "$value": "{color.gray.300}" }
+    },
+    "focus": {
+      "ring": { "$value": "{color.blue.500}" }
+    },
+    "accent": {
+      "default": { "$value": "{color.blue.500}" }
+    }
+  }
+}

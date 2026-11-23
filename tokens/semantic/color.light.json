@@ -1,0 +1,29 @@
+{
+  "color": {
+    "$type": "color",
+    "background": {
+      "page": { "$value": "{color.gray.0}", "$description": "Page background" },
+      "surface": { "$value": "{color.gray.50}", "$description": "Raised surfaces such as cards" },
+      "subtle": { "$value": "{color.gray.100}", "$description": "Quiet background for de-emphasised areas" }
+    },
+    "text": {
+      "primary": { "$value": "{color.gray.900}", "$description": "Default text" },
+      "secondary": { "$value": "{color.gray.600}", "$description": "Supporting text" }
+    },
+    "border": {
+      "strong": { "$value": "{color.gray.400}", "$description": "Emphasised border" },
+      "subtle": { "$value": "{color.gray.200}", "$description": "Quiet divider or border" }
+    },
+    "interactive": {
+      "default": { "$value": "{color.blue.600}", "$description": "Interactive element, resting" },
+      "hover": { "$value": "{color.blue.700}", "$description": "Interactive element, hovered" },
+      "disabled": { "$value": "{color.gray.300}", "$description": "Interactive element, disabled" }
+    },
+    "focus": {
+      "ring": { "$value": "{color.blue.500}", "$description": "Keyboard focus ring" }
+    },
+    "accent": {
+      "default": { "$value": "{color.blue.500}", "$description": "Single accent for highlights" }
+    }
+  }
+}
