@@ -2,6 +2,12 @@
 
 Resolved items and past check results moved out of `gaps.md` (Step 5). Open questions stay in `gaps.md`; current rules are in the topic docs.
 
+## Resolved items (Step 6)
+
+| What | Decision | Status | Why |
+| --- | --- | --- | --- |
+| Whether to commit `manifests/figma-manifest.json` | Commit it | 해결됨 (first export committed on `feat/figma`) | How often to refresh it is still part of the Step 7 contract. |
+
 ## Resolved items (Step 5)
 
 | What | Decision | Status | Why |

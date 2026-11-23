@@ -7,7 +7,6 @@ Open questions: things Claude guessed, invented or couldn't do. Answered items m
 | The reduced-motion principle isn't applied in code yet | Button fades its colors on hover (150ms, `button.transition.*`). No CSS checks `prefers-reduced-motion` yet. You decided the principle only, not which motion is essential. | Should hover color transitions count as non-essential and be turned off under reduced motion now, or wait until motion is designed? |
 | Figma `Semantic` has only the `light` mode | Starter plan: `addMode` failed with "Limited to 1 modes only". Code still has light and dark (dark is a copy of light). | Keep light-only in Figma until a paid plan, or split dark into a second collection (`Semantic dark`) later? |
 | Figma seat shows as "View" on the Starter team | `whoami` reported `seat: View`, `role: admin`. Writes still worked. | None, unless writes start failing. |
-| `manifests/figma-manifest.json` isn't created yet | You save it from the plugin. Whether to commit it (and how often to refresh it) is part of the Step 7 contract. | Commit the manifest in Step 7, or keep it generated-only? |
 | claude.ai Figma connector is now off by default for new sessions | Turning it off for this session also changed the default. | Turn it back on later (for other projects), or keep it off? |
 
 ## Figma에서 표현 못 한 것 (code → Figma, Step 6)
