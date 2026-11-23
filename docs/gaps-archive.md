@@ -6,7 +6,10 @@ Resolved items and past check results moved out of `gaps.md` (Step 5). Open ques
 
 | What | Decision | Status | Why |
 | --- | --- | --- | --- |
-| Whether to commit `manifests/figma-manifest.json` | Commit it | 해결됨 (first export committed on `feat/figma`) | How often to refresh it is still part of the Step 7 contract. |
+| Whether to commit `manifests/figma-manifest.json` | 커밋하기로 결정 (commit it) | 해결됨 (first export committed on `feat/figma`) | How often to refresh it is part of the Step 7 contract. |
+| Figma `Semantic` has only the `light` mode (Starter plan) | Keep light only | 해결됨 (added to the dark-mode item in `docs/decisions.md`) | Decide again together with the plan when dark values are designed. |
+| claude.ai Figma connector off by default | Keep it off for this project | 해결됨 (reason in `docs/figma.md`) | Keeps the personal and company accounts from mixing. |
+| Reduced motion not applied to Button's hover color transition | Keep color transitions | 해결됨 (criterion in `docs/accessibility.md`) | Reduced motion turns off movement (position, size, rotation), not color or opacity changes. |
 
 ## Resolved items (Step 5)
 

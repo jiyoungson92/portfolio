@@ -15,7 +15,7 @@ Code is the source of truth; Figma is a copy built from code. Direction is alway
 
 - Official Figma MCP server via the Claude Code plugin `figma@claude-plugins-official` (user scope). The owner signs in with the **personal** account.
 - Before any Figma work, call `whoami` and confirm the personal account and plan. Stop if it's the work account.
-- The claude.ai Figma connector may be signed in with another account; keep it off for this project.
+- **Keep the claude.ai Figma connector off for this project.** It may be signed in with the work (company) account; using only the plugin's server keeps personal and company accounts from mixing (회사 계정과 섞이지 않게).
 
 ## Call budget (Starter plan)
 
