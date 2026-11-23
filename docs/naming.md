@@ -12,18 +12,9 @@
 | Semantic | `{category}.{role}.{variant}` | `color.background.surface`, `space.control.padding-x.md`, `radius.container` |
 | Component | `{component}.{…}` (see below) | `button.primary.background.hover`, `card.padding` |
 
-## Semantic meaning rules
+## Meaning rules
 
-Some semantic names carry a promise that new values must keep:
-
-| Token | Rule |
-| --- | --- |
-| `color.border.strong` | For UI boundaries (e.g. control outlines). At least **3:1** against the backgrounds it sits on (`background.page`, `surface`, `subtle`). |
-| `color.border.subtle` | Decorative dividers only. No contrast requirement, so never use it as the only cue for a control's boundary. |
-| `color.text.primary` / `text.secondary` / `interactive.*` (as text) | At least **4.5:1** against `background.page`, `surface` and `subtle`. |
-| `color.accent.default` | accent.default는 page, surface, subtle 위에서 4.5:1 이상 (at least **4.5:1** on `background.page`, `surface` and `subtle`), so it can be used as normal-size text. |
-| `color.text.disabled` | Labels of disabled controls. Exempt from contrast rules, but keep it readable. |
-| `color.focus.ring` | At least **3:1** against every background it can appear on. |
+Some semantic names carry a contrast promise (e.g. `border.strong`, `accent.default`). They are listed once, in `docs/accessibility.md` → "Token meaning rules". Check them before giving a semantic color a new value.
 
 ## Reference direction
 
@@ -38,7 +29,7 @@ Reference direction is fixed and checked by `npm run tokens`:
 | --- | --- |
 | `variant` | The component's variants, e.g. `primary`, `secondary` |
 | `property` | `background`, `text`, `border` |
-| `state` | `default`, `hover`, `disabled` (more later if needed, e.g. `active`) |
+| `state` | `default`, `hover`, `disabled` (other states are not decided yet, see `docs/states.md`) |
 
 Example: `button.secondary.border.hover` → `--button-secondary-border-hover`.
 

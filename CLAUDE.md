@@ -1,18 +1,37 @@
 @AGENTS.md
 
-# Project rules
+# Portfolio — AI-ready design system 연습 (Next.js 16 + 토큰 + Storybook)
 
-- Code is the single source of truth. Figma will be a copy built from code.
-- Never hard-code colors, spacing or fonts. Use token variables (see docs/tokens.md).
-  리셋 값은 예외 (allowed reset values):
-  - `0`
-  - `none`
-  - `inherit`
-  - `100%`
-  - `auto`
-- Work on branches, never directly on main.
-- After every task, add anything you guessed, invented or couldn't do to gaps.md as a table (what / why / question for me).
-- 작업이 끝나면 리뷰 요약을 이 형식으로 작성: 결과 / 계획과 달라진 점 / 결정이 필요한 것 / 내가 직접 확인할 것.
-- 토큰은 tokens/의 JSON만 수정하고 npm run tokens로 빌드. 생성된 tokens.css는 직접 수정 금지. 디자인 값은 docs/tokens.md 참고.
-- UI 작업 전에는 Storybook MCP로 기존 컴포넌트를 먼저 확인할 것. (`npm run storybook` 실행 후 `storybook` MCP 서버, docs/components.md 참고)
-- 보류된 결정은 docs/decisions.md 참고. 검토 시점이 된 결정이 있으면 작업을 시작하기 전에 나에게 먼저 물어볼 것.
+## 핵심 규칙 (항상 지킬 것)
+
+- 코드가 진실이다. Figma는 코드에서 만든 사본이다.
+- 색·간격·폰트 하드코딩 금지. 토큰 변수만 쓴다 (리셋 값 예외: `docs/tokens.md`).
+- 토큰은 `tokens/*.json`만 수정하고 `npm run tokens`로 빌드. `src/styles/tokens.css` 직접 수정 금지.
+- main에서 직접 작업 금지. 브랜치에서 작업하고 커밋. **푸시·PR·머지는 내가 확인한 뒤** (`docs/branching.md`).
+- UI 작업 전에는 Storybook MCP로 기존 컴포넌트를 먼저 확인 (`npm run storybook` → `storybook` MCP).
+- 정해지지 않은 것은 지어내지 말고 질문. 추측·창작·못 한 것은 `gaps.md`에 표로 (what / why / question).
+- 보류된 결정의 검토 시점이 되면 작업 전에 먼저 질문 (`docs/decisions.md`).
+
+## 작업 종류별로 읽을 문서
+
+| 작업 | 읽을 문서 |
+| --- | --- |
+| 컴포넌트 추가, variant·size·상태 추가 | 직접 만들지 말고 `/add-component <Name> <new \| variant 이름>` 실행을 안내 (사용자만 실행 가능). 절차: `.claude/skills/add-component/SKILL.md` |
+| 토큰 추가·이름 짓기 (색, 간격, 타이포 등) | `docs/naming.md`, `docs/tokens.md` (색이면 `docs/accessibility.md`의 대비 규칙도) |
+| 명도 대비, 포커스, 터치 영역, 키보드 | `docs/accessibility.md` |
+| 호버·포커스·비활성 등 상태 | `docs/states.md` |
+| 페이지 레이아웃, 그리드, 너비 | `docs/layout.md` |
+| 문구, 콘텐츠, 메타데이터 | `docs/content.md` |
+| 애니메이션, 전환 | `docs/motion.md` |
+| 폴더 구조, 스택·버전, npm 스크립트, 검사 | `docs/architecture.md` |
+| Next.js 코드 (라우트, 페이지, 설정) | `AGENTS.md` (번들된 Next.js 문서 먼저), `docs/architecture.md` |
+| 브랜치, 커밋, PR | `docs/branching.md` |
+| 보류·해결된 결정 | `docs/decisions.md` |
+| 열린 질문 / 지난 질문 | `gaps.md` / `docs/gaps-archive.md` |
+
+## 리뷰 요약 형식 (작업이 끝나면)
+
+1. **결과**: 설치·변경된 것 (버전 포함), 확인 결과 (빌드, lint, 타입 체크, 기타 검사)
+2. **계획과 달라진 점**: 무엇을, 왜
+3. **결정이 필요한 것**: `gaps.md`의 열린 항목만, 질문 형태로
+4. **내가 직접 확인할 것**: 브라우저에서 볼 주소와 확인 포인트
