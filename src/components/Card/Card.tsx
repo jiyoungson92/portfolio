@@ -1,13 +1,3 @@
-/**
- * Card
- *
- * What: A static container with a surface background, border, rounded corners and
- *       inner padding. An optional `media` area sits edge to edge at the top.
- * Use when: grouping related content into one visual unit, e.g. a project preview.
- *       Use `as` to pick the right element (article for standalone content, li inside a list).
- * Don't use when: you need the whole card to be clickable (not supported yet, see
- *       docs/decisions.md), or only want spacing or a background (use layout CSS instead).
- */
 import type { HTMLAttributes, ReactNode, Ref } from "react";
 import { cx } from "../cx";
 import styles from "./Card.module.css";
@@ -22,6 +12,18 @@ export type CardProps = HTMLAttributes<HTMLElement> & {
   ref?: Ref<HTMLElement & HTMLDivElement & HTMLLIElement>;
 };
 
+/**
+ * A static container with a surface background, border, rounded corners and inner padding.
+ * An optional `media` area sits edge to edge at the top.
+ *
+ * **Use when** grouping related content into one visual unit, e.g. a project preview.
+ * Use `as` to pick the right element (`article` for standalone content, `li` inside a list).
+ *
+ * **Don't use when** the whole card must be clickable (not supported yet, see `docs/decisions.md`),
+ * or you only want spacing or a background (use layout CSS instead).
+ *
+ * @import import { Card } from "@/components/Card";
+ */
 export function Card({ media, as: Tag = "div", className, children, ...rest }: CardProps) {
   return (
     <Tag className={cx(styles.card, className)} {...rest}>

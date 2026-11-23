@@ -76,6 +76,19 @@ Tokens: `size.control.min-height.{sm,md}` → `button.min-height.{sm,md}`. These
 - Text needs 4.5:1, large text (≥ 24px, or ≥ 18.66px bold) needs 3:1, UI boundaries and focus rings need 3:1. Disabled controls are exempt.
 - Current results are in `gaps.md` (Step 3 contrast table).
 
-## Temporary check page
+## Storybook
 
-`/dev` (`src/app/dev/page.tsx`) lists every combination. It is `noindex` and will be replaced by Storybook in Step 4 and then deleted.
+Storybook 10 (`@storybook/nextjs-vite`) is where components and tokens are checked. It replaced the temporary `/dev` page.
+
+```bash
+npm run storybook        # http://localhost:6006 (tokens are rebuilt first)
+npm run build-storybook  # static build in storybook-static/
+```
+
+- **Stories:** `src/components/{Name}/{Name}.stories.tsx`, next to the component. Show every variant, size and state. Hover and focus are forced with `parameters.pseudo` (storybook-addon-pseudo-states).
+- **Docs:** autodocs for every component. The description comes from the JSDoc **directly above** the exported component, and props descriptions come from JSDoc on the props type. Add `@import import { Name } from "@/components/Name";` to that JSDoc so the manifest shows the real import path.
+- **Tokens page:** `Foundations/Tokens` (`src/stories/Tokens.mdx`) reads `tokens/*.json` and draws everything with the built CSS variables.
+- **Global CSS:** `.storybook/preview.tsx` imports `src/app/globals.css`, so stories use the same tokens as the site.
+- **Accessibility:** addon-a11y checks every story; see the Accessibility panel. Results per step are recorded in `gaps.md`.
+- **MCP for agents:** while Storybook runs, `http://localhost:6006/mcp` serves `@storybook/addon-mcp`. It's registered for Claude Code in `.mcp.json` (project scope, server name `storybook`). Tools: `docs-list`, `docs-show`, `docs-show-story`, `stories-find-by-component`, `stories-preview`, `stories-changed`, `get-storybook-story-instructions`.
+- **Manifest:** `http://localhost:6006/manifests/components.json` (and `storybook-static/manifests/components.json` after a build) lists each component's description, import path, props and story snippets.

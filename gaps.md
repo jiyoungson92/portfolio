@@ -6,7 +6,19 @@ Things Claude guessed, invented or couldn't do. Review and answer the questions.
 
 | What | Why | Question |
 | --- | --- | --- |
-| `color.accent.default` as normal-size text fails on `surface` (4.42:1) and `subtle` (4.05:1) | Found when re-checking all three backgrounds. It passes on `page` (4.74:1) and passes 3:1 for large text. No component uses it as text yet. | Restrict accent to large text and non-text use (and add a rule to `docs/naming.md`), or darken it now? |
+
+## Step 4 accessibility check (addon-a11y / axe-core 4.14.1)
+
+Ran axe on every story with the addon's default config (`region` rule off). Hover and focus states were included through the pseudo-states stories.
+
+| Component | Stories checked | Violations | Incomplete | Notes |
+| --- | --- | --- | --- | --- |
+| Button | Primary, Secondary, Small, Disabled, Hover, Focus Visible, All States | 0 | 0 | All States first had `empty-table-header` (minor) from the empty corner cell of the story's own table. I changed that cell to `<td>`, and the Accessibility panel now shows "No accessibility violations found." |
+| Heading | Default, Levels, Sizes, Level Differs From Size | 0 | 0 | |
+| Text | Default, Secondary, All Sizes And Tones, Inline Span | 0 | 0 | |
+| Card | Without Media, With Media, Article With Actions, In A List | 0 | 0 | |
+
+axe doesn't flag disabled buttons for contrast; they are exempt, as in the Step 3 table.
 
 ## Step 3 contrast check (light mode, current temporary values)
 
@@ -18,7 +30,7 @@ Rules: text 4.5:1, large text 3:1, non-text UI (focus ring, control borders) 3:1
 | text | `text.secondary` (#5c5c5c) | `page` / `surface` / `subtle` | 6.69 / 6.24 / 5.71 | 4.5:1 | ✓ pass | Text tone=secondary |
 | text | `interactive.default` (#2f5bb3) | `page` / `surface` / `subtle` | 6.43 / 6.00 / 5.49 | 4.5:1 | ✓ pass | Secondary button label |
 | text | `interactive.hover` (#24478c) | `page` / `surface` / `subtle` | 8.92 / 8.32 / 7.62 | 4.5:1 | ✓ pass | Secondary button hover label |
-| text | `accent.default` (#3b6fd6) | `page` / `surface` / `subtle` | 4.74 / 4.42 / 4.05 | 4.5:1 | ✗ fail on surface, subtle (large text 3:1 ✓) | Accent as text (not used yet) |
+| text | `accent.default` (#2f5bb3, now `blue.600`) | `page` / `surface` / `subtle` | 6.43 / 6.00 / 5.49 | 4.5:1 | ✓ pass (was 4.74 / 4.42 / 4.05 with `blue.500`) | Accent as text |
 | text | `text.on-interactive` (#ffffff) | `interactive.default` / `interactive.hover` | 6.43 / 8.92 | 4.5:1 | ✓ pass | Primary button label |
 | non-text | `focus.ring` (#3b6fd6) | `page` / `surface` / `subtle` | 4.74 / 4.42 / 4.05 | 3:1 | ✓ pass | Focus ring |
 | non-text | `border.strong` (#808080) | `page` / `surface` / `subtle` | 3.95 / 3.69 / 3.37 | 3:1 | ✓ pass (was 2.52 with gray.400) | UI boundaries |
@@ -36,20 +48,29 @@ Keyboard check (browser pane, `/dev`): Tab moves focus to the first Button (`:fo
 
 | What | Decision | Status | Why |
 | --- | --- | --- | --- |
+| `accent.default` failed 4.5:1 as normal text on surface (4.42) and subtle (4.05) | Darken so it passes on page, surface and subtle | 해결됨 (Step 4: `{color.blue.500}` → `{color.blue.600}`, now 6.43 / 6.00 / 5.49:1; rule added to `docs/naming.md`) | Changed the semantic reference, not the primitive, so the focus ring (`blue.500`) stays as it was. Accent now has the same value as `interactive.default`. |
+| Docgen switched to `react-docgen` | Keep | 해결됨 (reason recorded in `docs/decisions.md`) | The manifest shows the real import path and all props. |
+| `@import` JSDoc tags and explicit Button `type` / `disabled` props added | Keep | 해결됨 | Documented in `docs/components.md`. |
+| Card's manifest `import` also lists Button, Heading, Text | 그대로 (keep) | 해결됨 | Its stories render those components. |
+| a11y addon doesn't check docs pages (Foundations/Tokens) | 그대로; a token-pair contrast script is a Step 7 deterministic-check candidate | 해결됨 (recorded in `docs/decisions.md`) | |
+| `.mcp.json` storybook server needs approval | Approve when Claude Code asks | 해결됨 | No change needed. |
+| npm skipped `esbuild`'s install script | 승인하지 말고 그대로 (don't approve) | 해결됨 (recorded in `docs/decisions.md`) | Storybook and Vite work without it. |
+| npm audit warnings from Storybook's dependencies | Wait for upstream fixes, no `--force` | 해결됨 | Same policy as Step 2. |
+| Storybook telemetry on by default | Turn it off | 해결됨 (`core.disableTelemetry: true` in `.storybook/main.ts`) | |
 | `color.border.strong` was 2.52:1 on the page background | Fix now: `gray.400` → `gray.500` | 해결됨 (now 3.95 / 3.69 / 3.37:1 on page / surface / subtle) | Semantic rule added to `docs/naming.md`: border.strong은 UI 경계용, 배경 대비 3:1 이상. |
 | Card border `border.subtle` on `surface` is 1.23:1 | OK to treat as decorative | 해결됨 | Re-check if the card becomes a link (added to the deferred card-link item in `docs/decisions.md`). |
 | Primary disabled label reused `color.text.secondary` | Add `color.text.disabled` | 해결됨 (`button.primary.text.disabled` → `{color.text.disabled}` → `gray.600`) | A dedicated role, so disabled text can change without touching secondary text. |
 | Focus doesn't change button colors | Keep | 해결됨 | Focus adds only the ring. |
 | `button.font-family` added beyond the plan | Keep | 해결됨 | Native buttons don't inherit the page font. |
-| `/dev` page has two `<h1>`s | Keep | 해결됨 | The page is deleted in Step 4. |
+| `/dev` page has two `<h1>`s | Keep | 해결됨 (Step 4: page deleted) | The page is deleted in Step 4. |
 | No layout tokens (content width, columns) | Step 8에서 실제 페이지를 만들 때 정하기 | 해결됨 (deferred in `docs/decisions.md`) | The /dev page keeps `calc(var(--space-24) * 3)` until then. |
 | `auto` wasn't in the reset exceptions | Add it | 해결됨 (`CLAUDE.md` now lists 0, none, inherit, 100%, auto) | Card media uses `height: auto`. |
 | `data-theme` must be set on `<html>` | Keep | 해결됨 | Documented in `docs/tokens.md`. |
-| Hover not shown statically on `/dev` | Keep | 해결됨 | Storybook (Step 4) can force states. |
+| Hover not shown statically on `/dev` | Keep | 해결됨 (Step 4: Button Hover, Focus Visible and All States stories force them) | Storybook can force states. |
 | No semantic tokens for spacing, radius, motion | Step 3에서 컴포넌트와 함께 만들기 | 해결됨 (`tokens/semantic/spacing.json`, `shape.json`, `motion.json`) | Created together with the components. |
 | No "text on interactive" color | Step 3에서 `color.text.on-interactive` 만들기 | 해결됨 (light and dark color files) | Used by the primary Button label. |
 | Whole card as a link | Don't build it now | 해결됨 (deferred in `docs/decisions.md`) | Card stays a static container. |
-| Temporary `/dev` page | Step 4에서 Storybook으로 대체 후 삭제 | 해결됨 (recorded in `docs/decisions.md`) | The page is `noindex`. |
+| Temporary `/dev` page | Step 4에서 Storybook으로 대체 후 삭제 | 해결됨 (Step 4: `src/app/dev/` deleted, marked resolved in `docs/decisions.md`) | Storybook replaces it. |
 | **모든 primitive는 임시 값, 스타일 확정 후 교체 예정** (all primitives are temporary) | 그대로 유지 (keep) | 해결됨 | Replace after the first loop; tracked in `docs/decisions.md`. |
 | Dark mode values are a copy of light | 그대로 유지 (keep) | 해결됨 | An empty `$value` breaks the build. Real dark values come when dark mode is designed. |
 | Accent hue is blue | 그대로 유지 (keep) | 해결됨 | Placeholder until the final style. |
