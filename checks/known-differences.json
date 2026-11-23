@@ -1,0 +1,138 @@
+{
+  "$description": "Known, accepted differences between code (source of truth) and the Figma Library. The contract check (scripts/checks/contract.mjs) does not count entries with a `match` as failures. Entries with \"compared\": false are visual differences the contract check does not compare; they are listed here so all known differences live in one place. Add an entry only with a reason; anything not listed is drift.",
+  "differences": [
+    {
+      "id": "semantic-dark-mode",
+      "match": { "type": "mode", "collection": "Semantic", "mode": "dark" },
+      "code": "Semantic colors have light and dark ([data-theme=\"dark\"])",
+      "figma": "Semantic has only the light mode",
+      "reason": "Figma Starter plan allows 1 mode per collection. Decided: keep light only until dark values are designed (docs/decisions.md)."
+    },
+    {
+      "id": "component-token-tier",
+      "match": { "type": "token-tier", "tier": "component" },
+      "code": "Component tokens in tokens/component/*.json (e.g. button.primary.background.hover)",
+      "figma": "Not variables; layers bind to the semantic variable the component token points to",
+      "reason": "Only primitive and semantic tokens are synced as variables (Step 6 scope)."
+    },
+    {
+      "id": "button-state-variant",
+      "match": { "type": "prop-figma-only", "component": "Button", "prop": "state" },
+      "code": "CSS states :hover, :focus-visible, :disabled",
+      "figma": "Variant property state=default|hover|focus-visible|disabled",
+      "reason": "Figma has no CSS states, so states are variants."
+    },
+    {
+      "id": "button-disabled-prop",
+      "match": { "type": "prop-code-only", "component": "Button", "prop": "disabled" },
+      "code": "Boolean prop disabled",
+      "figma": "state=disabled variant",
+      "reason": "Disabled is a native attribute in code and one of the state variants in Figma."
+    },
+    {
+      "id": "button-type-prop",
+      "match": { "type": "prop-code-only", "component": "Button", "prop": "type" },
+      "code": "type=button|submit|reset",
+      "figma": "Not represented",
+      "reason": "HTML behaviour, not visuals."
+    },
+    {
+      "id": "heading-level-prop",
+      "match": { "type": "prop-code-only", "component": "Heading", "prop": "level" },
+      "code": "level 1-6 renders h1-h6",
+      "figma": "Not represented; only size exists",
+      "reason": "Document structure (HTML), not visuals."
+    },
+    {
+      "id": "text-as-prop",
+      "match": { "type": "prop-code-only", "component": "Text", "prop": "as" },
+      "code": "as=p|span",
+      "figma": "Not represented",
+      "reason": "HTML element choice, not visuals."
+    },
+    {
+      "id": "card-as-prop",
+      "match": { "type": "prop-code-only", "component": "Card", "prop": "as" },
+      "code": "as=div|article|section|li",
+      "figma": "Not represented",
+      "reason": "HTML element choice, not visuals."
+    },
+    {
+      "id": "ref-prop",
+      "match": { "type": "prop-code-only", "component": "*", "prop": "ref" },
+      "code": "React ref",
+      "figma": "Not represented",
+      "reason": "React runtime handle, not visuals."
+    },
+    {
+      "id": "children-text-property",
+      "match": { "type": "prop-figma-only", "component": "*", "prop": "children" },
+      "code": "children (any React content, inherited from native element props)",
+      "figma": "TEXT property children (plain text) on Button, Heading, Text",
+      "reason": "Figma text properties hold plain text; the code children prop is not in the docgen props."
+    },
+    {
+      "id": "card-media-type",
+      "match": { "type": "prop-type", "component": "Card", "prop": "media" },
+      "code": "media: ReactNode (optional image area)",
+      "figma": "BOOLEAN property media showing a 16:9 placeholder frame",
+      "reason": "Figma can't take arbitrary content; the boolean shows or hides the media area."
+    },
+    {
+      "id": "focus-ring-geometry",
+      "compared": false,
+      "code": ":focus-visible outline with outline-offset",
+      "figma": "focus-ring rectangle; stroke color and width bound, position and size computed",
+      "reason": "Figma has no outline offset, and position can't be bound to a variable."
+    },
+    {
+      "id": "card-children",
+      "compared": false,
+      "code": "Card children (any content)",
+      "figma": "Example Heading and Text instances inside body",
+      "reason": "No free-content slot; the instances are placeholders."
+    },
+    {
+      "id": "card-width",
+      "compared": false,
+      "code": "Card fills its container",
+      "figma": "Fixed 320px example width",
+      "reason": "No layout tokens yet (decided in Step 8)."
+    },
+    {
+      "id": "font-family",
+      "compared": false,
+      "code": "System font stack",
+      "figma": "Inter as stand-in; font/family/* variables hold the stack as text, not bound",
+      "reason": "Figma can't use system-ui. Decided in Step 6."
+    },
+    {
+      "id": "font-weight",
+      "compared": false,
+      "code": "font.weight.* tokens",
+      "figma": "Inter styles (Regular / Semi Bold / Bold), not bound",
+      "reason": "Binding a weight number to a stand-in font isn't reliable."
+    },
+    {
+      "id": "line-height-ratio",
+      "compared": false,
+      "code": "Unitless line height (e.g. 1.5)",
+      "figma": "Percent (150%); font/line-height/* variables unscoped",
+      "reason": "A bound Figma line-height variable is read as pixels, not a ratio."
+    },
+    {
+      "id": "motion",
+      "compared": false,
+      "code": "Durations, easing, CSS transitions",
+      "figma": "Variables only (ms number, cubic-bezier string); no prototype transitions",
+      "reason": "Figma variables have no duration or easing type that drives transitions."
+    },
+    {
+      "id": "rem-units",
+      "compared": false,
+      "code": "Font size and spacing output in rem",
+      "figma": "px numbers",
+      "reason": "Figma uses px; tokens are authored in px and rem is a CSS build step."
+    }
+  ]
+}

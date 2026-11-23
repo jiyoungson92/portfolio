@@ -1,51 +1,12 @@
 # Accessibility
 
-Target: WCAG 2.2 AA. These are the rules; every other doc links here.
+Target: WCAG 2.2 AA. These are the rules; every other doc links here (contrast numbers: `checks/contrast-pairs.json`).
 
 ## Color contrast
 
-| Use | Minimum |
-| --- | --- |
-| Normal text | **4.5:1** |
-| Large text (≥ 24px, or ≥ 18.66px bold) | **3:1** |
-| UI boundaries (control borders) and focus rings | **3:1** against adjacent colors |
-| Disabled controls | Exempt (keep them readable anyway) |
-| Decorative borders and dividers | No requirement, but never the only cue for a control's boundary |
+Thresholds (text 4.5:1, large text 3:1, non-text 3:1), the token meaning rules (e.g. `border.strong`, `accent.default`) and exempt pairs (disabled, decorative) live in one file: [`checks/contrast-pairs.json`](../checks/contrast-pairs.json). Any new value for a semantic color must keep its rule.
 
-### Token meaning rules
-
-These semantic tokens promise a contrast level. Any new value must keep it. "Backgrounds" means `color.background.page`, `surface` and `subtle`.
-
-| Token | Rule |
-| --- | --- |
-| `color.text.primary`, `color.text.secondary` | ≥ 4.5:1 on all backgrounds |
-| `color.interactive.*` used as text (not `disabled`) | ≥ 4.5:1 on all backgrounds |
-| `color.accent.default` | ≥ 4.5:1 on all backgrounds (accent.default는 page, surface, subtle 위에서 4.5:1 이상), so it works as normal-size text |
-| `color.text.on-interactive` | ≥ 4.5:1 on `interactive.default` and `interactive.hover` |
-| `color.border.strong` | For UI boundaries. ≥ 3:1 on all backgrounds (border.strong은 UI 경계용, 배경 대비 3:1 이상) |
-| `color.border.subtle` | Decorative only |
-| `color.focus.ring` | ≥ 3:1 on every background it can appear on |
-| `color.text.disabled` | Disabled labels. Exempt, but readable |
-
-### Current results (light mode, temporary values)
-
-Calculated with the WCAG relative-luminance formula from the token hex values (last update: Step 4). Dark mode is not checked: dark values are a copy of light. Recalculate whenever a color token changes. A script for this is a Step 7 candidate (`docs/decisions.md`).
-
-| Kind | Foreground | Background | Ratio | Needed | Result | Used for |
-| --- | --- | --- | --- | --- | --- | --- |
-| text | `text.primary` (#171717) | `page` / `surface` / `subtle` | 17.93 / 16.73 / 15.31 | 4.5:1 | ✓ pass | Body text, headings |
-| text | `text.secondary` (#5c5c5c) | `page` / `surface` / `subtle` | 6.69 / 6.24 / 5.71 | 4.5:1 | ✓ pass | Text tone=secondary |
-| text | `interactive.default` (#2f5bb3) | `page` / `surface` / `subtle` | 6.43 / 6.00 / 5.49 | 4.5:1 | ✓ pass | Secondary button label |
-| text | `interactive.hover` (#24478c) | `page` / `surface` / `subtle` | 8.92 / 8.32 / 7.62 | 4.5:1 | ✓ pass | Secondary button hover label |
-| text | `accent.default` (#2f5bb3, now `blue.600`) | `page` / `surface` / `subtle` | 6.43 / 6.00 / 5.49 | 4.5:1 | ✓ pass (was 4.74 / 4.42 / 4.05 with `blue.500`) | Accent as text |
-| text | `text.on-interactive` (#ffffff) | `interactive.default` / `interactive.hover` | 6.43 / 8.92 | 4.5:1 | ✓ pass | Primary button label |
-| non-text | `focus.ring` (#3b6fd6) | `page` / `surface` / `subtle` | 4.74 / 4.42 / 4.05 | 3:1 | ✓ pass | Focus ring |
-| non-text | `border.strong` (#808080) | `page` / `surface` / `subtle` | 3.95 / 3.69 / 3.37 | 3:1 | ✓ pass (was 2.52 with gray.400) | UI boundaries |
-| non-text | `interactive.default` (#2f5bb3) | `page` / `surface` / `subtle` | 6.43 / 6.00 / 5.49 | 3:1 | ✓ pass | Secondary button border |
-| non-text | `interactive.hover` (#24478c) | `subtle` | 7.62 | 3:1 | ✓ pass | Secondary button border, hover |
-| decorative | `border.subtle` (#e0e0e0) | `surface` | 1.23 | — | decorative (no requirement) | Card border |
-| disabled | `text.disabled` (#5c5c5c) | `interactive.disabled` | 3.96 | — | exempt | Primary disabled label |
-| disabled | `interactive.disabled` (#c7c7c7) | `page` | 1.69 | — | exempt | Secondary disabled label and border |
+`npm run check` calculates every pair from the resolved tokens and fails below the threshold (light mode for now). How to read and change it: `docs/checks.md`.
 
 ## Focus
 
@@ -79,4 +40,5 @@ Tokens: `size.control.min-height.{sm,md}` (px, not rem).
 
 - **Stories:** Storybook addon-a11y runs axe on every story (Accessibility panel). New or changed stories must show 0 violations, including hover and focus stories. It does not check docs pages (e.g. Foundations/Tokens).
 - **Keyboard:** Tab through the changed component in Storybook or the app and confirm the focus ring and order.
+- **Token contrast:** `npm run check` (`docs/checks.md`).
 - Record results in the PR summary. Old results are in `docs/gaps-archive.md`.

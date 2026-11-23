@@ -15,7 +15,7 @@
 
 ## Meaning rules
 
-Some semantic names carry a contrast promise (e.g. `border.strong`, `accent.default`). They are listed once, in `docs/accessibility.md` → "Token meaning rules". Check them before giving a semantic color a new value.
+Some semantic names carry a contrast promise (e.g. `border.strong`, `accent.default`). They are listed once, in `checks/contrast-pairs.json` (checked by `npm run check`). Check them before giving a semantic color a new value.
 
 ## Reference direction
 

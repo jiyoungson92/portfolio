@@ -4,67 +4,12 @@
 // Each output is passed as-is to the Figma MCP `use_figma` tool. Values come from
 // tokens/*.json and component JSDoc, never typed by hand.
 
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { FIGMA_TYPE, ROOT, flatten, listJson, rawValue, readJson, refName } from "../lib/tokens.mjs";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const OUT = path.join(ROOT, "scripts/figma-sync/out");
 const REPLACE = process.argv.includes("--replace");
-
-const readJson = async (p) => JSON.parse(await readFile(path.join(ROOT, p), "utf8"));
-const listJson = async (dir) =>
-  (await readdir(path.join(ROOT, dir))).filter((f) => f.endsWith(".json")).sort().map((f) => `${dir}/${f}`);
-
-// ---------- flatten DTCG ----------
-function flatten(node, trail = [], inheritedType, out = []) {
-  const type = node.$type ?? inheritedType;
-  for (const [key, child] of Object.entries(node)) {
-    if (key.startsWith("$") || !child || typeof child !== "object") continue;
-    const p = [...trail, key];
-    if ("$value" in child) out.push({ path: p, type: child.$type ?? type, value: child.$value, description: child.$description });
-    else flatten(child, p, type, out);
-  }
-  return out;
-}
-
-// ---------- value conversion ----------
-const FIGMA_TYPE = {
-  color: "COLOR",
-  dimension: "FLOAT",
-  number: "FLOAT",
-  fontWeight: "FLOAT",
-  duration: "FLOAT",
-  fontFamily: "STRING",
-  cubicBezier: "STRING",
-};
-function hexToRgb(hex) {
-  const h = hex.replace("#", "");
-  const n = (i) => parseInt(h.slice(i, i + 2), 16) / 255;
-  return { r: n(0), g: n(2), b: n(4) };
-}
-function rawValue(token) {
-  const v = token.value;
-  switch (token.type) {
-    case "color":
-      return hexToRgb(v);
-    case "dimension":
-    case "duration":
-      return parseFloat(String(v)); // px / ms
-    case "number":
-    case "fontWeight":
-      return Number(v);
-    case "fontFamily":
-      return (Array.isArray(v) ? v : [v]).map((f) => (/\s/.test(f) ? `'${f}'` : f)).join(", ");
-    case "cubicBezier":
-      return `cubic-bezier(${v.join(", ")})`;
-    default:
-      throw new Error(`Unsupported token type ${token.type} at ${token.path.join(".")}`);
-  }
-}
-const refName = (v) => {
-  const m = /^\{([^{}]+)\}$/.exec(String(v));
-  return m ? m[1].split(".").join("/") : null;
-};
 
 // Semantic scopes: where each role may be picked in Figma. Primitives are hidden ([]).
 function semanticScopes(p) {

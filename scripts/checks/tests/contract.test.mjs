@@ -1,0 +1,94 @@
+// The contract check must fail on drift and pass on known differences.
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { test } from "node:test";
+import { checkContract, codeComponentsFromManifest } from "../contract.mjs";
+import { ROOT, loadTokens, readJson } from "../../lib/tokens.mjs";
+
+const sb = await readJson("storybook-static/manifests/components.json");
+const figma = await readJson("manifests/figma-manifest.json");
+const known = await readJson("checks/known-differences.json");
+const tokens = await loadTokens({ mode: "light" });
+const run = (overrides = {}) =>
+  checkContract({ codeComponents: codeComponentsFromManifest(sb), tokens, figma, known, ...overrides });
+const statusOf = (r, area, subject) => r.rows.find((x) => x.area === area && x.subject === subject)?.status;
+const findVar = (f, col, name) => f.variables.collections.find((c) => c.name === col).variables.find((v) => v.name === name);
+
+test("current code and Figma manifest match", () => {
+  const r = run();
+  assert.equal(r.ok, true, JSON.stringify(r.failing, null, 2));
+  assert.ok(r.counts.match > 100);
+});
+
+test("renamed Button in Figma → missing + extra, fails", () => {
+  const f = structuredClone(figma);
+  f.components.find((c) => c.name === "Button").name = "Btn";
+  const r = run({ figma: f });
+  assert.equal(r.ok, false);
+  assert.equal(statusOf(r, "component", "Button"), "missing");
+  assert.equal(statusOf(r, "component", "Btn"), "extra");
+  assert.match(r.failing.find((x) => x.subject === "Button").suggestion, /Create component "Button"/);
+});
+
+test("Figma variant value removed → mismatch with a fix suggestion", () => {
+  const f = structuredClone(figma);
+  const size = f.components.find((c) => c.name === "Button").properties.find((p) => p.name === "size");
+  size.variantOptions = ["md"];
+  const r = run({ figma: f });
+  assert.equal(r.ok, false);
+  const row = r.rows.find((x) => x.subject === "Button.size");
+  assert.equal(row.status, "mismatch");
+  assert.match(row.suggestion, /add sm/);
+});
+
+test("primitive color changed in Figma → mismatch on the primitive and on the semantic that resolves to it", () => {
+  const f = structuredClone(figma);
+  findVar(f, "Primitive", "color/gray/900").valuesByMode.value = { color: "#333333", alpha: 1 };
+  const r = run({ figma: f });
+  assert.equal(r.ok, false);
+  assert.equal(statusOf(r, "variable", "Primitive/color/gray/900"), "mismatch");
+  assert.equal(statusOf(r, "variable", "Semantic/color/text/primary"), "mismatch");
+});
+
+test("semantic alias pointing elsewhere → mismatch", () => {
+  const f = structuredClone(figma);
+  findVar(f, "Semantic", "color/text/primary").valuesByMode.light = { alias: "color/gray/800" };
+  const r = run({ figma: f });
+  assert.equal(statusOf(r, "variable", "Semantic/color/text/primary"), "mismatch");
+  assert.match(r.failing.find((x) => x.subject === "Semantic/color/text/primary").suggestion, /alias color\/gray\/900/);
+});
+
+test("unbound value in a Figma layer → mismatch", () => {
+  const f = structuredClone(figma);
+  f.components.find((c) => c.name === "Card").layers[0].unbound = ["fills[0]"];
+  assert.equal(run({ figma: f }).ok, false);
+});
+
+test("a difference that is not in the known list fails; the same one listed passes", () => {
+  const f = structuredClone(figma);
+  f.components.find((c) => c.name === "Heading").properties.push({ name: "weight", type: "VARIANT", defaultValue: "bold", variantOptions: ["bold"] });
+  assert.equal(statusOf(run({ figma: f }), "property", "Heading.weight"), "extra");
+  const k = structuredClone(known);
+  k.differences.push({ id: "test", match: { type: "prop-figma-only", component: "Heading", prop: "weight" }, reason: "test" });
+  const r = run({ figma: f, known: k });
+  assert.equal(statusOf(r, "property", "Heading.weight"), "known");
+  assert.equal(r.ok, true);
+});
+
+test("without known differences the real data fails (the list is doing the work)", () => {
+  assert.equal(run({ known: { differences: [] } }).ok, false);
+});
+
+test("CLI exits non-zero on a broken Figma manifest", () => {
+  const dir = mkdtempSync(path.join(tmpdir(), "contract-"));
+  const f = structuredClone(figma);
+  f.components = f.components.filter((c) => c.name !== "Text");
+  writeFileSync(path.join(dir, "figma.json"), JSON.stringify(f));
+  assert.throws(
+    () => execFileSync(process.execPath, ["scripts/checks/index.mjs", "--only=contract"], { cwd: ROOT, env: { ...process.env, CHECKS_FIGMA_MANIFEST: path.join(dir, "figma.json") }, stdio: "pipe" }),
+    (e) => e.status === 1 && /Create component "Text"/.test(String(e.stdout)),
+  );
+});
