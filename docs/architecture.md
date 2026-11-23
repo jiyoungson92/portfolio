@@ -11,6 +11,7 @@
 | ESLint | 9 (`eslint-config-next` 16.4.6) | |
 | Style Dictionary | 5.8.0 | Builds tokens. See `docs/tokens.md`. |
 | Storybook | 10.6.8 (`@storybook/nextjs-vite`) | Addons: docs, a11y, mcp, pseudo-states. Vite 8.3.8. See `docs/components.md`. |
+| Figma | Official Figma MCP via plugin `figma@claude-plugins-official` 2.2.211 | Personal account. See `docs/figma.md`. |
 | Styling | CSS Modules + CSS variables | No Tailwind (deferred, see `docs/decisions.md`). |
 
 ## Folders
@@ -19,7 +20,9 @@
 .claude/skills/        Claude Code skills (add-component)
 .storybook/            Storybook config (main.ts, preview.tsx)
 docs/                  Rules and decisions, one topic per file
+figma-plugin/          Local Figma plugin: exports variables + components as JSON
 scripts/               build-tokens.mjs (token build + reference check)
+scripts/figma-sync/    Code → Figma sync generator (docs/figma.md)
 src/app/               Next.js routes, layout.tsx, globals.css
 src/components/{Name}/ Component, CSS Module, stories, index.ts
 src/stories/           Storybook-only docs pages (Foundations/Tokens)
@@ -44,6 +47,19 @@ Generated and ignored: `.next/`, `storybook-static/`, `node_modules/`.
 | `npm run build-storybook` | Static Storybook in `storybook-static/` | `npm run tokens` |
 
 Type check: `npx tsc --noEmit`.
+
+## Figma export plugin
+
+Exports the Figma file's variables and components as JSON (`figma-plugin/`, read-only).
+
+**Load it once** (Figma desktop app; development plugins don't run in the browser):
+1. Open the Portfolio-DS file in the Figma desktop app.
+2. Menu → **Plugins → Development → Import plugin from manifest…**
+3. Pick `figma-plugin/manifest.json` from this repo.
+
+**Run it:** Plugins → Development → **Portfolio DS Export**. It reads all pages, then shows the JSON.
+- **Copy JSON** or **Download figma-manifest.json**, then save it as `manifests/figma-manifest.json` in the repo.
+- **Refresh** reads the file again after changes.
 
 ## Checks before a PR
 

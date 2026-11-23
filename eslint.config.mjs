@@ -14,7 +14,15 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Storybook build output:
     "storybook-static/**",
+    // Figma sync: templates run inside Figma (top-level return), output is generated.
+    "scripts/figma-sync/figma/**",
+    "scripts/figma-sync/out/**",
   ]),
+  // Local Figma plugin: runs in Figma's plugin sandbox.
+  {
+    files: ["figma-plugin/**/*.js"],
+    languageOptions: { globals: { figma: "readonly", __html__: "readonly" } },
+  },
 ]);
 
 export default eslintConfig;

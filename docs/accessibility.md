@@ -65,7 +65,8 @@ Tokens: `size.control.min-height.{sm,md}` (px, not rem).
 ## Reduced motion
 
 - **`prefers-reduced-motion: reduce`일 때 꼭 필요하지 않은 모션은 끈다.** (When the user prefers reduced motion, turn off motion that isn't essential.)
-- Concrete motion values and which motion counts as essential are not decided yet (`docs/motion.md`).
+- **What to turn off:** 모션 감소 설정에서 끄는 건 움직임 (위치, 크기, 회전 변화). 색이나 투명도 전환은 유지. (Under reduced motion, turn off movement: changes in position, size or rotation. Keep color and opacity transitions, such as the Button hover color change.)
+- Concrete motion values are not decided yet (`docs/motion.md`).
 
 ## Keyboard and semantics
 

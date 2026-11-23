@@ -20,6 +20,6 @@ Principle: `docs/accessibility.md` → "Reduced motion".
 
 ## Not decided (ask first)
 
-- Concrete motion values beyond the temporary tokens above, and which motion counts as essential under reduced motion
+- Concrete motion values beyond the temporary tokens above
 - Page transitions, entrance animations, scroll effects
 - When to use `medium` and `long`
