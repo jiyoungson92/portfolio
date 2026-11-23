@@ -15,6 +15,7 @@ Things Claude guessed, invented or couldn't do. Review and answer the questions.
 | Dimensions output in `px`, not `rem` | DTCG `"16px"` strings pass through the `css` transform group unchanged. `rem` would respect browser font-size settings. | Keep px, or switch type/spacing to rem? |
 | `tokens.css` is committed and not rebuilt automatically | So the app works without a build step. `npm run dev`/`build` don't run `npm run tokens` first. | Add a `predev`/`prebuild` hook later? |
 | Expected build warning in the dark pass | "filtered out token references were found": the dark block refers to primitives defined in `:root`, which is intended. | OK to leave the warning? |
+| `npm audit`: 4 moderate warnings via Style Dictionary | They come from its bundled `glob`/`minimatch` (a denial-of-service issue with crafted glob patterns). It's a dev-only build tool that reads our own files. `npm audit fix --force` would downgrade to Style Dictionary 3, so I didn't run it. | OK to wait for an upstream fix? |
 | `margin: 0` on `body` in `globals.css` | A browser reset, not a design value, so it doesn't use a token. | OK as an exception to "no hard-coded spacing"? |
 
 ## Resolved
