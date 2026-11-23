@@ -1,0 +1,102 @@
+/**
+ * 자동 생성 파일 — 직접 수정 금지 (Auto-generated, do not edit).
+ * 원본: tokens/*.json · 빌드: npm run tokens
+ */
+
+:root {
+  --color-gray-0: #ffffff;
+  --color-gray-50: #f7f7f7;
+  --color-gray-100: #ededed;
+  --color-gray-200: #e0e0e0;
+  --color-gray-300: #c7c7c7;
+  --color-gray-400: #a3a3a3;
+  --color-gray-500: #808080;
+  --color-gray-600: #5c5c5c;
+  --color-gray-700: #424242;
+  --color-gray-800: #2b2b2b;
+  --color-gray-900: #171717;
+  --color-gray-1000: #000000;
+  --color-blue-100: #e5edfb;
+  --color-blue-500: #3b6fd6;
+  --color-blue-600: #2f5bb3;
+  --color-blue-700: #24478c;
+  --motion-duration-short: 0.15s;
+  --motion-duration-medium: 0.25s;
+  --motion-duration-long: 0.4s;
+  --motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --font-family-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; /** System font stack. Later: prepend a next/font CSS variable, e.g. var(--font-brand). */
+  --font-size-100: 0.75rem;
+  --font-size-200: 0.875rem;
+  --font-size-300: 1rem;
+  --font-size-400: 1.125rem;
+  --font-size-500: 1.25rem;
+  --font-size-600: 1.5rem;
+  --font-size-700: 1.875rem;
+  --font-size-800: 2.25rem;
+  --font-size-900: 3rem;
+  --font-line-height-tight: 1.1;
+  --font-line-height-snug: 1.25;
+  --font-line-height-normal: 1.5;
+  --font-line-height-relaxed: 1.7;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --color-background-page: var(--color-gray-0); /** Page background */
+  --color-background-surface: var(--color-gray-50); /** Raised surfaces such as cards */
+  --color-background-subtle: var(--color-gray-100); /** Quiet background for de-emphasised areas */
+  --color-text-primary: var(--color-gray-900); /** Default text */
+  --color-text-secondary: var(--color-gray-600); /** Supporting text */
+  --color-border-strong: var(--color-gray-400); /** Emphasised border */
+  --color-border-subtle: var(--color-gray-200); /** Quiet divider or border */
+  --color-interactive-default: var(--color-blue-600); /** Interactive element, resting */
+  --color-interactive-hover: var(--color-blue-700); /** Interactive element, hovered */
+  --color-interactive-disabled: var(--color-gray-300); /** Interactive element, disabled */
+  --color-focus-ring: var(--color-blue-500); /** Keyboard focus ring */
+  --color-accent-default: var(--color-blue-500); /** Single accent for highlights */
+  --font-family-display: var(--font-family-sans); /** Headings and display text */
+  --font-family-body: var(--font-family-sans); /** Running text */
+  --font-size-display-lg: var(--font-size-900);
+  --font-size-display-md: var(--font-size-800);
+  --font-size-display-sm: var(--font-size-700);
+  --font-size-body-lg: var(--font-size-400);
+  --font-size-body-md: var(--font-size-300);
+  --font-size-body-sm: var(--font-size-200);
+  --font-line-height-display: var(--font-line-height-tight);
+  --font-line-height-body: var(--font-line-height-normal);
+  --font-weight-display: var(--font-weight-bold);
+  --font-weight-body: var(--font-weight-regular);
+  --font-weight-body-strong: var(--font-weight-semibold);
+}
+
+[data-theme="dark"] {
+  --color-background-page: var(--color-gray-0);
+  --color-background-surface: var(--color-gray-50);
+  --color-background-subtle: var(--color-gray-100);
+  --color-text-primary: var(--color-gray-900);
+  --color-text-secondary: var(--color-gray-600);
+  --color-border-strong: var(--color-gray-400);
+  --color-border-subtle: var(--color-gray-200);
+  --color-interactive-default: var(--color-blue-600);
+  --color-interactive-hover: var(--color-blue-700);
+  --color-interactive-disabled: var(--color-gray-300);
+  --color-focus-ring: var(--color-blue-500);
+  --color-accent-default: var(--color-blue-500);
+}
