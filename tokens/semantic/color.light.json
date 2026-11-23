@@ -65,8 +65,8 @@
     },
     "accent": {
       "default": {
-        "$value": "{color.blue.500}",
-        "$description": "Single accent for highlights"
+        "$value": "{color.blue.600}",
+        "$description": "Single accent for highlights. At least 4.5:1 on page, surface and subtle."
       }
     }
   }

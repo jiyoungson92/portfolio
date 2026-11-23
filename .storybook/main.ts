@@ -13,6 +13,9 @@ const config: StorybookConfig = {
     // Serves /manifests/components.json (used by the addon-mcp docs tools).
     componentsManifest: true,
   },
+  core: {
+    disableTelemetry: true,
+  },
   typescript: {
     // Default docgen. Unlike react-docgen-typescript, it reads the `@import` JSDoc tag,
     // so the manifest shows our real import path (@/components/…) instead of the package name.

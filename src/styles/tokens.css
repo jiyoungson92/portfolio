@@ -76,7 +76,7 @@
   --color-interactive-hover: var(--color-blue-700); /** Interactive element, hovered */
   --color-interactive-disabled: var(--color-gray-300); /** Interactive element, disabled */
   --color-focus-ring: var(--color-blue-500); /** Keyboard focus ring */
-  --color-accent-default: var(--color-blue-500); /** Single accent for highlights */
+  --color-accent-default: var(--color-blue-600); /** Single accent for highlights. At least 4.5:1 on page, surface and subtle. */
   --motion-interaction-duration: var(--motion-duration-short); /** Hover and other direct interactions */
   --motion-interaction-easing: var(--motion-easing-standard);
   --radius-control: var(--radius-md); /** Small interactive controls such as buttons */
@@ -183,5 +183,5 @@
   --color-interactive-hover: var(--color-blue-700);
   --color-interactive-disabled: var(--color-gray-300);
   --color-focus-ring: var(--color-blue-500);
-  --color-accent-default: var(--color-blue-500);
+  --color-accent-default: var(--color-blue-600);
 }

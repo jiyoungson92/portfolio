@@ -52,7 +52,7 @@
     },
     "accent": {
       "default": {
-        "$value": "{color.blue.500}"
+        "$value": "{color.blue.600}"
       }
     }
   }
