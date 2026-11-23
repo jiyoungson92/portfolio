@@ -49,7 +49,7 @@ Generates `scripts/figma-sync/out/variables.js` and `components.js` from `tokens
 | CSS states (`:hover`, `:focus-visible`, `:disabled`) | Button variant property `state` |
 | JSDoc above the component | Component description |
 
-What can't be expressed in Figma is listed in `gaps.md` / `docs/gaps-archive.md` ("Figma에서 표현 못 한 것").
+What can't be expressed in Figma is listed, with reasons, in `checks/known-differences.json`. `npm run check` compares code and Figma and ignores only those entries (`docs/checks.md`).
 
 ## Export plugin
 

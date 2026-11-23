@@ -1,0 +1,96 @@
+{
+  "$description": "Color contrast rules for semantic tokens (WCAG 2.2 AA). The single source for contrast thresholds and the token meaning rules; checked by scripts/checks/contrast.mjs with resolved token values. Exempt pairs are calculated and reported but never fail.",
+  "modes": ["light"],
+  "thresholds": {
+    "text": { "min": 4.5, "description": "Normal text" },
+    "large-text": { "min": 3, "description": "Large text: ≥ 24px, or ≥ 18.66px bold" },
+    "non-text": { "min": 3, "description": "UI boundaries (control borders) and focus rings against adjacent colors" }
+  },
+  "backgrounds": ["color.background.page", "color.background.surface", "color.background.subtle"],
+  "rules": [
+    {
+      "id": "text-primary",
+      "fg": "color.text.primary",
+      "bg": "$backgrounds",
+      "kind": "text",
+      "rule": "Default text is at least 4.5:1 on every background."
+    },
+    {
+      "id": "text-secondary",
+      "fg": "color.text.secondary",
+      "bg": "$backgrounds",
+      "kind": "text",
+      "rule": "Supporting text is at least 4.5:1 on every background."
+    },
+    {
+      "id": "interactive-default-as-text",
+      "fg": "color.interactive.default",
+      "bg": "$backgrounds",
+      "kind": "text",
+      "rule": "Interactive colors used as text (secondary Button label) are at least 4.5:1 on every background."
+    },
+    {
+      "id": "interactive-hover-as-text",
+      "fg": "color.interactive.hover",
+      "bg": "$backgrounds",
+      "kind": "text",
+      "rule": "Hovered interactive text is at least 4.5:1 on every background."
+    },
+    {
+      "id": "accent-default",
+      "fg": "color.accent.default",
+      "bg": "$backgrounds",
+      "kind": "text",
+      "rule": "accent.default는 page, surface, subtle 위에서 4.5:1 이상, so it works as normal-size text."
+    },
+    {
+      "id": "on-interactive",
+      "fg": "color.text.on-interactive",
+      "bg": ["color.interactive.default", "color.interactive.hover"],
+      "kind": "text",
+      "rule": "Text on filled interactive backgrounds (primary Button label) is at least 4.5:1."
+    },
+    {
+      "id": "focus-ring",
+      "fg": "color.focus.ring",
+      "bg": "$backgrounds",
+      "kind": "non-text",
+      "rule": "The focus ring is at least 3:1 on every background it can appear on."
+    },
+    {
+      "id": "border-strong",
+      "fg": "color.border.strong",
+      "bg": "$backgrounds",
+      "kind": "non-text",
+      "rule": "border.strong은 UI 경계용, 배경 대비 3:1 이상."
+    },
+    {
+      "id": "interactive-border",
+      "fg": "color.interactive.default",
+      "bg": "$backgrounds",
+      "kind": "non-text",
+      "rule": "Secondary Button border is at least 3:1 on every background."
+    },
+    {
+      "id": "border-subtle",
+      "fg": "color.border.subtle",
+      "bg": ["color.background.surface"],
+      "kind": "non-text",
+      "exempt": "Decorative dividers only (e.g. Card border); never the only cue for a control's boundary. Re-check if the card becomes a link (docs/decisions.md)."
+    },
+    {
+      "id": "text-disabled",
+      "fg": "color.text.disabled",
+      "bg": ["color.interactive.disabled"],
+      "kind": "text",
+      "exempt": "Disabled controls are exempt from WCAG contrast; keep them readable anyway."
+    },
+    {
+      "id": "interactive-disabled",
+      "fg": "color.interactive.disabled",
+      "bg": ["color.background.page"],
+      "kind": "text",
+      "exempt": "Disabled controls are exempt from WCAG contrast."
+    }
+  ]
+}

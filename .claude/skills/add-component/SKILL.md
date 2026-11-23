@@ -38,7 +38,7 @@ If the MCP server is unavailable, read `http://localhost:6006/manifests/componen
 
 - Put component tokens in `tokens/component/{name}.json`. Naming, reference direction and which combinations to create: `docs/naming.md` and `docs/tokens.md`. Add a semantic token only if no existing role fits.
 - Record created and left-out color combinations in the table in `docs/components.md`.
-- New or changed semantic colors: check the meaning rules and update "Current results" in `docs/accessibility.md`.
+- New or changed semantic colors: they must keep their rule in `checks/contrast-pairs.json`; a new color role that is used as text or a boundary gets a rule there. `npm run check` verifies it.
 - Run `npm run tokens`; the reference check must pass.
 
 ## 4. Component code
@@ -58,7 +58,7 @@ If the MCP server is unavailable, read `http://localhost:6006/manifests/componen
 
 - Accessibility checks from `docs/accessibility.md` → "Checking" (a11y panel, keyboard).
 - Manifest (`/manifests/components.json` or MCP `docs-show`): correct `import` path, all props with descriptions, new stories listed.
-- `npm run lint`, `npx tsc --noEmit`, `npm run build`, `npm run build-storybook`.
+- `npm run lint`, `npx tsc --noEmit`, `npm run build`, and `npm run check` (builds Storybook; contract, hard-coded values, contrast). A contract failure for the new component is expected until Figma is synced: report it, don't hide it.
 
 ## 7. Docs and gaps
 

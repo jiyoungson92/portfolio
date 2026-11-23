@@ -16,7 +16,10 @@
     "prestorybook": "npm run tokens",
     "storybook": "storybook dev -p 6006",
     "prebuild-storybook": "npm run tokens",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "test:checks": "node --test scripts/checks/tests/",
+    "check": "npm run build-storybook && npm run check:ci",
+    "check:ci": "npm run test:checks && node scripts/checks/index.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

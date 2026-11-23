@@ -1,0 +1,61 @@
+# Checks
+
+Scripts decide pass or fail; nobody (and no AI) judges the result by eye. Three checks, each with tests that prove it fails when it should.
+
+## Run
+
+```bash
+npm run check          # build Storybook → test the checks → run all three checks
+npm run check:ci       # same, without the Storybook build (CI builds it first)
+node scripts/checks/index.mjs --only=contract   # one check (needs storybook-static/)
+```
+
+Exit code 0 = all pass, 1 = at least one check failed. Output is Markdown tables. For a summary with suggested Figma fixes, the owner can run `/sync-check`.
+
+## 1. Contract — code ↔ Figma (`scripts/checks/contract.mjs`)
+
+Code is the source of truth. Compares:
+
+| Code | Figma (`manifests/figma-manifest.json`) |
+| --- | --- |
+| Components in the Storybook manifest (`storybook-static/manifests/components.json`) | Component and component-set names |
+| Props and union values (react-docgen) | Properties and variant options |
+| `tokens/primitive` and `tokens/semantic` (light), names with `.` → `/` (`docs/naming.md`) | Variables in `Primitive` / `Semantic`: type, value, alias target, resolved value |
+| — | Layers with values not bound to a variable (from the plugin export) |
+
+| Status | Meaning | Fails? |
+| --- | --- | --- |
+| 일치 (match) | Same | no |
+| 불일치 (mismatch) | Both exist, different | **yes** |
+| 누락 (missing) | In code, not in Figma | **yes** |
+| 초과 (extra) | In Figma, not in code | **yes** |
+| 알려진 차이 (known) | Listed in `checks/known-differences.json` | no |
+
+Every failing row prints a **suggested Figma fix**. Nothing is changed automatically. After fixing Figma, re-export the manifest with the plugin (`docs/architecture.md`) and run the check again.
+
+**Known differences** (`checks/known-differences.json`): what Figma can't express (e.g. CSS states as a `state` variant, Heading `level`, dark mode on the free plan). Each entry has a `reason`. Entries with `match` are skipped by the contract; entries with `"compared": false` are visual differences the contract doesn't compare. Add an entry only when the owner accepts the difference.
+
+## 2. Hard-coded values (`scripts/checks/hardcoded.mjs`)
+
+Scans `src/**/*.{css,ts,tsx}` (not the generated `src/styles/tokens.css`) for:
+- colors: hex, `rgb()`, `rgba()`, `hsl()`, `hsla()`
+- sizes with units: `px`, `rem`, `em`, `%`, `vh`, `vw`, `ms`, `s`
+- numbers in inline `style={{ … }}` objects (except 0)
+
+Allowed: token variables (`var(--…)`), unitless numbers (multipliers, ratios) and the reset values listed in `docs/tokens.md` → "Allowed reset values" (read from that file at run time). Comments are ignored. Output: `file:line value`.
+
+## 3. Token contrast (`scripts/checks/contrast.mjs`)
+
+Pairs, thresholds and token meaning rules: `checks/contrast-pairs.json`. Each pair is calculated with the WCAG relative-luminance formula from resolved token values (semantic → primitive). Below the threshold = fail. Exempt pairs (disabled, decorative) are reported, never fail. Modes checked: `light` (dark values are still a copy of light).
+
+To add a rule: add `{ id, fg, bg, kind, rule }` (bg can be `"$backgrounds"`). New semantic color roles used as text or boundaries need a rule.
+
+## Tests for the checks
+
+`npm run test:checks` (`scripts/checks/tests/`, Node's built-in test runner). They feed broken inputs and expect failures, e.g. a renamed Button in the Figma manifest, a changed variable value, `#333` in CSS, `padding: 8px`, a token pair below 4.5:1, and the CLI exiting 1 on a broken manifest.
+
+## CI
+
+`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`: Node from `.nvmrc` → `npm ci` → lint → type check → build → Storybook build → `npm run check:ci`.
+
+**Merging is not blocked by CI.** On this private repository with a free GitHub account, branch protection and rulesets are not available: the GitHub API answers 403 "Upgrade to GitHub Pro or make this repository public to enable this feature." Until that changes, check the CI result on the PR before merging. Changing repository settings needs the owner's OK.
