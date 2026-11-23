@@ -29,6 +29,19 @@ Spacing, radius and motion have only primitives for now. Their role names come w
 - Light is output on `:root`, dark on `[data-theme="dark"]`. Set `data-theme="dark"` on `<html>` to switch.
 - Dark values are currently a **copy of light** (placeholder).
 - Only semantic colors change per mode. Primitives and typography are shared.
+- How dark mode is switched (OS setting, toggle) is a deferred decision. See `docs/decisions.md`.
+
+## Units
+
+Tokens are **authored in px** in the JSON, because that's easiest to compare with Figma. The build converts them:
+
+| Kind | Output | Why |
+| --- | --- | --- |
+| Font size (`font.size.*`), spacing (`space.*`) | **rem** (16px = 1rem; 0 → `0`) | Scales with the user's browser font-size setting |
+| Line height (`font.line-height.*`) | **Unitless ratio** (e.g. `1.5`) | Stays proportional to whatever font size it's used with |
+| Small fixed values: radius, border widths | **px** | Should stay crisp and not scale with text |
+
+The conversion is the `size/px-to-rem-scales` transform in `scripts/build-tokens.mjs`. New scales that should be rem must be added to its filter.
 
 ## Build
 
@@ -37,9 +50,10 @@ npm run tokens
 ```
 
 - Script: `scripts/build-tokens.mjs` → writes `src/styles/tokens.css`.
+- `npm run dev` and `npm run build` run it automatically first (`predev` / `prebuild`).
 - `tokens.css` is generated. **Never edit it.** Edit the JSON and rebuild.
 - `src/app/globals.css` imports `tokens.css`, and `layout.tsx` imports `globals.css`.
-- The warning "filtered out token references were found" is expected. The dark block references primitives defined in `:root`.
+- Expected warning "filtered out token references were found": the dark block only contains semantic colors, which refer to primitives that are defined in `:root`, not in the dark block itself.
 
 ## Fonts (later: next/font)
 

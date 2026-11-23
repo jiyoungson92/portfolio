@@ -6,7 +6,9 @@
     "node": ">=26.13.1 <27"
   },
   "scripts": {
+    "predev": "npm run tokens",
     "dev": "next dev",
+    "prebuild": "npm run tokens",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",

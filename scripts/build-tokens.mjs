@@ -19,9 +19,31 @@ const HEADER = [
   " */",
 ].join("\n");
 
+// Units (see docs/tokens.md): tokens are authored in px. Font sizes and spacing
+// are output in rem (16px = 1rem) so they follow the browser's font-size setting.
+// Other dimensions (radius, future border widths) stay in px.
+const ROOT_FONT_SIZE_PX = 16;
+const isRemScale = (token) =>
+  token.$type === "dimension" &&
+  (token.path[0] === "space" || (token.path[0] === "font" && token.path[1] === "size"));
+
+StyleDictionary.registerTransform({
+  name: "size/px-to-rem-scales",
+  type: "value",
+  filter: isRemScale,
+  transform: (token) => {
+    const match = /^(-?\d*\.?\d+)px$/.exec(String(token.$value));
+    if (!match) return token.$value;
+    const px = Number(match[1]);
+    return px === 0 ? "0" : `${px / ROOT_FONT_SIZE_PX}rem`;
+  },
+});
+
+const TRANSFORMS = [...StyleDictionary.hooks.transformGroups.css, "size/px-to-rem-scales"];
+
 // No file header inside each pass; the single header above is written once.
 const cssPlatform = (options, filter) => ({
-  transformGroup: "css",
+  transforms: TRANSFORMS,
   files: [
     {
       destination: "tokens.css",

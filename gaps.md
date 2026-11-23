@@ -6,22 +6,27 @@ Things Claude guessed, invented or couldn't do. Review and answer the questions.
 
 | What | Why | Question |
 | --- | --- | --- |
-| **모든 primitive는 임시 값, 스타일 확정 후 교체 예정** (all primitives are temporary) | Final style isn't decided. Values are neutral placeholders I picked (grays `#ffffff`→`#000000`, one blue, system fonts, 12–48px type, 4px spacing, 150/250/400ms). | None for now. Replace after the first loop (see `docs/decisions.md`). |
-| Dark mode values are a copy of light | Empty `$value` breaks the Style Dictionary build, so `color.dark.json` copies every light reference. Switching to `data-theme="dark"` changes nothing yet. | When should dark values be designed? Before or after the final style? |
-| Dark mode is switched only by `[data-theme="dark"]` | There's no `prefers-color-scheme` handling and no toggle UI yet. | Should the site follow the OS setting, offer a toggle, or both? |
-| Accent hue is blue | You asked for one neutral point color; the hue is my pick. | Fine as a placeholder? |
-| No semantic tokens for spacing, radius, motion | Role names (e.g. section gap) make more sense once components exist. Primitives are used directly until then. | Create them in Step 3 with the component tokens? |
-| No "text on interactive" color (e.g. button label) | Not in your list. Buttons in Step 3 will probably need one. | Add `color.text.on-interactive` in Step 3? |
-| Dimensions output in `px`, not `rem` | DTCG `"16px"` strings pass through the `css` transform group unchanged. `rem` would respect browser font-size settings. | Keep px, or switch type/spacing to rem? |
-| `tokens.css` is committed and not rebuilt automatically | So the app works without a build step. `npm run dev`/`build` don't run `npm run tokens` first. | Add a `predev`/`prebuild` hook later? |
-| Expected build warning in the dark pass | "filtered out token references were found": the dark block refers to primitives defined in `:root`, which is intended. | OK to leave the warning? |
-| `npm audit`: 4 moderate warnings via Style Dictionary | They come from its bundled `glob`/`minimatch` (a denial-of-service issue with crafted glob patterns). It's a dev-only build tool that reads our own files. `npm audit fix --force` would downgrade to Style Dictionary 3, so I didn't run it. | OK to wait for an upstream fix? |
-| `margin: 0` on `body` in `globals.css` | A browser reset, not a design value, so it doesn't use a token. | OK as an exception to "no hard-coded spacing"? |
+
+## To do (decided, not done yet)
+
+| What | Decision | Why |
+| --- | --- | --- |
+| No semantic tokens for spacing, radius, motion | Step 3에서 컴포넌트와 함께 만들기 | Role names make more sense once components exist. |
+| No "text on interactive" color (e.g. button label) | Step 3에서 `color.text.on-interactive` 만들기 | Buttons in Step 3 will need it. |
 
 ## Resolved
 
 | What | Decision | Status | Why |
 | --- | --- | --- | --- |
+| **모든 primitive는 임시 값, 스타일 확정 후 교체 예정** (all primitives are temporary) | 그대로 유지 (keep) | 해결됨 | Replace after the first loop; tracked in `docs/decisions.md`. |
+| Dark mode values are a copy of light | 그대로 유지 (keep) | 해결됨 | An empty `$value` breaks the build. Real dark values come when dark mode is designed. |
+| Accent hue is blue | 그대로 유지 (keep) | 해결됨 | Placeholder until the final style. |
+| How dark mode is switched (only `[data-theme="dark"]` for now) | Added to the deferred decisions | 해결됨 (`docs/decisions.md`) | Decide when dark values are designed. Candidate: follow the OS setting by default, with a toggle to override. |
+| Dimensions were output in px | Font size and spacing in rem, line height as a unitless ratio, small values (radius, border widths) in px | 해결됨 (`size/px-to-rem-scales` in `scripts/build-tokens.mjs`, rules in `docs/tokens.md`) | rem follows the browser font-size setting. JSON stays in px for easy comparison with Figma. |
+| `tokens.css` wasn't rebuilt automatically | Add `predev` / `prebuild` running `npm run tokens` | 해결됨 (`package.json`) | Generated CSS can't drift from the JSON. |
+| Expected build warning in the dark pass | Leave it; explain in docs | 해결됨 (`docs/tokens.md`) | The dark block's semantic colors refer to primitives defined in `:root`. |
+| `npm audit`: 4 moderate warnings via Style Dictionary | Wait for an upstream fix; don't use `--force` | 해결됨 | `--force` would downgrade to Style Dictionary 3. |
+| `margin: 0` on `body` in `globals.css` | Allowed. Exception added to the CLAUDE.md hard-coding rule | 해결됨 (`CLAUDE.md`) | Reset values like 0, none, inherit, 100% aren't design values. |
 | Metadata title was "Create Next App" | Title "Jiyoung Son", description "Product designer based in Helsinki" | 해결됨 (`src/app/layout.tsx`) | The description is temporary and will be polished later. |
 | Homebrew Node 26.5.0 alongside nvm | 유지하기로 결정 (keep it) | 해결됨 | The `claude` CLI is installed in its global packages (`/opt/homebrew/lib/node_modules/@anthropic-ai/claude-code`). The project uses nvm Node 26.13.1 via `.nvmrc`. |
 | `@types/node` was `^20` but Node is 26.13.1 | Bump to `^26` | 해결됨 (now `^26.6.6`, `tsc` passes) | Matching the real Node version is cleaner. Minor issue. |

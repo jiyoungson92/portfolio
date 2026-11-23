@@ -3,7 +3,7 @@
 # Project rules
 
 - Code is the single source of truth. Figma will be a copy built from code.
-- Never hard-code colors, spacing or fonts. Tokens come in Step 2.
+- Never hard-code colors, spacing or fonts. Tokens come in Step 2. 0, none, inherit, 100% 같은 리셋 값은 예외.
 - Work on branches, never directly on main.
 - After every task, add anything you guessed, invented or couldn't do to gaps.md as a table (what / why / question for me).
 - 토큰은 tokens/의 JSON만 수정하고 npm run tokens로 빌드. 생성된 tokens.css는 직접 수정 금지. 디자인 값은 docs/tokens.md 참고.
