@@ -26,6 +26,12 @@
 - Body: the review summary format (see `CLAUDE.md`), plus checks run.
 - Run the checks in `docs/architecture.md` before opening it.
 
+## CI and merging
+
+- 무료 비공개 저장소라 GitHub이 머지를 막지 못함. **CI가 실패한 PR은 머지하지 않는다.** (On this free private repo GitHub can't block merges, so a PR with failing CI is not merged.)
+- **Claude는 CI가 실패한 상태에서 머지를 권하지 않는다.** (Claude never suggests merging while CI is failing.)
+- What CI runs: `docs/checks.md`.
+
 ## Who does what
 
 | Action | Who |

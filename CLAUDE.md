@@ -7,6 +7,7 @@
 - 코드가 진실이다. Figma는 코드에서 만든 사본이다.
 - 색·간격·폰트 하드코딩 금지. 토큰 변수만 쓴다 (리셋 값 예외: `docs/tokens.md`).
 - 토큰은 `tokens/*.json`만 수정하고 `npm run tokens`로 빌드. `src/styles/tokens.css` 직접 수정 금지.
+- NDA 콘텐츠 커밋 금지 (저장소 공개 여부는 `docs/decisions.md`).
 - main에서 직접 작업 금지. 브랜치에서 작업하고 커밋. **푸시·PR·머지는 내가 확인한 뒤** (`docs/branching.md`).
 - UI 작업 전에는 Storybook MCP로 기존 컴포넌트를 먼저 확인 (`npm run storybook` → `storybook` MCP).
 - 정해지지 않은 것은 지어내지 말고 질문. 추측·창작·못 한 것은 `gaps.md`에 표로 (what / why / question).
