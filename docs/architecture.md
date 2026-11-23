@@ -1,0 +1,50 @@
+# Architecture
+
+## Stack
+
+| Part | Version | Notes |
+| --- | --- | --- |
+| Node.js | 26.13.1 (Active LTS) | Pinned in `.nvmrc` and `package.json` `engines`. Use `nvm use`. |
+| Next.js | 16.4.6 | App Router, `src/` directory, Cache Components on (default). Read `AGENTS.md` before writing Next.js code. |
+| React | 19.3.0 | |
+| TypeScript | 5 | Import alias `@/*` → `src/*` |
+| ESLint | 9 (`eslint-config-next` 16.4.6) | |
+| Style Dictionary | 5.8.0 | Builds tokens. See `docs/tokens.md`. |
+| Storybook | 10.6.8 (`@storybook/nextjs-vite`) | Addons: docs, a11y, mcp, pseudo-states. Vite 8.3.8. See `docs/components.md`. |
+| Styling | CSS Modules + CSS variables | No Tailwind (deferred, see `docs/decisions.md`). |
+
+## Folders
+
+```
+.claude/skills/        Claude Code skills (add-component)
+.storybook/            Storybook config (main.ts, preview.tsx)
+docs/                  Rules and decisions, one topic per file
+scripts/               build-tokens.mjs (token build + reference check)
+src/app/               Next.js routes, layout.tsx, globals.css
+src/components/{Name}/ Component, CSS Module, stories, index.ts
+src/stories/           Storybook-only docs pages (Foundations/Tokens)
+src/styles/tokens.css  GENERATED from tokens/ — never edit
+tokens/                Design tokens (DTCG JSON): primitive/, semantic/, component/
+gaps.md                Open questions for the owner
+.mcp.json              Project MCP servers (Storybook)
+```
+
+Generated and ignored: `.next/`, `storybook-static/`, `node_modules/`.
+
+## npm scripts
+
+| Script | Does | Runs first |
+| --- | --- | --- |
+| `npm run dev` | Next.js dev server, http://localhost:3000 | `npm run tokens` (`predev`) |
+| `npm run build` | Production build | `npm run tokens` (`prebuild`) |
+| `npm run start` | Serve the production build | |
+| `npm run lint` | ESLint | |
+| `npm run tokens` | `tokens/*.json` → `src/styles/tokens.css`, fails on wrong reference direction | |
+| `npm run storybook` | Storybook dev, http://localhost:6006 (+ `/mcp`, `/manifests/components.json`) | `npm run tokens` |
+| `npm run build-storybook` | Static Storybook in `storybook-static/` | `npm run tokens` |
+
+Type check: `npx tsc --noEmit`.
+
+## Checks before a PR
+
+`npm run lint`, `npx tsc --noEmit`, `npm run build`, `npm run build-storybook`, and the a11y panel for changed stories (`docs/accessibility.md`).

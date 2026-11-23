@@ -1,0 +1,26 @@
+# States
+
+How interactive components look and behave in each state. Token names for states follow `docs/naming.md`; contrast and focus rules are in `docs/accessibility.md`.
+
+## Decided states
+
+| State | CSS | Rule | Token `state` segment |
+| --- | --- | --- | --- |
+| Default | — | Resting look | `default` |
+| Hover | `:hover:not(:disabled)` | Must be visibly different from default; never applies to disabled controls. The exact look per variant is a design decision (existing: Button primary → darker fill, secondary → subtle fill + darker border/text). For a new variant, ask. | `hover` |
+| Focus (keyboard) | `:focus-visible` | Adds the focus ring only; colors stay as they are. No separate `focus` color tokens. | — (ring uses `focus.ring.*`) |
+| Disabled | `:disabled` (native attribute) | Faded colors, `cursor: not-allowed`, skipped by Tab, no hover. | `disabled` |
+
+- Color changes between states transition with the component's `*.transition.*` tokens, which reference `motion.interaction.*` (`docs/motion.md`).
+- Which state tokens to create: `docs/naming.md` → Component tokens.
+- **Stories must show every state**: hover and focus are forced with `parameters.pseudo` (storybook-addon-pseudo-states), disabled with the prop. See the Button `All States` story.
+
+## Not decided (ask first)
+
+> **아직 정해지지 않음. 지어내지 말고 질문할 것.**
+
+- Active / pressed
+- Loading
+- Selected / current (e.g. navigation)
+- Error / invalid (forms)
+- Visited links
