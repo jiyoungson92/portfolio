@@ -6,13 +6,13 @@ Things Claude guessed, invented or couldn't do. Review and answer the questions.
 
 | What | Why | Question |
 | --- | --- | --- |
-| Metadata title is still "Create Next App" | Step 1 didn't ask for any content. | What title and description should the site use? |
-| Homebrew Node 26.5.0 not removed | No Homebrew package depends on it, but the `claude` CLI is installed in its global packages (`/opt/homebrew/lib/node_modules/@anthropic-ai/claude-code`). Removing node could break `claude` or its updates. | Keep Homebrew Node? Or reinstall Claude Code another way (e.g. the native installer) first and then remove it? |
 
 ## Resolved
 
 | What | Decision | Status | Why |
 | --- | --- | --- | --- |
+| Metadata title was "Create Next App" | Title "Jiyoung Son", description "Product designer based in Helsinki" | 해결됨 (`src/app/layout.tsx`) | The description is temporary and will be polished later. |
+| Homebrew Node 26.5.0 alongside nvm | 유지하기로 결정 (keep it) | 해결됨 | The `claude` CLI is installed in its global packages (`/opt/homebrew/lib/node_modules/@anthropic-ai/claude-code`). The project uses nvm Node 26.13.1 via `.nvmrc`. |
 | `@types/node` was `^20` but Node is 26.13.1 | Bump to `^26` | 해결됨 (now `^26.6.6`, `tsc` passes) | Matching the real Node version is cleaner. Minor issue. |
 | Git identity was set for this repo only | Set it globally too | 해결됨 (global `user.name` / `user.email` set) | Personal laptop, so it's easier for future projects. |
 | `CLAUDE.md` starts with `@AGENTS.md` | Keep as is | 해결됨 | Matches the layered context agreed earlier. |
