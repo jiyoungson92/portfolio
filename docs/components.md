@@ -22,7 +22,7 @@ States: default, `:hover`, `:focus-visible`, `:disabled`.
 | --- | --- | --- |
 | `primary.background.default / hover / disabled` | ✓ | |
 | `primary.text.default` | ✓ | |
-| `primary.text.disabled` | ✓ | Needs a darker label on the gray disabled background |
+| `primary.text.disabled` | ✓ | References `color.text.disabled`; white would be unreadable on the gray disabled background |
 | `primary.text.hover` | ✗ | The label stays the same color on hover |
 | `primary.border.*` | ✗ | The primary border always matches its background (it only keeps both variants the same size), so the CSS reuses `primary.background.*` |
 | `secondary.background.default / hover` | ✓ | |

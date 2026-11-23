@@ -69,7 +69,8 @@
   --color-text-primary: var(--color-gray-900); /** Default text */
   --color-text-secondary: var(--color-gray-600); /** Supporting text */
   --color-text-on-interactive: var(--color-gray-0); /** Text on filled interactive backgrounds */
-  --color-border-strong: var(--color-gray-400); /** Emphasised border */
+  --color-text-disabled: var(--color-gray-600); /** Labels of disabled controls */
+  --color-border-strong: var(--color-gray-500); /** UI boundaries such as control outlines. Must be at least 3:1 against backgrounds. */
   --color-border-subtle: var(--color-gray-200); /** Quiet divider or border */
   --color-interactive-default: var(--color-blue-600); /** Interactive element, resting */
   --color-interactive-hover: var(--color-blue-700); /** Interactive element, hovered */
@@ -113,7 +114,7 @@
   --button-primary-background-hover: var(--color-interactive-hover);
   --button-primary-background-disabled: var(--color-interactive-disabled);
   --button-primary-text-default: var(--color-text-on-interactive);
-  --button-primary-text-disabled: var(--color-text-secondary);
+  --button-primary-text-disabled: var(--color-text-disabled);
   --button-secondary-background-default: var(--color-background-page);
   --button-secondary-background-hover: var(--color-background-subtle);
   --button-secondary-text-default: var(--color-interactive-default);
@@ -175,7 +176,8 @@
   --color-text-primary: var(--color-gray-900);
   --color-text-secondary: var(--color-gray-600);
   --color-text-on-interactive: var(--color-gray-0);
-  --color-border-strong: var(--color-gray-400);
+  --color-text-disabled: var(--color-gray-600);
+  --color-border-strong: var(--color-gray-500);
   --color-border-subtle: var(--color-gray-200);
   --color-interactive-default: var(--color-blue-600);
   --color-interactive-hover: var(--color-blue-700);

@@ -27,12 +27,16 @@
       "on-interactive": {
         "$value": "{color.gray.0}",
         "$description": "Text on filled interactive backgrounds"
+      },
+      "disabled": {
+        "$value": "{color.gray.600}",
+        "$description": "Labels of disabled controls"
       }
     },
     "border": {
       "strong": {
-        "$value": "{color.gray.400}",
-        "$description": "Emphasised border"
+        "$value": "{color.gray.500}",
+        "$description": "UI boundaries such as control outlines. Must be at least 3:1 against backgrounds."
       },
       "subtle": {
         "$value": "{color.gray.200}",

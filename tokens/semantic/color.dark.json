@@ -21,11 +21,14 @@
       },
       "on-interactive": {
         "$value": "{color.gray.0}"
+      },
+      "disabled": {
+        "$value": "{color.gray.600}"
       }
     },
     "border": {
       "strong": {
-        "$value": "{color.gray.400}"
+        "$value": "{color.gray.500}"
       },
       "subtle": {
         "$value": "{color.gray.200}"

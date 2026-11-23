@@ -12,6 +12,20 @@
 | Semantic | `{category}.{role}.{variant}` | `color.background.surface`, `space.control.padding-x.md`, `radius.container` |
 | Component | `{component}.{…}` (see below) | `button.primary.background.hover`, `card.padding` |
 
+## Semantic meaning rules
+
+Some semantic names carry a promise that new values must keep:
+
+| Token | Rule |
+| --- | --- |
+| `color.border.strong` | For UI boundaries (e.g. control outlines). At least **3:1** against the backgrounds it sits on (`background.page`, `surface`, `subtle`). |
+| `color.border.subtle` | Decorative dividers only. No contrast requirement, so never use it as the only cue for a control's boundary. |
+| `color.text.primary` / `text.secondary` / `interactive.*` (as text) | At least **4.5:1** against `background.page`, `surface` and `subtle`. |
+| `color.text.disabled` | Labels of disabled controls. Exempt from contrast rules, but keep it readable. |
+| `color.focus.ring` | At least **3:1** against every background it can appear on. |
+
+## Reference direction
+
 Reference direction is fixed and checked by `npm run tokens`:
 **component → semantic → primitive**. A semantic token may only reference a primitive, and a component token may only reference a semantic token.
 
