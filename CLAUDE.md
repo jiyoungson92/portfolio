@@ -25,6 +25,7 @@
 | 애니메이션, 전환 | `docs/motion.md` |
 | 폴더 구조, 스택·버전, npm 스크립트, 검사 | `docs/architecture.md` |
 | Next.js 코드 (라우트, 페이지, 설정) | `AGENTS.md` (번들된 Next.js 문서 먼저), `docs/architecture.md` |
+| Figma 작업 (코드 → Figma 동기화, export 플러그인) | `docs/figma.md` (Library만 쓰기, Playground 금지, MCP 호출 예산) |
 | 브랜치, 커밋, PR | `docs/branching.md` |
 | 보류·해결된 결정 | `docs/decisions.md` |
 | 열린 질문 / 지난 질문 | `gaps.md` / `docs/gaps-archive.md` |

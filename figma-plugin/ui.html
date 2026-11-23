@@ -1,0 +1,112 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      /* Figma theme variables (themeColors: true), so the panel matches light/dark Figma. */
+      body {
+        margin: 0;
+        padding: 12px;
+        font: 12px/1.4 Inter, system-ui, sans-serif;
+        color: var(--figma-color-text);
+        background: var(--figma-color-bg);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        height: 100vh;
+        box-sizing: border-box;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      button {
+        font: inherit;
+        padding: 6px 12px;
+        border-radius: 6px;
+        border: 1px solid var(--figma-color-border);
+        background: var(--figma-color-bg-secondary);
+        color: var(--figma-color-text);
+        cursor: pointer;
+      }
+      button.primary {
+        background: var(--figma-color-bg-brand);
+        border-color: var(--figma-color-bg-brand);
+        color: var(--figma-color-text-onbrand);
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      textarea {
+        flex: 1;
+        width: 100%;
+        box-sizing: border-box;
+        font: 11px/1.4 ui-monospace, Menlo, monospace;
+        color: var(--figma-color-text);
+        background: var(--figma-color-bg-secondary);
+        border: 1px solid var(--figma-color-border);
+        border-radius: 6px;
+        padding: 8px;
+        resize: none;
+      }
+      #status {
+        color: var(--figma-color-text-secondary);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="row">
+      <button id="copy" class="primary" disabled>Copy JSON</button>
+      <button id="download" disabled>Download figma-manifest.json</button>
+      <button id="refresh">Refresh</button>
+    </div>
+    <div id="status">Starting…</div>
+    <textarea id="out" readonly spellcheck="false"></textarea>
+    <script>
+      const out = document.getElementById("out");
+      const status = document.getElementById("status");
+      const copyBtn = document.getElementById("copy");
+      const downloadBtn = document.getElementById("download");
+
+      onmessage = (event) => {
+        const msg = event.data.pluginMessage;
+        if (!msg) return;
+        if (msg.type === "status") status.textContent = msg.text;
+        if (msg.type === "error") status.textContent = "Error: " + msg.text;
+        if (msg.type === "result") {
+          out.value = msg.json;
+          const data = JSON.parse(msg.json);
+          const vars = data.variables.collections.reduce((n, c) => n + c.variables.length, 0);
+          status.textContent = `${vars} variables in ${data.variables.collections.length} collections, ${data.components.length} components. Save as manifests/figma-manifest.json.`;
+          copyBtn.disabled = false;
+          downloadBtn.disabled = false;
+        }
+      };
+
+      copyBtn.onclick = () => {
+        out.select();
+        // navigator.clipboard is often blocked inside the plugin iframe; execCommand still works there.
+        const ok = document.execCommand("copy");
+        status.textContent = ok ? "Copied. Paste into manifests/figma-manifest.json." : "Copy failed. Select the text and copy manually.";
+      };
+
+      downloadBtn.onclick = () => {
+        const blob = new Blob([out.value], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "figma-manifest.json";
+        a.click();
+        URL.revokeObjectURL(a.href);
+        status.textContent = "Downloaded figma-manifest.json. Move it to manifests/ in the repo.";
+      };
+
+      document.getElementById("refresh").onclick = () => {
+        copyBtn.disabled = true;
+        downloadBtn.disabled = true;
+        parent.postMessage({ pluginMessage: { type: "refresh" } }, "*");
+      };
+    </script>
+  </body>
+</html>

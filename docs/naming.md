@@ -4,6 +4,7 @@
 
 - Dot-separated, lowercase, kebab-case inside a segment: `color.text.on-interactive`.
 - CSS variable = path in kebab-case with `--`: `color.text.on-interactive` → `--color-text-on-interactive`.
+- **Figma variable = path with `/` instead of `.`**: `color.text.primary` → `color/text/primary` (Figma shows `/` as groups). Segments are not renamed, so `space.control.padding-x.md` → `space/control/padding-x/md`. Collections: `Primitive`, `Semantic` (`docs/figma.md`).
 - Names describe the **role**, never the value (`text.secondary`, not `text.gray`).
 
 | Tier | Pattern | Example |
@@ -45,3 +46,4 @@ Examples: `button.radius`, `button.min-height.md`, `card.padding`, `heading.size
 - Folder: `src/components/{Name}/` with `{Name}.tsx`, `{Name}.module.css` and `index.ts`.
 - Component and file names use PascalCase. Props types are `{Name}Props`, plus named unions such as `ButtonVariant`.
 - CSS Module class names match prop values (`.primary`, `.sm`, `.title-lg`).
+- Figma components and their properties use the **same names and values** as the code (`Button`, `variant=primary`, `size=md`); text content is the TEXT property `children`.
