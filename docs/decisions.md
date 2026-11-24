@@ -4,8 +4,8 @@
 
 | Decision | Review when | Until then |
 | --- | --- | --- |
-| **Tailwind 도입** (adopting Tailwind) | After the first loop (Step 2–7) is done | Keep tokens as CSS variables so they can be connected to Tailwind later. |
-| **최종 스타일** (final style) | After the first loop (Step 2–7) is done | All primitive values are temporary. Replace them with the final style values then. |
+| **Tailwind 도입** (adopting Tailwind) | Step 8에서 필요하면 다시 검토 (reviewed after Step 7: revisit in Step 8 only if needed) | Keep tokens as CSS variables and CSS Modules so they can be connected to Tailwind later. |
+| **최종 스타일** (final style) | Step 8 전에 교체 예정. 무드는 사용자가 따로 정리해서 가져옴 (reviewed after Step 7: replace before Step 8, based on a mood the owner will bring) | All primitive values stay temporary. Don't pick or invent final values; wait for the owner's mood input, then replace primitives only (semantic and component tokens stay). |
 | **Dark 전환 방식** (how dark mode is switched) | dark 값을 디자인할 때 결정 (when dark values are designed). 후보: OS 설정 기본 + 토글로 덮어쓰기 (candidate: follow the OS setting by default, with a toggle to override) | Dark is applied only with `[data-theme="dark"]`. Dark values are a copy of light. Figma는 무료 플랜이라 light만. dark 값 디자인할 때 플랜과 함께 다시 결정 (Figma stays light-only on the free plan; decide again together with the plan when dark values are designed). |
 | **카드 전체 링크** (whole card as a link) | When a real page needs clickable cards (e.g. project list, Step 5+) | `Card` is a static container. Put a normal link (e.g. on the heading) inside it. Needs a decision on the accessible pattern (link on the heading with a stretched hit area, focus style, nested links). 카드가 링크가 되면 카드 테두리의 장식 취급(`border.subtle`, 1.23:1)도 다시 검토 (re-check whether the card border can stay decorative). |
 | **레이아웃 토큰** (layout tokens: content width, columns, breakpoints) | Step 8에서 실제 페이지를 만들 때 정하기 (decide in Step 8 when building the real pages) | Page CSS uses spacing tokens. The Storybook token docs use `calc(var(--space-24) * n)` for column widths. |
