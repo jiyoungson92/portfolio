@@ -7,6 +7,7 @@ Resolved items and past check results moved out of `gaps.md` (Step 5). Open ques
 | What | Decision | Status | Why |
 | --- | --- | --- | --- |
 | `color.shape.1`–`4` had temporary values (blue.500, blue.700, gray.900, gray.400) | ultramarine, vermilion, lemon, viridian from the style board | 해결됨 (feat/style) | The owner's final style board. Decorative, so exempt from text contrast. |
+| `color.warm.200` / `color.warm.300` derived (paper mixed 5% / 15% toward muted) | Keep #ece5d7 and #dfd6c8 | 해결됨 (feat/style) | Confirmed by the owner; contrast passes. |
 | Figma used Inter as a stand-in for the system font stack | Figma uses the same fonts as code: Chelsea Market, Bricolage Grotesque, Inter | 해결됨 (feat/style) | Code now loads real web fonts with next/font. |
 
 ## Resolved items (Shapes)

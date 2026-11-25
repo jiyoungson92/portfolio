@@ -15,8 +15,8 @@
   --color-lemon-500: #f2c12e; /** lemon (point color) */
   --color-viridian-500: #1f7a4d; /** viridian (point color) */
   --motion-duration-short: 0.15s;
-  --motion-duration-medium: 0.25s;
-  --motion-duration-long: 0.4s;
+  --motion-duration-medium: 0.35s;
+  --motion-duration-long: 0.56s;
   --motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
   --motion-easing-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /** Overshooting ease for one springy movement. TEMPORARY. */
   --radius-sm: 4px;
@@ -88,7 +88,7 @@
   --motion-playful-wiggle-easing: var(--motion-easing-standard);
   --motion-playful-spin-duration: var(--motion-duration-long); /** One springy turn (sun click) */
   --motion-playful-spin-easing: var(--motion-easing-spring);
-  --radius-control: var(--radius-md); /** Small interactive controls such as buttons */
+  --radius-control: var(--radius-pill); /** Small interactive controls such as buttons: pill (fully rounded ends) */
   --radius-container: var(--radius-lg); /** Large containers such as cards */
   --size-control-min-height-sm: var(--size-32); /** Minimum touch target for small controls */
   --size-control-min-height-md: var(--size-44); /** Minimum touch target for medium controls */

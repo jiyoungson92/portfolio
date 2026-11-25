@@ -7,10 +7,10 @@
         "$value": "150ms"
       },
       "medium": {
-        "$value": "250ms"
+        "$value": "350ms"
       },
       "long": {
-        "$value": "400ms"
+        "$value": "560ms"
       }
     },
     "easing": {

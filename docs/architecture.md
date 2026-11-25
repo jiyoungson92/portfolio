@@ -4,7 +4,7 @@
 
 | Part | Version | Notes |
 | --- | --- | --- |
-| Node.js | 26.13.1 (Active LTS) | Pinned in `.nvmrc` and `package.json` `engines`. Use `nvm use`. |
+| Node.js | 26.13.1 (Active LTS) | Pinned in `.nvmrc` and `package.json` `engines`. Always run project commands on this version (see below). |
 | Next.js | 16.4.6 | App Router, `src/` directory, Cache Components on (default). Read `AGENTS.md` before writing Next.js code. |
 | React | 19.3.0 | |
 | TypeScript | 5 | Import alias `@/*` → `src/*` |
@@ -13,6 +13,25 @@
 | Storybook | 10.6.8 (`@storybook/nextjs-vite`) | Addons: docs, a11y, mcp, pseudo-states. Vite 8.3.8. See `docs/components.md`. |
 | Figma | Official Figma MCP via plugin `figma@claude-plugins-official` 2.2.211 | Personal account. See `docs/figma.md`. |
 | Styling | CSS Modules + CSS variables | No Tailwind yet; the next PR moves everything to token-only Tailwind (`docs/decisions.md`). |
+
+
+## Node version (항상 `.nvmrc` 버전으로)
+
+Every project command (`npm run …`, `node …`) runs on the version in `.nvmrc`. Another version can fail in ways that look like real errors (e.g. Node 26.5 rejects the folder path in `node --test scripts/checks/tests/`).
+
+In a new terminal, before any command:
+
+```bash
+nvm use
+```
+
+From a non-interactive shell (scripts, agents), load nvm in the same command:
+
+```bash
+source ~/.nvm/nvm.sh && nvm use >/dev/null && npm run check
+```
+
+Check with `node --version` (must print the `.nvmrc` version). If it isn't installed yet: `nvm install`.
 
 ## Folders
 

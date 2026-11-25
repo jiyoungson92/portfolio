@@ -7,7 +7,7 @@
 
 | Token | Value (temporary) | Use |
 | --- | --- | --- |
-| `motion.duration.short` / `medium` / `long` | 150 / 250 / 400ms | Primitive scale |
+| `motion.duration.short` / `medium` / `long` | 150 / 350 / 560ms | Primitive scale. medium and long were slowed ~1.4× (from 250 / 400ms) at the owner's request: "interactive shapes a little slower". They are only used by the playful shape motion, so button hover (short) is unchanged. |
 | `motion.easing.standard` | `cubic-bezier(0.2, 0, 0, 1)` | Primitive |
 | `motion.interaction.duration` / `easing` | → short / standard | Hover and other direct state changes (e.g. Button colors) |
 | `motion.easing.spring` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Primitive, overshooting ease (temporary) |
