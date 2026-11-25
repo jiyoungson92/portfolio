@@ -1,0 +1,21 @@
+{
+  "shape": {
+    "$description": "Shared by the Shape and Pattern components (a pattern is made of shapes).",
+    "color": {
+      "$type": "color",
+      "1": { "$value": "{color.shape.1}" },
+      "2": { "$value": "{color.shape.2}" },
+      "3": { "$value": "{color.shape.3}" },
+      "4": { "$value": "{color.shape.4}" },
+      "paper": { "$value": "{color.background.page}" }
+    },
+    "wiggle": {
+      "duration": { "$type": "duration", "$value": "{motion.playful.wiggle.duration}" },
+      "easing": { "$type": "cubicBezier", "$value": "{motion.playful.wiggle.easing}" }
+    },
+    "spin": {
+      "duration": { "$type": "duration", "$value": "{motion.playful.spin.duration}" },
+      "easing": { "$type": "cubicBezier", "$value": "{motion.playful.spin.easing}" }
+    }
+  }
+}

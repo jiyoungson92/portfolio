@@ -1,0 +1,21 @@
+{
+  "space": {
+    "$type": "dimension",
+    "control": {
+      "padding-x": {
+        "sm": { "$value": "{space.3}", "$description": "Horizontal padding inside small controls" },
+        "md": { "$value": "{space.4}", "$description": "Horizontal padding inside medium controls" }
+      },
+      "padding-y": {
+        "sm": { "$value": "{space.1}", "$description": "Vertical padding inside small controls" },
+        "md": { "$value": "{space.2}", "$description": "Vertical padding inside medium controls" }
+      }
+    },
+    "container": {
+      "padding": { "$value": "{space.6}", "$description": "Inner padding of containers such as cards" }
+    },
+    "stack": {
+      "md": { "$value": "{space.3}", "$description": "Gap between vertically stacked items" }
+    }
+  }
+}

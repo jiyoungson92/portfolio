@@ -8,16 +8,19 @@ import { test } from "node:test";
 import { checkContract, codeComponentsFromManifest } from "../contract.mjs";
 import { ROOT, loadTokens, readJson } from "../../lib/tokens.mjs";
 
-const sb = await readJson("storybook-static/manifests/components.json");
-const figma = await readJson("manifests/figma-manifest.json");
+// A frozen, consistent snapshot (fixtures/consistent), so these tests check the checker,
+// not whether the live project happens to be in sync with Figma right now.
+const FIXTURE = path.join(ROOT, "scripts/checks/tests/fixtures/consistent");
+const sb = await readJson(path.join(FIXTURE, "components.json"));
+const figma = await readJson(path.join(FIXTURE, "figma-manifest.json"));
 const known = await readJson("checks/known-differences.json");
-const tokens = await loadTokens({ mode: "light" });
+const tokens = await loadTokens({ mode: "light", root: FIXTURE });
 const run = (overrides = {}) =>
   checkContract({ codeComponents: codeComponentsFromManifest(sb), tokens, figma, known, ...overrides });
 const statusOf = (r, area, subject) => r.rows.find((x) => x.area === area && x.subject === subject)?.status;
 const findVar = (f, col, name) => f.variables.collections.find((c) => c.name === col).variables.find((v) => v.name === name);
 
-test("current code and Figma manifest match", () => {
+test("a consistent snapshot of code and Figma passes", () => {
   const r = run();
   assert.equal(r.ok, true, JSON.stringify(r.failing, null, 2));
   assert.ok(r.counts.match > 100);

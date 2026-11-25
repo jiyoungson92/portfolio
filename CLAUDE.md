@@ -23,6 +23,7 @@
 | 호버·포커스·비활성 등 상태 | `docs/states.md` |
 | 페이지 레이아웃, 그리드, 너비 | `docs/layout.md` |
 | 문구, 콘텐츠, 메타데이터 | `docs/content.md` |
+| 쉐입·패턴 (장식용 Shape, Pattern) | `docs/shapes.md` |
 | 애니메이션, 전환 | `docs/motion.md` |
 | 폴더 구조, 스택·버전, npm 스크립트, 검사 | `docs/architecture.md` |
 | Next.js 코드 (라우트, 페이지, 설정) | `AGENTS.md` (번들된 Next.js 문서 먼저), `docs/architecture.md` |

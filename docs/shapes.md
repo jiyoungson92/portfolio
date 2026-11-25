@@ -1,0 +1,58 @@
+# Shapes
+
+The shape language: abstract, nature-inspired cut-paper forms used as decoration. Implemented as the `Shape` and `Pattern` components (`src/components/Shape`, `src/components/Pattern`). The original reference is in `design/shapes-reference/`; **code is the source of truth now** (path data lives in `src/components/Shape/shapes.ts`).
+
+## Principles
+
+- Abstract and nature-inspired. No literal objects.
+- One silhouette per shape. Each shape must read at **16px** and at **400px** (see the `Sizes` and `Large` stories).
+- **Flat color only.** No outlines, no shadows. Colors come only from the `color.shape.*` tokens (via the `shape.color.*` component tokens); the SVG fill is `currentColor`.
+- **Decorative only.** Shapes and patterns are always `aria-hidden` and never carry meaning on their own. Put meaning in text.
+
+## Composition rules
+
+- **At most 2–3 shapes per composition (screen or section): one large, the rest small.**
+- **A pattern uses one motif only** (ribbon or pebble), loosely irregular. Never mix motifs.
+- Don't put text directly on a pattern.
+
+## Shapes and roles
+
+| `name` | Role |
+| --- | --- |
+| `leaf` | List markers, seasonal accent |
+| `lake` | Largest background form (hero) |
+| `pebble` | Small markers; base unit of the pebble pattern |
+| `sun` | Emphasis, awards |
+| `moon` | Transitions, mode toggle |
+| `drop` | Loading, status |
+| `ribbon` | Section dividers; base unit of the stripe pattern |
+| `fragment-1` … `fragment-4` | Tiny rhythm accents |
+
+## Patterns
+
+| `motif` | Look | Variants |
+| --- | --- | --- |
+| `ribbon` | Wavy stripes, one color; each row varies slightly in thickness and wave | Shape color on paper, or paper on a shape color |
+| `pebble` | A pebble in every other cell, with small offsets in size, angle and position | Shape color on paper, or tone-on-tone |
+
+Patterns are **generated from a `seed`** (`src/components/Pattern/generate.ts`), so the same seed gives the same pattern on every render, on the server and in the browser. Change the seed for a different arrangement.
+
+## Playful interactions
+
+Small surprises, off by default (`playful` prop):
+
+| Interaction | Status |
+| --- | --- |
+| Hover: the shape wiggles slightly like paper (each pebble inside a pebble pattern too) | Built. Duration and easing: `shape.wiggle.*` → `motion.playful.wiggle.*` |
+| Click on `sun`: one springy turn | Not built yet. Waiting for the decision on keyboard access (`gaps.md`) |
+| Click on `pebble`: cycles through the four shape colors | Not built yet. Same decision |
+
+All movement is turned off under `prefers-reduced-motion: reduce`; color changes stay (`docs/accessibility.md` → Reduced motion).
+
+## Tokens
+
+- `color.shape.1` … `color.shape.4` (semantic, **temporary values** until the final style mood) → `shape.color.1` … `shape.color.4` (component). `shape.color.paper` → `color.background.page`.
+- `motion.playful.wiggle.*`, `motion.playful.spin.*` (semantic) → `shape.wiggle.*`, `shape.spin.*` (component). `motion.easing.spring` is a temporary primitive.
+- Shape colors have no contrast rule: shapes are decorative and never the only cue.
+
+API: `docs/components.md`. Figma: not synced yet (`docs/figma.md`).

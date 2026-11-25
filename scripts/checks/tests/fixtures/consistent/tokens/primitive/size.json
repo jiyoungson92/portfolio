@@ -1,0 +1,14 @@
+{
+  "size": {
+    "$type": "dimension",
+    "$description": "Fixed sizes such as minimum touch targets. TEMPORARY values.",
+    "32": { "$value": "32px" },
+    "44": { "$value": "44px" }
+  },
+  "border-width": {
+    "$type": "dimension",
+    "$description": "Stroke widths. TEMPORARY values.",
+    "1": { "$value": "1px" },
+    "2": { "$value": "2px" }
+  }
+}

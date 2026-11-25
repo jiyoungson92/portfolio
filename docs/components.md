@@ -59,6 +59,33 @@ Default size per level: 1 → display-lg (48px), 2 → display-md (36px), 3 → 
 
 Static container only. A fully clickable card is a deferred decision (`docs/decisions.md`).
 
+## Shape
+
+Decorative cut-paper shape. Rules and roles: `docs/shapes.md`.
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `name` | `"leaf" \| "lake" \| "pebble" \| "sun" \| "moon" \| "drop" \| "ribbon" \| "fragment-1"`…`"fragment-4"` | **required** | |
+| `color` | `"color.shape.1"`…`"color.shape.4"` | `"color.shape.1"` | Only shape color tokens |
+| `size` | `number` (px) | `24` | Square the shape fits into; aspect ratio kept |
+| `playful` | `boolean` | `false` | Hover wiggle; off under reduced motion |
+
+Always `aria-hidden`, never focusable.
+
+## Pattern
+
+Decorative seeded pattern that fills its container. Rules: `docs/shapes.md`.
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `motif` | `"ribbon" \| "pebble"` | **required** | One motif per pattern |
+| `foreground` | shape color or `"color.background.page"` | `"color.shape.1"` | Motif color |
+| `background` | shape color or `"color.background.page"` | `"color.background.page"` | Paper by default |
+| `seed` | `number` | `1` | Same seed → same pattern |
+| `playful` | `boolean` | `false` | Each pebble wiggles on hover; off under reduced motion |
+
+Always `aria-hidden`, never focusable.
+
 ## Storybook
 
 Storybook is where components and tokens are checked (run it with `npm run storybook`; versions and scripts in `docs/architecture.md`).

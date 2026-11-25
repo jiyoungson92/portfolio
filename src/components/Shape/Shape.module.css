@@ -1,0 +1,37 @@
+/* Shape — token variables only (see tokens/component/shape.json). */
+
+.shape {
+  display: inline-block;
+  flex: none;
+}
+
+/* Paper-like wiggle on hover. Also used by Pattern for each pebble. */
+.playful {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.playful:hover {
+  animation-name: shape-wiggle;
+  animation-duration: var(--shape-wiggle-duration);
+  animation-timing-function: var(--shape-wiggle-easing);
+}
+
+@keyframes shape-wiggle {
+  25% {
+    transform: rotate(-4deg);
+  }
+  60% {
+    transform: rotate(3deg);
+  }
+  85% {
+    transform: rotate(-1deg);
+  }
+}
+
+/* docs/accessibility.md → Reduced motion: turn off movement, keep color changes. */
+@media (prefers-reduced-motion: reduce) {
+  .playful:hover {
+    animation: none;
+  }
+}

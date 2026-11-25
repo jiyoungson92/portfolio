@@ -1,0 +1,511 @@
+{
+ "v": 0,
+ "components": {
+  "components-button": {
+   "id": "components-button",
+   "name": "Button",
+   "path": "./src/components/Button/Button.stories.tsx",
+   "jsDocTags": {
+    "import": [
+     "import { Button } from \"@/components/Button\";"
+    ]
+   },
+   "description": "A native `<button>` that triggers an action on the current page.\nVariants: **primary** (filled) and **secondary** (outlined). Sizes: **md** (min 44px) and **sm** (min 32px).\n\n**Use when** the user performs an action: submit a form, open a dialog, toggle something.\n\n**Don't use when** the click navigates to another page or URL. Use a link (`<a>` / `next/link`) instead.\nDon't use `sm` for main touch targets on mobile; `md` meets the 44px minimum.\n\n`type` defaults to `\"button\"`, so it never submits a form by accident.\nThe focus ring (`color.focus.ring`) shows on keyboard focus (`:focus-visible`).",
+   "reactDocgen": {
+    "description": "A native `<button>` that triggers an action on the current page.\nVariants: **primary** (filled) and **secondary** (outlined). Sizes: **md** (min 44px) and **sm** (min 32px).\n\n**Use when** the user performs an action: submit a form, open a dialog, toggle something.\n\n**Don't use when** the click navigates to another page or URL. Use a link (`<a>` / `next/link`) instead.\nDon't use `sm` for main touch targets on mobile; `md` meets the 44px minimum.\n\n`type` defaults to `\"button\"`, so it never submits a form by accident.\nThe focus ring (`color.focus.ring`) shows on keyboard focus (`:focus-visible`).\n\n@import import { Button } from \"@/components/Button\";",
+    "methods": [],
+    "displayName": "Button",
+    "definedInFile": "/Users/jiyoung/Projects/portfolio/src/components/Button/Button.tsx",
+    "actualName": "Button",
+    "exportName": "Button",
+    "props": {
+     "variant": {
+      "required": false,
+      "tsType": {
+       "name": "union",
+       "raw": "\"primary\" | \"secondary\"",
+       "elements": [
+        {
+         "name": "literal",
+         "value": "\"primary\""
+        },
+        {
+         "name": "literal",
+         "value": "\"secondary\""
+        }
+       ]
+      },
+      "description": "Visual emphasis. Default: \"primary\".",
+      "defaultValue": {
+       "value": "\"primary\"",
+       "computed": false
+      }
+     },
+     "size": {
+      "required": false,
+      "tsType": {
+       "name": "union",
+       "raw": "\"sm\" | \"md\"",
+       "elements": [
+        {
+         "name": "literal",
+         "value": "\"sm\""
+        },
+        {
+         "name": "literal",
+         "value": "\"md\""
+        }
+       ]
+      },
+      "description": "Size and minimum touch target: md = 44px, sm = 32px. Default: \"md\".",
+      "defaultValue": {
+       "value": "\"md\"",
+       "computed": false
+      }
+     },
+     "type": {
+      "required": false,
+      "tsType": {
+       "name": "union",
+       "raw": "\"button\" | \"submit\" | \"reset\"",
+       "elements": [
+        {
+         "name": "literal",
+         "value": "\"button\""
+        },
+        {
+         "name": "literal",
+         "value": "\"submit\""
+        },
+        {
+         "name": "literal",
+         "value": "\"reset\""
+        }
+       ]
+      },
+      "description": "Native button type. Default: \"button\", so it never submits a form by accident.",
+      "defaultValue": {
+       "value": "\"button\"",
+       "computed": false
+      }
+     },
+     "disabled": {
+      "required": false,
+      "tsType": {
+       "name": "boolean"
+      },
+      "description": "Native disabled state. Disabled buttons are skipped by Tab. Default: false."
+     }
+    }
+   },
+   "stories": [
+    {
+     "id": "components-button--primary",
+     "name": "Primary",
+     "snippet": "const Primary = () => <Button variant=\"primary\" size=\"md\" disabled={false}>Button</Button>;"
+    },
+    {
+     "id": "components-button--secondary",
+     "name": "Secondary",
+     "snippet": "const Secondary = () => <Button variant=\"secondary\" size=\"md\" disabled={false}>Button</Button>;"
+    },
+    {
+     "id": "components-button--small",
+     "name": "Small",
+     "snippet": "const Small = () => <Button variant=\"primary\" size=\"sm\" disabled={false}>Button</Button>;"
+    },
+    {
+     "id": "components-button--disabled",
+     "name": "Disabled",
+     "snippet": "const Disabled = () => <Button variant=\"primary\" size=\"md\" disabled>Button</Button>;"
+    },
+    {
+     "id": "components-button--hover",
+     "name": "Hover",
+     "snippet": "const Hover = () => <Button variant=\"primary\" size=\"md\" disabled={false}>Button</Button>;",
+     "description": "Hover state, forced with the pseudo-states addon."
+    },
+    {
+     "id": "components-button--focus-visible",
+     "name": "Focus Visible",
+     "snippet": "const FocusVisible = () => <Button variant=\"primary\" size=\"md\" disabled={false}>Button</Button>;",
+     "description": "Keyboard focus state (`:focus-visible`), forced with the pseudo-states addon."
+    },
+    {
+     "id": "components-button--all-states",
+     "name": "All States",
+     "snippet": "const AllStates = () => (\n  <table style={{ borderSpacing: \"var(--space-4)\" }}>\n    <thead>\n      <tr>\n        <td />\n        {STATES.map((st) => (\n          <th key={st} scope=\"col\" style={{ textAlign: \"left\", fontSize: \"var(--font-size-body-sm)\" }}>\n            {st}\n          </th>\n        ))}\n      </tr>\n    </thead>\n    <tbody>\n      {VARIANTS.flatMap((v) =>\n        SIZES.map((s) => (\n          <tr key={`${v}-${s}`}>\n            <th scope=\"row\" style={{ textAlign: \"left\", fontSize: \"var(--font-size-body-sm)\" }}>\n              {v} / {s}\n            </th>\n            {STATES.map((st) => (\n              <td key={st}>\n                <Button id={id(v, s, st)} variant={v} size={s} disabled={st === \"disabled\"}>\n                  Button\n                </Button>\n              </td>\n            ))}\n          </tr>\n        )),\n      )}\n    </tbody>\n  </table>\n);",
+     "description": "Every variant × size × state. Hover and focus are forced per button."
+    }
+   ],
+   "import": "import { Button } from '@/components/Button';"
+  },
+  "components-card": {
+   "id": "components-card",
+   "name": "Card",
+   "path": "./src/components/Card/Card.stories.tsx",
+   "jsDocTags": {
+    "import": [
+     "import { Card } from \"@/components/Card\";"
+    ]
+   },
+   "description": "A static container with a surface background, border, rounded corners and inner padding.\nAn optional `media` area sits edge to edge at the top.\n\n**Use when** grouping related content into one visual unit, e.g. a project preview.\nUse `as` to pick the right element (`article` for standalone content, `li` inside a list).\n\n**Don't use when** the whole card must be clickable (not supported yet, see `docs/decisions.md`),\nor you only want spacing or a background (use layout CSS instead).",
+   "reactDocgen": {
+    "description": "A static container with a surface background, border, rounded corners and inner padding.\nAn optional `media` area sits edge to edge at the top.\n\n**Use when** grouping related content into one visual unit, e.g. a project preview.\nUse `as` to pick the right element (`article` for standalone content, `li` inside a list).\n\n**Don't use when** the whole card must be clickable (not supported yet, see `docs/decisions.md`),\nor you only want spacing or a background (use layout CSS instead).\n\n@import import { Card } from \"@/components/Card\";",
+    "methods": [],
+    "displayName": "Card",
+    "definedInFile": "/Users/jiyoung/Projects/portfolio/src/components/Card/Card.tsx",
+    "actualName": "Card",
+    "exportName": "Card",
+    "props": {
+     "media": {
+      "required": false,
+      "tsType": {
+       "name": "ReactNode"
+      },
+      "description": "Optional image area at the top, e.g. an <img> or next/image."
+     },
+     "as": {
+      "required": false,
+      "tsType": {
+       "name": "union",
+       "raw": "\"div\" | \"article\" | \"section\" | \"li\"",
+       "elements": [
+        {
+         "name": "literal",
+         "value": "\"div\""
+        },
+        {
+         "name": "literal",
+         "value": "\"article\""
+        },
+        {
+         "name": "literal",
+         "value": "\"section\""
+        },
+        {
+         "name": "literal",
+         "value": "\"li\""
+        }
+       ]
+      },
+      "description": "Rendered element. Default: \"div\".",
+      "defaultValue": {
+       "value": "\"div\"",
+       "computed": false
+      }
+     },
+     "ref": {
+      "required": false,
+      "tsType": {
+       "name": "Ref",
+       "elements": [
+        {
+         "name": "intersection",
+         "raw": "HTMLElement & HTMLDivElement & HTMLLIElement",
+         "elements": [
+          {
+           "name": "HTMLElement"
+          },
+          {
+           "name": "HTMLDivElement"
+          },
+          {
+           "name": "HTMLLIElement"
+          }
+         ]
+        }
+       ],
+       "raw": "Ref<HTMLElement & HTMLDivElement & HTMLLIElement>"
+      },
+      "description": ""
+     }
+    }
+   },
+   "stories": [
+    {
+     "id": "components-card--without-media",
+     "name": "Without Media",
+     "snippet": "const WithoutMedia = () => <Card as=\"div\">\n    <Heading level={3} size=\"title-md\">Card title\n              </Heading>\n    <Text tone=\"secondary\">A static container with surface, border, radius and padding.</Text>\n</Card>;"
+    },
+    {
+     "id": "components-card--with-media",
+     "name": "With Media",
+     "snippet": "const WithMedia = () => <Card as=\"div\" media={<MediaPlaceholder />}>\n    <Heading level={3} size=\"title-md\">Card title\n              </Heading>\n    <Text tone=\"secondary\">A static container with surface, border, radius and padding.</Text>\n</Card>;",
+     "warning": "Incomplete snippet: `MediaPlaceholder` could not be resolved statically."
+    },
+    {
+     "id": "components-card--article-with-actions",
+     "name": "Article With Actions",
+     "snippet": "const ArticleWithActions = () => <Card as=\"article\" media={<MediaPlaceholder />}>\n    <Heading level={3} size=\"title-md\">Project name\n              </Heading>\n    <Text tone=\"secondary\">Short project description.</Text>\n    <div style={{ display: \"flex\", gap: \"var(--space-3)\" }}>\n        <Button size=\"sm\">Action</Button>\n        <Button size=\"sm\" variant=\"secondary\">Secondary\n                    </Button>\n    </div>\n</Card>;",
+     "description": "Cards as `article`, with a heading, text and actions inside.",
+     "warning": "Incomplete snippet: `MediaPlaceholder` could not be resolved statically."
+    },
+    {
+     "id": "components-card--in-a-list",
+     "name": "In A List",
+     "snippet": "const InAList = () => (\n  <ul style={{ display: \"grid\", gap: \"var(--space-6)\", margin: 0, padding: 0, listStyle: \"none\" }}>\n    {[\"One\", \"Two\"].map((name) => (\n      <Card key={name} as=\"li\" media={<MediaPlaceholder />}>\n        <Heading level={3} size=\"title-md\">\n          Card {name}\n        </Heading>\n        <Text tone=\"secondary\">Inside a list.</Text>\n      </Card>\n    ))}\n  </ul>\n);",
+     "description": "Cards as `li` inside a list."
+    }
+   ],
+   "import": "import { Button } from '@/components/Button';\nimport { Card } from '@/components/Card';\nimport { Heading } from '@/components/Heading';\nimport { Text } from '@/components/Text';"
+  },
+  "components-heading": {
+   "id": "components-heading",
+   "name": "Heading",
+   "path": "./src/components/Heading/Heading.stories.tsx",
+   "jsDocTags": {
+    "import": [
+     "import { Heading } from \"@/components/Heading\";"
+    ]
+   },
+   "description": "A section heading (`<h1>`–`<h6>`). `level` sets the document structure and `size` sets how big it looks.\nThey are separate on purpose.\n\n**Use when** a title starts a page or section. Pick `level` from the outline\n(one `h1` per page, no skipped levels), then set `size` only if the look must differ.\n\n**Don't use when** you only want big or bold text that doesn't start a section.\nUse `Text` instead, so screen-reader heading navigation stays meaningful.",
+   "reactDocgen": {
+    "description": "A section heading (`<h1>`–`<h6>`). `level` sets the document structure and `size` sets how big it looks.\nThey are separate on purpose.\n\n**Use when** a title starts a page or section. Pick `level` from the outline\n(one `h1` per page, no skipped levels), then set `size` only if the look must differ.\n\n**Don't use when** you only want big or bold text that doesn't start a section.\nUse `Text` instead, so screen-reader heading navigation stays meaningful.\n\n@import import { Heading } from \"@/components/Heading\";",
+    "methods": [],
+    "displayName": "Heading",
+    "definedInFile": "/Users/jiyoung/Projects/portfolio/src/components/Heading/Heading.tsx",
+    "actualName": "Heading",
+    "exportName": "Heading",
+    "props": {
+     "level": {
+      "required": true,
+      "tsType": {
+       "name": "union",
+       "raw": "1 | 2 | 3 | 4 | 5 | 6",
+       "elements": [
+        {
+         "name": "literal",
+         "value": "1"
+        },
+        {
+         "name": "literal",
+         "value": "2"
+        },
+        {
+         "name": "literal",
+         "value": "3"
+        },
+        {
+         "name": "literal",
+         "value": "4"
+        },
+        {
+         "name": "literal",
+         "value": "5"
+        },
+        {
+         "name": "literal",
+         "value": "6"
+        }
+       ]
+      },
+      "description": "Heading level in the document outline. Renders <h1>–<h6>. Required."
+     },
+     "size": {
+      "required": false,
+      "tsType": {
+       "name": "union",
+       "raw": "| \"display-lg\"\n| \"display-md\"\n| \"display-sm\"\n| \"title-lg\"\n| \"title-md\"\n| \"title-sm\"",
+       "elements": [
+        {
+         "name": "literal",
+         "value": "\"display-lg\""
+        },
+        {
+         "name": "literal",
+         "value": "\"display-md\""
+        },
+        {
+         "name": "literal",
+         "value": "\"display-sm\""
+        },
+        {
+         "name": "literal",
+         "value": "\"title-lg\""
+        },
+        {
+         "name": "literal",
+         "value": "\"title-md\""
+        },
+        {
+         "name": "literal",
+         "value": "\"title-sm\""
+        }
+       ]
+      },
+      "description": "Visual size. Default: based on level (1 → display-lg … 6 → title-sm)."
+     }
+    }
+   },
+   "stories": [
+    {
+     "id": "components-heading--default",
+     "name": "Default",
+     "snippet": "const Default = () => <Heading level={2}>Section heading</Heading>;"
+    },
+    {
+     "id": "components-heading--levels",
+     "name": "Levels",
+     "snippet": "const Levels = () => (\n  <div style={{ display: \"grid\", gap: \"var(--space-4)\" }}>\n    {LEVELS.map((level) => (\n      <Heading key={level} level={level}>\n        Level {level} heading\n      </Heading>\n    ))}\n  </div>\n);",
+     "description": "Each level with its default size (no `size` prop)."
+    },
+    {
+     "id": "components-heading--sizes",
+     "name": "Sizes",
+     "snippet": "const Sizes = () => (\n  <div style={{ display: \"grid\", gap: \"var(--space-4)\" }}>\n    {SIZES.map((size) => (\n      <Heading key={size} level={2} size={size}>\n        h2 at size {size}\n      </Heading>\n    ))}\n  </div>\n);",
+     "description": "Every visual size, all rendered as `h2`: level and size are independent."
+    },
+    {
+     "id": "components-heading--level-differs-from-size",
+     "name": "Level Differs From Size",
+     "snippet": "const LevelDiffersFromSize = () => <Heading level={1} size=\"title-lg\">h1 that looks like title-lg</Heading>;",
+     "description": "A page-title `h1` that looks smaller than the default."
+    }
+   ],
+   "import": "import { Heading } from '@/components/Heading';"
+  },
+  "components-text": {
+   "id": "components-text",
+   "name": "Text",
+   "path": "./src/components/Text/Text.stories.tsx",
+   "jsDocTags": {
+    "import": [
+     "import { Text } from \"@/components/Text\";"
+    ]
+   },
+   "description": "Body text as a paragraph (`<p>`) or inline run (`<span>`), in three sizes and two tones.\n\n**Use when** showing running text, descriptions, captions or labels next to other content.\n`tone=\"secondary\"` is for supporting information, not for the main message.\n\n**Don't use when** the text starts a section (use `Heading`), is a link (use `<a>` / `next/link`),\nor is a button label (put it inside `Button`).",
+   "reactDocgen": {
+    "description": "Body text as a paragraph (`<p>`) or inline run (`<span>`), in three sizes and two tones.\n\n**Use when** showing running text, descriptions, captions or labels next to other content.\n`tone=\"secondary\"` is for supporting information, not for the main message.\n\n**Don't use when** the text starts a section (use `Heading`), is a link (use `<a>` / `next/link`),\nor is a button label (put it inside `Button`).\n\n@import import { Text } from \"@/components/Text\";",
+    "methods": [],
+    "displayName": "Text",
+    "definedInFile": "/Users/jiyoung/Projects/portfolio/src/components/Text/Text.tsx",
+    "actualName": "Text",
+    "exportName": "Text",
+    "props": {
+     "size": {
+      "required": false,
+      "tsType": {
+       "name": "union",
+       "raw": "\"lg\" | \"md\" | \"sm\"",
+       "elements": [
+        {
+         "name": "literal",
+         "value": "\"lg\""
+        },
+        {
+         "name": "literal",
+         "value": "\"md\""
+        },
+        {
+         "name": "literal",
+         "value": "\"sm\""
+        }
+       ]
+      },
+      "description": "18px / 16px / 14px. Default: \"md\".",
+      "defaultValue": {
+       "value": "\"md\"",
+       "computed": false
+      }
+     },
+     "tone": {
+      "required": false,
+      "tsType": {
+       "name": "union",
+       "raw": "\"primary\" | \"secondary\"",
+       "elements": [
+        {
+         "name": "literal",
+         "value": "\"primary\""
+        },
+        {
+         "name": "literal",
+         "value": "\"secondary\""
+        }
+       ]
+      },
+      "description": "Color role. Default: \"primary\".",
+      "defaultValue": {
+       "value": "\"primary\"",
+       "computed": false
+      }
+     },
+     "as": {
+      "required": false,
+      "tsType": {
+       "name": "union",
+       "raw": "\"p\" | \"span\"",
+       "elements": [
+        {
+         "name": "literal",
+         "value": "\"p\""
+        },
+        {
+         "name": "literal",
+         "value": "\"span\""
+        }
+       ]
+      },
+      "description": "Rendered element. Default: \"p\".",
+      "defaultValue": {
+       "value": "\"p\"",
+       "computed": false
+      }
+     },
+     "ref": {
+      "required": false,
+      "tsType": {
+       "name": "Ref",
+       "elements": [
+        {
+         "name": "intersection",
+         "raw": "HTMLParagraphElement & HTMLSpanElement",
+         "elements": [
+          {
+           "name": "HTMLParagraphElement"
+          },
+          {
+           "name": "HTMLSpanElement"
+          }
+         ]
+        }
+       ],
+       "raw": "Ref<HTMLParagraphElement & HTMLSpanElement>"
+      },
+      "description": ""
+     }
+    }
+   },
+   "stories": [
+    {
+     "id": "components-text--default",
+     "name": "Default",
+     "snippet": "const Default = () => <Text size=\"md\" tone=\"primary\" as=\"p\">The quick brown fox jumps over the lazy dog.</Text>;"
+    },
+    {
+     "id": "components-text--secondary",
+     "name": "Secondary",
+     "snippet": "const Secondary = () => <Text size=\"md\" tone=\"secondary\" as=\"p\">The quick brown fox jumps over the lazy dog.</Text>;"
+    },
+    {
+     "id": "components-text--all-sizes-and-tones",
+     "name": "All Sizes And Tones",
+     "snippet": "const AllSizesAndTones = () => (\n  <div style={{ display: \"grid\", gap: \"var(--space-3)\" }}>\n    {TONES.flatMap((tone) =>\n      SIZES.map((size) => (\n        <Text key={`${tone}-${size}`} size={size} tone={tone}>\n          size {size}, tone {tone}: The quick brown fox jumps over the lazy dog.\n        </Text>\n      )),\n    )}\n  </div>\n);",
+     "description": "Every size × tone."
+    },
+    {
+     "id": "components-text--inline-span",
+     "name": "Inline Span",
+     "snippet": "const InlineSpan = () => (\n  <Text>\n    A paragraph with an inline{\" \"}\n    <Text as=\"span\" tone=\"secondary\">\n      secondary span\n    </Text>{\" \"}\n    inside it.\n  </Text>\n);",
+     "description": "`as=\"span\"` for an inline run inside a paragraph."
+    }
+   ],
+   "import": "import { Text } from '@/components/Text';"
+  }
+ },
+ "meta": {
+  "docgen": "react-docgen",
+  "durationMs": 114
+ }
+}

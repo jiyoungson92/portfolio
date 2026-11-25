@@ -7,8 +7,8 @@ import path from "node:path";
 export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 
 export const readJson = async (p) => JSON.parse(await readFile(path.isAbsolute(p) ? p : path.join(ROOT, p), "utf8"));
-export const listJson = async (dir) =>
-  (await readdir(path.join(ROOT, dir))).filter((f) => f.endsWith(".json")).sort().map((f) => `${dir}/${f}`);
+export const listJson = async (dir, root = ROOT) =>
+  (await readdir(path.join(root, dir))).filter((f) => f.endsWith(".json")).sort().map((f) => path.join(root, dir, f));
 
 /** Flattens a DTCG tree into { path: string[], type, value, description } (type is inherited from groups). */
 export function flatten(node, trail = [], inheritedType, out = []) {
@@ -74,24 +74,24 @@ export const refName = (v) => {
 export const figmaName = (dotted) => dotted.split(".").join("/");
 
 /**
- * Loads tokens for one color mode.
+ * Loads tokens for one color mode (from `root`/tokens; tests pass a fixture root).
  * Returns { primitive, semantic, component } arrays of flattened tokens (with `name` = dotted path)
  * and `resolve(name)` → the primitive token a name finally points to.
  */
-export async function loadTokens({ mode = "light" } = {}) {
+export async function loadTokens({ mode = "light", root = ROOT } = {}) {
   const load = async (files) => {
     const out = [];
-    for (const f of files) out.push(...flatten(await readJson(f)).map((t) => ({ ...t, name: t.path.join("."), file: f })));
+    for (const f of files) out.push(...flatten(await readJson(f)).map((t) => ({ ...t, name: t.path.join("."), file: path.relative(root, f) })));
     return out;
   };
-  const semanticFiles = (await listJson("tokens/semantic")).filter((f) => {
+  const semanticFiles = (await listJson("tokens/semantic", root)).filter((f) => {
     if (f.endsWith("color.light.json")) return mode === "light";
     if (f.endsWith("color.dark.json")) return mode === "dark";
     return true;
   });
-  const primitive = await load(await listJson("tokens/primitive"));
+  const primitive = await load(await listJson("tokens/primitive", root));
   const semantic = await load(semanticFiles);
-  const component = await load(await listJson("tokens/component"));
+  const component = await load(await listJson("tokens/component", root));
   const byName = new Map([...primitive, ...semantic, ...component].map((t) => [t.name, t]));
   const resolve = (name, seen = new Set()) => {
     const t = byName.get(name);

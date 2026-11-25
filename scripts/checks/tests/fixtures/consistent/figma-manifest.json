@@ -1,0 +1,2730 @@
+{
+ "schemaVersion": 1,
+ "source": "figma",
+ "fileName": "Portfolio DS",
+ "exportedAt": "2026-11-23T21:56:03.950Z",
+ "variables": {
+  "collections": [
+   {
+    "name": "Primitive",
+    "modes": [
+     "value"
+    ],
+    "variables": [
+     {
+      "name": "color/gray/0",
+      "type": "COLOR",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--color-gray-0)"
+      },
+      "valuesByMode": {
+       "value": {
+        "color": "#ffffff",
+        "alpha": 1
+       }
+      }
+     },
+     {
+      "name": "color/gray/50",
+      "type": "COLOR",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--color-gray-50)"
+      },
+      "valuesByMode": {
+       "value": {
+        "color": "#f7f7f7",
+        "alpha": 1
+       }
+      }
+     },
+     {
+      "name": "color/gray/100",
+      "type": "COLOR",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--color-gray-100)"
+      },
+      "valuesByMode": {
+       "value": {
+        "color": "#ededed",
+        "alpha": 1
+       }
+      }
+     },
+     {
+      "name": "color/gray/200",
+      "type": "COLOR",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--color-gray-200)"
+      },
+      "valuesByMode": {
+       "value": {
+        "color": "#e0e0e0",
+        "alpha": 1
+       }
+      }
+     },
+     {
+      "name": "color/gray/300",
+      "type": "COLOR",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--color-gray-300)"
+      },
+      "valuesByMode": {
+       "value": {
+        "color": "#c7c7c7",
+        "alpha": 1
+       }
+      }
+     },
+     {
+      "name": "color/gray/400",
+      "type": "COLOR",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--color-gray-400)"
+      },
+      "valuesByMode": {
+       "value": {
+        "color": "#a3a3a3",
+        "alpha": 1
+       }
+      }
+     },
+     {
+      "name": "color/gray/500",
+      "type": "COLOR",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--color-gray-500)"
+      },
+      "valuesByMode": {
+       "value": {
+        "color": "#808080",
+        "alpha": 1
+       }
+      }
+     },
+     {
+      "name": "color/gray/600",
+      "type": "COLOR",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--color-gray-600)"
+      },
+      "valuesByMode": {
+       "value": {
+        "color": "#5c5c5c",
+        "alpha": 1
+       }
+      }
+     },
+     {
+      "name": "color/gray/700",
+      "type": "COLOR",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--color-gray-700)"
+      },
+      "valuesByMode": {
+       "value": {
+        "color": "#424242",
+        "alpha": 1
+       }
+      }
+     },
+     {
+      "name": "color/gray/800",
+      "type": "COLOR",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--color-gray-800)"
+      },
+      "valuesByMode": {
+       "value": {
+        "color": "#2b2b2b",
+        "alpha": 1
+       }
+      }
+     },
+     {
+      "name": "color/gray/900",
+      "type": "COLOR",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--color-gray-900)"
+      },
+      "valuesByMode": {
+       "value": {
+        "color": "#171717",
+        "alpha": 1
+       }
+      }
+     },
+     {
+      "name": "color/gray/1000",
+      "type": "COLOR",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--color-gray-1000)"
+      },
+      "valuesByMode": {
+       "value": {
+        "color": "#000000",
+        "alpha": 1
+       }
+      }
+     },
+     {
+      "name": "color/blue/100",
+      "type": "COLOR",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--color-blue-100)"
+      },
+      "valuesByMode": {
+       "value": {
+        "color": "#e5edfb",
+        "alpha": 1
+       }
+      }
+     },
+     {
+      "name": "color/blue/500",
+      "type": "COLOR",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--color-blue-500)"
+      },
+      "valuesByMode": {
+       "value": {
+        "color": "#3b6fd6",
+        "alpha": 1
+       }
+      }
+     },
+     {
+      "name": "color/blue/600",
+      "type": "COLOR",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--color-blue-600)"
+      },
+      "valuesByMode": {
+       "value": {
+        "color": "#2f5bb3",
+        "alpha": 1
+       }
+      }
+     },
+     {
+      "name": "color/blue/700",
+      "type": "COLOR",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--color-blue-700)"
+      },
+      "valuesByMode": {
+       "value": {
+        "color": "#24478c",
+        "alpha": 1
+       }
+      }
+     },
+     {
+      "name": "motion/duration/short",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--motion-duration-short)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 150
+       }
+      }
+     },
+     {
+      "name": "motion/duration/medium",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--motion-duration-medium)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 250
+       }
+      }
+     },
+     {
+      "name": "motion/duration/long",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--motion-duration-long)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 400
+       }
+      }
+     },
+     {
+      "name": "motion/easing/standard",
+      "type": "STRING",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--motion-easing-standard)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": "cubic-bezier(0.2, 0, 0, 1)"
+       }
+      }
+     },
+     {
+      "name": "radius/sm",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--radius-sm)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 4
+       }
+      }
+     },
+     {
+      "name": "radius/md",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--radius-md)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 8
+       }
+      }
+     },
+     {
+      "name": "radius/lg",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--radius-lg)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 16
+       }
+      }
+     },
+     {
+      "name": "radius/pill",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--radius-pill)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 999
+       }
+      }
+     },
+     {
+      "name": "size/32",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--size-32)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 32
+       }
+      }
+     },
+     {
+      "name": "size/44",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--size-44)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 44
+       }
+      }
+     },
+     {
+      "name": "border-width/1",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--border-width-1)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 1
+       }
+      }
+     },
+     {
+      "name": "border-width/2",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--border-width-2)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 2
+       }
+      }
+     },
+     {
+      "name": "space/0",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--space-0)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 0
+       }
+      }
+     },
+     {
+      "name": "space/1",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--space-1)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 4
+       }
+      }
+     },
+     {
+      "name": "space/2",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--space-2)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 8
+       }
+      }
+     },
+     {
+      "name": "space/3",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--space-3)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 12
+       }
+      }
+     },
+     {
+      "name": "space/4",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--space-4)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 16
+       }
+      }
+     },
+     {
+      "name": "space/5",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--space-5)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 20
+       }
+      }
+     },
+     {
+      "name": "space/6",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--space-6)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 24
+       }
+      }
+     },
+     {
+      "name": "space/8",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--space-8)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 32
+       }
+      }
+     },
+     {
+      "name": "space/10",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--space-10)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 40
+       }
+      }
+     },
+     {
+      "name": "space/12",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--space-12)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 48
+       }
+      }
+     },
+     {
+      "name": "space/16",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--space-16)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 64
+       }
+      }
+     },
+     {
+      "name": "space/20",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--space-20)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 80
+       }
+      }
+     },
+     {
+      "name": "space/24",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--space-24)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 96
+       }
+      }
+     },
+     {
+      "name": "font/family/sans",
+      "type": "STRING",
+      "description": "System font stack. Later: prepend a next/font CSS variable, e.g. var(--font-brand).",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--font-family-sans)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+       }
+      }
+     },
+     {
+      "name": "font/size/100",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--font-size-100)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 12
+       }
+      }
+     },
+     {
+      "name": "font/size/200",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--font-size-200)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 14
+       }
+      }
+     },
+     {
+      "name": "font/size/300",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--font-size-300)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 16
+       }
+      }
+     },
+     {
+      "name": "font/size/400",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--font-size-400)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 18
+       }
+      }
+     },
+     {
+      "name": "font/size/500",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--font-size-500)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 20
+       }
+      }
+     },
+     {
+      "name": "font/size/600",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--font-size-600)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 24
+       }
+      }
+     },
+     {
+      "name": "font/size/700",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--font-size-700)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 30
+       }
+      }
+     },
+     {
+      "name": "font/size/800",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--font-size-800)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 36
+       }
+      }
+     },
+     {
+      "name": "font/size/900",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--font-size-900)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 48
+       }
+      }
+     },
+     {
+      "name": "font/line-height/tight",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--font-line-height-tight)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 1.100000023841858
+       }
+      }
+     },
+     {
+      "name": "font/line-height/snug",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--font-line-height-snug)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 1.25
+       }
+      }
+     },
+     {
+      "name": "font/line-height/normal",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--font-line-height-normal)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 1.5
+       }
+      }
+     },
+     {
+      "name": "font/line-height/relaxed",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--font-line-height-relaxed)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 1.7000000476837158
+       }
+      }
+     },
+     {
+      "name": "font/weight/regular",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--font-weight-regular)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 400
+       }
+      }
+     },
+     {
+      "name": "font/weight/medium",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--font-weight-medium)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 500
+       }
+      }
+     },
+     {
+      "name": "font/weight/semibold",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--font-weight-semibold)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 600
+       }
+      }
+     },
+     {
+      "name": "font/weight/bold",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--font-weight-bold)"
+      },
+      "valuesByMode": {
+       "value": {
+        "value": 700
+       }
+      }
+     }
+    ]
+   },
+   {
+    "name": "Semantic",
+    "modes": [
+     "light"
+    ],
+    "variables": [
+     {
+      "name": "color/background/page",
+      "type": "COLOR",
+      "description": "Page background",
+      "scopes": [
+       "FRAME_FILL",
+       "SHAPE_FILL"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--color-background-page)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "color/gray/0"
+       }
+      }
+     },
+     {
+      "name": "color/background/surface",
+      "type": "COLOR",
+      "description": "Raised surfaces such as cards",
+      "scopes": [
+       "FRAME_FILL",
+       "SHAPE_FILL"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--color-background-surface)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "color/gray/50"
+       }
+      }
+     },
+     {
+      "name": "color/background/subtle",
+      "type": "COLOR",
+      "description": "Quiet background for de-emphasised areas",
+      "scopes": [
+       "FRAME_FILL",
+       "SHAPE_FILL"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--color-background-subtle)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "color/gray/100"
+       }
+      }
+     },
+     {
+      "name": "color/text/primary",
+      "type": "COLOR",
+      "description": "Default text",
+      "scopes": [
+       "TEXT_FILL"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--color-text-primary)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "color/gray/900"
+       }
+      }
+     },
+     {
+      "name": "color/text/secondary",
+      "type": "COLOR",
+      "description": "Supporting text",
+      "scopes": [
+       "TEXT_FILL"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--color-text-secondary)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "color/gray/600"
+       }
+      }
+     },
+     {
+      "name": "color/text/on-interactive",
+      "type": "COLOR",
+      "description": "Text on filled interactive backgrounds",
+      "scopes": [
+       "TEXT_FILL"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--color-text-on-interactive)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "color/gray/0"
+       }
+      }
+     },
+     {
+      "name": "color/text/disabled",
+      "type": "COLOR",
+      "description": "Labels of disabled controls",
+      "scopes": [
+       "TEXT_FILL"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--color-text-disabled)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "color/gray/600"
+       }
+      }
+     },
+     {
+      "name": "color/border/strong",
+      "type": "COLOR",
+      "description": "UI boundaries such as control outlines. Must be at least 3:1 against backgrounds.",
+      "scopes": [
+       "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--color-border-strong)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "color/gray/500"
+       }
+      }
+     },
+     {
+      "name": "color/border/subtle",
+      "type": "COLOR",
+      "description": "Quiet divider or border",
+      "scopes": [
+       "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--color-border-subtle)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "color/gray/200"
+       }
+      }
+     },
+     {
+      "name": "color/interactive/default",
+      "type": "COLOR",
+      "description": "Interactive element, resting",
+      "scopes": [
+       "ALL_FILLS",
+       "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--color-interactive-default)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "color/blue/600"
+       }
+      }
+     },
+     {
+      "name": "color/interactive/hover",
+      "type": "COLOR",
+      "description": "Interactive element, hovered",
+      "scopes": [
+       "ALL_FILLS",
+       "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--color-interactive-hover)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "color/blue/700"
+       }
+      }
+     },
+     {
+      "name": "color/interactive/disabled",
+      "type": "COLOR",
+      "description": "Interactive element, disabled",
+      "scopes": [
+       "ALL_FILLS",
+       "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--color-interactive-disabled)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "color/gray/300"
+       }
+      }
+     },
+     {
+      "name": "color/focus/ring",
+      "type": "COLOR",
+      "description": "Keyboard focus ring",
+      "scopes": [
+       "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--color-focus-ring)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "color/blue/500"
+       }
+      }
+     },
+     {
+      "name": "color/accent/default",
+      "type": "COLOR",
+      "description": "Single accent for highlights. At least 4.5:1 on page, surface and subtle.",
+      "scopes": [
+       "ALL_FILLS",
+       "STROKE_COLOR"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--color-accent-default)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "color/blue/600"
+       }
+      }
+     },
+     {
+      "name": "motion/interaction/duration",
+      "type": "FLOAT",
+      "description": "Hover and other direct interactions",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--motion-interaction-duration)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "motion/duration/short"
+       }
+      }
+     },
+     {
+      "name": "motion/interaction/easing",
+      "type": "STRING",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--motion-interaction-easing)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "motion/easing/standard"
+       }
+      }
+     },
+     {
+      "name": "radius/control",
+      "type": "FLOAT",
+      "description": "Small interactive controls such as buttons",
+      "scopes": [
+       "CORNER_RADIUS"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--radius-control)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "radius/md"
+       }
+      }
+     },
+     {
+      "name": "radius/container",
+      "type": "FLOAT",
+      "description": "Large containers such as cards",
+      "scopes": [
+       "CORNER_RADIUS"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--radius-container)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "radius/lg"
+       }
+      }
+     },
+     {
+      "name": "size/control/min-height/sm",
+      "type": "FLOAT",
+      "description": "Minimum touch target for small controls",
+      "scopes": [
+       "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--size-control-min-height-sm)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "size/32"
+       }
+      }
+     },
+     {
+      "name": "size/control/min-height/md",
+      "type": "FLOAT",
+      "description": "Minimum touch target for medium controls",
+      "scopes": [
+       "WIDTH_HEIGHT"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--size-control-min-height-md)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "size/44"
+       }
+      }
+     },
+     {
+      "name": "border-width/default",
+      "type": "FLOAT",
+      "description": "Default border",
+      "scopes": [
+       "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--border-width-default)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "border-width/1"
+       }
+      }
+     },
+     {
+      "name": "focus/ring/width",
+      "type": "FLOAT",
+      "description": "Focus ring thickness",
+      "scopes": [
+       "STROKE_FLOAT"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--focus-ring-width)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "border-width/2"
+       }
+      }
+     },
+     {
+      "name": "focus/ring/offset",
+      "type": "FLOAT",
+      "description": "Gap between element and focus ring",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--focus-ring-offset)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "border-width/2"
+       }
+      }
+     },
+     {
+      "name": "space/control/padding-x/sm",
+      "type": "FLOAT",
+      "description": "Horizontal padding inside small controls",
+      "scopes": [
+       "GAP"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--space-control-padding-x-sm)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "space/3"
+       }
+      }
+     },
+     {
+      "name": "space/control/padding-x/md",
+      "type": "FLOAT",
+      "description": "Horizontal padding inside medium controls",
+      "scopes": [
+       "GAP"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--space-control-padding-x-md)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "space/4"
+       }
+      }
+     },
+     {
+      "name": "space/control/padding-y/sm",
+      "type": "FLOAT",
+      "description": "Vertical padding inside small controls",
+      "scopes": [
+       "GAP"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--space-control-padding-y-sm)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "space/1"
+       }
+      }
+     },
+     {
+      "name": "space/control/padding-y/md",
+      "type": "FLOAT",
+      "description": "Vertical padding inside medium controls",
+      "scopes": [
+       "GAP"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--space-control-padding-y-md)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "space/2"
+       }
+      }
+     },
+     {
+      "name": "space/container/padding",
+      "type": "FLOAT",
+      "description": "Inner padding of containers such as cards",
+      "scopes": [
+       "GAP"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--space-container-padding)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "space/6"
+       }
+      }
+     },
+     {
+      "name": "space/stack/md",
+      "type": "FLOAT",
+      "description": "Gap between vertically stacked items",
+      "scopes": [
+       "GAP"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--space-stack-md)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "space/3"
+       }
+      }
+     },
+     {
+      "name": "font/family/display",
+      "type": "STRING",
+      "description": "Headings and display text",
+      "scopes": [
+       "FONT_FAMILY"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--font-family-display)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "font/family/sans"
+       }
+      }
+     },
+     {
+      "name": "font/family/body",
+      "type": "STRING",
+      "description": "Running text",
+      "scopes": [
+       "FONT_FAMILY"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--font-family-body)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "font/family/sans"
+       }
+      }
+     },
+     {
+      "name": "font/size/display/lg",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [
+       "FONT_SIZE"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--font-size-display-lg)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "font/size/900"
+       }
+      }
+     },
+     {
+      "name": "font/size/display/md",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [
+       "FONT_SIZE"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--font-size-display-md)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "font/size/800"
+       }
+      }
+     },
+     {
+      "name": "font/size/display/sm",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [
+       "FONT_SIZE"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--font-size-display-sm)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "font/size/700"
+       }
+      }
+     },
+     {
+      "name": "font/size/body/lg",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [
+       "FONT_SIZE"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--font-size-body-lg)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "font/size/400"
+       }
+      }
+     },
+     {
+      "name": "font/size/body/md",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [
+       "FONT_SIZE"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--font-size-body-md)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "font/size/300"
+       }
+      }
+     },
+     {
+      "name": "font/size/body/sm",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [
+       "FONT_SIZE"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--font-size-body-sm)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "font/size/200"
+       }
+      }
+     },
+     {
+      "name": "font/size/title/lg",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [
+       "FONT_SIZE"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--font-size-title-lg)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "font/size/600"
+       }
+      }
+     },
+     {
+      "name": "font/size/title/md",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [
+       "FONT_SIZE"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--font-size-title-md)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "font/size/500"
+       }
+      }
+     },
+     {
+      "name": "font/size/title/sm",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [
+       "FONT_SIZE"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--font-size-title-sm)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "font/size/400"
+       }
+      }
+     },
+     {
+      "name": "font/line-height/display",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--font-line-height-display)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "font/line-height/tight"
+       }
+      }
+     },
+     {
+      "name": "font/line-height/body",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--font-line-height-body)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "font/line-height/normal"
+       }
+      }
+     },
+     {
+      "name": "font/line-height/title",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--font-line-height-title)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "font/line-height/snug"
+       }
+      }
+     },
+     {
+      "name": "font/line-height/control",
+      "type": "FLOAT",
+      "description": "Single-line control labels such as buttons",
+      "scopes": [],
+      "codeSyntax": {
+       "WEB": "var(--font-line-height-control)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "font/line-height/snug"
+       }
+      }
+     },
+     {
+      "name": "font/weight/display",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [
+       "FONT_WEIGHT"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--font-weight-display)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "font/weight/bold"
+       }
+      }
+     },
+     {
+      "name": "font/weight/body",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [
+       "FONT_WEIGHT"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--font-weight-body)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "font/weight/regular"
+       }
+      }
+     },
+     {
+      "name": "font/weight/body-strong",
+      "type": "FLOAT",
+      "description": "",
+      "scopes": [
+       "FONT_WEIGHT"
+      ],
+      "codeSyntax": {
+       "WEB": "var(--font-weight-body-strong)"
+      },
+      "valuesByMode": {
+       "light": {
+        "alias": "font/weight/semibold"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "Button",
+   "type": "COMPONENT_SET",
+   "page": "Library",
+   "description": "A native `<button>` that triggers an action on the current page.\nVariants: primary (filled) and secondary (outlined). Sizes: md (min 44px) and sm (min 32px).\n\nUse when the user performs an action: submit a form, open a dialog, toggle something.\n\nDon't use when the click navigates to another page or URL. Use a link (`<a>` / `next/link`) instead.\nDon't use `sm` for main touch targets on mobile; `md` meets the 44px minimum.\n\n`type` defaults to `\"button\"`, so it never submits a form by accident.\nThe focus ring (`color.focus.ring`) shows on keyboard focus (`:focus-visible`).\n\nImport: import { Button } from \"@/components/Button\";",
+   "properties": [
+    {
+     "name": "children",
+     "type": "TEXT",
+     "defaultValue": "Button"
+    },
+    {
+     "name": "variant",
+     "type": "VARIANT",
+     "defaultValue": "primary",
+     "variantOptions": [
+      "primary",
+      "secondary"
+     ]
+    },
+    {
+     "name": "size",
+     "type": "VARIANT",
+     "defaultValue": "md",
+     "variantOptions": [
+      "md",
+      "sm"
+     ]
+    },
+    {
+     "name": "state",
+     "type": "VARIANT",
+     "defaultValue": "default",
+     "variantOptions": [
+      "default",
+      "hover",
+      "focus-visible",
+      "disabled"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "name": "variant=primary, size=md, state=default",
+     "layers": [
+      {
+       "name": "variant=primary, size=md, state=default",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {
+        "paddingLeft": "space/control/padding-x/md",
+        "paddingTop": "space/control/padding-y/md",
+        "paddingRight": "space/control/padding-x/md",
+        "paddingBottom": "space/control/padding-y/md",
+        "topLeftRadius": "radius/control",
+        "topRightRadius": "radius/control",
+        "bottomLeftRadius": "radius/control",
+        "bottomRightRadius": "radius/control",
+        "strokeTopWeight": "border-width/default",
+        "strokeBottomWeight": "border-width/default",
+        "strokeLeftWeight": "border-width/default",
+        "strokeRightWeight": "border-width/default",
+        "minHeight": "size/control/min-height/md",
+        "fills[0]": "color/interactive/default",
+        "strokes[0]": "color/interactive/default"
+       },
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/body/md",
+        "fills[0]": "color/text/on-interactive"
+       },
+       "unbound": []
+      }
+     ]
+    },
+    {
+     "name": "variant=primary, size=md, state=hover",
+     "layers": [
+      {
+       "name": "variant=primary, size=md, state=hover",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {
+        "paddingLeft": "space/control/padding-x/md",
+        "paddingTop": "space/control/padding-y/md",
+        "paddingRight": "space/control/padding-x/md",
+        "paddingBottom": "space/control/padding-y/md",
+        "topLeftRadius": "radius/control",
+        "topRightRadius": "radius/control",
+        "bottomLeftRadius": "radius/control",
+        "bottomRightRadius": "radius/control",
+        "strokeTopWeight": "border-width/default",
+        "strokeBottomWeight": "border-width/default",
+        "strokeLeftWeight": "border-width/default",
+        "strokeRightWeight": "border-width/default",
+        "minHeight": "size/control/min-height/md",
+        "fills[0]": "color/interactive/hover",
+        "strokes[0]": "color/interactive/hover"
+       },
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/body/md",
+        "fills[0]": "color/text/on-interactive"
+       },
+       "unbound": []
+      }
+     ]
+    },
+    {
+     "name": "variant=primary, size=md, state=focus-visible",
+     "layers": [
+      {
+       "name": "variant=primary, size=md, state=focus-visible",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {
+        "paddingLeft": "space/control/padding-x/md",
+        "paddingTop": "space/control/padding-y/md",
+        "paddingRight": "space/control/padding-x/md",
+        "paddingBottom": "space/control/padding-y/md",
+        "topLeftRadius": "radius/control",
+        "topRightRadius": "radius/control",
+        "bottomLeftRadius": "radius/control",
+        "bottomRightRadius": "radius/control",
+        "strokeTopWeight": "border-width/default",
+        "strokeBottomWeight": "border-width/default",
+        "strokeLeftWeight": "border-width/default",
+        "strokeRightWeight": "border-width/default",
+        "minHeight": "size/control/min-height/md",
+        "fills[0]": "color/interactive/default",
+        "strokes[0]": "color/interactive/default"
+       },
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/body/md",
+        "fills[0]": "color/text/on-interactive"
+       },
+       "unbound": []
+      },
+      {
+       "name": "focus-ring",
+       "type": "RECTANGLE",
+       "depth": 1,
+       "bound": {
+        "topLeftRadius": "radius/control",
+        "topRightRadius": "radius/control",
+        "bottomLeftRadius": "radius/control",
+        "bottomRightRadius": "radius/control",
+        "strokeTopWeight": "focus/ring/width",
+        "strokeBottomWeight": "focus/ring/width",
+        "strokeLeftWeight": "focus/ring/width",
+        "strokeRightWeight": "focus/ring/width",
+        "strokes[0]": "color/focus/ring"
+       },
+       "unbound": []
+      }
+     ]
+    },
+    {
+     "name": "variant=primary, size=md, state=disabled",
+     "layers": [
+      {
+       "name": "variant=primary, size=md, state=disabled",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {
+        "paddingLeft": "space/control/padding-x/md",
+        "paddingTop": "space/control/padding-y/md",
+        "paddingRight": "space/control/padding-x/md",
+        "paddingBottom": "space/control/padding-y/md",
+        "topLeftRadius": "radius/control",
+        "topRightRadius": "radius/control",
+        "bottomLeftRadius": "radius/control",
+        "bottomRightRadius": "radius/control",
+        "strokeTopWeight": "border-width/default",
+        "strokeBottomWeight": "border-width/default",
+        "strokeLeftWeight": "border-width/default",
+        "strokeRightWeight": "border-width/default",
+        "minHeight": "size/control/min-height/md",
+        "fills[0]": "color/interactive/disabled",
+        "strokes[0]": "color/interactive/disabled"
+       },
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/body/md",
+        "fills[0]": "color/text/disabled"
+       },
+       "unbound": []
+      }
+     ]
+    },
+    {
+     "name": "variant=primary, size=sm, state=default",
+     "layers": [
+      {
+       "name": "variant=primary, size=sm, state=default",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {
+        "paddingLeft": "space/control/padding-x/sm",
+        "paddingTop": "space/control/padding-y/sm",
+        "paddingRight": "space/control/padding-x/sm",
+        "paddingBottom": "space/control/padding-y/sm",
+        "topLeftRadius": "radius/control",
+        "topRightRadius": "radius/control",
+        "bottomLeftRadius": "radius/control",
+        "bottomRightRadius": "radius/control",
+        "strokeTopWeight": "border-width/default",
+        "strokeBottomWeight": "border-width/default",
+        "strokeLeftWeight": "border-width/default",
+        "strokeRightWeight": "border-width/default",
+        "minHeight": "size/control/min-height/sm",
+        "fills[0]": "color/interactive/default",
+        "strokes[0]": "color/interactive/default"
+       },
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/body/sm",
+        "fills[0]": "color/text/on-interactive"
+       },
+       "unbound": []
+      }
+     ]
+    },
+    {
+     "name": "variant=primary, size=sm, state=hover",
+     "layers": [
+      {
+       "name": "variant=primary, size=sm, state=hover",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {
+        "paddingLeft": "space/control/padding-x/sm",
+        "paddingTop": "space/control/padding-y/sm",
+        "paddingRight": "space/control/padding-x/sm",
+        "paddingBottom": "space/control/padding-y/sm",
+        "topLeftRadius": "radius/control",
+        "topRightRadius": "radius/control",
+        "bottomLeftRadius": "radius/control",
+        "bottomRightRadius": "radius/control",
+        "strokeTopWeight": "border-width/default",
+        "strokeBottomWeight": "border-width/default",
+        "strokeLeftWeight": "border-width/default",
+        "strokeRightWeight": "border-width/default",
+        "minHeight": "size/control/min-height/sm",
+        "fills[0]": "color/interactive/hover",
+        "strokes[0]": "color/interactive/hover"
+       },
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/body/sm",
+        "fills[0]": "color/text/on-interactive"
+       },
+       "unbound": []
+      }
+     ]
+    },
+    {
+     "name": "variant=primary, size=sm, state=focus-visible",
+     "layers": [
+      {
+       "name": "variant=primary, size=sm, state=focus-visible",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {
+        "paddingLeft": "space/control/padding-x/sm",
+        "paddingTop": "space/control/padding-y/sm",
+        "paddingRight": "space/control/padding-x/sm",
+        "paddingBottom": "space/control/padding-y/sm",
+        "topLeftRadius": "radius/control",
+        "topRightRadius": "radius/control",
+        "bottomLeftRadius": "radius/control",
+        "bottomRightRadius": "radius/control",
+        "strokeTopWeight": "border-width/default",
+        "strokeBottomWeight": "border-width/default",
+        "strokeLeftWeight": "border-width/default",
+        "strokeRightWeight": "border-width/default",
+        "minHeight": "size/control/min-height/sm",
+        "fills[0]": "color/interactive/default",
+        "strokes[0]": "color/interactive/default"
+       },
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/body/sm",
+        "fills[0]": "color/text/on-interactive"
+       },
+       "unbound": []
+      },
+      {
+       "name": "focus-ring",
+       "type": "RECTANGLE",
+       "depth": 1,
+       "bound": {
+        "topLeftRadius": "radius/control",
+        "topRightRadius": "radius/control",
+        "bottomLeftRadius": "radius/control",
+        "bottomRightRadius": "radius/control",
+        "strokeTopWeight": "focus/ring/width",
+        "strokeBottomWeight": "focus/ring/width",
+        "strokeLeftWeight": "focus/ring/width",
+        "strokeRightWeight": "focus/ring/width",
+        "strokes[0]": "color/focus/ring"
+       },
+       "unbound": []
+      }
+     ]
+    },
+    {
+     "name": "variant=primary, size=sm, state=disabled",
+     "layers": [
+      {
+       "name": "variant=primary, size=sm, state=disabled",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {
+        "paddingLeft": "space/control/padding-x/sm",
+        "paddingTop": "space/control/padding-y/sm",
+        "paddingRight": "space/control/padding-x/sm",
+        "paddingBottom": "space/control/padding-y/sm",
+        "topLeftRadius": "radius/control",
+        "topRightRadius": "radius/control",
+        "bottomLeftRadius": "radius/control",
+        "bottomRightRadius": "radius/control",
+        "strokeTopWeight": "border-width/default",
+        "strokeBottomWeight": "border-width/default",
+        "strokeLeftWeight": "border-width/default",
+        "strokeRightWeight": "border-width/default",
+        "minHeight": "size/control/min-height/sm",
+        "fills[0]": "color/interactive/disabled",
+        "strokes[0]": "color/interactive/disabled"
+       },
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/body/sm",
+        "fills[0]": "color/text/disabled"
+       },
+       "unbound": []
+      }
+     ]
+    },
+    {
+     "name": "variant=secondary, size=md, state=default",
+     "layers": [
+      {
+       "name": "variant=secondary, size=md, state=default",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {
+        "paddingLeft": "space/control/padding-x/md",
+        "paddingTop": "space/control/padding-y/md",
+        "paddingRight": "space/control/padding-x/md",
+        "paddingBottom": "space/control/padding-y/md",
+        "topLeftRadius": "radius/control",
+        "topRightRadius": "radius/control",
+        "bottomLeftRadius": "radius/control",
+        "bottomRightRadius": "radius/control",
+        "strokeTopWeight": "border-width/default",
+        "strokeBottomWeight": "border-width/default",
+        "strokeLeftWeight": "border-width/default",
+        "strokeRightWeight": "border-width/default",
+        "minHeight": "size/control/min-height/md",
+        "fills[0]": "color/background/page",
+        "strokes[0]": "color/interactive/default"
+       },
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/body/md",
+        "fills[0]": "color/interactive/default"
+       },
+       "unbound": []
+      }
+     ]
+    },
+    {
+     "name": "variant=secondary, size=md, state=hover",
+     "layers": [
+      {
+       "name": "variant=secondary, size=md, state=hover",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {
+        "paddingLeft": "space/control/padding-x/md",
+        "paddingTop": "space/control/padding-y/md",
+        "paddingRight": "space/control/padding-x/md",
+        "paddingBottom": "space/control/padding-y/md",
+        "topLeftRadius": "radius/control",
+        "topRightRadius": "radius/control",
+        "bottomLeftRadius": "radius/control",
+        "bottomRightRadius": "radius/control",
+        "strokeTopWeight": "border-width/default",
+        "strokeBottomWeight": "border-width/default",
+        "strokeLeftWeight": "border-width/default",
+        "strokeRightWeight": "border-width/default",
+        "minHeight": "size/control/min-height/md",
+        "fills[0]": "color/background/subtle",
+        "strokes[0]": "color/interactive/hover"
+       },
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/body/md",
+        "fills[0]": "color/interactive/hover"
+       },
+       "unbound": []
+      }
+     ]
+    },
+    {
+     "name": "variant=secondary, size=md, state=focus-visible",
+     "layers": [
+      {
+       "name": "variant=secondary, size=md, state=focus-visible",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {
+        "paddingLeft": "space/control/padding-x/md",
+        "paddingTop": "space/control/padding-y/md",
+        "paddingRight": "space/control/padding-x/md",
+        "paddingBottom": "space/control/padding-y/md",
+        "topLeftRadius": "radius/control",
+        "topRightRadius": "radius/control",
+        "bottomLeftRadius": "radius/control",
+        "bottomRightRadius": "radius/control",
+        "strokeTopWeight": "border-width/default",
+        "strokeBottomWeight": "border-width/default",
+        "strokeLeftWeight": "border-width/default",
+        "strokeRightWeight": "border-width/default",
+        "minHeight": "size/control/min-height/md",
+        "fills[0]": "color/background/page",
+        "strokes[0]": "color/interactive/default"
+       },
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/body/md",
+        "fills[0]": "color/interactive/default"
+       },
+       "unbound": []
+      },
+      {
+       "name": "focus-ring",
+       "type": "RECTANGLE",
+       "depth": 1,
+       "bound": {
+        "topLeftRadius": "radius/control",
+        "topRightRadius": "radius/control",
+        "bottomLeftRadius": "radius/control",
+        "bottomRightRadius": "radius/control",
+        "strokeTopWeight": "focus/ring/width",
+        "strokeBottomWeight": "focus/ring/width",
+        "strokeLeftWeight": "focus/ring/width",
+        "strokeRightWeight": "focus/ring/width",
+        "strokes[0]": "color/focus/ring"
+       },
+       "unbound": []
+      }
+     ]
+    },
+    {
+     "name": "variant=secondary, size=md, state=disabled",
+     "layers": [
+      {
+       "name": "variant=secondary, size=md, state=disabled",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {
+        "paddingLeft": "space/control/padding-x/md",
+        "paddingTop": "space/control/padding-y/md",
+        "paddingRight": "space/control/padding-x/md",
+        "paddingBottom": "space/control/padding-y/md",
+        "topLeftRadius": "radius/control",
+        "topRightRadius": "radius/control",
+        "bottomLeftRadius": "radius/control",
+        "bottomRightRadius": "radius/control",
+        "strokeTopWeight": "border-width/default",
+        "strokeBottomWeight": "border-width/default",
+        "strokeLeftWeight": "border-width/default",
+        "strokeRightWeight": "border-width/default",
+        "minHeight": "size/control/min-height/md",
+        "fills[0]": "color/background/page",
+        "strokes[0]": "color/interactive/disabled"
+       },
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/body/md",
+        "fills[0]": "color/interactive/disabled"
+       },
+       "unbound": []
+      }
+     ]
+    },
+    {
+     "name": "variant=secondary, size=sm, state=default",
+     "layers": [
+      {
+       "name": "variant=secondary, size=sm, state=default",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {
+        "paddingLeft": "space/control/padding-x/sm",
+        "paddingTop": "space/control/padding-y/sm",
+        "paddingRight": "space/control/padding-x/sm",
+        "paddingBottom": "space/control/padding-y/sm",
+        "topLeftRadius": "radius/control",
+        "topRightRadius": "radius/control",
+        "bottomLeftRadius": "radius/control",
+        "bottomRightRadius": "radius/control",
+        "strokeTopWeight": "border-width/default",
+        "strokeBottomWeight": "border-width/default",
+        "strokeLeftWeight": "border-width/default",
+        "strokeRightWeight": "border-width/default",
+        "minHeight": "size/control/min-height/sm",
+        "fills[0]": "color/background/page",
+        "strokes[0]": "color/interactive/default"
+       },
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/body/sm",
+        "fills[0]": "color/interactive/default"
+       },
+       "unbound": []
+      }
+     ]
+    },
+    {
+     "name": "variant=secondary, size=sm, state=hover",
+     "layers": [
+      {
+       "name": "variant=secondary, size=sm, state=hover",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {
+        "paddingLeft": "space/control/padding-x/sm",
+        "paddingTop": "space/control/padding-y/sm",
+        "paddingRight": "space/control/padding-x/sm",
+        "paddingBottom": "space/control/padding-y/sm",
+        "topLeftRadius": "radius/control",
+        "topRightRadius": "radius/control",
+        "bottomLeftRadius": "radius/control",
+        "bottomRightRadius": "radius/control",
+        "strokeTopWeight": "border-width/default",
+        "strokeBottomWeight": "border-width/default",
+        "strokeLeftWeight": "border-width/default",
+        "strokeRightWeight": "border-width/default",
+        "minHeight": "size/control/min-height/sm",
+        "fills[0]": "color/background/subtle",
+        "strokes[0]": "color/interactive/hover"
+       },
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/body/sm",
+        "fills[0]": "color/interactive/hover"
+       },
+       "unbound": []
+      }
+     ]
+    },
+    {
+     "name": "variant=secondary, size=sm, state=focus-visible",
+     "layers": [
+      {
+       "name": "variant=secondary, size=sm, state=focus-visible",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {
+        "paddingLeft": "space/control/padding-x/sm",
+        "paddingTop": "space/control/padding-y/sm",
+        "paddingRight": "space/control/padding-x/sm",
+        "paddingBottom": "space/control/padding-y/sm",
+        "topLeftRadius": "radius/control",
+        "topRightRadius": "radius/control",
+        "bottomLeftRadius": "radius/control",
+        "bottomRightRadius": "radius/control",
+        "strokeTopWeight": "border-width/default",
+        "strokeBottomWeight": "border-width/default",
+        "strokeLeftWeight": "border-width/default",
+        "strokeRightWeight": "border-width/default",
+        "minHeight": "size/control/min-height/sm",
+        "fills[0]": "color/background/page",
+        "strokes[0]": "color/interactive/default"
+       },
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/body/sm",
+        "fills[0]": "color/interactive/default"
+       },
+       "unbound": []
+      },
+      {
+       "name": "focus-ring",
+       "type": "RECTANGLE",
+       "depth": 1,
+       "bound": {
+        "topLeftRadius": "radius/control",
+        "topRightRadius": "radius/control",
+        "bottomLeftRadius": "radius/control",
+        "bottomRightRadius": "radius/control",
+        "strokeTopWeight": "focus/ring/width",
+        "strokeBottomWeight": "focus/ring/width",
+        "strokeLeftWeight": "focus/ring/width",
+        "strokeRightWeight": "focus/ring/width",
+        "strokes[0]": "color/focus/ring"
+       },
+       "unbound": []
+      }
+     ]
+    },
+    {
+     "name": "variant=secondary, size=sm, state=disabled",
+     "layers": [
+      {
+       "name": "variant=secondary, size=sm, state=disabled",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {
+        "paddingLeft": "space/control/padding-x/sm",
+        "paddingTop": "space/control/padding-y/sm",
+        "paddingRight": "space/control/padding-x/sm",
+        "paddingBottom": "space/control/padding-y/sm",
+        "topLeftRadius": "radius/control",
+        "topRightRadius": "radius/control",
+        "bottomLeftRadius": "radius/control",
+        "bottomRightRadius": "radius/control",
+        "strokeTopWeight": "border-width/default",
+        "strokeBottomWeight": "border-width/default",
+        "strokeLeftWeight": "border-width/default",
+        "strokeRightWeight": "border-width/default",
+        "minHeight": "size/control/min-height/sm",
+        "fills[0]": "color/background/page",
+        "strokes[0]": "color/interactive/disabled"
+       },
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/body/sm",
+        "fills[0]": "color/interactive/disabled"
+       },
+       "unbound": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Heading",
+   "type": "COMPONENT_SET",
+   "page": "Library",
+   "description": "A section heading (`<h1>`–`<h6>`). `level` sets the document structure and `size` sets how big it looks.\nThey are separate on purpose.\n\nUse when a title starts a page or section. Pick `level` from the outline\n(one `h1` per page, no skipped levels), then set `size` only if the look must differ.\n\nDon't use when you only want big or bold text that doesn't start a section.\nUse `Text` instead, so screen-reader heading navigation stays meaningful.\n\nImport: import { Heading } from \"@/components/Heading\";",
+   "properties": [
+    {
+     "name": "children",
+     "type": "TEXT",
+     "defaultValue": "Heading"
+    },
+    {
+     "name": "size",
+     "type": "VARIANT",
+     "defaultValue": "display-lg",
+     "variantOptions": [
+      "display-lg",
+      "display-md",
+      "display-sm",
+      "title-lg",
+      "title-md",
+      "title-sm"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "name": "size=display-lg",
+     "layers": [
+      {
+       "name": "size=display-lg",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {},
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/display/lg",
+        "fills[0]": "color/text/primary"
+       },
+       "unbound": []
+      }
+     ]
+    },
+    {
+     "name": "size=display-md",
+     "layers": [
+      {
+       "name": "size=display-md",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {},
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/display/md",
+        "fills[0]": "color/text/primary"
+       },
+       "unbound": []
+      }
+     ]
+    },
+    {
+     "name": "size=display-sm",
+     "layers": [
+      {
+       "name": "size=display-sm",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {},
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/display/sm",
+        "fills[0]": "color/text/primary"
+       },
+       "unbound": []
+      }
+     ]
+    },
+    {
+     "name": "size=title-lg",
+     "layers": [
+      {
+       "name": "size=title-lg",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {},
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/title/lg",
+        "fills[0]": "color/text/primary"
+       },
+       "unbound": []
+      }
+     ]
+    },
+    {
+     "name": "size=title-md",
+     "layers": [
+      {
+       "name": "size=title-md",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {},
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/title/md",
+        "fills[0]": "color/text/primary"
+       },
+       "unbound": []
+      }
+     ]
+    },
+    {
+     "name": "size=title-sm",
+     "layers": [
+      {
+       "name": "size=title-sm",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {},
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/title/sm",
+        "fills[0]": "color/text/primary"
+       },
+       "unbound": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Text",
+   "type": "COMPONENT_SET",
+   "page": "Library",
+   "description": "Body text as a paragraph (`<p>`) or inline run (`<span>`), in three sizes and two tones.\n\nUse when showing running text, descriptions, captions or labels next to other content.\n`tone=\"secondary\"` is for supporting information, not for the main message.\n\nDon't use when the text starts a section (use `Heading`), is a link (use `<a>` / `next/link`),\nor is a button label (put it inside `Button`).\n\nImport: import { Text } from \"@/components/Text\";",
+   "properties": [
+    {
+     "name": "children",
+     "type": "TEXT",
+     "defaultValue": "Text"
+    },
+    {
+     "name": "size",
+     "type": "VARIANT",
+     "defaultValue": "lg",
+     "variantOptions": [
+      "lg",
+      "md",
+      "sm"
+     ]
+    },
+    {
+     "name": "tone",
+     "type": "VARIANT",
+     "defaultValue": "primary",
+     "variantOptions": [
+      "primary",
+      "secondary"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "name": "size=lg, tone=primary",
+     "layers": [
+      {
+       "name": "size=lg, tone=primary",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {},
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/body/lg",
+        "fills[0]": "color/text/primary"
+       },
+       "unbound": []
+      }
+     ]
+    },
+    {
+     "name": "size=lg, tone=secondary",
+     "layers": [
+      {
+       "name": "size=lg, tone=secondary",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {},
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/body/lg",
+        "fills[0]": "color/text/secondary"
+       },
+       "unbound": []
+      }
+     ]
+    },
+    {
+     "name": "size=md, tone=primary",
+     "layers": [
+      {
+       "name": "size=md, tone=primary",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {},
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/body/md",
+        "fills[0]": "color/text/primary"
+       },
+       "unbound": []
+      }
+     ]
+    },
+    {
+     "name": "size=md, tone=secondary",
+     "layers": [
+      {
+       "name": "size=md, tone=secondary",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {},
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/body/md",
+        "fills[0]": "color/text/secondary"
+       },
+       "unbound": []
+      }
+     ]
+    },
+    {
+     "name": "size=sm, tone=primary",
+     "layers": [
+      {
+       "name": "size=sm, tone=primary",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {},
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/body/sm",
+        "fills[0]": "color/text/primary"
+       },
+       "unbound": []
+      }
+     ]
+    },
+    {
+     "name": "size=sm, tone=secondary",
+     "layers": [
+      {
+       "name": "size=sm, tone=secondary",
+       "type": "COMPONENT",
+       "depth": 0,
+       "bound": {},
+       "unbound": []
+      },
+      {
+       "name": "children",
+       "type": "TEXT",
+       "depth": 1,
+       "bound": {
+        "fontSize": "font/size/body/sm",
+        "fills[0]": "color/text/secondary"
+       },
+       "unbound": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Card",
+   "type": "COMPONENT",
+   "page": "Library",
+   "description": "A static container with a surface background, border, rounded corners and inner padding.\nAn optional `media` area sits edge to edge at the top.\n\nUse when grouping related content into one visual unit, e.g. a project preview.\nUse `as` to pick the right element (`article` for standalone content, `li` inside a list).\n\nDon't use when the whole card must be clickable (not supported yet, see `docs/decisions.md`),\nor you only want spacing or a background (use layout CSS instead).\n\nImport: import { Card } from \"@/components/Card\";",
+   "properties": [
+    {
+     "name": "media",
+     "type": "BOOLEAN",
+     "defaultValue": false
+    }
+   ],
+   "layers": [
+    {
+     "name": "Card",
+     "type": "COMPONENT",
+     "depth": 0,
+     "bound": {
+      "topLeftRadius": "radius/container",
+      "topRightRadius": "radius/container",
+      "bottomLeftRadius": "radius/container",
+      "bottomRightRadius": "radius/container",
+      "strokeTopWeight": "border-width/default",
+      "strokeBottomWeight": "border-width/default",
+      "strokeLeftWeight": "border-width/default",
+      "strokeRightWeight": "border-width/default",
+      "fills[0]": "color/background/surface",
+      "strokes[0]": "color/border/subtle"
+     },
+     "unbound": []
+    },
+    {
+     "name": "media",
+     "type": "FRAME",
+     "depth": 1,
+     "bound": {
+      "fills[0]": "color/background/subtle"
+     },
+     "unbound": []
+    },
+    {
+     "name": "body",
+     "type": "FRAME",
+     "depth": 1,
+     "bound": {
+      "itemSpacing": "space/stack/md",
+      "paddingLeft": "space/container/padding",
+      "paddingTop": "space/container/padding",
+      "paddingRight": "space/container/padding",
+      "paddingBottom": "space/container/padding"
+     },
+     "unbound": []
+    },
+    {
+     "name": "title (example)",
+     "type": "INSTANCE",
+     "depth": 2,
+     "bound": {},
+     "unbound": []
+    },
+    {
+     "name": "description (example)",
+     "type": "INSTANCE",
+     "depth": 2,
+     "bound": {},
+     "unbound": []
+    }
+   ]
+  }
+ ]
+}

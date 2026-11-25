@@ -24,6 +24,7 @@
   --motion-duration-medium: 0.25s;
   --motion-duration-long: 0.4s;
   --motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --motion-easing-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /** Overshooting ease for one springy movement. TEMPORARY. */
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 16px;
@@ -77,8 +78,16 @@
   --color-interactive-disabled: var(--color-gray-300); /** Interactive element, disabled */
   --color-focus-ring: var(--color-blue-500); /** Keyboard focus ring */
   --color-accent-default: var(--color-blue-600); /** Single accent for highlights. At least 4.5:1 on page, surface and subtle. */
+  --color-shape-1: var(--color-blue-500);
+  --color-shape-2: var(--color-blue-700);
+  --color-shape-3: var(--color-gray-900);
+  --color-shape-4: var(--color-gray-400);
   --motion-interaction-duration: var(--motion-duration-short); /** Hover and other direct interactions */
   --motion-interaction-easing: var(--motion-easing-standard);
+  --motion-playful-wiggle-duration: var(--motion-duration-medium); /** Paper-like wiggle on hover (decorative shapes) */
+  --motion-playful-wiggle-easing: var(--motion-easing-standard);
+  --motion-playful-spin-duration: var(--motion-duration-long); /** One springy turn (sun click) */
+  --motion-playful-spin-easing: var(--motion-easing-spring);
   --radius-control: var(--radius-md); /** Small interactive controls such as buttons */
   --radius-container: var(--radius-lg); /** Large containers such as cards */
   --size-control-min-height-sm: var(--size-32); /** Minimum touch target for small controls */
@@ -159,6 +168,15 @@
   --heading-size-title-sm: var(--font-size-title-sm);
   --heading-line-height-display: var(--font-line-height-display);
   --heading-line-height-title: var(--font-line-height-title);
+  --shape-color-1: var(--color-shape-1);
+  --shape-color-2: var(--color-shape-2);
+  --shape-color-3: var(--color-shape-3);
+  --shape-color-4: var(--color-shape-4);
+  --shape-color-paper: var(--color-background-page);
+  --shape-wiggle-duration: var(--motion-playful-wiggle-duration);
+  --shape-wiggle-easing: var(--motion-playful-wiggle-easing);
+  --shape-spin-duration: var(--motion-playful-spin-duration);
+  --shape-spin-easing: var(--motion-playful-spin-easing);
   --text-font-family: var(--font-family-body);
   --text-font-weight: var(--font-weight-body);
   --text-line-height: var(--font-line-height-body);
@@ -184,4 +202,8 @@
   --color-interactive-disabled: var(--color-gray-300);
   --color-focus-ring: var(--color-blue-500);
   --color-accent-default: var(--color-blue-600);
+  --color-shape-1: var(--color-blue-500);
+  --color-shape-2: var(--color-blue-700);
+  --color-shape-3: var(--color-gray-900);
+  --color-shape-4: var(--color-gray-400);
 }

@@ -1,0 +1,79 @@
+{
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "display": {
+        "$value": "{font.family.sans}",
+        "$description": "Headings and display text"
+      },
+      "body": {
+        "$value": "{font.family.sans}",
+        "$description": "Running text"
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "display": {
+        "lg": {
+          "$value": "{font.size.900}"
+        },
+        "md": {
+          "$value": "{font.size.800}"
+        },
+        "sm": {
+          "$value": "{font.size.700}"
+        }
+      },
+      "body": {
+        "lg": {
+          "$value": "{font.size.400}"
+        },
+        "md": {
+          "$value": "{font.size.300}"
+        },
+        "sm": {
+          "$value": "{font.size.200}"
+        }
+      },
+      "title": {
+        "lg": {
+          "$value": "{font.size.600}"
+        },
+        "md": {
+          "$value": "{font.size.500}"
+        },
+        "sm": {
+          "$value": "{font.size.400}"
+        }
+      }
+    },
+    "line-height": {
+      "$type": "number",
+      "display": {
+        "$value": "{font.line-height.tight}"
+      },
+      "body": {
+        "$value": "{font.line-height.normal}"
+      },
+      "title": {
+        "$value": "{font.line-height.snug}"
+      },
+      "control": {
+        "$value": "{font.line-height.snug}",
+        "$description": "Single-line control labels such as buttons"
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "display": {
+        "$value": "{font.weight.bold}"
+      },
+      "body": {
+        "$value": "{font.weight.regular}"
+      },
+      "body-strong": {
+        "$value": "{font.weight.semibold}"
+      }
+    }
+  }
+}

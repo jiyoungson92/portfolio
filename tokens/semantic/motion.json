@@ -1,8 +1,39 @@
 {
   "motion": {
     "interaction": {
-      "duration": { "$type": "duration", "$value": "{motion.duration.short}", "$description": "Hover and other direct interactions" },
-      "easing": { "$type": "cubicBezier", "$value": "{motion.easing.standard}" }
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.short}",
+        "$description": "Hover and other direct interactions"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.standard}"
+      }
+    },
+    "playful": {
+      "wiggle": {
+        "duration": {
+          "$type": "duration",
+          "$value": "{motion.duration.medium}",
+          "$description": "Paper-like wiggle on hover (decorative shapes)"
+        },
+        "easing": {
+          "$type": "cubicBezier",
+          "$value": "{motion.easing.standard}"
+        }
+      },
+      "spin": {
+        "duration": {
+          "$type": "duration",
+          "$value": "{motion.duration.long}",
+          "$description": "One springy turn (sun click)"
+        },
+        "easing": {
+          "$type": "cubicBezier",
+          "$value": "{motion.easing.spring}"
+        }
+      }
     }
   }
 }

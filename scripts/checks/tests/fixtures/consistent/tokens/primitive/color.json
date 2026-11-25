@@ -1,0 +1,27 @@
+{
+  "color": {
+    "$type": "color",
+    "$description": "Primitive colors. TEMPORARY neutral values, to be replaced once the final style is decided.",
+    "gray": {
+      "0": { "$value": "#ffffff" },
+      "50": { "$value": "#f7f7f7" },
+      "100": { "$value": "#ededed" },
+      "200": { "$value": "#e0e0e0" },
+      "300": { "$value": "#c7c7c7" },
+      "400": { "$value": "#a3a3a3" },
+      "500": { "$value": "#808080" },
+      "600": { "$value": "#5c5c5c" },
+      "700": { "$value": "#424242" },
+      "800": { "$value": "#2b2b2b" },
+      "900": { "$value": "#171717" },
+      "1000": { "$value": "#000000" }
+    },
+    "blue": {
+      "$description": "The single accent hue (temporary).",
+      "100": { "$value": "#e5edfb" },
+      "500": { "$value": "#3b6fd6" },
+      "600": { "$value": "#2f5bb3" },
+      "700": { "$value": "#24478c" }
+    }
+  }
+}
