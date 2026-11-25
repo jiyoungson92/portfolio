@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "figma",
   "fileName": "Portfolio DS",
-  "exportedAt": "2026-11-25T22:15:43.640Z",
+  "exportedAt": "2026-11-25T23:06:40.617Z",
   "variables": {
     "collections": [
       {
@@ -11,246 +11,6 @@
           "value"
         ],
         "variables": [
-          {
-            "name": "color/gray/0",
-            "type": "COLOR",
-            "description": "",
-            "scopes": [],
-            "codeSyntax": {
-              "WEB": "var(--color-gray-0)"
-            },
-            "valuesByMode": {
-              "value": {
-                "color": "#ffffff",
-                "alpha": 1
-              }
-            }
-          },
-          {
-            "name": "color/gray/50",
-            "type": "COLOR",
-            "description": "",
-            "scopes": [],
-            "codeSyntax": {
-              "WEB": "var(--color-gray-50)"
-            },
-            "valuesByMode": {
-              "value": {
-                "color": "#f7f7f7",
-                "alpha": 1
-              }
-            }
-          },
-          {
-            "name": "color/gray/100",
-            "type": "COLOR",
-            "description": "",
-            "scopes": [],
-            "codeSyntax": {
-              "WEB": "var(--color-gray-100)"
-            },
-            "valuesByMode": {
-              "value": {
-                "color": "#ededed",
-                "alpha": 1
-              }
-            }
-          },
-          {
-            "name": "color/gray/200",
-            "type": "COLOR",
-            "description": "",
-            "scopes": [],
-            "codeSyntax": {
-              "WEB": "var(--color-gray-200)"
-            },
-            "valuesByMode": {
-              "value": {
-                "color": "#e0e0e0",
-                "alpha": 1
-              }
-            }
-          },
-          {
-            "name": "color/gray/300",
-            "type": "COLOR",
-            "description": "",
-            "scopes": [],
-            "codeSyntax": {
-              "WEB": "var(--color-gray-300)"
-            },
-            "valuesByMode": {
-              "value": {
-                "color": "#c7c7c7",
-                "alpha": 1
-              }
-            }
-          },
-          {
-            "name": "color/gray/400",
-            "type": "COLOR",
-            "description": "",
-            "scopes": [],
-            "codeSyntax": {
-              "WEB": "var(--color-gray-400)"
-            },
-            "valuesByMode": {
-              "value": {
-                "color": "#a3a3a3",
-                "alpha": 1
-              }
-            }
-          },
-          {
-            "name": "color/gray/500",
-            "type": "COLOR",
-            "description": "",
-            "scopes": [],
-            "codeSyntax": {
-              "WEB": "var(--color-gray-500)"
-            },
-            "valuesByMode": {
-              "value": {
-                "color": "#808080",
-                "alpha": 1
-              }
-            }
-          },
-          {
-            "name": "color/gray/600",
-            "type": "COLOR",
-            "description": "",
-            "scopes": [],
-            "codeSyntax": {
-              "WEB": "var(--color-gray-600)"
-            },
-            "valuesByMode": {
-              "value": {
-                "color": "#5c5c5c",
-                "alpha": 1
-              }
-            }
-          },
-          {
-            "name": "color/gray/700",
-            "type": "COLOR",
-            "description": "",
-            "scopes": [],
-            "codeSyntax": {
-              "WEB": "var(--color-gray-700)"
-            },
-            "valuesByMode": {
-              "value": {
-                "color": "#424242",
-                "alpha": 1
-              }
-            }
-          },
-          {
-            "name": "color/gray/800",
-            "type": "COLOR",
-            "description": "",
-            "scopes": [],
-            "codeSyntax": {
-              "WEB": "var(--color-gray-800)"
-            },
-            "valuesByMode": {
-              "value": {
-                "color": "#2b2b2b",
-                "alpha": 1
-              }
-            }
-          },
-          {
-            "name": "color/gray/900",
-            "type": "COLOR",
-            "description": "",
-            "scopes": [],
-            "codeSyntax": {
-              "WEB": "var(--color-gray-900)"
-            },
-            "valuesByMode": {
-              "value": {
-                "color": "#171717",
-                "alpha": 1
-              }
-            }
-          },
-          {
-            "name": "color/gray/1000",
-            "type": "COLOR",
-            "description": "",
-            "scopes": [],
-            "codeSyntax": {
-              "WEB": "var(--color-gray-1000)"
-            },
-            "valuesByMode": {
-              "value": {
-                "color": "#000000",
-                "alpha": 1
-              }
-            }
-          },
-          {
-            "name": "color/blue/100",
-            "type": "COLOR",
-            "description": "",
-            "scopes": [],
-            "codeSyntax": {
-              "WEB": "var(--color-blue-100)"
-            },
-            "valuesByMode": {
-              "value": {
-                "color": "#e5edfb",
-                "alpha": 1
-              }
-            }
-          },
-          {
-            "name": "color/blue/500",
-            "type": "COLOR",
-            "description": "",
-            "scopes": [],
-            "codeSyntax": {
-              "WEB": "var(--color-blue-500)"
-            },
-            "valuesByMode": {
-              "value": {
-                "color": "#3b6fd6",
-                "alpha": 1
-              }
-            }
-          },
-          {
-            "name": "color/blue/600",
-            "type": "COLOR",
-            "description": "",
-            "scopes": [],
-            "codeSyntax": {
-              "WEB": "var(--color-blue-600)"
-            },
-            "valuesByMode": {
-              "value": {
-                "color": "#2f5bb3",
-                "alpha": 1
-              }
-            }
-          },
-          {
-            "name": "color/blue/700",
-            "type": "COLOR",
-            "description": "",
-            "scopes": [],
-            "codeSyntax": {
-              "WEB": "var(--color-blue-700)"
-            },
-            "valuesByMode": {
-              "value": {
-                "color": "#24478c",
-                "alpha": 1
-              }
-            }
-          },
           {
             "name": "motion/duration/short",
             "type": "FLOAT",
@@ -275,7 +35,7 @@
             },
             "valuesByMode": {
               "value": {
-                "value": 250
+                "value": 350
               }
             }
           },
@@ -289,7 +49,7 @@
             },
             "valuesByMode": {
               "value": {
-                "value": 400
+                "value": 560
               }
             }
           },
@@ -602,20 +362,6 @@
             }
           },
           {
-            "name": "font/family/sans",
-            "type": "STRING",
-            "description": "System font stack. Later: prepend a next/font CSS variable, e.g. var(--font-brand).",
-            "scopes": [],
-            "codeSyntax": {
-              "WEB": "var(--font-family-sans)"
-            },
-            "valuesByMode": {
-              "value": {
-                "value": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
-              }
-            }
-          },
-          {
             "name": "font/size/100",
             "type": "FLOAT",
             "description": "",
@@ -866,6 +612,254 @@
                 "value": "cubic-bezier(0.34, 1.56, 0.64, 1)"
               }
             }
+          },
+          {
+            "name": "color/warm/50",
+            "type": "COLOR",
+            "description": "surface",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--color-warm-50)"
+            },
+            "valuesByMode": {
+              "value": {
+                "color": "#fbf7f0",
+                "alpha": 1
+              }
+            }
+          },
+          {
+            "name": "color/warm/100",
+            "type": "COLOR",
+            "description": "paper",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--color-warm-100)"
+            },
+            "valuesByMode": {
+              "value": {
+                "color": "#f3ecdf",
+                "alpha": 1
+              }
+            }
+          },
+          {
+            "name": "color/warm/200",
+            "type": "COLOR",
+            "description": "Derived: paper mixed 5% toward muted",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--color-warm-200)"
+            },
+            "valuesByMode": {
+              "value": {
+                "color": "#ece5d7",
+                "alpha": 1
+              }
+            }
+          },
+          {
+            "name": "color/warm/300",
+            "type": "COLOR",
+            "description": "Derived: paper mixed 15% toward muted",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--color-warm-300)"
+            },
+            "valuesByMode": {
+              "value": {
+                "color": "#dfd6c8",
+                "alpha": 1
+              }
+            }
+          },
+          {
+            "name": "color/warm/600",
+            "type": "COLOR",
+            "description": "muted",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--color-warm-600)"
+            },
+            "valuesByMode": {
+              "value": {
+                "color": "#6b5a48",
+                "alpha": 1
+              }
+            }
+          },
+          {
+            "name": "color/warm/900",
+            "type": "COLOR",
+            "description": "ink",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--color-warm-900)"
+            },
+            "valuesByMode": {
+              "value": {
+                "color": "#1e1a16",
+                "alpha": 1
+              }
+            }
+          },
+          {
+            "name": "color/ultramarine/500",
+            "type": "COLOR",
+            "description": "ultramarine (point color)",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--color-ultramarine-500)"
+            },
+            "valuesByMode": {
+              "value": {
+                "color": "#2c3fb8",
+                "alpha": 1
+              }
+            }
+          },
+          {
+            "name": "color/vermilion/500",
+            "type": "COLOR",
+            "description": "vermilion (point color)",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--color-vermilion-500)"
+            },
+            "valuesByMode": {
+              "value": {
+                "color": "#e0442c",
+                "alpha": 1
+              }
+            }
+          },
+          {
+            "name": "color/lemon/500",
+            "type": "COLOR",
+            "description": "lemon (point color)",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--color-lemon-500)"
+            },
+            "valuesByMode": {
+              "value": {
+                "color": "#f2c12e",
+                "alpha": 1
+              }
+            }
+          },
+          {
+            "name": "color/viridian/500",
+            "type": "COLOR",
+            "description": "viridian (point color)",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--color-viridian-500)"
+            },
+            "valuesByMode": {
+              "value": {
+                "color": "#1f7a4d",
+                "alpha": 1
+              }
+            }
+          },
+          {
+            "name": "font/family/chelsea-market",
+            "type": "STRING",
+            "description": "Chelsea Market (next/font variable from src/app/fonts.ts) with a fallback stack.",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--font-family-chelsea-market)"
+            },
+            "valuesByMode": {
+              "value": {
+                "value": "var(--font-chelsea-market), Georgia, serif"
+              }
+            }
+          },
+          {
+            "name": "font/family/bricolage-grotesque",
+            "type": "STRING",
+            "description": "Bricolage Grotesque (next/font variable) with a fallback stack.",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--font-family-bricolage-grotesque)"
+            },
+            "valuesByMode": {
+              "value": {
+                "value": "var(--font-bricolage-grotesque), system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+              }
+            }
+          },
+          {
+            "name": "font/family/inter",
+            "type": "STRING",
+            "description": "Inter (next/font variable) with a fallback stack.",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--font-family-inter)"
+            },
+            "valuesByMode": {
+              "value": {
+                "value": "var(--font-inter), system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+              }
+            }
+          },
+          {
+            "name": "font/letter-spacing/tighter",
+            "type": "FLOAT",
+            "description": "",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--font-letter-spacing-tighter)"
+            },
+            "valuesByMode": {
+              "value": {
+                "value": -0.029999999329447746
+              }
+            }
+          },
+          {
+            "name": "font/letter-spacing/tight",
+            "type": "FLOAT",
+            "description": "",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--font-letter-spacing-tight)"
+            },
+            "valuesByMode": {
+              "value": {
+                "value": -0.019999999552965164
+              }
+            }
+          },
+          {
+            "name": "font/letter-spacing/snug",
+            "type": "FLOAT",
+            "description": "",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--font-letter-spacing-snug)"
+            },
+            "valuesByMode": {
+              "value": {
+                "value": -0.009999999776482582
+              }
+            }
+          },
+          {
+            "name": "font/letter-spacing/normal",
+            "type": "FLOAT",
+            "description": "",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--font-letter-spacing-normal)"
+            },
+            "valuesByMode": {
+              "value": {
+                "value": 0
+              }
+            }
           }
         ]
       },
@@ -888,7 +882,7 @@
             },
             "valuesByMode": {
               "light": {
-                "alias": "color/gray/0"
+                "alias": "color/warm/100"
               }
             }
           },
@@ -905,7 +899,7 @@
             },
             "valuesByMode": {
               "light": {
-                "alias": "color/gray/50"
+                "alias": "color/warm/50"
               }
             }
           },
@@ -922,7 +916,7 @@
             },
             "valuesByMode": {
               "light": {
-                "alias": "color/gray/100"
+                "alias": "color/warm/200"
               }
             }
           },
@@ -938,7 +932,7 @@
             },
             "valuesByMode": {
               "light": {
-                "alias": "color/gray/900"
+                "alias": "color/warm/900"
               }
             }
           },
@@ -954,7 +948,7 @@
             },
             "valuesByMode": {
               "light": {
-                "alias": "color/gray/600"
+                "alias": "color/warm/600"
               }
             }
           },
@@ -970,7 +964,7 @@
             },
             "valuesByMode": {
               "light": {
-                "alias": "color/gray/0"
+                "alias": "color/warm/50"
               }
             }
           },
@@ -986,7 +980,7 @@
             },
             "valuesByMode": {
               "light": {
-                "alias": "color/gray/600"
+                "alias": "color/warm/600"
               }
             }
           },
@@ -1002,7 +996,7 @@
             },
             "valuesByMode": {
               "light": {
-                "alias": "color/gray/500"
+                "alias": "color/warm/600"
               }
             }
           },
@@ -1018,14 +1012,14 @@
             },
             "valuesByMode": {
               "light": {
-                "alias": "color/gray/200"
+                "alias": "color/warm/300"
               }
             }
           },
           {
             "name": "color/interactive/default",
             "type": "COLOR",
-            "description": "Interactive element, resting",
+            "description": "Interactive element, resting. Ink: buttons stay ink at rest (docs/tokens.md, color roles).",
             "scopes": [
               "ALL_FILLS",
               "STROKE_COLOR"
@@ -1035,14 +1029,14 @@
             },
             "valuesByMode": {
               "light": {
-                "alias": "color/blue/600"
+                "alias": "color/warm/900"
               }
             }
           },
           {
             "name": "color/interactive/hover",
             "type": "COLOR",
-            "description": "Interactive element, hovered",
+            "description": "Interactive element, hovered. Ultramarine.",
             "scopes": [
               "ALL_FILLS",
               "STROKE_COLOR"
@@ -1052,7 +1046,7 @@
             },
             "valuesByMode": {
               "light": {
-                "alias": "color/blue/700"
+                "alias": "color/ultramarine/500"
               }
             }
           },
@@ -1069,7 +1063,7 @@
             },
             "valuesByMode": {
               "light": {
-                "alias": "color/gray/300"
+                "alias": "color/warm/300"
               }
             }
           },
@@ -1085,7 +1079,7 @@
             },
             "valuesByMode": {
               "light": {
-                "alias": "color/blue/500"
+                "alias": "color/ultramarine/500"
               }
             }
           },
@@ -1102,7 +1096,7 @@
             },
             "valuesByMode": {
               "light": {
-                "alias": "color/blue/600"
+                "alias": "color/ultramarine/500"
               }
             }
           },
@@ -1146,7 +1140,7 @@
             },
             "valuesByMode": {
               "light": {
-                "alias": "radius/md"
+                "alias": "radius/pill"
               }
             }
           },
@@ -1343,7 +1337,7 @@
           {
             "name": "font/family/display",
             "type": "STRING",
-            "description": "Headings and display text",
+            "description": "Only the largest text (name, hero): Heading display-lg",
             "scopes": [
               "FONT_FAMILY"
             ],
@@ -1352,7 +1346,7 @@
             },
             "valuesByMode": {
               "light": {
-                "alias": "font/family/sans"
+                "alias": "font/family/chelsea-market"
               }
             }
           },
@@ -1368,7 +1362,7 @@
             },
             "valuesByMode": {
               "light": {
-                "alias": "font/family/sans"
+                "alias": "font/family/inter"
               }
             }
           },
@@ -1575,7 +1569,7 @@
           {
             "name": "font/weight/display",
             "type": "FLOAT",
-            "description": "",
+            "description": "Chelsea Market has only 400; a bolder value would be faked by the browser",
             "scopes": [
               "FONT_WEIGHT"
             ],
@@ -1584,7 +1578,7 @@
             },
             "valuesByMode": {
               "light": {
-                "alias": "font/weight/bold"
+                "alias": "font/weight/regular"
               }
             }
           },
@@ -1633,7 +1627,7 @@
             },
             "valuesByMode": {
               "light": {
-                "alias": "color/blue/500"
+                "alias": "color/ultramarine/500"
               }
             }
           },
@@ -1650,7 +1644,7 @@
             },
             "valuesByMode": {
               "light": {
-                "alias": "color/blue/700"
+                "alias": "color/vermilion/500"
               }
             }
           },
@@ -1667,7 +1661,7 @@
             },
             "valuesByMode": {
               "light": {
-                "alias": "color/gray/900"
+                "alias": "color/lemon/500"
               }
             }
           },
@@ -1684,7 +1678,7 @@
             },
             "valuesByMode": {
               "light": {
-                "alias": "color/gray/400"
+                "alias": "color/viridian/500"
               }
             }
           },
@@ -1741,6 +1735,94 @@
             "valuesByMode": {
               "light": {
                 "alias": "motion/easing/spring"
+              }
+            }
+          },
+          {
+            "name": "font/family/heading",
+            "type": "STRING",
+            "description": "Headings (every Heading size except display-lg)",
+            "scopes": [
+              "FONT_FAMILY"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--font-family-heading)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "font/family/bricolage-grotesque"
+              }
+            }
+          },
+          {
+            "name": "font/weight/heading",
+            "type": "FLOAT",
+            "description": "Bricolage Grotesque 700",
+            "scopes": [
+              "FONT_WEIGHT"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--font-weight-heading)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "font/weight/bold"
+              }
+            }
+          },
+          {
+            "name": "font/letter-spacing/display",
+            "type": "FLOAT",
+            "description": "Chelsea Market",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--font-letter-spacing-display)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "font/letter-spacing/snug"
+              }
+            }
+          },
+          {
+            "name": "font/letter-spacing/heading-lg",
+            "type": "FLOAT",
+            "description": "Bricolage Grotesque at 36px and above",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--font-letter-spacing-heading-lg)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "font/letter-spacing/tighter"
+              }
+            }
+          },
+          {
+            "name": "font/letter-spacing/heading-md",
+            "type": "FLOAT",
+            "description": "Bricolage Grotesque at 24–30px",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--font-letter-spacing-heading-md)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "font/letter-spacing/tight"
+              }
+            }
+          },
+          {
+            "name": "font/letter-spacing/body",
+            "type": "FLOAT",
+            "description": "Font default: body text and headings below 24px",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--font-letter-spacing-body)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "font/letter-spacing/normal"
               }
             }
           }

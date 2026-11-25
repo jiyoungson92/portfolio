@@ -4,8 +4,6 @@
 
 | Decision | Review when | Until then |
 | --- | --- | --- |
-| **Tailwind 도입** (adopting Tailwind) | After the first loop (Step 2–7) is done | Keep tokens as CSS variables so they can be connected to Tailwind later. |
-| **최종 스타일** (final style) | After the first loop (Step 2–7) is done | All primitive values are temporary. Replace them with the final style values then. |
 | **Dark 전환 방식** (how dark mode is switched) | dark 값을 디자인할 때 결정 (when dark values are designed). 후보: OS 설정 기본 + 토글로 덮어쓰기 (candidate: follow the OS setting by default, with a toggle to override) | Dark is applied only with `[data-theme="dark"]`. Dark values are a copy of light. Figma는 무료 플랜이라 light만. dark 값 디자인할 때 플랜과 함께 다시 결정 (Figma stays light-only on the free plan; decide again together with the plan when dark values are designed). |
 | **카드 전체 링크** (whole card as a link) | When a real page needs clickable cards (e.g. project list, Step 5+) | `Card` is a static container. Put a normal link (e.g. on the heading) inside it. Needs a decision on the accessible pattern (link on the heading with a stretched hit area, focus style, nested links). 카드가 링크가 되면 카드 테두리의 장식 취급(`border.subtle`, 1.23:1)도 다시 검토 (re-check whether the card border can stay decorative). |
 | **레이아웃 토큰** (layout tokens: content width, columns, breakpoints) | Step 8에서 실제 페이지를 만들 때 정하기 (decide in Step 8 when building the real pages) | Page CSS uses spacing tokens. The Storybook token docs use `calc(var(--space-24) * n)` for column widths. |
@@ -23,3 +21,5 @@
 | **Branch prefixes and commit format** | Confirmed as written in `docs/branching.md` | 해결됨 (Step 5) |
 | **Reduced motion** | Principle only: under `prefers-reduced-motion: reduce`, turn off non-essential motion (`docs/accessibility.md`). Concrete motion values are still not decided. | 해결됨 (Step 5, principle) |
 | **토큰 조합 명도 대비 계산 스크립트** (token contrast script) | Built in Step 7: `scripts/checks/contrast.mjs` with rules in `checks/contrast-pairs.json`, run by `npm run check` and CI | 해결됨 (Step 7) |
+| **최종 스타일** (final style) | 확정한 스타일 보드를 primitive에 적용: 따뜻한 종이색(paper, surface, muted, ink) + 포인트 4색(ultramarine, vermilion, lemon, viridian), 폰트 Chelsea Market(디스플레이) / Bricolage Grotesque 700(제목) / Inter(본문). Semantic·component 토큰 구조는 그대로 (`docs/tokens.md`). | 해결됨 (feat/style) |
+| **Tailwind 도입** (adopting Tailwind) | 다음 PR에서 전체를 토큰 전용 Tailwind로 전환. 기본 색과 간격을 끄고 토큰만 사용, 모든 컴포넌트 전환, 하드코딩 검사를 Tailwind 임의 값 기준으로 다시 만들기. 이유: 웹의 효과와 컴포넌트를 장기적으로 재사용하기 위해 스타일 방식을 하나로 통일. | 결정됨, 다음 PR에서 적용 (until then: CSS Modules + token variables) |

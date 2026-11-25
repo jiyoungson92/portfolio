@@ -9,7 +9,7 @@
 
 | Tier | Pattern | Example |
 | --- | --- | --- |
-| Primitive | `{category}.{scale}` | `color.gray.900`, `space.4`, `radius.md`, `size.44` |
+| Primitive | `{category}.{scale}` | `color.warm.900`, `space.4`, `radius.md`, `size.44` |
 | Semantic | `{category}.{role}.{variant}` | `color.background.surface`, `space.control.padding-x.md`, `radius.container` |
 | Component | `{component}.{…}` (see below) | `button.primary.background.hover`, `card.padding` |
 

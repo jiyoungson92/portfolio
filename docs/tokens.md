@@ -2,14 +2,14 @@
 
 Tokens are the single source for every design value. They live in `tokens/` as DTCG JSON (`$value`, `$type`, `$description`) and are built into CSS variables by Style Dictionary 5.
 
-> All primitive values are **temporary and neutral**. They will be replaced once the final style is decided (see `docs/decisions.md`).
+> Primitive values come from the final style board (`docs/decisions.md`). Changing a primitive changes everything that refers to it.
 
 ## Three tiers
 
 | Tier | Where | Holds | Example |
 | --- | --- | --- | --- |
-| **Primitive** | `tokens/primitive/` | Raw values, no meaning | `color.gray.900` = `#171717` |
-| **Semantic** | `tokens/semantic/` | Roles, always referencing primitives | `color.text.primary` → `{color.gray.900}` |
+| **Primitive** | `tokens/primitive/` | Raw values, no meaning | `color.warm.900` = `#1e1a16` (ink) |
+| **Semantic** | `tokens/semantic/` | Roles, always referencing primitives | `color.text.primary` → `{color.warm.900}` |
 | **Component** | `tokens/component/` | Parts of one component, referencing semantics only | `button.primary.background.hover` → `{color.interactive.hover}` |
 
 - Changing a primitive value changes everything that refers to it.
@@ -58,10 +58,43 @@ The conversion is the `size/px-to-rem-scales` transform in `scripts/build-tokens
 - `src/app/globals.css` imports `tokens.css`, and `layout.tsx` imports `globals.css`.
 - Expected warning "filtered out token references were found": the dark block only contains semantic colors, which refer to primitives that are defined in `:root`, not in the dark block itself.
 
-## Fonts (later: next/font)
+## Color roles
 
-For now `font.family.sans` is a system font stack, and `font.family.display` / `font.family.body` reference it. To connect a real font later:
+| Primitive | Board name | Used for |
+| --- | --- | --- |
+| `color.warm.100` | paper | Page background |
+| `color.warm.50` | surface | Surfaces (cards), text on filled buttons |
+| `color.warm.200`, `color.warm.300` | (derived) | Subtle background; quiet borders and disabled fills |
+| `color.warm.600` | muted | Supporting text, `border.strong` |
+| `color.warm.900` | ink | Default text, buttons at rest |
+| `color.ultramarine.500` | ultramarine | Accent, focus ring, button hover, `shape.1` |
+| `color.vermilion.500`, `color.lemon.500`, `color.viridian.500` | vermilion, lemon, viridian | `shape.2`–`4` only |
 
-1. Load it with `next/font` using `variable: "--font-brand"` and add its `className` to `<html>`.
-2. Change only the primitive, e.g. `font.family.sans` → `["var(--font-brand)", "system-ui", …]`, or add a new primitive and point `font.family.display` to it.
-3. Run `npm run tokens`. Semantic tokens and components stay unchanged.
+- **포인트 컬러(ultramarine, vermilion, lemon, viridian)는 쉐입과 강조에만 쓴다. 버튼은 평소 잉크색이고, 호버할 때만 ultramarine.** (Point colors are for shapes and emphasis only. Buttons stay ink at rest and turn ultramarine on hover.)
+- Text colors must pass the contrast rules; `color.shape.*` is decorative and exempt (`docs/accessibility.md`).
+- More warm grays are allowed only inside the paper → ink range (mix toward `muted` or `ink`, no new hue).
+
+## Fonts
+
+Loaded with `next/font/google` in `src/app/fonts.ts`; each font sets a CSS variable on `<html>` (`layout.tsx`, and `.storybook/preview.ts` for Storybook). The primitive `font.family.*` puts that variable first, followed by a fallback stack.
+
+| Role (semantic) | Font | Weight | Used by |
+| --- | --- | --- | --- |
+| `font.family.display` | Chelsea Market | 400 (only weight) | Only the largest text: Heading `display-lg` (name, hero) |
+| `font.family.heading` | Bricolage Grotesque | 700 | All other Heading sizes |
+| `font.family.body` | Inter | 400 / 600 | Running text, Text, Button |
+
+Chelsea Market has a single weight, so `font.weight.display` is `regular`; a bold value would make the browser fake a bold.
+
+### Letter spacing
+
+Letter spacing is in **em** (scales with the font size it's used with) and set per Heading size.
+
+| Font and size | Token (semantic) | Value |
+| --- | --- | --- |
+| Chelsea Market (display-lg) | `font.letter-spacing.display` | −0.01em |
+| Bricolage Grotesque ≥ 36px (display-md) | `font.letter-spacing.heading-lg` | −0.03em |
+| Bricolage Grotesque 24–30px (display-sm, title-lg) | `font.letter-spacing.heading-md` | −0.02em |
+| Bricolage below 24px (title-md, title-sm), body text | `font.letter-spacing.body` | 0 (font default) |
+
+When a font size changes, re-check which row it falls in and update `tokens/component/heading.json`.

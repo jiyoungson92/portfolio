@@ -3,85 +3,85 @@
     "$type": "color",
     "background": {
       "page": {
-        "$value": "{color.gray.0}",
+        "$value": "{color.warm.100}",
         "$description": "Page background"
       },
       "surface": {
-        "$value": "{color.gray.50}",
+        "$value": "{color.warm.50}",
         "$description": "Raised surfaces such as cards"
       },
       "subtle": {
-        "$value": "{color.gray.100}",
+        "$value": "{color.warm.200}",
         "$description": "Quiet background for de-emphasised areas"
       }
     },
     "text": {
       "primary": {
-        "$value": "{color.gray.900}",
+        "$value": "{color.warm.900}",
         "$description": "Default text"
       },
       "secondary": {
-        "$value": "{color.gray.600}",
+        "$value": "{color.warm.600}",
         "$description": "Supporting text"
       },
       "on-interactive": {
-        "$value": "{color.gray.0}",
+        "$value": "{color.warm.50}",
         "$description": "Text on filled interactive backgrounds"
       },
       "disabled": {
-        "$value": "{color.gray.600}",
+        "$value": "{color.warm.600}",
         "$description": "Labels of disabled controls"
       }
     },
     "border": {
       "strong": {
-        "$value": "{color.gray.500}",
+        "$value": "{color.warm.600}",
         "$description": "UI boundaries such as control outlines. Must be at least 3:1 against backgrounds."
       },
       "subtle": {
-        "$value": "{color.gray.200}",
+        "$value": "{color.warm.300}",
         "$description": "Quiet divider or border"
       }
     },
     "interactive": {
       "default": {
-        "$value": "{color.blue.600}",
-        "$description": "Interactive element, resting"
+        "$value": "{color.warm.900}",
+        "$description": "Interactive element, resting. Ink: buttons stay ink at rest (docs/tokens.md, color roles)."
       },
       "hover": {
-        "$value": "{color.blue.700}",
-        "$description": "Interactive element, hovered"
+        "$value": "{color.ultramarine.500}",
+        "$description": "Interactive element, hovered. Ultramarine."
       },
       "disabled": {
-        "$value": "{color.gray.300}",
+        "$value": "{color.warm.300}",
         "$description": "Interactive element, disabled"
       }
     },
     "focus": {
       "ring": {
-        "$value": "{color.blue.500}",
+        "$value": "{color.ultramarine.500}",
         "$description": "Keyboard focus ring"
       }
     },
     "accent": {
       "default": {
-        "$value": "{color.blue.600}",
+        "$value": "{color.ultramarine.500}",
         "$description": "Single accent for highlights. At least 4.5:1 on page, surface and subtle."
       }
     },
     "shape": {
-      "$description": "Decorative shape colors (Shape, Pattern). TEMPORARY until the final style mood; no contrast promise because shapes never carry meaning.",
+      "$description": "Decorative shape colors (Shape, Pattern): the four point colors. Decorative only, so text contrast rules don't apply; never use them for text or UI boundaries (docs/accessibility.md).",
       "1": {
-        "$value": "{color.blue.500}"
+        "$value": "{color.ultramarine.500}"
       },
       "2": {
-        "$value": "{color.blue.700}"
+        "$value": "{color.vermilion.500}"
       },
       "3": {
-        "$value": "{color.gray.900}"
+        "$value": "{color.lemon.500}"
       },
       "4": {
-        "$value": "{color.gray.400}"
+        "$value": "{color.viridian.500}"
       }
     }
   }

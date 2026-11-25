@@ -8,6 +8,9 @@ Thresholds (text 4.5:1, large text 3:1, non-text 3:1), the token meaning rules (
 
 `npm run check` calculates every pair from the resolved tokens and fails below the threshold (light mode for now). How to read and change it: `docs/checks.md`.
 
+- **글자에 쓰는 색은 대비 검사를 통과한 것만.** (Only colors that pass a text rule in `checks/contrast-pairs.json` may be used for text.) If a new value fails, don't lower the threshold: give the color a different role, or ask.
+- **`color.shape.*`는 장식이라 글자 대비 기준을 적용하지 않는다.** (Shape colors are decorative and exempt from text contrast.) They are calculated and reported as `exempt`, never fail, and must never be used for text or UI boundaries. Vermilion (3.55:1 on page) and lemon (1.44:1) would fail as text; ultramarine reaches text contrast only through its own roles (`accent.default`, `interactive.hover`, `focus.ring`).
+
 ## Focus
 
 - Every interactive element shows a visible focus ring on `:focus-visible`: `outline` in `color.focus.ring`, `focus.ring.width` (2px) thick, `focus.ring.offset` (2px) away from the element.

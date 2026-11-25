@@ -1,27 +1,27 @@
 {
   "color": {
     "$type": "color",
-    "$description": "Primitive colors. TEMPORARY neutral values, to be replaced once the final style is decided.",
-    "gray": {
-      "0": { "$value": "#ffffff" },
-      "50": { "$value": "#f7f7f7" },
-      "100": { "$value": "#ededed" },
-      "200": { "$value": "#e0e0e0" },
-      "300": { "$value": "#c7c7c7" },
-      "400": { "$value": "#a3a3a3" },
-      "500": { "$value": "#808080" },
-      "600": { "$value": "#5c5c5c" },
-      "700": { "$value": "#424242" },
-      "800": { "$value": "#2b2b2b" },
-      "900": { "$value": "#171717" },
-      "1000": { "$value": "#000000" }
+    "$description": "Primitive colors from the final style board. Names in $description are the board's names.",
+    "warm": {
+      "$description": "Warm neutral scale (paper to ink). 200 and 300 are derived in between paper and muted (docs/tokens.md).",
+      "50": { "$value": "#fbf7f0", "$description": "surface" },
+      "100": { "$value": "#f3ecdf", "$description": "paper" },
+      "200": { "$value": "#ece5d7", "$description": "Derived: paper mixed 5% toward muted" },
+      "300": { "$value": "#dfd6c8", "$description": "Derived: paper mixed 15% toward muted" },
+      "600": { "$value": "#6b5a48", "$description": "muted" },
+      "900": { "$value": "#1e1a16", "$description": "ink" }
     },
-    "blue": {
-      "$description": "The single accent hue (temporary).",
-      "100": { "$value": "#e5edfb" },
-      "500": { "$value": "#3b6fd6" },
-      "600": { "$value": "#2f5bb3" },
-      "700": { "$value": "#24478c" }
+    "ultramarine": {
+      "500": { "$value": "#2c3fb8", "$description": "ultramarine (point color)" }
+    },
+    "vermilion": {
+      "500": { "$value": "#e0442c", "$description": "vermilion (point color)" }
+    },
+    "lemon": {
+      "500": { "$value": "#f2c12e", "$description": "lemon (point color)" }
+    },
+    "viridian": {
+      "500": { "$value": "#1f7a4d", "$description": "viridian (point color)" }
     }
   }
 }

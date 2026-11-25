@@ -1,10 +1,11 @@
 // Runs inside Figma via the MCP `use_figma` tool (top-level await/return, Plugin API).
 // Generated data is injected by scripts/figma-sync/build-sync.mjs. Do not run with Node.
-// Upserts two collections from the code tokens: Primitive (1 mode) and Semantic (light, + dark if the plan allows).
+// Upserts two collections from the code tokens: Primitive (1 mode) and Semantic (light, + dark if the plan allows),
+// then deletes variables in those collections that are no longer in code.
 
 const DATA = /*__DATA__*/;
 
-const report = { collections: {}, created: 0, updated: 0, aliasErrors: [], darkMode: "not attempted", inventory: null };
+const report = { collections: {}, created: 0, updated: 0, deleted: [], aliasErrors: [], darkMode: "not attempted", inventory: null };
 
 async function upsertCollection(name, modeNames) {
   const all = await figma.variables.getLocalVariableCollectionsAsync();
@@ -63,9 +64,26 @@ async function applyCollection(def, lookup) {
   report.collections[def.name] = { id: col.id, variables: col.variableIds.length, modes: col.modes.map((m) => m.name) };
 }
 
+// Variables in these collections that no longer exist in code are deleted (after the
+// semantic aliases have moved to the new primitives), so Figma never keeps stale tokens.
+async function prune(def) {
+  const col = (await figma.variables.getLocalVariableCollectionsAsync()).find((c) => c.name === def.name);
+  const keep = new Set(def.tokens.map((t) => t.name));
+  for (const [name, v] of await existingByName(col)) {
+    if (!keep.has(name)) { v.remove(); report.deleted.push(def.name + "/" + name); }
+  }
+  report.collections[def.name].variables = col.variableIds.length;
+}
+
 const lookup = new Map(); // primitive names, used to resolve semantic aliases
 await applyCollection(DATA.primitive, lookup);
 await applyCollection(DATA.semantic, lookup);
+if (report.aliasErrors.length === 0) {
+  await prune(DATA.semantic);
+  await prune(DATA.primitive);
+} else {
+  report.deleted = "skipped: alias errors";
+}
 
 // Light inventory of pages (names and top-level child names only) for the next step.
 report.inventory = figma.root.children.map((p) => ({ id: p.id, name: p.name, children: p.children.length }));

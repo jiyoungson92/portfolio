@@ -3,11 +3,15 @@
     "family": {
       "$type": "fontFamily",
       "display": {
-        "$value": "{font.family.sans}",
-        "$description": "Headings and display text"
+        "$value": "{font.family.chelsea-market}",
+        "$description": "Only the largest text (name, hero): Heading display-lg"
+      },
+      "heading": {
+        "$value": "{font.family.bricolage-grotesque}",
+        "$description": "Headings (every Heading size except display-lg)"
       },
       "body": {
-        "$value": "{font.family.sans}",
+        "$value": "{font.family.inter}",
         "$description": "Running text"
       }
     },
@@ -66,13 +70,37 @@
     "weight": {
       "$type": "fontWeight",
       "display": {
-        "$value": "{font.weight.bold}"
+        "$value": "{font.weight.regular}",
+        "$description": "Chelsea Market has only 400; a bolder value would be faked by the browser"
+      },
+      "heading": {
+        "$value": "{font.weight.bold}",
+        "$description": "Bricolage Grotesque 700"
       },
       "body": {
         "$value": "{font.weight.regular}"
       },
       "body-strong": {
         "$value": "{font.weight.semibold}"
+      }
+    },
+    "letter-spacing": {
+      "$type": "dimension",
+      "display": {
+        "$value": "{font.letter-spacing.snug}",
+        "$description": "Chelsea Market"
+      },
+      "heading-lg": {
+        "$value": "{font.letter-spacing.tighter}",
+        "$description": "Bricolage Grotesque at 36px and above"
+      },
+      "heading-md": {
+        "$value": "{font.letter-spacing.tight}",
+        "$description": "Bricolage Grotesque at 24–30px"
+      },
+      "body": {
+        "$value": "{font.letter-spacing.normal}",
+        "$description": "Font default: body text and headings below 24px"
       }
     }
   }

@@ -1,12 +1,27 @@
 {
-  "$description": "Color contrast rules for semantic tokens (WCAG 2.2 AA). The single source for contrast thresholds and the token meaning rules; checked by scripts/checks/contrast.mjs with resolved token values. Exempt pairs are calculated and reported but never fail.",
-  "modes": ["light"],
+  "$description": "Color contrast rules for semantic tokens (WCAG 2.2 AA). The single source for contrast thresholds and the token meaning rules; checked by scripts/checks/contrast.mjs with resolved token values. Exempt pairs are calculated and reported but never fail. Only colors that pass a text rule here may be used for text. color.shape.* is decorative (Shape, Pattern) and exempt from text contrast: it is reported, never fails, and must never be used for text or UI boundaries (docs/accessibility.md).",
+  "modes": [
+    "light"
+  ],
   "thresholds": {
-    "text": { "min": 4.5, "description": "Normal text" },
-    "large-text": { "min": 3, "description": "Large text: ≥ 24px, or ≥ 18.66px bold" },
-    "non-text": { "min": 3, "description": "UI boundaries (control borders) and focus rings against adjacent colors" }
+    "text": {
+      "min": 4.5,
+      "description": "Normal text"
+    },
+    "large-text": {
+      "min": 3,
+      "description": "Large text: ≥ 24px, or ≥ 18.66px bold"
+    },
+    "non-text": {
+      "min": 3,
+      "description": "UI boundaries (control borders) and focus rings against adjacent colors"
+    }
   },
-  "backgrounds": ["color.background.page", "color.background.surface", "color.background.subtle"],
+  "backgrounds": [
+    "color.background.page",
+    "color.background.surface",
+    "color.background.subtle"
+  ],
   "rules": [
     {
       "id": "text-primary",
@@ -46,7 +61,10 @@
     {
       "id": "on-interactive",
       "fg": "color.text.on-interactive",
-      "bg": ["color.interactive.default", "color.interactive.hover"],
+      "bg": [
+        "color.interactive.default",
+        "color.interactive.hover"
+      ],
       "kind": "text",
       "rule": "Text on filled interactive backgrounds (primary Button label) is at least 4.5:1."
     },
@@ -74,23 +92,57 @@
     {
       "id": "border-subtle",
       "fg": "color.border.subtle",
-      "bg": ["color.background.surface"],
+      "bg": [
+        "color.background.surface"
+      ],
       "kind": "non-text",
       "exempt": "Decorative dividers only (e.g. Card border); never the only cue for a control's boundary. Re-check if the card becomes a link (docs/decisions.md)."
     },
     {
       "id": "text-disabled",
       "fg": "color.text.disabled",
-      "bg": ["color.interactive.disabled"],
+      "bg": [
+        "color.interactive.disabled"
+      ],
       "kind": "text",
       "exempt": "Disabled controls are exempt from WCAG contrast; keep them readable anyway."
     },
     {
       "id": "interactive-disabled",
       "fg": "color.interactive.disabled",
-      "bg": ["color.background.page"],
+      "bg": [
+        "color.background.page"
+      ],
       "kind": "text",
       "exempt": "Disabled controls are exempt from WCAG contrast."
+    },
+    {
+      "id": "shape-1",
+      "fg": "color.shape.1",
+      "bg": "$backgrounds",
+      "kind": "non-text",
+      "exempt": "Decorative only (ultramarine): shapes and patterns never carry meaning, so text contrast rules don't apply. Never use color.shape.* for text or UI boundaries."
+    },
+    {
+      "id": "shape-2",
+      "fg": "color.shape.2",
+      "bg": "$backgrounds",
+      "kind": "non-text",
+      "exempt": "Decorative only (vermilion): shapes and patterns never carry meaning, so text contrast rules don't apply. Never use color.shape.* for text or UI boundaries."
+    },
+    {
+      "id": "shape-3",
+      "fg": "color.shape.3",
+      "bg": "$backgrounds",
+      "kind": "non-text",
+      "exempt": "Decorative only (lemon): shapes and patterns never carry meaning, so text contrast rules don't apply. Never use color.shape.* for text or UI boundaries."
+    },
+    {
+      "id": "shape-4",
+      "fg": "color.shape.4",
+      "bg": "$backgrounds",
+      "kind": "non-text",
+      "exempt": "Decorative only (viridian): shapes and patterns never carry meaning, so text contrast rules don't apply. Never use color.shape.* for text or UI boundaries."
     }
   ]
 }
