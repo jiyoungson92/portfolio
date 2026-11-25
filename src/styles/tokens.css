@@ -4,22 +4,16 @@
  */
 
 :root {
-  --color-gray-0: #ffffff;
-  --color-gray-50: #f7f7f7;
-  --color-gray-100: #ededed;
-  --color-gray-200: #e0e0e0;
-  --color-gray-300: #c7c7c7;
-  --color-gray-400: #a3a3a3;
-  --color-gray-500: #808080;
-  --color-gray-600: #5c5c5c;
-  --color-gray-700: #424242;
-  --color-gray-800: #2b2b2b;
-  --color-gray-900: #171717;
-  --color-gray-1000: #000000;
-  --color-blue-100: #e5edfb;
-  --color-blue-500: #3b6fd6;
-  --color-blue-600: #2f5bb3;
-  --color-blue-700: #24478c;
+  --color-warm-50: #fbf7f0; /** surface */
+  --color-warm-100: #f3ecdf; /** paper */
+  --color-warm-200: #ece5d7; /** Derived: paper mixed 5% toward muted */
+  --color-warm-300: #dfd6c8; /** Derived: paper mixed 15% toward muted */
+  --color-warm-600: #6b5a48; /** muted */
+  --color-warm-900: #1e1a16; /** ink */
+  --color-ultramarine-500: #2c3fb8; /** ultramarine (point color) */
+  --color-vermilion-500: #e0442c; /** vermilion (point color) */
+  --color-lemon-500: #f2c12e; /** lemon (point color) */
+  --color-viridian-500: #1f7a4d; /** viridian (point color) */
   --motion-duration-short: 0.15s;
   --motion-duration-medium: 0.25s;
   --motion-duration-long: 0.4s;
@@ -46,7 +40,9 @@
   --space-16: 4rem;
   --space-20: 5rem;
   --space-24: 6rem;
-  --font-family-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; /** System font stack. Later: prepend a next/font CSS variable, e.g. var(--font-brand). */
+  --font-family-chelsea-market: var(--font-chelsea-market), Georgia, serif; /** Chelsea Market (next/font variable from src/app/fonts.ts) with a fallback stack. */
+  --font-family-bricolage-grotesque: var(--font-bricolage-grotesque), system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; /** Bricolage Grotesque (next/font variable) with a fallback stack. */
+  --font-family-inter: var(--font-inter), system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; /** Inter (next/font variable) with a fallback stack. */
   --font-size-100: 0.75rem;
   --font-size-200: 0.875rem;
   --font-size-300: 1rem;
@@ -64,24 +60,28 @@
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
-  --color-background-page: var(--color-gray-0); /** Page background */
-  --color-background-surface: var(--color-gray-50); /** Raised surfaces such as cards */
-  --color-background-subtle: var(--color-gray-100); /** Quiet background for de-emphasised areas */
-  --color-text-primary: var(--color-gray-900); /** Default text */
-  --color-text-secondary: var(--color-gray-600); /** Supporting text */
-  --color-text-on-interactive: var(--color-gray-0); /** Text on filled interactive backgrounds */
-  --color-text-disabled: var(--color-gray-600); /** Labels of disabled controls */
-  --color-border-strong: var(--color-gray-500); /** UI boundaries such as control outlines. Must be at least 3:1 against backgrounds. */
-  --color-border-subtle: var(--color-gray-200); /** Quiet divider or border */
-  --color-interactive-default: var(--color-blue-600); /** Interactive element, resting */
-  --color-interactive-hover: var(--color-blue-700); /** Interactive element, hovered */
-  --color-interactive-disabled: var(--color-gray-300); /** Interactive element, disabled */
-  --color-focus-ring: var(--color-blue-500); /** Keyboard focus ring */
-  --color-accent-default: var(--color-blue-600); /** Single accent for highlights. At least 4.5:1 on page, surface and subtle. */
-  --color-shape-1: var(--color-blue-500);
-  --color-shape-2: var(--color-blue-700);
-  --color-shape-3: var(--color-gray-900);
-  --color-shape-4: var(--color-gray-400);
+  --font-letter-spacing-tighter: -0.03em;
+  --font-letter-spacing-tight: -0.02em;
+  --font-letter-spacing-snug: -0.01em;
+  --font-letter-spacing-normal: 0em;
+  --color-background-page: var(--color-warm-100); /** Page background */
+  --color-background-surface: var(--color-warm-50); /** Raised surfaces such as cards */
+  --color-background-subtle: var(--color-warm-200); /** Quiet background for de-emphasised areas */
+  --color-text-primary: var(--color-warm-900); /** Default text */
+  --color-text-secondary: var(--color-warm-600); /** Supporting text */
+  --color-text-on-interactive: var(--color-warm-50); /** Text on filled interactive backgrounds */
+  --color-text-disabled: var(--color-warm-600); /** Labels of disabled controls */
+  --color-border-strong: var(--color-warm-600); /** UI boundaries such as control outlines. Must be at least 3:1 against backgrounds. */
+  --color-border-subtle: var(--color-warm-300); /** Quiet divider or border */
+  --color-interactive-default: var(--color-warm-900); /** Interactive element, resting. Ink: buttons stay ink at rest (docs/tokens.md, color roles). */
+  --color-interactive-hover: var(--color-ultramarine-500); /** Interactive element, hovered. Ultramarine. */
+  --color-interactive-disabled: var(--color-warm-300); /** Interactive element, disabled */
+  --color-focus-ring: var(--color-ultramarine-500); /** Keyboard focus ring */
+  --color-accent-default: var(--color-ultramarine-500); /** Single accent for highlights. At least 4.5:1 on page, surface and subtle. */
+  --color-shape-1: var(--color-ultramarine-500);
+  --color-shape-2: var(--color-vermilion-500);
+  --color-shape-3: var(--color-lemon-500);
+  --color-shape-4: var(--color-viridian-500);
   --motion-interaction-duration: var(--motion-duration-short); /** Hover and other direct interactions */
   --motion-interaction-easing: var(--motion-easing-standard);
   --motion-playful-wiggle-duration: var(--motion-duration-medium); /** Paper-like wiggle on hover (decorative shapes) */
@@ -99,8 +99,9 @@
   --space-control-padding-y-md: var(--space-2); /** Vertical padding inside medium controls */
   --space-container-padding: var(--space-6); /** Inner padding of containers such as cards */
   --space-stack-md: var(--space-3); /** Gap between vertically stacked items */
-  --font-family-display: var(--font-family-sans); /** Headings and display text */
-  --font-family-body: var(--font-family-sans); /** Running text */
+  --font-family-display: var(--font-family-chelsea-market); /** Only the largest text (name, hero): Heading display-lg */
+  --font-family-heading: var(--font-family-bricolage-grotesque); /** Headings (every Heading size except display-lg) */
+  --font-family-body: var(--font-family-inter); /** Running text */
   --font-size-display-lg: var(--font-size-900);
   --font-size-display-md: var(--font-size-800);
   --font-size-display-sm: var(--font-size-700);
@@ -114,9 +115,14 @@
   --font-line-height-body: var(--font-line-height-normal);
   --font-line-height-title: var(--font-line-height-snug);
   --font-line-height-control: var(--font-line-height-snug); /** Single-line control labels such as buttons */
-  --font-weight-display: var(--font-weight-bold);
+  --font-weight-display: var(--font-weight-regular); /** Chelsea Market has only 400; a bolder value would be faked by the browser */
+  --font-weight-heading: var(--font-weight-bold); /** Bricolage Grotesque 700 */
   --font-weight-body: var(--font-weight-regular);
   --font-weight-body-strong: var(--font-weight-semibold);
+  --font-letter-spacing-display: var(--font-letter-spacing-snug); /** Chelsea Market */
+  --font-letter-spacing-heading-lg: var(--font-letter-spacing-tighter); /** Bricolage Grotesque at 36px and above */
+  --font-letter-spacing-heading-md: var(--font-letter-spacing-tight); /** Bricolage Grotesque at 24–30px */
+  --font-letter-spacing-body: var(--font-letter-spacing-normal); /** Font default: body text and headings below 24px */
   --focus-ring-width: var(--border-width-2); /** Focus ring thickness */
   --focus-ring-offset: var(--border-width-2); /** Gap between element and focus ring */
   --button-primary-background-default: var(--color-interactive-default);
@@ -158,8 +164,24 @@
   --card-gap: var(--space-stack-md);
   --card-media-background: var(--color-background-subtle);
   --heading-color: var(--color-text-primary);
-  --heading-font-family: var(--font-family-display);
-  --heading-font-weight: var(--font-weight-display);
+  --heading-font-family-display-lg: var(--font-family-display);
+  --heading-font-family-display-md: var(--font-family-heading);
+  --heading-font-family-display-sm: var(--font-family-heading);
+  --heading-font-family-title-lg: var(--font-family-heading);
+  --heading-font-family-title-md: var(--font-family-heading);
+  --heading-font-family-title-sm: var(--font-family-heading);
+  --heading-font-weight-display-lg: var(--font-weight-display);
+  --heading-font-weight-display-md: var(--font-weight-heading);
+  --heading-font-weight-display-sm: var(--font-weight-heading);
+  --heading-font-weight-title-lg: var(--font-weight-heading);
+  --heading-font-weight-title-md: var(--font-weight-heading);
+  --heading-font-weight-title-sm: var(--font-weight-heading);
+  --heading-letter-spacing-display-lg: var(--font-letter-spacing-display);
+  --heading-letter-spacing-display-md: var(--font-letter-spacing-heading-lg);
+  --heading-letter-spacing-display-sm: var(--font-letter-spacing-heading-md);
+  --heading-letter-spacing-title-lg: var(--font-letter-spacing-heading-md);
+  --heading-letter-spacing-title-md: var(--font-letter-spacing-body);
+  --heading-letter-spacing-title-sm: var(--font-letter-spacing-body);
   --heading-size-display-lg: var(--font-size-display-lg);
   --heading-size-display-md: var(--font-size-display-md);
   --heading-size-display-sm: var(--font-size-display-sm);
@@ -188,22 +210,22 @@
 }
 
 [data-theme="dark"] {
-  --color-background-page: var(--color-gray-0);
-  --color-background-surface: var(--color-gray-50);
-  --color-background-subtle: var(--color-gray-100);
-  --color-text-primary: var(--color-gray-900);
-  --color-text-secondary: var(--color-gray-600);
-  --color-text-on-interactive: var(--color-gray-0);
-  --color-text-disabled: var(--color-gray-600);
-  --color-border-strong: var(--color-gray-500);
-  --color-border-subtle: var(--color-gray-200);
-  --color-interactive-default: var(--color-blue-600);
-  --color-interactive-hover: var(--color-blue-700);
-  --color-interactive-disabled: var(--color-gray-300);
-  --color-focus-ring: var(--color-blue-500);
-  --color-accent-default: var(--color-blue-600);
-  --color-shape-1: var(--color-blue-500);
-  --color-shape-2: var(--color-blue-700);
-  --color-shape-3: var(--color-gray-900);
-  --color-shape-4: var(--color-gray-400);
+  --color-background-page: var(--color-warm-100);
+  --color-background-surface: var(--color-warm-50);
+  --color-background-subtle: var(--color-warm-200);
+  --color-text-primary: var(--color-warm-900);
+  --color-text-secondary: var(--color-warm-600);
+  --color-text-on-interactive: var(--color-warm-50);
+  --color-text-disabled: var(--color-warm-600);
+  --color-border-strong: var(--color-warm-600);
+  --color-border-subtle: var(--color-warm-300);
+  --color-interactive-default: var(--color-warm-900);
+  --color-interactive-hover: var(--color-ultramarine-500);
+  --color-interactive-disabled: var(--color-warm-300);
+  --color-focus-ring: var(--color-ultramarine-500);
+  --color-accent-default: var(--color-ultramarine-500);
+  --color-shape-1: var(--color-ultramarine-500);
+  --color-shape-2: var(--color-vermilion-500);
+  --color-shape-3: var(--color-lemon-500);
+  --color-shape-4: var(--color-viridian-500);
 }

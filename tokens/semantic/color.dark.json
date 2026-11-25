@@ -3,70 +3,70 @@
     "$type": "color",
     "background": {
       "page": {
-        "$value": "{color.gray.0}"
+        "$value": "{color.warm.100}"
       },
       "surface": {
-        "$value": "{color.gray.50}"
+        "$value": "{color.warm.50}"
       },
       "subtle": {
-        "$value": "{color.gray.100}"
+        "$value": "{color.warm.200}"
       }
     },
     "text": {
       "primary": {
-        "$value": "{color.gray.900}"
+        "$value": "{color.warm.900}"
       },
       "secondary": {
-        "$value": "{color.gray.600}"
+        "$value": "{color.warm.600}"
       },
       "on-interactive": {
-        "$value": "{color.gray.0}"
+        "$value": "{color.warm.50}"
       },
       "disabled": {
-        "$value": "{color.gray.600}"
+        "$value": "{color.warm.600}"
       }
     },
     "border": {
       "strong": {
-        "$value": "{color.gray.500}"
+        "$value": "{color.warm.600}"
       },
       "subtle": {
-        "$value": "{color.gray.200}"
+        "$value": "{color.warm.300}"
       }
     },
     "interactive": {
       "default": {
-        "$value": "{color.blue.600}"
+        "$value": "{color.warm.900}"
       },
       "hover": {
-        "$value": "{color.blue.700}"
+        "$value": "{color.ultramarine.500}"
       },
       "disabled": {
-        "$value": "{color.gray.300}"
+        "$value": "{color.warm.300}"
       }
     },
     "focus": {
       "ring": {
-        "$value": "{color.blue.500}"
+        "$value": "{color.ultramarine.500}"
       }
     },
     "accent": {
       "default": {
-        "$value": "{color.blue.600}"
+        "$value": "{color.ultramarine.500}"
       }
     },
     "shape": {
       "1": {
-        "$value": "{color.blue.500}"
+        "$value": "{color.ultramarine.500}"
       },
       "2": {
-        "$value": "{color.blue.700}"
+        "$value": "{color.vermilion.500}"
       },
       "3": {
-        "$value": "{color.gray.900}"
+        "$value": "{color.lemon.500}"
       },
       "4": {
-        "$value": "{color.gray.400}"
+        "$value": "{color.viridian.500}"
       }
     }
   }

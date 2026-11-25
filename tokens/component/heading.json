@@ -1,21 +1,102 @@
 {
   "heading": {
-    "color": { "$type": "color", "$value": "{color.text.primary}" },
-    "font-family": { "$type": "fontFamily", "$value": "{font.family.display}" },
-    "font-weight": { "$type": "fontWeight", "$value": "{font.weight.display}" },
+    "color": {
+      "$type": "color",
+      "$value": "{color.text.primary}"
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "display-lg": {
+        "$value": "{font.family.display}"
+      },
+      "display-md": {
+        "$value": "{font.family.heading}"
+      },
+      "display-sm": {
+        "$value": "{font.family.heading}"
+      },
+      "title-lg": {
+        "$value": "{font.family.heading}"
+      },
+      "title-md": {
+        "$value": "{font.family.heading}"
+      },
+      "title-sm": {
+        "$value": "{font.family.heading}"
+      }
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "display-lg": {
+        "$value": "{font.weight.display}"
+      },
+      "display-md": {
+        "$value": "{font.weight.heading}"
+      },
+      "display-sm": {
+        "$value": "{font.weight.heading}"
+      },
+      "title-lg": {
+        "$value": "{font.weight.heading}"
+      },
+      "title-md": {
+        "$value": "{font.weight.heading}"
+      },
+      "title-sm": {
+        "$value": "{font.weight.heading}"
+      }
+    },
+    "letter-spacing": {
+      "$type": "dimension",
+      "$description": "Per size, from the rule in docs/tokens.md (Letter spacing).",
+      "display-lg": {
+        "$value": "{font.letter-spacing.display}"
+      },
+      "display-md": {
+        "$value": "{font.letter-spacing.heading-lg}"
+      },
+      "display-sm": {
+        "$value": "{font.letter-spacing.heading-md}"
+      },
+      "title-lg": {
+        "$value": "{font.letter-spacing.heading-md}"
+      },
+      "title-md": {
+        "$value": "{font.letter-spacing.body}"
+      },
+      "title-sm": {
+        "$value": "{font.letter-spacing.body}"
+      }
+    },
     "size": {
       "$type": "dimension",
-      "display-lg": { "$value": "{font.size.display.lg}" },
-      "display-md": { "$value": "{font.size.display.md}" },
-      "display-sm": { "$value": "{font.size.display.sm}" },
-      "title-lg": { "$value": "{font.size.title.lg}" },
-      "title-md": { "$value": "{font.size.title.md}" },
-      "title-sm": { "$value": "{font.size.title.sm}" }
+      "display-lg": {
+        "$value": "{font.size.display.lg}"
+      },
+      "display-md": {
+        "$value": "{font.size.display.md}"
+      },
+      "display-sm": {
+        "$value": "{font.size.display.sm}"
+      },
+      "title-lg": {
+        "$value": "{font.size.title.lg}"
+      },
+      "title-md": {
+        "$value": "{font.size.title.md}"
+      },
+      "title-sm": {
+        "$value": "{font.size.title.sm}"
+      }
     },
     "line-height": {
       "$type": "number",
-      "display": { "$value": "{font.line-height.display}" },
-      "title": { "$value": "{font.line-height.title}" }
+      "display": {
+        "$value": "{font.line-height.display}"
+      },
+      "title": {
+        "$value": "{font.line-height.title}"
+      }
     }
   }
 }

@@ -18,9 +18,9 @@ test("current light tokens pass every rule", () => {
   assert.equal(r.ok, true, JSON.stringify(r.rows.filter((x) => x.status === "fail"), null, 2));
 });
 
-test("a pair below the threshold fails (gray.300 text on page)", () => {
+test("a pair below the threshold fails (lemon text on page)", () => {
   const p = structuredClone(pairs);
-  p.rules.push({ id: "bad", fg: "color.gray.300", bg: ["color.background.page"], kind: "text", rule: "test" });
+  p.rules.push({ id: "bad", fg: "color.lemon.500", bg: ["color.background.page"], kind: "text", rule: "test" });
   const r = checkContrast({ pairs: p, resolveColor });
   assert.equal(r.ok, false);
   const row = r.rows.find((x) => x.id === "bad");
