@@ -52,7 +52,7 @@ To add a rule: add `{ id, fg, bg, kind, rule }` (bg can be `"$backgrounds"`). Ne
 
 ## Tests for the checks
 
-`npm run test:checks` (`scripts/checks/tests/`, Node's built-in test runner). They feed broken inputs and expect failures, e.g. a renamed Button in the Figma manifest, a changed variable value, `#333` in CSS, `padding: 8px`, a token pair below 4.5:1, and the CLI exiting 1 on a broken manifest.
+`npm run test:checks` (`scripts/checks/tests/`, Node's built-in test runner). The contract tests use a frozen, consistent snapshot (`scripts/checks/tests/fixtures/consistent/`), so they test the checker and stay green while code is ahead of Figma; live drift is reported by the check itself. They feed broken inputs and expect failures, e.g. a renamed Button in the Figma manifest, a changed variable value, `#333` in CSS, `padding: 8px`, a token pair below 4.5:1, and the CLI exiting 1 on a broken manifest.
 
 ## CI
 

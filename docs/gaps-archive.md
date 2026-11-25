@@ -2,6 +2,14 @@
 
 Resolved items and past check results moved out of `gaps.md` (Step 5). Open questions stay in `gaps.md`; current rules are in the topic docs.
 
+## Resolved items (Shapes)
+
+| What | Decision | Status | Why |
+| --- | --- | --- | --- |
+| Sun spin and pebble color-cycle clicks | Mouse/touch only | 해결됨 (built; rule in `docs/accessibility.md` → Decorative interactions) | Pure delight with no information or function; a function would require a `<button>`. |
+| `ribbon` at 16px reads as a thin line | Minimum-size rule, no small version | 해결됨 (`docs/shapes.md`: ribbon only at 24px or more; removed from the 16px story) | |
+| Shape and Pattern missing in Figma | Shape synced as a component set; Pattern kept code-only | 해결됨 (Figma: 9 new variables + Shape set; `checks/known-differences.json`: pattern-component, shape color/size/playful props) | Pattern is generated from a seed; a Figma copy would freeze one seed. |
+
 ## Resolved items (Step 6)
 
 | What | Decision | Status | Why |

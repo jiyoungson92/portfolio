@@ -68,6 +68,21 @@
         "$value": "{color.blue.600}",
         "$description": "Single accent for highlights. At least 4.5:1 on page, surface and subtle."
       }
+    },
+    "shape": {
+      "$description": "Decorative shape colors (Shape, Pattern). TEMPORARY until the final style mood; no contrast promise because shapes never carry meaning.",
+      "1": {
+        "$value": "{color.blue.500}"
+      },
+      "2": {
+        "$value": "{color.blue.700}"
+      },
+      "3": {
+        "$value": "{color.gray.900}"
+      },
+      "4": {
+        "$value": "{color.gray.400}"
+      }
     }
   }
 }

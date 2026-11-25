@@ -3,77 +3,163 @@
   "differences": [
     {
       "id": "semantic-dark-mode",
-      "match": { "type": "mode", "collection": "Semantic", "mode": "dark" },
+      "match": {
+        "type": "mode",
+        "collection": "Semantic",
+        "mode": "dark"
+      },
       "code": "Semantic colors have light and dark ([data-theme=\"dark\"])",
       "figma": "Semantic has only the light mode",
       "reason": "Figma Starter plan allows 1 mode per collection. Decided: keep light only until dark values are designed (docs/decisions.md)."
     },
     {
+      "id": "pattern-component",
+      "match": {
+        "type": "component-code-only",
+        "component": "Pattern"
+      },
+      "code": "Pattern component: ribbon stripes or pebble check, generated from a seed",
+      "figma": "Not represented",
+      "reason": "The pattern is generated in code from a seed (deterministic randomness, one path per row or pebble). A Figma component would be a frozen copy of one seed and drift from the generator; decided to keep it code-only (Shapes step)."
+    },
+    {
+      "id": "shape-color-prop",
+      "match": {
+        "type": "prop-code-only",
+        "component": "Shape",
+        "prop": "color"
+      },
+      "code": "color prop limited to color.shape.1-4",
+      "figma": "Fill bound to color/shape/1; change the fill variable on an instance to another color/shape/* variable",
+      "reason": "A color variant would multiply 11 shapes by 4 colors; Figma swaps variables on the fill instead."
+    },
+    {
+      "id": "shape-size-prop",
+      "match": {
+        "type": "prop-code-only",
+        "component": "Shape",
+        "prop": "size"
+      },
+      "code": "size prop in px (square the shape fits into)",
+      "figma": "Resize the instance (vector scales with the frame)",
+      "reason": "Size is a dimension, not a Figma component property."
+    },
+    {
+      "id": "shape-playful-prop",
+      "match": {
+        "type": "prop-code-only",
+        "component": "Shape",
+        "prop": "playful"
+      },
+      "code": "playful: hover wiggle, sun spin and pebble color cycle on click",
+      "figma": "Not represented",
+      "reason": "Interaction and motion; Figma components here are static (see motion entry)."
+    },
+    {
       "id": "component-token-tier",
-      "match": { "type": "token-tier", "tier": "component" },
+      "match": {
+        "type": "token-tier",
+        "tier": "component"
+      },
       "code": "Component tokens in tokens/component/*.json (e.g. button.primary.background.hover)",
       "figma": "Not variables; layers bind to the semantic variable the component token points to",
       "reason": "Only primitive and semantic tokens are synced as variables (Step 6 scope)."
     },
     {
       "id": "button-state-variant",
-      "match": { "type": "prop-figma-only", "component": "Button", "prop": "state" },
+      "match": {
+        "type": "prop-figma-only",
+        "component": "Button",
+        "prop": "state"
+      },
       "code": "CSS states :hover, :focus-visible, :disabled",
       "figma": "Variant property state=default|hover|focus-visible|disabled",
       "reason": "Figma has no CSS states, so states are variants."
     },
     {
       "id": "button-disabled-prop",
-      "match": { "type": "prop-code-only", "component": "Button", "prop": "disabled" },
+      "match": {
+        "type": "prop-code-only",
+        "component": "Button",
+        "prop": "disabled"
+      },
       "code": "Boolean prop disabled",
       "figma": "state=disabled variant",
       "reason": "Disabled is a native attribute in code and one of the state variants in Figma."
     },
     {
       "id": "button-type-prop",
-      "match": { "type": "prop-code-only", "component": "Button", "prop": "type" },
+      "match": {
+        "type": "prop-code-only",
+        "component": "Button",
+        "prop": "type"
+      },
       "code": "type=button|submit|reset",
       "figma": "Not represented",
       "reason": "HTML behaviour, not visuals."
     },
     {
       "id": "heading-level-prop",
-      "match": { "type": "prop-code-only", "component": "Heading", "prop": "level" },
+      "match": {
+        "type": "prop-code-only",
+        "component": "Heading",
+        "prop": "level"
+      },
       "code": "level 1-6 renders h1-h6",
       "figma": "Not represented; only size exists",
       "reason": "Document structure (HTML), not visuals."
     },
     {
       "id": "text-as-prop",
-      "match": { "type": "prop-code-only", "component": "Text", "prop": "as" },
+      "match": {
+        "type": "prop-code-only",
+        "component": "Text",
+        "prop": "as"
+      },
       "code": "as=p|span",
       "figma": "Not represented",
       "reason": "HTML element choice, not visuals."
     },
     {
       "id": "card-as-prop",
-      "match": { "type": "prop-code-only", "component": "Card", "prop": "as" },
+      "match": {
+        "type": "prop-code-only",
+        "component": "Card",
+        "prop": "as"
+      },
       "code": "as=div|article|section|li",
       "figma": "Not represented",
       "reason": "HTML element choice, not visuals."
     },
     {
       "id": "ref-prop",
-      "match": { "type": "prop-code-only", "component": "*", "prop": "ref" },
+      "match": {
+        "type": "prop-code-only",
+        "component": "*",
+        "prop": "ref"
+      },
       "code": "React ref",
       "figma": "Not represented",
       "reason": "React runtime handle, not visuals."
     },
     {
       "id": "children-text-property",
-      "match": { "type": "prop-figma-only", "component": "*", "prop": "children" },
+      "match": {
+        "type": "prop-figma-only",
+        "component": "*",
+        "prop": "children"
+      },
       "code": "children (any React content, inherited from native element props)",
       "figma": "TEXT property children (plain text) on Button, Heading, Text",
       "reason": "Figma text properties hold plain text; the code children prop is not in the docgen props."
     },
     {
       "id": "card-media-type",
-      "match": { "type": "prop-type", "component": "Card", "prop": "media" },
+      "match": {
+        "type": "prop-type",
+        "component": "Card",
+        "prop": "media"
+      },
       "code": "media: ReactNode (optional image area)",
       "figma": "BOOLEAN property media showing a 16:9 placeholder frame",
       "reason": "Figma can't take arbitrary content; the boolean shows or hides the media area."

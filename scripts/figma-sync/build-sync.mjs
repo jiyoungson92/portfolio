@@ -138,10 +138,22 @@ async function emit(template, data, outName) {
   await writeFile(path.join(OUT, outName), code);
   return code.length;
 }
+// ---------- Shape set (path data from src/components/Shape/shapes.ts) ----------
+async function shapeData() {
+  const src = await readFile(path.join(ROOT, "src/components/Shape/shapes.ts"), "utf8");
+  const shapes = {};
+  for (const m of src.matchAll(/"([a-z0-9-]+)":\s*\{\s*viewBox:\s*"([^"]+)",\s*d:\s*\[([\s\S]*?)\],/g)) {
+    shapes[m[1]] = { viewBox: m[2], d: [...m[3].matchAll(/"([^"]+)"/g)].map((x) => x[1]) };
+  }
+  if (Object.keys(shapes).length === 0) throw new Error("No shapes parsed from shapes.ts");
+  return { replace: REPLACE, defaultColor: "color/shape/1", baseSize: 96, description: await jsdoc("Shape"), shapes };
+}
+
 await mkdir(OUT, { recursive: true });
 const sizes = {
   "variables.js": await emit("variables.figma.js", { primitive, semantic }, "variables.js"),
   "components.js": await emit("components.figma.js", componentData, "components.js"),
+  "shapes.js": await emit("shapes.figma.js", await shapeData(), "shapes.js"),
 };
 console.log(`✓ Primitive ${primitive.tokens.length}, Semantic ${semantic.tokens.length} variables`);
 for (const [f, n] of Object.entries(sizes)) console.log(`✓ scripts/figma-sync/out/${f} (${(n / 1024).toFixed(1)} KB)`);

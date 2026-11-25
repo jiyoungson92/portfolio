@@ -3,13 +3,35 @@
     "$description": "Motion. TEMPORARY values.",
     "duration": {
       "$type": "duration",
-      "short": { "$value": "150ms" },
-      "medium": { "$value": "250ms" },
-      "long": { "$value": "400ms" }
+      "short": {
+        "$value": "150ms"
+      },
+      "medium": {
+        "$value": "250ms"
+      },
+      "long": {
+        "$value": "400ms"
+      }
     },
     "easing": {
       "$type": "cubicBezier",
-      "standard": { "$value": [0.2, 0, 0, 1] }
+      "standard": {
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      },
+      "spring": {
+        "$value": [
+          0.34,
+          1.56,
+          0.64,
+          1
+        ],
+        "$description": "Overshooting ease for one springy movement. TEMPORARY."
+      }
     }
   }
 }

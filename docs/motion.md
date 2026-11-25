@@ -10,9 +10,12 @@
 | `motion.duration.short` / `medium` / `long` | 150 / 250 / 400ms | Primitive scale |
 | `motion.easing.standard` | `cubic-bezier(0.2, 0, 0, 1)` | Primitive |
 | `motion.interaction.duration` / `easing` | → short / standard | Hover and other direct state changes (e.g. Button colors) |
+| `motion.easing.spring` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Primitive, overshooting ease (temporary) |
+| `motion.playful.wiggle.duration` / `easing` | → medium / standard | Decorative shape wiggle on hover (`docs/shapes.md`) |
+| `motion.playful.spin.duration` / `easing` | → long / spring | One springy turn (sun click) |
 
 - Components use their component tokens (e.g. `button.transition.*`), which reference `motion.interaction.*`.
-- Only color-type properties transition today (`background-color`, `border-color`, `color`).
+- Controls only transition color-type properties (`background-color`, `border-color`, `color`). Movement exists only in the decorative `playful` shapes, and it is turned off under reduced motion (`docs/accessibility.md`).
 
 ## Reduced motion
 

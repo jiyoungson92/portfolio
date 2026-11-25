@@ -8,16 +8,19 @@ import { test } from "node:test";
 import { checkContract, codeComponentsFromManifest } from "../contract.mjs";
 import { ROOT, loadTokens, readJson } from "../../lib/tokens.mjs";
 
-const sb = await readJson("storybook-static/manifests/components.json");
-const figma = await readJson("manifests/figma-manifest.json");
+// A frozen, consistent snapshot (fixtures/consistent), so these tests check the checker,
+// not whether the live project happens to be in sync with Figma right now.
+const FIXTURE = path.join(ROOT, "scripts/checks/tests/fixtures/consistent");
+const sb = await readJson(path.join(FIXTURE, "components.json"));
+const figma = await readJson(path.join(FIXTURE, "figma-manifest.json"));
 const known = await readJson("checks/known-differences.json");
-const tokens = await loadTokens({ mode: "light" });
+const tokens = await loadTokens({ mode: "light", root: FIXTURE });
 const run = (overrides = {}) =>
   checkContract({ codeComponents: codeComponentsFromManifest(sb), tokens, figma, known, ...overrides });
 const statusOf = (r, area, subject) => r.rows.find((x) => x.area === area && x.subject === subject)?.status;
 const findVar = (f, col, name) => f.variables.collections.find((c) => c.name === col).variables.find((v) => v.name === name);
 
-test("current code and Figma manifest match", () => {
+test("a consistent snapshot of code and Figma passes", () => {
   const r = run();
   assert.equal(r.ok, true, JSON.stringify(r.failing, null, 2));
   assert.ok(r.counts.match > 100);
@@ -75,6 +78,23 @@ test("a difference that is not in the known list fails; the same one listed pass
   k.differences.push({ id: "test", match: { type: "prop-figma-only", component: "Heading", prop: "weight" }, reason: "test" });
   const r = run({ figma: f, known: k });
   assert.equal(statusOf(r, "property", "Heading.weight"), "known");
+  assert.equal(r.ok, true);
+});
+
+test("a code prop whose type the manifest can't read → mismatch that points at the code", () => {
+  const comps = codeComponentsFromManifest(sb).map((c) => (c.name === "Button" ? { ...c, props: { ...c.props, size: { kind: "other", raw: "ButtonSize" } } } : c));
+  const r = run({ codeComponents: comps });
+  const row = r.rows.find((x) => x.subject === "Button.size");
+  assert.equal(row.status, "mismatch");
+  assert.match(row.suggestion, /Fix the code, not Figma/);
+});
+
+test("a code-only component is missing unless the known list says it's code-only", () => {
+  const extra = [...codeComponentsFromManifest(sb), { name: "Pattern", props: {} }];
+  const strict = run({ codeComponents: extra, known: { differences: [] } });
+  assert.equal(strict.rows.find((x) => x.subject === "Pattern").status, "missing");
+  const r = run({ codeComponents: extra });
+  assert.equal(r.rows.find((x) => x.subject === "Pattern").status, "known");
   assert.equal(r.ok, true);
 });
 

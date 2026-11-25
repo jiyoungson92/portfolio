@@ -1,0 +1,8 @@
+{
+  "motion": {
+    "interaction": {
+      "duration": { "$type": "duration", "$value": "{motion.duration.short}", "$description": "Hover and other direct interactions" },
+      "easing": { "$type": "cubicBezier", "$value": "{motion.easing.standard}" }
+    }
+  }
+}
