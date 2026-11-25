@@ -29,6 +29,11 @@ Tokens: `size.control.min-height.{sm,md}` (px, not rem).
 - **What to turn off:** 모션 감소 설정에서 끄는 건 움직임 (위치, 크기, 회전 변화). 색이나 투명도 전환은 유지. (Under reduced motion, turn off movement: changes in position, size or rotation. Keep color and opacity transitions, such as the Button hover color change.)
 - Concrete motion values are not decided yet (`docs/motion.md`).
 
+## Decorative interactions
+
+- **장식 쉐입의 클릭·호버 인터랙션은 정보나 기능이 없는 즐거움일 때만 마우스·터치 전용으로 둔다. 기능이 붙으면 반드시 button으로 바꾼다.** (Clicks and hovers on decorative shapes may be mouse/touch-only only when they are pure delight with no information or function. As soon as they do something, they must become a `<button>`.)
+- Mouse/touch-only shapes stay `aria-hidden`, are not focusable and are not in the Tab order. Example: `Shape` with `playful` (`docs/shapes.md`).
+
 ## Keyboard and semantics
 
 - Use native elements first: `<button>` for actions, `<a>` / `next/link` for navigation. Don't put click handlers on `div`s.

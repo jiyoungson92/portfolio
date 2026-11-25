@@ -6,6 +6,7 @@ The shape language: abstract, nature-inspired cut-paper forms used as decoration
 
 - Abstract and nature-inspired. No literal objects.
 - One silhouette per shape. Each shape must read at **16px** and at **400px** (see the `Sizes` and `Large` stories).
+- **ribbon은 높이 24px 이상에서만 사용** (ribbon only at 24px or more). It is wide (320 × 100), so at 16px it reads as a thin line; there is no separate small version.
 - **Flat color only.** No outlines, no shadows. Colors come only from the `color.shape.*` tokens (via the `shape.color.*` component tokens); the SVG fill is `currentColor`.
 - **Decorative only.** Shapes and patterns are always `aria-hidden` and never carry meaning on their own. Put meaning in text.
 
@@ -44,8 +45,10 @@ Small surprises, off by default (`playful` prop):
 | Interaction | Status |
 | --- | --- |
 | Hover: the shape wiggles slightly like paper (each pebble inside a pebble pattern too) | Built. Duration and easing: `shape.wiggle.*` → `motion.playful.wiggle.*` |
-| Click on `sun`: one springy turn | Not built yet. Waiting for the decision on keyboard access (`gaps.md`) |
-| Click on `pebble`: cycles through the four shape colors | Not built yet. Same decision |
+| Click on `sun`: one springy turn | Built. `shape.spin.*` → `motion.playful.spin.*` |
+| Click on `pebble`: cycles through the four shape colors | Built. Starts from `color` and moves through `color.shape.1`–`4` |
+
+Clicks are **mouse and touch only**: the shape stays `aria-hidden`, isn't focusable and adds no Tab stop, because the click is pure delight (`docs/accessibility.md` → Decorative interactions). In a pebble pattern only the hover wiggle applies.
 
 All movement is turned off under `prefers-reduced-motion: reduce`; color changes stay (`docs/accessibility.md` → Reduced motion).
 

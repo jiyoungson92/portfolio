@@ -1,9 +1,21 @@
 // Shape path data. Imported once from design/shapes-reference/shapes/shapes.json (Step: shapes).
 // Code is now the source of truth: edit shapes here, not in the reference folder.
 
-export const SHAPE_NAMES = ["leaf", "lake", "pebble", "sun", "moon", "drop", "ribbon", "fragment-1", "fragment-2", "fragment-3", "fragment-4"] as const;
+// Spelled out (not derived with typeof) so react-docgen and the components manifest can read the values.
+export type ShapeName =
+  | "leaf"
+  | "lake"
+  | "pebble"
+  | "sun"
+  | "moon"
+  | "drop"
+  | "ribbon"
+  | "fragment-1"
+  | "fragment-2"
+  | "fragment-3"
+  | "fragment-4";
 
-export type ShapeName = (typeof SHAPE_NAMES)[number];
+export const SHAPE_NAMES: readonly ShapeName[] = ["leaf", "lake", "pebble", "sun", "moon", "drop", "ribbon", "fragment-1", "fragment-2", "fragment-3", "fragment-4"];
 
 export type ShapeData = { viewBox: string; d: readonly string[] };
 

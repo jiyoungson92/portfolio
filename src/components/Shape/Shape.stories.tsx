@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { expect, userEvent, waitFor } from "storybook/test";
 import { Text } from "../Text";
 import { SHAPE_COLORS } from "./colors";
 import { Shape } from "./Shape";
@@ -40,7 +41,7 @@ export const AllShapes: Story = {
   ),
 };
 
-/** Each shape must read at 16px and 24px as well as large. */
+/** Each shape must read at 16px and 24px as well as large. Ribbon is used only from 24px (docs/shapes.md). */
 export const Sizes: Story = {
   parameters: { controls: { include: ["color"] } },
   render: (args) => (
@@ -50,7 +51,7 @@ export const Sizes: Story = {
           <Text as="span" size="sm" tone="secondary">
             {size}px
           </Text>
-          {SHAPE_NAMES.map((name) => (
+          {SHAPE_NAMES.filter((name) => !(name === "ribbon" && size < 24)).map((name) => (
             <Shape key={name} {...args} name={name} size={size} />
           ))}
         </div>
@@ -96,3 +97,27 @@ export const PlayfulHover: Story = {
   args: { name: "leaf", playful: true },
   parameters: { pseudo: { hover: true } },
 };
+
+/** Click the sun: one springy turn (mouse/touch only; no motion under prefers-reduced-motion). */
+export const SunClick: Story = {
+  args: { name: "sun", size: 160, playful: true },
+  play: async ({ canvasElement }) => {
+    const sun = canvasElement.querySelector<SVGSVGElement>('svg[data-shape="sun"]')!;
+    await userEvent.click(sun);
+    await expect(sun.getAttribute("class")).toMatch(/spin/);
+    await waitFor(() => expect(sun.getAttribute("class")).not.toMatch(/spin/), { timeout: 2000 });
+  },
+};
+
+/** Click the pebble: cycles through the four shape colors (color change stays under reduced motion). */
+export const PebbleClick: Story = {
+  args: { name: "pebble", size: 160, playful: true },
+  play: async ({ canvasElement }) => {
+    const pebble = canvasElement.querySelector<SVGSVGElement>('svg[data-shape="pebble"]')!;
+    const before = pebble.style.color;
+    await userEvent.click(pebble);
+    await expect(pebble.style.color).not.toBe(before);
+    await expect(pebble.style.color).toBe("var(--shape-color-2)");
+  },
+};
+

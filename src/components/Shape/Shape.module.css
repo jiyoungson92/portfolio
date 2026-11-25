@@ -17,6 +17,22 @@
   animation-timing-function: var(--shape-wiggle-easing);
 }
 
+/* Click delights (sun, pebble): mouse and touch only, decorative. */
+.clickable {
+  cursor: pointer;
+  transition-property: color;
+  transition-duration: var(--shape-wiggle-duration);
+  transition-timing-function: var(--shape-wiggle-easing);
+}
+
+/* One springy turn (sun). Wins over the hover wiggle while it runs. */
+.spin,
+.spin:hover {
+  animation-name: shape-spin;
+  animation-duration: var(--shape-spin-duration);
+  animation-timing-function: var(--shape-spin-easing);
+}
+
 @keyframes shape-wiggle {
   25% {
     transform: rotate(-4deg);
@@ -29,9 +45,17 @@
   }
 }
 
+@keyframes shape-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 /* docs/accessibility.md → Reduced motion: turn off movement, keep color changes. */
 @media (prefers-reduced-motion: reduce) {
-  .playful:hover {
+  .playful:hover,
+  .spin,
+  .spin:hover {
     animation: none;
   }
 }

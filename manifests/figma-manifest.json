@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "figma",
   "fileName": "Portfolio DS",
-  "exportedAt": "2026-11-23T21:56:03.950Z",
+  "exportedAt": "2026-11-25T22:15:43.640Z",
   "variables": {
     "collections": [
       {
@@ -852,6 +852,20 @@
                 "value": 700
               }
             }
+          },
+          {
+            "name": "motion/easing/spring",
+            "type": "STRING",
+            "description": "Overshooting ease for one springy movement. TEMPORARY.",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--motion-easing-spring)"
+            },
+            "valuesByMode": {
+              "value": {
+                "value": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+              }
+            }
           }
         ]
       },
@@ -1603,6 +1617,130 @@
             "valuesByMode": {
               "light": {
                 "alias": "font/weight/semibold"
+              }
+            }
+          },
+          {
+            "name": "color/shape/1",
+            "type": "COLOR",
+            "description": "",
+            "scopes": [
+              "ALL_FILLS",
+              "STROKE_COLOR"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--color-shape-1)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "color/blue/500"
+              }
+            }
+          },
+          {
+            "name": "color/shape/2",
+            "type": "COLOR",
+            "description": "",
+            "scopes": [
+              "ALL_FILLS",
+              "STROKE_COLOR"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--color-shape-2)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "color/blue/700"
+              }
+            }
+          },
+          {
+            "name": "color/shape/3",
+            "type": "COLOR",
+            "description": "",
+            "scopes": [
+              "ALL_FILLS",
+              "STROKE_COLOR"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--color-shape-3)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "color/gray/900"
+              }
+            }
+          },
+          {
+            "name": "color/shape/4",
+            "type": "COLOR",
+            "description": "",
+            "scopes": [
+              "ALL_FILLS",
+              "STROKE_COLOR"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--color-shape-4)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "color/gray/400"
+              }
+            }
+          },
+          {
+            "name": "motion/playful/wiggle/duration",
+            "type": "FLOAT",
+            "description": "Paper-like wiggle on hover (decorative shapes)",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--motion-playful-wiggle-duration)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "motion/duration/medium"
+              }
+            }
+          },
+          {
+            "name": "motion/playful/wiggle/easing",
+            "type": "STRING",
+            "description": "",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--motion-playful-wiggle-easing)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "motion/easing/standard"
+              }
+            }
+          },
+          {
+            "name": "motion/playful/spin/duration",
+            "type": "FLOAT",
+            "description": "One springy turn (sun click)",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--motion-playful-spin-duration)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "motion/duration/long"
+              }
+            }
+          },
+          {
+            "name": "motion/playful/spin/easing",
+            "type": "STRING",
+            "description": "",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--motion-playful-spin-easing)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "motion/easing/spring"
               }
             }
           }
@@ -2723,6 +2861,265 @@
           "depth": 2,
           "bound": {},
           "unbound": []
+        }
+      ]
+    },
+    {
+      "name": "Shape",
+      "type": "COMPONENT_SET",
+      "page": "Library",
+      "description": "A decorative cut-paper shape from the shape language (`docs/shapes.md`): leaf, lake, pebble, sun,\nmoon, drop, ribbon and fragment-1 to fragment-4. Flat color only, from the color.shape.* tokens.\nAlways hidden from assistive technology.\n\nUse when adding visual rhythm or emphasis next to content: list markers (leaf), a hero\nbackground form (lake), section dividers (ribbon). Use at most 2–3 shapes per composition.\n\nDon't use when the shape would carry meaning on its own (status, labels, icons in buttons).\nShapes are decorative; put the meaning in text. If a click must do something, use a `Button`.\n\nImport: import { Shape } from \"@/components/Shape\";",
+      "properties": [
+        {
+          "name": "name",
+          "type": "VARIANT",
+          "defaultValue": "leaf",
+          "variantOptions": [
+            "leaf",
+            "lake",
+            "pebble",
+            "sun",
+            "moon",
+            "drop",
+            "ribbon",
+            "fragment-1",
+            "fragment-2",
+            "fragment-3",
+            "fragment-4"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "name": "name=leaf",
+          "layers": [
+            {
+              "name": "name=leaf",
+              "type": "COMPONENT",
+              "depth": 0,
+              "bound": {},
+              "unbound": []
+            },
+            {
+              "name": "shape",
+              "type": "VECTOR",
+              "depth": 1,
+              "bound": {
+                "fills[0]": "color/shape/1"
+              },
+              "unbound": []
+            }
+          ]
+        },
+        {
+          "name": "name=lake",
+          "layers": [
+            {
+              "name": "name=lake",
+              "type": "COMPONENT",
+              "depth": 0,
+              "bound": {},
+              "unbound": []
+            },
+            {
+              "name": "shape",
+              "type": "VECTOR",
+              "depth": 1,
+              "bound": {
+                "fills[0]": "color/shape/1"
+              },
+              "unbound": []
+            }
+          ]
+        },
+        {
+          "name": "name=pebble",
+          "layers": [
+            {
+              "name": "name=pebble",
+              "type": "COMPONENT",
+              "depth": 0,
+              "bound": {},
+              "unbound": []
+            },
+            {
+              "name": "shape",
+              "type": "VECTOR",
+              "depth": 1,
+              "bound": {
+                "fills[0]": "color/shape/1"
+              },
+              "unbound": []
+            }
+          ]
+        },
+        {
+          "name": "name=sun",
+          "layers": [
+            {
+              "name": "name=sun",
+              "type": "COMPONENT",
+              "depth": 0,
+              "bound": {},
+              "unbound": []
+            },
+            {
+              "name": "shape",
+              "type": "VECTOR",
+              "depth": 1,
+              "bound": {
+                "fills[0]": "color/shape/1"
+              },
+              "unbound": []
+            }
+          ]
+        },
+        {
+          "name": "name=moon",
+          "layers": [
+            {
+              "name": "name=moon",
+              "type": "COMPONENT",
+              "depth": 0,
+              "bound": {},
+              "unbound": []
+            },
+            {
+              "name": "shape",
+              "type": "VECTOR",
+              "depth": 1,
+              "bound": {
+                "fills[0]": "color/shape/1"
+              },
+              "unbound": []
+            }
+          ]
+        },
+        {
+          "name": "name=drop",
+          "layers": [
+            {
+              "name": "name=drop",
+              "type": "COMPONENT",
+              "depth": 0,
+              "bound": {},
+              "unbound": []
+            },
+            {
+              "name": "shape",
+              "type": "VECTOR",
+              "depth": 1,
+              "bound": {
+                "fills[0]": "color/shape/1"
+              },
+              "unbound": []
+            }
+          ]
+        },
+        {
+          "name": "name=ribbon",
+          "layers": [
+            {
+              "name": "name=ribbon",
+              "type": "COMPONENT",
+              "depth": 0,
+              "bound": {},
+              "unbound": []
+            },
+            {
+              "name": "shape",
+              "type": "VECTOR",
+              "depth": 1,
+              "bound": {
+                "fills[0]": "color/shape/1"
+              },
+              "unbound": []
+            }
+          ]
+        },
+        {
+          "name": "name=fragment-1",
+          "layers": [
+            {
+              "name": "name=fragment-1",
+              "type": "COMPONENT",
+              "depth": 0,
+              "bound": {},
+              "unbound": []
+            },
+            {
+              "name": "shape",
+              "type": "VECTOR",
+              "depth": 1,
+              "bound": {
+                "fills[0]": "color/shape/1"
+              },
+              "unbound": []
+            }
+          ]
+        },
+        {
+          "name": "name=fragment-2",
+          "layers": [
+            {
+              "name": "name=fragment-2",
+              "type": "COMPONENT",
+              "depth": 0,
+              "bound": {},
+              "unbound": []
+            },
+            {
+              "name": "shape",
+              "type": "VECTOR",
+              "depth": 1,
+              "bound": {
+                "fills[0]": "color/shape/1"
+              },
+              "unbound": []
+            }
+          ]
+        },
+        {
+          "name": "name=fragment-3",
+          "layers": [
+            {
+              "name": "name=fragment-3",
+              "type": "COMPONENT",
+              "depth": 0,
+              "bound": {},
+              "unbound": []
+            },
+            {
+              "name": "shape",
+              "type": "VECTOR",
+              "depth": 1,
+              "bound": {
+                "fills[0]": "color/shape/1"
+              },
+              "unbound": []
+            }
+          ]
+        },
+        {
+          "name": "name=fragment-4",
+          "layers": [
+            {
+              "name": "name=fragment-4",
+              "type": "COMPONENT",
+              "depth": 0,
+              "bound": {},
+              "unbound": []
+            },
+            {
+              "name": "shape",
+              "type": "VECTOR",
+              "depth": 1,
+              "bound": {
+                "fills[0]": "color/shape/1"
+              },
+              "unbound": []
+            }
+          ]
         }
       ]
     }

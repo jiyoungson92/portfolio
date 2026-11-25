@@ -81,6 +81,23 @@ test("a difference that is not in the known list fails; the same one listed pass
   assert.equal(r.ok, true);
 });
 
+test("a code prop whose type the manifest can't read → mismatch that points at the code", () => {
+  const comps = codeComponentsFromManifest(sb).map((c) => (c.name === "Button" ? { ...c, props: { ...c.props, size: { kind: "other", raw: "ButtonSize" } } } : c));
+  const r = run({ codeComponents: comps });
+  const row = r.rows.find((x) => x.subject === "Button.size");
+  assert.equal(row.status, "mismatch");
+  assert.match(row.suggestion, /Fix the code, not Figma/);
+});
+
+test("a code-only component is missing unless the known list says it's code-only", () => {
+  const extra = [...codeComponentsFromManifest(sb), { name: "Pattern", props: {} }];
+  const strict = run({ codeComponents: extra, known: { differences: [] } });
+  assert.equal(strict.rows.find((x) => x.subject === "Pattern").status, "missing");
+  const r = run({ codeComponents: extra });
+  assert.equal(r.rows.find((x) => x.subject === "Pattern").status, "known");
+  assert.equal(r.ok, true);
+});
+
 test("without known differences the real data fails (the list is doing the work)", () => {
   assert.equal(run({ known: { differences: [] } }).ok, false);
 });

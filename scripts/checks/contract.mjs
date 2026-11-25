@@ -72,6 +72,11 @@ export function checkContract({ codeComponents, tokens, figma, known }) {
   for (const comp of codeComponents) {
     const fc = figmaComps.get(comp.name);
     if (!fc) {
+      const k = isKnown("component-code-only", { component: comp.name });
+      if (k) {
+        add("component", comp.name, STATUS.KNOWN, { known: k.id });
+        continue;
+      }
       add("component", comp.name, STATUS.MISSING, { code: "component", figma: "—", suggestion: `Create component "${comp.name}" on the Library page (${RESYNC}).` });
       continue;
     }
@@ -88,6 +93,10 @@ export function checkContract({ codeComponents, tokens, figma, known }) {
       }
       if (FIGMA_KIND[fp.type] !== cp.kind) {
         const k = isKnown("prop-type", { component: comp.name, prop });
+        if (!k && cp.kind === "other") {
+          add("property", subject, STATUS.MISMATCH, { code: `unreadable type (${cp.raw})`, figma: fp.type, suggestion: `Fix the code, not Figma: the components manifest can't read "${prop}" on ${comp.name} as a union (type ${cp.raw}). Declare it as an explicit literal union so its values can be compared.` });
+          continue;
+        }
         if (k) add("property", subject, STATUS.KNOWN, { known: k.id });
         else add("property", subject, STATUS.MISMATCH, { code: cp.kind, figma: fp.type, suggestion: `Change Figma property "${prop}" on "${comp.name}" to ${cp.kind === "union" ? "VARIANT" : cp.kind.toUpperCase()} to match the code.` });
         continue;

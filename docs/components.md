@@ -68,7 +68,7 @@ Decorative cut-paper shape. Rules and roles: `docs/shapes.md`.
 | `name` | `"leaf" \| "lake" \| "pebble" \| "sun" \| "moon" \| "drop" \| "ribbon" \| "fragment-1"`…`"fragment-4"` | **required** | |
 | `color` | `"color.shape.1"`…`"color.shape.4"` | `"color.shape.1"` | Only shape color tokens |
 | `size` | `number` (px) | `24` | Square the shape fits into; aspect ratio kept |
-| `playful` | `boolean` | `false` | Hover wiggle; off under reduced motion |
+| `playful` | `boolean` | `false` | Hover wiggle; click spins `sun` / cycles `pebble` colors (mouse and touch only). Movement off under reduced motion |
 
 Always `aria-hidden`, never focusable.
 
