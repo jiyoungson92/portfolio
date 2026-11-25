@@ -30,9 +30,17 @@ node scripts/figma-sync/build-sync.mjs            # first sync
 node scripts/figma-sync/build-sync.mjs --replace  # rebuild existing Library components
 ```
 
-Generates `scripts/figma-sync/out/variables.js` and `components.js` from `tokens/*.json` and component JSDoc. Pass each file's content to `use_figma` (after `create_session`), variables first. The templates are in `scripts/figma-sync/figma/`.
+Generates `scripts/figma-sync/out/variables.js`, `components.js`, `shapes.js` and `text.js` from `tokens/*.json`, component JSDoc and `Shape/shapes.ts`. Pass a file's content to `use_figma` (after `create_session`), variables first. The templates are in `scripts/figma-sync/figma/`.
 
-- Variables are upserted by name (safe to re-run). Components refuse to overwrite existing ones unless `--replace`.
+| Change in code | Calls (after `whoami` + `create_session`) |
+| --- | --- |
+| Token values only (colors, sizes; Shape colors follow `color/shape/*`) | `variables.js` |
+| Fonts or letter spacing | `variables.js` + `text.js` (updates text layers in place) |
+| Component structure (props, variants, layers) | `variables.js` + `components.js --replace` (rebuilds; instances outside Library lose their main component) |
+
+- Variables are upserted by name (safe to re-run), then variables in Primitive and Semantic that are no longer in code are **deleted** (returned as `deleted`). Pruning is skipped if any alias fails.
+- Components refuse to overwrite existing ones unless `--replace`. Prefer `text.js` for font changes: it keeps the components (and their instances) and stops before changing anything if a font is missing.
+- Fonts: the primitive `font.family.<key>` names the Figma family (`bricolage-grotesque` → "Bricolage Grotesque"), the weight picks the style (400 Regular, 600 Semi Bold, 700 Bold), and letter spacing is converted from em to percent.
 - The components call returns `unbound` (visual values not bound to a variable). It must be empty except for the known gaps below.
 
 ## Code ↔ Figma mapping
@@ -48,6 +56,8 @@ Generates `scripts/figma-sync/out/variables.js` and `components.js` from `tokens
 | `children` (text content) | TEXT property `children` |
 | CSS states (`:hover`, `:focus-visible`, `:disabled`) | Button variant property `state` |
 | JSDoc above the component | Component description |
+| `font.family.*` (next/font variable + fallbacks) | Same family on text layers; variables not bound (`checks/known-differences.json`) |
+| Letter spacing in em (`heading.letter-spacing.*`) | Text letter spacing in percent (−0.03em → −3%) |
 
 What can't be expressed in Figma is listed, with reasons, in `checks/known-differences.json`. `npm run check` compares code and Figma and ignores only those entries (`docs/checks.md`).
 

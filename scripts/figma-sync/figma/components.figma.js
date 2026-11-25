@@ -57,17 +57,26 @@ function paddingVar(node, xName, yName) {
   bind(node, "paddingBottom", yName);
 }
 
-// ---------- fonts (Inter stands in for the code's system font stack) ----------
-const inter = (await figma.listAvailableFontsAsync()).filter((f) => f.fontName.family === "Inter").map((f) => f.fontName.style);
-const pick = (...styles) => styles.find((s) => inter.includes(s)) || "Regular";
-const STYLE = { regular: pick("Regular"), semibold: pick("Semi Bold", "SemiBold"), bold: pick("Bold") };
-for (const style of new Set(Object.values(STYLE))) await figma.loadFontAsync({ family: "Inter", style });
+// ---------- fonts (from tokens: DATA.fonts, built by build-sync.mjs) ----------
+const available = await figma.listAvailableFontsAsync();
+async function fontName(f) {
+  const styles = available.filter((a) => a.fontName.family === f.family).map((a) => a.fontName.style);
+  const style = f.styles.find((st) => styles.includes(st));
+  if (!style) throw new Error(`Font ${f.family} (${f.styles.join(" / ")}) is not available in Figma. Available styles: ${styles.join(", ") || "none"}`);
+  const fn = { family: f.family, style };
+  await figma.loadFontAsync(fn);
+  return fn;
+}
+const FONT = { button: await fontName(DATA.fonts.button), text: await fontName(DATA.fonts.text), heading: {} };
+for (const [size, f] of Object.entries(DATA.fonts.heading)) FONT.heading[size] = await fontName(f);
+const letterSpacing = (f) => ({ unit: "PERCENT", value: f.letterSpacingPercent });
 
-async function makeText(chars, style, sizeVar, colorVar, lineHeightPercent) {
+async function makeText(chars, font, sizeVar, colorVar, lineHeightPercent, spacing) {
   const t = figma.createText();
   t.name = "children";
-  t.fontName = { family: "Inter", style };
+  t.fontName = font;
   t.characters = chars;
+  t.letterSpacing = letterSpacing(spacing);
   const sv = V(sizeVar);
   if (sv) {
     try {
@@ -139,7 +148,7 @@ for (const variant of B.variants) {
       strokeVar(c, colors.border);
       c.strokeAlign = "INSIDE";
       bind(c, "strokeWeight", "border-width/default");
-      const label = await makeText("Button", STYLE.semibold, `font/size/body/${size}`, colors.text, B.lineHeightPercent);
+      const label = await makeText("Button", FONT.button, `font/size/body/${size}`, colors.text, B.lineHeightPercent, DATA.fonts.button);
       c.appendChild(label);
       if (state === "focus-visible") {
         const w = await resolveNumber(V("focus/ring/width"));
@@ -185,7 +194,7 @@ for (const size of H.sizes) {
   c.primaryAxisSizingMode = "AUTO";
   c.counterAxisSizingMode = "AUTO";
   const [group, step] = size.split("-");
-  c.appendChild(await makeText("Heading", STYLE.bold, `font/size/${group}/${step}`, "color/text/primary", H.lineHeightPercent[group]));
+  c.appendChild(await makeText("Heading", FONT.heading[size], `font/size/${group}/${step}`, "color/text/primary", H.lineHeightPercent[group], DATA.fonts.heading[size]));
   headingComps.push(c);
 }
 const headingSet = figma.combineAsVariants(headingComps, page);
@@ -209,7 +218,7 @@ for (const size of T.sizes) {
     c.layoutMode = "HORIZONTAL";
     c.primaryAxisSizingMode = "AUTO";
     c.counterAxisSizingMode = "AUTO";
-    c.appendChild(await makeText("The quick brown fox jumps over the lazy dog.", STYLE.regular, `font/size/body/${size}`, `color/text/${tone}`, T.lineHeightPercent));
+    c.appendChild(await makeText("The quick brown fox jumps over the lazy dog.", FONT.text, `font/size/body/${size}`, `color/text/${tone}`, T.lineHeightPercent, DATA.fonts.text));
     textComps.push(c);
   }
 }
@@ -305,7 +314,7 @@ return {
     Text: Object.keys(textSet.componentPropertyDefinitions),
     Card: Object.keys(card.componentPropertyDefinitions),
   },
-  fonts: STYLE,
+  fonts: FONT,
   missingVariables: [...new Set(missing)],
   fallbacks: [...new Set(fallbacks)],
   unbound: unbound.slice(0, 60),

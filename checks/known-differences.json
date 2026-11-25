@@ -188,16 +188,16 @@
     {
       "id": "font-family",
       "compared": false,
-      "code": "System font stack",
-      "figma": "Inter as stand-in; font/family/* variables hold the stack as text, not bound",
-      "reason": "Figma can't use system-ui. Decided in Step 6."
+      "code": "next/font CSS variable + fallback stack (e.g. var(--font-inter), system-ui, …)",
+      "figma": "Same font families (Chelsea Market, Bricolage Grotesque, Inter) set on text layers; font/family/* variables hold the CSS stack as text and are not bound",
+      "reason": "A Figma font family variable must be a plain family name, but the code value is a CSS stack with a variable and fallbacks."
     },
     {
       "id": "font-weight",
       "compared": false,
       "code": "font.weight.* tokens",
-      "figma": "Inter styles (Regular / Semi Bold / Bold), not bound",
-      "reason": "Binding a weight number to a stand-in font isn't reliable."
+      "figma": "Font styles (Regular / Semi Bold / Bold) picked from the weight; not bound",
+      "reason": "Figma selects weight through the font style name; the sync maps 400/600/700 to the style."
     },
     {
       "id": "line-height-ratio",
@@ -205,6 +205,13 @@
       "code": "Unitless line height (e.g. 1.5)",
       "figma": "Percent (150%); font/line-height/* variables unscoped",
       "reason": "A bound Figma line-height variable is read as pixels, not a ratio."
+    },
+    {
+      "id": "letter-spacing-unit",
+      "compared": false,
+      "code": "Letter spacing in em per Heading size (font.letter-spacing.*, e.g. -0.03em)",
+      "figma": "Text layers use PERCENT (-3%); font/letter-spacing/* variables hold the em number, unscoped and not bound",
+      "reason": "A bound Figma letter-spacing variable is read as pixels, not em."
     },
     {
       "id": "motion",

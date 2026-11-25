@@ -1,12 +1,12 @@
 // Generates the Figma scripts for a code → Figma sync (docs/figma.md).
 // Run: node scripts/figma-sync/build-sync.mjs [--replace]
-// Output: scripts/figma-sync/out/variables.js and components.js (git-ignored).
+// Output: scripts/figma-sync/out/variables.js, components.js, shapes.js and text.js (git-ignored).
 // Each output is passed as-is to the Figma MCP `use_figma` tool. Values come from
 // tokens/*.json and component JSDoc, never typed by hand.
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { FIGMA_TYPE, ROOT, flatten, listJson, rawValue, readJson, refName } from "../lib/tokens.mjs";
+import { FIGMA_TYPE, ROOT, flatten, listJson, loadTokens, rawValue, readJson, refName } from "../lib/tokens.mjs";
 
 const OUT = path.join(ROOT, "scripts/figma-sync/out");
 const REPLACE = process.argv.includes("--replace");
@@ -110,9 +110,30 @@ const lineHeightOf = (semanticRef) => {
   return Math.round(Number(prim.value) * 100);
 };
 
+// Figma fonts from the tokens: the primitive font.family key names the font
+// (font.family.bricolage-grotesque → "Bricolage Grotesque"), the weight picks the style.
+const tk = await loadTokens({ mode: "light" });
+const WEIGHT_STYLES = { 400: ["Regular"], 500: ["Medium"], 600: ["SemiBold", "Semi Bold"], 700: ["Bold"] };
+const familyName = (key) => key.split("-").map((w) => w[0].toUpperCase() + w.slice(1)).join(" ");
+const fontOf = (familyToken, weightToken, letterSpacingToken = "font.letter-spacing.body") => {
+  const family = tk.resolve(familyToken);
+  if (family.path[0] !== "font" || family.path[1] !== "family") throw new Error(`${familyToken} does not resolve to a font.family primitive`);
+  const weight = Number(tk.resolve(weightToken).value);
+  if (!WEIGHT_STYLES[weight]) throw new Error(`No Figma style name for font weight ${weight} (${weightToken})`);
+  const em = parseFloat(String(tk.resolve(letterSpacingToken).value));
+  return { family: familyName(family.path[2]), weight, styles: WEIGHT_STYLES[weight], letterSpacingPercent: Math.round(em * 10000) / 100 };
+};
+const HEADING_SIZES = ["display-lg", "display-md", "display-sm", "title-lg", "title-md", "title-sm"];
+const fonts = {
+  button: fontOf("button.font-family", "button.font-weight"),
+  text: fontOf("text.font-family", "text.font-weight"),
+  heading: Object.fromEntries(HEADING_SIZES.map((s) => [s, fontOf(`heading.font-family.${s}`, `heading.font-weight.${s}`, `heading.letter-spacing.${s}`)])),
+};
+
 const componentData = {
   replace: REPLACE,
   names: ["Button", "Heading", "Text", "Card"],
+  fonts,
   descriptions: Object.fromEntries(await Promise.all(["Button", "Heading", "Text", "Card"].map(async (n) => [n, await jsdoc(n)]))),
   button: {
     variants: ["primary", "secondary"],
@@ -122,7 +143,7 @@ const componentData = {
     lineHeightPercent: lineHeightOf("font.line-height.control"),
   },
   heading: {
-    sizes: ["display-lg", "display-md", "display-sm", "title-lg", "title-md", "title-sm"],
+    sizes: HEADING_SIZES,
     lineHeightPercent: { display: lineHeightOf("font.line-height.display"), title: lineHeightOf("font.line-height.title") },
   },
   text: { sizes: ["lg", "md", "sm"], tones: ["primary", "secondary"], lineHeightPercent: lineHeightOf("font.line-height.body") },
@@ -154,6 +175,7 @@ const sizes = {
   "variables.js": await emit("variables.figma.js", { primitive, semantic }, "variables.js"),
   "components.js": await emit("components.figma.js", componentData, "components.js"),
   "shapes.js": await emit("shapes.figma.js", await shapeData(), "shapes.js"),
+  "text.js": await emit("text.figma.js", { fonts }, "text.js"),
 };
 console.log(`✓ Primitive ${primitive.tokens.length}, Semantic ${semantic.tokens.length} variables`);
 for (const [f, n] of Object.entries(sizes)) console.log(`✓ scripts/figma-sync/out/${f} (${(n / 1024).toFixed(1)} KB)`);
