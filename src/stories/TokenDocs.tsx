@@ -4,7 +4,24 @@
  * so the page always shows what the site uses. No values are copied here.
  */
 import type { CSSProperties } from "react";
-import styles from "./TokenDocs.module.css";
+
+// Tailwind classes from tokens. The two column templates are multiples of a spacing token, which have no
+// class until layout tokens exist (docs/decisions.md → 레이아웃 토큰), so they stay inline with token variables.
+const styles = {
+  grid: "grid gap-space-4 my-space-4",
+  item: "flex flex-col gap-space-2",
+  swatch: "h-space-16 border-solid border-(length:--border-width-default) border-color-border-subtle rounded-radius-control",
+  radiusBox: "h-space-20 bg-color-background-subtle border-solid border-(length:--border-width-default) border-color-border-strong",
+  list: "flex flex-col gap-space-4 my-space-4",
+  row: "grid items-center gap-space-4",
+  meta: "flex flex-col gap-space-1 min-w-[0]",
+  name: "text-font-size-body-sm font-font-weight-body-strong text-color-text-primary wrap-anywhere",
+  detail: "text-font-size-100 text-color-text-secondary wrap-anywhere",
+  sample: "text-color-text-primary font-font-family-body",
+  bar: "h-space-4 bg-color-accent-default rounded-radius-sm",
+};
+const gridColumns: CSSProperties = { gridTemplateColumns: "repeat(auto-fill, minmax(calc(var(--space-24) * 2), 1fr))" };
+const rowColumns: CSSProperties = { gridTemplateColumns: "calc(var(--space-24) * 2.5) 1fr" };
 
 type TokenNode = { $value?: unknown; [key: string]: unknown };
 export type FlatToken = { path: string; cssVar: string; value: string };
@@ -45,7 +62,7 @@ function Meta({ token }: { token: FlatToken }) {
 
 export function ColorGrid({ tokens }: { tokens: FlatToken[] }) {
   return (
-    <div className={styles.grid}>
+    <div className={styles.grid} style={gridColumns}>
       {tokens.map((t) => (
         <div key={t.path} className={styles.item}>
           <div className={styles.swatch} style={{ backgroundColor: `var(${t.cssVar})` }} />
@@ -60,7 +77,7 @@ export function FontSizeList({ tokens }: { tokens: FlatToken[] }) {
   return (
     <div className={styles.list}>
       {tokens.map((t) => (
-        <div key={t.path} className={styles.row}>
+        <div key={t.path} className={styles.row} style={rowColumns}>
           <Meta token={t} />
           <span className={styles.sample} style={{ fontSize: `var(${t.cssVar})` }}>
             The quick brown fox
@@ -77,7 +94,7 @@ export function TypeValueList({ tokens, property }: { tokens: FlatToken[]; prope
       {tokens.map((t) => {
         const style: CSSProperties = { [property]: `var(${t.cssVar})` };
         return (
-          <div key={t.path} className={styles.row}>
+          <div key={t.path} className={styles.row} style={rowColumns}>
             <Meta token={t} />
             <span className={styles.sample} style={style}>
               {property === "lineHeight"
@@ -95,7 +112,7 @@ export function SpacingList({ tokens }: { tokens: FlatToken[] }) {
   return (
     <div className={styles.list}>
       {tokens.map((t) => (
-        <div key={t.path} className={styles.row}>
+        <div key={t.path} className={styles.row} style={rowColumns}>
           <Meta token={t} />
           <div className={styles.bar} style={{ width: `var(${t.cssVar})` }} />
         </div>
@@ -106,7 +123,7 @@ export function SpacingList({ tokens }: { tokens: FlatToken[] }) {
 
 export function RadiusGrid({ tokens }: { tokens: FlatToken[] }) {
   return (
-    <div className={styles.grid}>
+    <div className={styles.grid} style={gridColumns}>
       {tokens.map((t) => (
         <div key={t.path} className={styles.item}>
           <div className={styles.radiusBox} style={{ borderRadius: `var(${t.cssVar})` }} />

@@ -43,7 +43,7 @@ export const ArticleWithActions: Story = {
         Project name
       </Heading>
       <Text tone="secondary">Short project description.</Text>
-      <div style={{ display: "flex", gap: "var(--space-3)" }}>
+      <div className="flex gap-space-3">
         <Button size="sm">Action</Button>
         <Button size="sm" variant="secondary">
           Secondary
@@ -57,7 +57,7 @@ export const ArticleWithActions: Story = {
 export const InAList: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <ul style={{ display: "grid", gap: "var(--space-6)", margin: 0, padding: 0, listStyle: "none" }}>
+    <ul className="grid gap-space-6 m-[0] p-[0] list-none">
       {["One", "Two"].map((name) => (
         <Card key={name} as="li" media={<MediaPlaceholder />}>
           <Heading level={3} size="title-md">

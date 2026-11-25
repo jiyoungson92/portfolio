@@ -93,7 +93,7 @@ Storybook is where components and tokens are checked (run it with `npm run story
 - **Stories:** `src/components/{Name}/{Name}.stories.tsx`, next to the component. Show every variant, size and state (how to force states: `docs/states.md`).
 - **Docs:** autodocs for every component. The description comes from the JSDoc **directly above** the exported component, and props descriptions come from JSDoc on the props type. Add `@import import { Name } from "@/components/Name";` to that JSDoc so the manifest shows the real import path.
 - **Tokens page:** `Foundations/Tokens` (`src/stories/Tokens.mdx`) reads `tokens/*.json` and draws everything with the built CSS variables.
-- **Global CSS:** `.storybook/preview.tsx` imports `src/app/globals.css`, so stories use the same tokens as the site.
+- **Global CSS:** `.storybook/preview.tsx` imports `src/app/globals.css` (tokens + token-only Tailwind) and adds the body classes from `src/app/body.ts`, so stories use the same tokens and styles as the site.
 - **Accessibility:** addon-a11y checks every story (rules and how to check: `docs/accessibility.md`).
 - **MCP for agents:** while Storybook runs, `http://localhost:6006/mcp` serves `@storybook/addon-mcp`. It's registered for Claude Code in `.mcp.json` (project scope, server name `storybook`). Tools: `docs-list`, `docs-show`, `docs-show-story`, `stories-find-by-component`, `stories-preview`, `stories-changed`, `get-storybook-story-instructions`.
 - **Manifest:** `http://localhost:6006/manifests/components.json` (and `storybook-static/manifests/components.json` after a build) lists each component's description, import path, props and story snippets.

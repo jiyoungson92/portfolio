@@ -45,12 +45,12 @@ export const AllStates: Story = {
     controls: { disable: true },
   },
   render: () => (
-    <table style={{ borderSpacing: "var(--space-4)" }}>
+    <table className="border-separate border-spacing-space-4">
       <thead>
         <tr>
           <td />
           {STATES.map((st) => (
-            <th key={st} scope="col" style={{ textAlign: "left", fontSize: "var(--font-size-body-sm)" }}>
+            <th key={st} scope="col" className="text-left text-font-size-body-sm">
               {st}
             </th>
           ))}
@@ -60,7 +60,7 @@ export const AllStates: Story = {
         {VARIANTS.flatMap((v) =>
           SIZES.map((s) => (
             <tr key={`${v}-${s}`}>
-              <th scope="row" style={{ textAlign: "left", fontSize: "var(--font-size-body-sm)" }}>
+              <th scope="row" className="text-left text-font-size-body-sm">
                 {v} / {s}
               </th>
               {STATES.map((st) => (

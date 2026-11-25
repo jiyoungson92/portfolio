@@ -1,10 +1,9 @@
-import type { CSSProperties, SVGAttributes } from "react";
+import type { SVGAttributes } from "react";
 import { cx } from "../cx";
-import { shapeColorVar, type PatternColor } from "../Shape/colors";
+import type { PatternColor } from "../Shape/colors";
 import { SHAPES } from "../Shape/shapes";
-import shapeStyles from "../Shape/Shape.module.css";
+import { PATTERN_FILL_CLASS, PLAYFUL_CLASS } from "../Shape/styles";
 import { PATTERN_VIEWBOX, pebbleCheck, ribbonStripes } from "./generate";
-import styles from "./Pattern.module.css";
 
 export type PatternMotif = "ribbon" | "pebble";
 
@@ -46,7 +45,6 @@ export function Pattern({
 }: PatternProps) {
   const { width, height } = PATTERN_VIEWBOX;
   const pebbleHalf = Number(SHAPES.pebble.viewBox.split(" ")[2]) / 2; // center each pebble on its point
-  const vars = { "--pattern-fg": shapeColorVar(foreground), "--pattern-bg": shapeColorVar(background) } as CSSProperties;
   return (
     <svg
       viewBox={`0 0 ${width} ${height}`}
@@ -55,19 +53,19 @@ export function Pattern({
       height="100%"
       aria-hidden="true"
       focusable="false"
-      className={cx(styles.pattern, className)}
-      style={{ ...vars, ...style }}
+      className={cx("block w-full h-full", className)}
+      style={style}
       {...rest}
     >
-      <rect className={styles.background} width={width} height={height} />
-      <g className={styles.motif}>
+      <rect className={PATTERN_FILL_CLASS[background]} width={width} height={height} />
+      <g className={PATTERN_FILL_CLASS[foreground]}>
         {motif === "ribbon"
           ? ribbonStripes(seed).map((d, i) => <path key={i} d={d} />)
           : pebbleCheck(seed).map((p, i) => (
               <g key={i} transform={`translate(${p.x} ${p.y}) rotate(${p.rotate}) scale(${p.scale})`}>
                 <g transform={`translate(${-pebbleHalf} ${-pebbleHalf})`}>
                   {SHAPES.pebble.d.map((d, j) => (
-                    <path key={j} d={d} className={cx(playful && shapeStyles.playful)} />
+                    <path key={j} d={d} className={cx(playful && PLAYFUL_CLASS)} />
                   ))}
                 </g>
               </g>

@@ -23,7 +23,7 @@ export const Default: Story = {};
 export const Levels: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div style={{ display: "grid", gap: "var(--space-4)" }}>
+    <div className="grid gap-space-4">
       {LEVELS.map((level) => (
         <Heading key={level} level={level}>
           Level {level} heading
@@ -37,7 +37,7 @@ export const Levels: Story = {
 export const Sizes: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div style={{ display: "grid", gap: "var(--space-4)" }}>
+    <div className="grid gap-space-4">
       {SIZES.map((size) => (
         <Heading key={size} level={2} size={size}>
           h2 at size {size}

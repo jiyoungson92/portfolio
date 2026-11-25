@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState, type MouseEvent, type SVGAttributes } from "react";
 import { cx } from "../cx";
-import { SHAPE_COLORS, shapeColorVar, type ShapeColor } from "./colors";
+import { SHAPE_COLORS, type ShapeColor } from "./colors";
 import { SHAPES, type ShapeName } from "./shapes";
-import styles from "./Shape.module.css";
+import { PLAYFUL_CLASS, SHAPE_TEXT_CLASS } from "./styles";
 
 export type ShapeProps = Omit<SVGAttributes<SVGSVGElement>, "color" | "children"> & {
   /** Which shape to draw. */
@@ -70,8 +70,15 @@ export function Shape({ name, color = "color.shape.1", size = 24, playful = fals
       focusable="false"
       ref={svgRef}
       data-shape={name}
-      className={cx(styles.shape, playful && styles.playful, clickable && styles.clickable, spinning && styles.spin, className)}
-      style={{ color: shapeColorVar(shownColor), ...style }}
+      className={cx(
+        "inline-block flex-none",
+        SHAPE_TEXT_CLASS[shownColor],
+        // The spin wins over the hover wiggle while it runs.
+        playful && (spinning ? "transform-fill origin-center motion-safe:animate-shape-spin" : PLAYFUL_CLASS),
+        clickable && "cursor-pointer transition-colors duration-(--shape-wiggle-duration) ease-shape-wiggle-easing",
+        className,
+      )}
+      style={style}
       onClick={clickable ? handleClick : onClick}
       onAnimationEnd={(event) => {
         if (event.animationName.includes("spin")) setSpinning(false);

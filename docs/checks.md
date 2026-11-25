@@ -37,12 +37,19 @@ Every failing row prints a **suggested Figma fix**. Nothing is changed automatic
 
 ## 2. Hard-coded values (`scripts/checks/hardcoded.mjs`)
 
-Scans `src/**/*.{css,ts,tsx}` (not the generated `src/styles/tokens.css`) for:
+Scans `src/**/*.{css,ts,tsx}` (not the generated `src/styles/tokens.css` and `src/styles/tailwind-theme.css`).
+
+**Tailwind classes** (every string in TS/TSX, and `@apply` in CSS; rules in `docs/tokens.md` → Tailwind):
+- arbitrary values and properties: `p-[13px]`, `bg-[#333]`, `hover:text-[22px]`, `[mask-type:alpha]`. Only the reset values may be written as `[…]` (`m-[0]`).
+- variable shorthands: `duration-(--…)` and the like only for token variables without a theme class (durations, border/outline widths and offsets). `bg-(--color-text-primary)` fails with the class to use instead; an unknown variable fails.
+- bare numbers that become a unit: `border-2`, `duration-150`, `rotate-45`, `opacity-50`, `outline-offset-2`; `border`, `outline`, `ring` alone (1px).
+
+**Raw values** anywhere:
 - colors: hex, `rgb()`, `rgba()`, `hsl()`, `hsla()`
 - sizes with units: `px`, `rem`, `em`, `%`, `vh`, `vw`, `ms`, `s`
 - numbers in inline `style={{ … }}` objects (except 0)
 
-Allowed: token variables (`var(--…)`), unitless numbers (multipliers, ratios) and the reset values listed in `docs/tokens.md` → "Allowed reset values" (read from that file at run time). Comments are ignored. Output: `file:line value`.
+Allowed: token classes, token variables (`var(--…)`), unitless numbers (multipliers, ratios, `grid-cols-3`) and the reset values listed in `docs/tokens.md` → "Allowed reset values" (read from that file at run time). Which token variables have a theme class comes from the token mapping (`scripts/lib/tailwind.mjs`). Comments are ignored. Output: `file:line value` and the reason.
 
 ## 3. Token contrast (`scripts/checks/contrast.mjs`)
 
@@ -52,7 +59,9 @@ To add a rule: add `{ id, fg, bg, kind, rule }` (bg can be `"$backgrounds"`). Ne
 
 ## Tests for the checks
 
-`npm run test:checks` (`scripts/checks/tests/`, Node's built-in test runner). The contract tests use a frozen, consistent snapshot (`scripts/checks/tests/fixtures/consistent/`), so they test the checker and stay green while code is ahead of Figma; live drift is reported by the check itself. They feed broken inputs and expect failures, e.g. a renamed Button in the Figma manifest, a changed variable value, `#333` in CSS, `padding: 8px`, a token pair below 4.5:1, and the CLI exiting 1 on a broken manifest.
+`npm run test:checks` (`scripts/checks/tests/`, Node's built-in test runner). The contract tests use a frozen, consistent snapshot (`scripts/checks/tests/fixtures/consistent/`), so they test the checker and stay green while code is ahead of Figma; live drift is reported by the check itself. They feed broken inputs and expect failures, e.g. a renamed Button in the Figma manifest, a changed variable value, `#333` in CSS, `padding: 8px`, `p-[13px]` / `bg-[#333]` / `duration-150` in classes (also in a broken copy of `Button.tsx`), a token pair below 4.5:1, and the CLI exiting 1 on a broken manifest.
+
+`tailwind-theme.test.mjs` builds the real `globals.css` and checks that Tailwind's default classes (`bg-red-500`, `p-4`, `rounded`, `font-sans`, …) produce no CSS, that token classes produce `var(--token)`, and that the generated theme is up to date.
 
 ## CI
 

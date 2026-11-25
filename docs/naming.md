@@ -43,7 +43,8 @@ Examples: `button.radius`, `button.min-height.md`, `card.padding`, `heading.size
 
 ## Components
 
-- Folder: `src/components/{Name}/` with `{Name}.tsx`, `{Name}.module.css` and `index.ts`.
+- Folder: `src/components/{Name}/` with `{Name}.tsx` and `index.ts`. No CSS file; styles are Tailwind classes (`docs/tokens.md` → Tailwind).
 - Component and file names use PascalCase. Props types are `{Name}Props`, plus named unions such as `ButtonVariant`.
-- CSS Module class names match prop values (`.primary`, `.sm`, `.title-lg`).
+- Class maps are keyed by prop values (`VARIANT.primary`, `SIZE.sm`, `SIZE["title-lg"]`) and hold complete Tailwind class names.
+- Tailwind classes are the utility + the full token name (`bg-button-primary-background-default`), so a class always names its token.
 - Figma components and their properties use the **same names and values** as the code (`Button`, `variant=primary`, `size=md`); text content is the TEXT property `children`.

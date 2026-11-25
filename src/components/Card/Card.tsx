@@ -1,6 +1,5 @@
 import type { HTMLAttributes, ReactNode, Ref } from "react";
 import { cx } from "../cx";
-import styles from "./Card.module.css";
 
 export type CardElement = "div" | "article" | "section" | "li";
 
@@ -11,6 +10,13 @@ export type CardProps = HTMLAttributes<HTMLElement> & {
   as?: CardElement;
   ref?: Ref<HTMLElement & HTMLDivElement & HTMLLIElement>;
 };
+
+// Tailwind classes from tokens/component/card.json (docs/tokens.md → Tailwind).
+const CARD =
+  "m-[0] flex flex-col overflow-hidden bg-card-background border-solid border-(length:--card-border-width) border-card-border-color rounded-card-radius";
+// Images, SVGs and videos fill the media area edge to edge.
+const MEDIA = "bg-card-media-background [&>:is(img,svg,video)]:block [&>:is(img,svg,video)]:w-full [&>:is(img,svg,video)]:h-auto";
+const BODY = "flex flex-col gap-card-gap p-card-padding";
 
 /**
  * A static container with a surface background, border, rounded corners and inner padding.
@@ -26,9 +32,9 @@ export type CardProps = HTMLAttributes<HTMLElement> & {
  */
 export function Card({ media, as: Tag = "div", className, children, ...rest }: CardProps) {
   return (
-    <Tag className={cx(styles.card, className)} {...rest}>
-      {media ? <div className={styles.media}>{media}</div> : null}
-      <div className={styles.body}>{children}</div>
+    <Tag className={cx(CARD, className)} {...rest}>
+      {media ? <div className={MEDIA}>{media}</div> : null}
+      <div className={BODY}>{children}</div>
     </Tag>
   );
 }

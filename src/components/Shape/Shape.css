@@ -1,0 +1,30 @@
+/* Shape motion for Tailwind: keyframes and the animate-shape-* utilities (tokens/component/shape.json).
+   Used as motion-safe:… classes in Shape.tsx and Pattern.tsx, so movement is off under prefers-reduced-motion. */
+
+/* Paper-like wiggle on hover. */
+@utility animate-shape-wiggle {
+  animation: shape-wiggle var(--shape-wiggle-duration) var(--shape-wiggle-easing);
+}
+
+/* One springy turn (sun click). */
+@utility animate-shape-spin {
+  animation: shape-spin var(--shape-spin-duration) var(--shape-spin-easing);
+}
+
+@keyframes shape-wiggle {
+  25% {
+    transform: rotate(-4deg);
+  }
+  60% {
+    transform: rotate(3deg);
+  }
+  85% {
+    transform: rotate(-1deg);
+  }
+}
+
+@keyframes shape-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

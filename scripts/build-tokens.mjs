@@ -1,17 +1,22 @@
-// Builds src/styles/tokens.css from the DTCG JSON in tokens/.
-// Run with: npm run tokens (also runs automatically before dev and build)
+// Builds src/styles/tokens.css and src/styles/tailwind-theme.css from the DTCG JSON in tokens/.
+// Run with: npm run tokens (also runs automatically before dev, build and Storybook)
 //
 // 1. Check reference direction: component -> semantic -> primitive. Fails the build otherwise.
 // 2. Two Style Dictionary passes share the same primitives:
 //    base -> :root                (primitives + semantic (light colors) + component)
 //    dark -> [data-theme="dark"]  (only the semantic colors from color.dark.json)
-// 3. The results are joined into one CSS file.
+// 3. The results are joined into one CSS file (tokens.css).
+// 4. The Tailwind theme (tailwind-theme.css) is generated from the same base tokens: the default
+//    Tailwind theme is switched off and every token becomes one theme variable that points at the
+//    token's CSS variable (mapping rules: scripts/lib/tailwind.mjs, docs/tokens.md → "Tailwind").
 
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import StyleDictionary from "style-dictionary";
+import { tailwindEntries } from "./lib/tailwind.mjs";
 
 const OUTPUT = "src/styles/tokens.css";
+const TAILWIND_OUTPUT = "src/styles/tailwind-theme.css";
 const TIERS = ["primitive", "semantic", "component"];
 const DARK_FILE = "tokens/semantic/color.dark.json";
 
@@ -147,3 +152,33 @@ const css = [HEADER, await render(base), await render(dark)].join("\n\n") + "\n"
 await mkdir(path.dirname(OUTPUT), { recursive: true });
 await writeFile(OUTPUT, css);
 console.log(`✓ Wrote ${OUTPUT}`);
+
+// ---------------------------------------------------------------------------
+// Tailwind theme (token-only). `inline` makes each utility use the token variable directly
+// (e.g. .bg-color-background-page { background-color: var(--color-background-page) }), so dark mode
+// and any later token change flow through tokens.css. `--*: initial` removes every default theme
+// value (colors, spacing scale, fonts, radii, …), so only token classes exist.
+// ---------------------------------------------------------------------------
+const { allTokens } = await base.getPlatformTokens("css");
+const entries = tailwindEntries(allTokens.map((t) => ({ path: t.path, type: t.$type })));
+const tokenVars = new Set(entries.map((e) => e.cssVar));
+const clash = entries.filter((e) => e.themeVar && tokenVars.has(e.themeVar));
+if (clash.length) {
+  console.error(`✗ Tailwind theme variable would overwrite a token variable: ${clash.map((e) => e.themeVar).join(", ")}`);
+  process.exit(1);
+}
+const themed = entries.filter((e) => e.themeVar);
+const varOnly = entries.filter((e) => !e.themeVar);
+const themeCss = [
+  HEADER,
+  "",
+  "/* Tailwind theme: tokens only (docs/tokens.md → Tailwind). Class = utility + token name, e.g. bg-color-background-page. */",
+  "/* No theme namespace in Tailwind, use the variable shorthand: " + varOnly.map((e) => e.cssVar).join(", ") + " */",
+  "@theme inline {",
+  "  --*: initial;",
+  ...themed.map((e) => `  ${e.themeVar}: var(${e.cssVar});`),
+  "}",
+  "",
+].join("\n");
+await writeFile(TAILWIND_OUTPUT, themeCss);
+console.log(`✓ Wrote ${TAILWIND_OUTPUT} (${themed.length} theme variables, ${varOnly.length} variable-shorthand only)`);

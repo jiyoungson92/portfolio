@@ -5,8 +5,9 @@
 ## 핵심 규칙 (항상 지킬 것)
 
 - 코드가 진실이다. Figma는 코드에서 만든 사본이다.
-- 색·간격·폰트 하드코딩 금지. 토큰 변수만 쓴다 (리셋 값 예외: `docs/tokens.md`).
-- 토큰은 `tokens/*.json`만 수정하고 `npm run tokens`로 빌드. `src/styles/tokens.css` 직접 수정 금지.
+- 스타일은 토큰 전용 Tailwind 클래스로만 쓴다 (`bg-color-background-page`, `px-button-padding-x-md`). 기본 테마는 꺼져 있고, 임의 값(`p-[13px]`, `bg-[#333]`)·하드코딩 금지 (리셋 값 예외와 규칙: `docs/tokens.md` → Tailwind).
+- 새 CSS Module 금지. CSS 파일은 `globals.css`와 Tailwind가 표현 못 하는 것(키프레임 등)만.
+- 토큰은 `tokens/*.json`만 수정하고 `npm run tokens`로 빌드. 생성 파일 `src/styles/tokens.css`, `src/styles/tailwind-theme.css` 직접 수정 금지.
 - NDA 콘텐츠 커밋 금지 (저장소 공개 여부는 `docs/decisions.md`).
 - 명령은 항상 `.nvmrc`의 Node 버전으로 실행: `source ~/.nvm/nvm.sh && nvm use >/dev/null && <명령>` (`docs/architecture.md`).
 - main에서 직접 작업 금지. 브랜치에서 작업하고 커밋. **푸시·PR·머지는 내가 확인한 뒤** (`docs/branching.md`).
@@ -20,6 +21,7 @@
 | --- | --- |
 | 컴포넌트 추가, variant·size·상태 추가 | 직접 만들지 말고 `/add-component <Name> <new \| variant 이름>` 실행을 안내 (사용자만 실행 가능). 절차: `.claude/skills/add-component/SKILL.md` |
 | 토큰 추가·이름 짓기 (색, 간격, 타이포 등) | `docs/naming.md`, `docs/tokens.md` (색이면 `docs/accessibility.md`의 대비 규칙도) |
+| 스타일 작성 (Tailwind 클래스, 토큰 → 클래스 이름) | `docs/tokens.md` → Tailwind |
 | 명도 대비, 포커스, 터치 영역, 키보드 | `docs/accessibility.md` |
 | 호버·포커스·비활성 등 상태 | `docs/states.md` |
 | 페이지 레이아웃, 그리드, 너비 | `docs/layout.md` |

@@ -17,14 +17,55 @@ Tokens are the single source for every design value. They live in `tokens/` as D
 
 ## No hard-coded values
 
-- CSS never contains raw colors, spacing, font sizes, font families, radii, durations or easings. Use token variables (`var(--…)`).
-- Components use their own component tokens. Page and layout CSS may use semantic tokens (and spacing primitives until layout tokens exist).
-- **Allowed reset values** (not design values, may be written directly):
+- Styles never contain raw colors, spacing, font sizes, font families, radii, durations or easings. Style with the token-only Tailwind classes (see **Tailwind** below); in the few CSS files, use token variables (`var(--…)`).
+- Components use their own component tokens. Pages and layout may use semantic tokens (and spacing primitives until layout tokens exist).
+- **Allowed reset values** (not design values, may be written directly, in Tailwind as `[…]`, e.g. `m-[0]`):
   - `0`
   - `none`
   - `inherit`
   - `100%`
   - `auto`
+
+## Tailwind
+
+Styling is **Tailwind CSS 4 with only our tokens** (decision: `docs/decisions.md` → Tailwind). Tailwind's default theme (colors, spacing scale, fonts, radii, shadows, …) is switched off, so `bg-red-500`, `p-4` or `rounded-lg` produce nothing.
+
+### Class = utility + token name
+
+`npm run tokens` generates `src/styles/tailwind-theme.css` from the same tokens. Every token becomes one theme variable `--{namespace}-{token name}`, so the class is the Tailwind utility followed by the **full token name** (dots → dashes):
+
+| Token type | Tailwind namespace | Example token → class |
+| --- | --- | --- |
+| color | `--color-*` | `button.primary.background.default` → `bg-button-primary-background-default`; `color.text.primary` → `text-color-text-primary` |
+| spacing, padding, gap, min-height, size (dimension) | `--spacing-*` | `button.padding-x.md` → `px-button-padding-x-md`; `space.4` → `gap-space-4` |
+| font size (`font.size.*`, `*.font-size.*`, `heading.size.*`, `text.size.*`) | `--text-*` | `heading.size.display-lg` → `text-heading-size-display-lg` |
+| font family | `--font-*` | `button.font-family` → `font-button-font-family` |
+| font weight | `--font-weight-*` | `button.font-weight` → `font-button-font-weight` |
+| line height (number) | `--leading-*` | `text.line-height` → `leading-text-line-height` |
+| letter spacing | `--tracking-*` | `heading.letter-spacing.title-lg` → `tracking-heading-letter-spacing-title-lg` |
+| radius | `--radius-*` | `card.radius` → `rounded-card-radius` |
+| easing (cubicBezier) | `--ease-*` | `button.transition.easing` → `ease-button-transition-easing` |
+
+Tailwind has **no theme namespace** for durations, border widths, outline widths and offsets. Those tokens are used with the variable shorthand, and only those (the generated file lists them):
+
+- `duration-(--button-transition-duration)`, `border-(length:--card-border-width)`, `focus-visible:outline-(length:--button-focus-ring-width)`, `focus-visible:outline-offset-(--button-focus-ring-offset)`
+
+Rules (enforced by `npm run check`, `docs/checks.md`):
+
+- No arbitrary values or properties: `p-[13px]`, `bg-[#333]`, `[mask-type:alpha]`. Only the reset values above may be written as `[…]` (`m-[0]`, `min-w-[0]`).
+- No bare numbers that become a unit: `border-2`, `duration-150`, `rotate-45`, `opacity-50`; `border` / `outline` / `ring` alone (fixed 1px). Unitless counts are fine (`grid-cols-3`).
+- No variable shorthand for a token that has a theme class (`bg-(--color-text-primary)` → use `bg-color-text-primary`) or for a variable that isn't a token.
+- Static utilities without values are fine (`flex`, `inline-flex`, `w-full`, `h-auto`, `list-none`, `transition-colors`). Arbitrary *variants* (selectors) are fine: `[&>:is(img,svg,video)]:block`.
+- Write complete class names in the source (maps per prop value, as in `Button.tsx`), never build them from strings, so Tailwind finds them.
+- A new kind of token needs a mapping rule in `scripts/lib/tailwind.mjs`; the build fails with a message until it has one.
+
+### Setup
+
+- `postcss.config.mjs` loads `@tailwindcss/postcss` (Next.js and Storybook's Vite both read it).
+- `src/app/globals.css` imports `tokens.css`, `tailwind-theme.css` (`@theme inline`: utilities use `var(--token)` directly, so dark mode and token changes flow through), and `tailwindcss/utilities.css`, scanning `src/` only.
+- **Preflight (Tailwind's reset) is not imported**, so pages and components keep the browser defaults they were designed with; components set their own resets (`m-[0]`). Base body styles are classes in `src/app/body.ts`, used by `layout.tsx` and `.storybook/preview.tsx`.
+- `hover:` applies on every pointer, as before Tailwind (`@custom-variant hover (&:hover)` in `globals.css`; Tailwind 4's default applies it only to devices that can hover).
+- What Tailwind can't express stays in a small CSS file next to its component: keyframes and `@utility` for the Shape motion (`src/components/Shape/Shape.css`, imported by `globals.css`). No CSS Modules.
 
 ## Naming
 
@@ -53,8 +94,8 @@ The conversion is the `size/px-to-rem-scales` transform in `scripts/build-tokens
 ## Build
 
 - Edit only `tokens/*.json`, then run `npm run tokens` (also runs automatically before dev, build and Storybook; see `docs/architecture.md`).
-- Script: `scripts/build-tokens.mjs` → writes `src/styles/tokens.css`.
-- `tokens.css` is a generated file (core rule in `CLAUDE.md`).
+- Script: `scripts/build-tokens.mjs` → writes `src/styles/tokens.css` and `src/styles/tailwind-theme.css`.
+- Both are generated files (core rule in `CLAUDE.md`).
 - `src/app/globals.css` imports `tokens.css`, and `layout.tsx` imports `globals.css`.
 - Expected warning "filtered out token references were found": the dark block only contains semantic colors, which refer to primitives that are defined in `:root`, not in the dark block itself.
 

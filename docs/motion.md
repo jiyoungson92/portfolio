@@ -15,7 +15,7 @@
 | `motion.playful.spin.duration` / `easing` | → long / spring | One springy turn (sun click) |
 
 - Components use their component tokens (e.g. `button.transition.*`), which reference `motion.interaction.*`.
-- Controls only transition color-type properties (`background-color`, `border-color`, `color`). Movement exists only in the decorative `playful` shapes, and it is turned off under reduced motion (`docs/accessibility.md`).
+- Controls only transition color-type properties (Tailwind `transition-colors`: `background-color`, `border-color`, `color`, …). Movement exists only in the decorative `playful` shapes, and it is turned off under reduced motion (`docs/accessibility.md`).
 
 ## Reduced motion
 
