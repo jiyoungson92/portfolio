@@ -12,7 +12,7 @@
 | Style Dictionary | 5.8.0 | Builds tokens. See `docs/tokens.md`. |
 | Storybook | 10.6.8 (`@storybook/nextjs-vite`) | Addons: docs, a11y, mcp, pseudo-states. Vite 8.3.8. See `docs/components.md`. |
 | Figma | Official Figma MCP via plugin `figma@claude-plugins-official` 2.2.211 | Personal account. See `docs/figma.md`. |
-| Styling | CSS Modules + CSS variables | No Tailwind (deferred, see `docs/decisions.md`). |
+| Styling | CSS Modules + CSS variables | No Tailwind yet; the next PR moves everything to token-only Tailwind (`docs/decisions.md`). |
 
 ## Folders
 
