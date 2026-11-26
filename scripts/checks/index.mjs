@@ -61,9 +61,9 @@ if (only.includes("hardcoded")) {
   console.log("\n## Hard-coded values\n");
   const r = checkHardcoded(await loadHardcodedInput());
   results.push(r);
-  console.log(`Scanned ${r.scanned} files in src/ (excluding generated tokens.css). Allowed reset values: ${r.allowed.join(", ")}`);
+  console.log(`Scanned ${r.scanned} files in src/ (excluding generated tokens.css and tailwind-theme.css). Allowed reset values: ${r.allowed.join(", ")}`);
   if (r.findings.length) console.log("\n" + table(["File:line", "Value", "Where"], r.findings.map((f) => [`${f.file}:${f.line}`, f.value, f.context])));
-  else console.log("No hard-coded colors or sizes found.");
+  else console.log("No hard-coded colors or sizes, no arbitrary Tailwind values.");
 }
 
 if (only.includes("contrast")) {

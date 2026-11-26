@@ -1,6 +1,5 @@
 import type { ComponentPropsWithRef } from "react";
 import { cx } from "../cx";
-import styles from "./Heading.module.css";
 
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 export type HeadingSize =
@@ -27,6 +26,22 @@ const DEFAULT_SIZE: Record<HeadingLevel, HeadingSize> = {
   6: "title-sm",
 };
 
+// Tailwind classes from tokens/component/heading.json (docs/tokens.md → Tailwind).
+const SIZE: Record<HeadingSize, string> = {
+  "display-lg":
+    "font-heading-font-family-display-lg font-heading-font-weight-display-lg tracking-heading-letter-spacing-display-lg text-heading-size-display-lg leading-heading-line-height-display",
+  "display-md":
+    "font-heading-font-family-display-md font-heading-font-weight-display-md tracking-heading-letter-spacing-display-md text-heading-size-display-md leading-heading-line-height-display",
+  "display-sm":
+    "font-heading-font-family-display-sm font-heading-font-weight-display-sm tracking-heading-letter-spacing-display-sm text-heading-size-display-sm leading-heading-line-height-display",
+  "title-lg":
+    "font-heading-font-family-title-lg font-heading-font-weight-title-lg tracking-heading-letter-spacing-title-lg text-heading-size-title-lg leading-heading-line-height-title",
+  "title-md":
+    "font-heading-font-family-title-md font-heading-font-weight-title-md tracking-heading-letter-spacing-title-md text-heading-size-title-md leading-heading-line-height-title",
+  "title-sm":
+    "font-heading-font-family-title-sm font-heading-font-weight-title-sm tracking-heading-letter-spacing-title-sm text-heading-size-title-sm leading-heading-line-height-title",
+};
+
 /**
  * A section heading (`<h1>`–`<h6>`). `level` sets the document structure and `size` sets how big it looks.
  * They are separate on purpose.
@@ -41,5 +56,5 @@ const DEFAULT_SIZE: Record<HeadingLevel, HeadingSize> = {
  */
 export function Heading({ level, size, className, ...rest }: HeadingProps) {
   const Tag = `h${level}` as const;
-  return <Tag className={cx(styles.heading, styles[size ?? DEFAULT_SIZE[level]], className)} {...rest} />;
+  return <Tag className={cx("m-[0] text-heading-color", SIZE[size ?? DEFAULT_SIZE[level]], className)} {...rest} />;
 }

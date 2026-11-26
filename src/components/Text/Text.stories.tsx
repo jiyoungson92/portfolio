@@ -26,7 +26,7 @@ export const Secondary: Story = { args: { tone: "secondary" } };
 export const AllSizesAndTones: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div style={{ display: "grid", gap: "var(--space-3)" }}>
+    <div className="grid gap-space-3">
       {TONES.flatMap((tone) =>
         SIZES.map((size) => (
           <Text key={`${tone}-${size}`} size={size} tone={tone}>

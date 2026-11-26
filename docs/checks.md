@@ -37,12 +37,21 @@ Every failing row prints a **suggested Figma fix**. Nothing is changed automatic
 
 ## 2. Hard-coded values (`scripts/checks/hardcoded.mjs`)
 
-Scans `src/**/*.{css,ts,tsx}` (not the generated `src/styles/tokens.css`) for:
+Scans `src/**/*.{css,ts,tsx}` (not the generated `src/styles/tokens.css` and `src/styles/tailwind-theme.css`).
+
+**Tailwind classes** (every string in TS/TSX, and `@apply` in CSS; rules in `docs/tokens.md` → Tailwind):
+- arbitrary values and properties: `p-[13px]`, `bg-[#333]`, `hover:text-[22px]`, `[mask-type:alpha]`. Only the reset values may be written as `[…]` (`m-[0]`).
+- variable shorthands: `duration-(--…)` and the like only for token variables without a theme class (durations, border/outline widths and offsets). `bg-(--color-text-primary)` fails with the class to use instead; an unknown variable fails.
+- bare numbers that become a unit: `border-2`, `duration-150`, `rotate-45`, `opacity-50`, `outline-offset-2`; `border`, `outline`, `ring` alone (1px).
+
+**Token tiers** in components and pages (`src/components/**`, `src/app/**`, not `*.stories.tsx`): no primitive token classes or variables (`bg-color-warm-900`, `gap-space-4`, `duration-(--motion-duration-short)`, `var(--color-warm-900)`); semantic and component tokens only. A class's token is the longest token name it ends with, so a component token such as `badge.radius.lg` is never mistaken for the primitive `radius.lg`. Stories and Storybook docs pages (`src/stories/`) may use primitives.
+
+**Raw values** anywhere:
 - colors: hex, `rgb()`, `rgba()`, `hsl()`, `hsla()`
 - sizes with units: `px`, `rem`, `em`, `%`, `vh`, `vw`, `ms`, `s`
 - numbers in inline `style={{ … }}` objects (except 0)
 
-Allowed: token variables (`var(--…)`), unitless numbers (multipliers, ratios) and the reset values listed in `docs/tokens.md` → "Allowed reset values" (read from that file at run time). Comments are ignored. Output: `file:line value`.
+Allowed: token classes, token variables (`var(--…)`), unitless numbers (multipliers, ratios, `grid-cols-3`) and the reset values listed in `docs/tokens.md` → "Allowed reset values" (read from that file at run time). Which token variables have a theme class comes from the token mapping (`scripts/lib/tailwind.mjs`). Comments are ignored. Output: `file:line value` and the reason.
 
 ## 3. Token contrast (`scripts/checks/contrast.mjs`)
 
@@ -50,9 +59,36 @@ Pairs, thresholds and token meaning rules: `checks/contrast-pairs.json`. Each pa
 
 To add a rule: add `{ id, fg, bg, kind, rule }` (bg can be `"$backgrounds"`). New semantic color roles used as text or boundaries need a rule.
 
+## Before/after comparison (`scripts/compare/`)
+
+For changes that must not change how anything looks (refactors, Tailwind setup, a reset), or to see exactly what does change. It is a tool you run, not part of `npm run check`.
+
+`capture.mjs` opens every story and docs page of a built Storybook in headless Google Chrome (software rendering, so screenshots are deterministic) and records per entry: a screenshot, the computed styles of every rendered element, the play-function result (from Storybook's own events: a failing play function fails the capture), axe violations, and hover / click / reduced-motion probes for the playful shapes. `compare.mjs` compares two captures and exits 1 on any difference.
+
+```bash
+# 1. Before: build and capture the current state (e.g. on main or before your change)
+npm run tokens && npx storybook build -o .compare/sb-before   # own folder: storybook-static is rebuilt later
+npm run compare:capture -- --storybook=.compare/sb-before --out=.compare/before
+
+# 2. After: make the change, build and capture again
+npm run build-storybook
+npm run compare:capture -- --out=.compare/after
+
+# 3. Compare (exit 0 = same screens, styles, play results, axe results and probes)
+npm run compare -- .compare/before .compare/after
+```
+
+- `--device=touch` captures with Chrome's touch emulation (`hover: none`, `pointer: coarse`), as on phones. Default `desktop`. The real media query results are stored in `results.json` → `meta.media`, and the capture stops if the emulation didn't apply.
+- `--only=<id part>` captures only matching entries, e.g. `--only=button`.
+- `--ignore=transition-property` lists a computed-style difference without failing (only for differences the owner accepted).
+- Output: `.compare/<name>/results.json` and one PNG per entry (`.compare/` is git-ignored). For a changed screenshot, open both PNGs side by side.
+- Needs Google Chrome installed (`CHROME_PATH` to point elsewhere). Captures are compared on the same machine; another Chrome version can render text differently.
+
 ## Tests for the checks
 
-`npm run test:checks` (`scripts/checks/tests/`, Node's built-in test runner). The contract tests use a frozen, consistent snapshot (`scripts/checks/tests/fixtures/consistent/`), so they test the checker and stay green while code is ahead of Figma; live drift is reported by the check itself. They feed broken inputs and expect failures, e.g. a renamed Button in the Figma manifest, a changed variable value, `#333` in CSS, `padding: 8px`, a token pair below 4.5:1, and the CLI exiting 1 on a broken manifest.
+`npm run test:checks` (`scripts/checks/tests/`, Node's built-in test runner). The contract tests use a frozen, consistent snapshot (`scripts/checks/tests/fixtures/consistent/`), so they test the checker and stay green while code is ahead of Figma; live drift is reported by the check itself. They feed broken inputs and expect failures, e.g. a renamed Button in the Figma manifest, a changed variable value, `#333` in CSS, `padding: 8px`, `p-[13px]` / `bg-[#333]` / `duration-150` in classes (also in a broken copy of `Button.tsx`), primitive classes such as `gap-space-4` / `bg-color-warm-900` in a component or page, a token pair below 4.5:1, and the CLI exiting 1 on a broken manifest.
+
+`tailwind-theme.test.mjs` builds the real `globals.css` and checks that Tailwind's default classes (`bg-red-500`, `p-4`, `rounded`, `font-sans`, …) produce no CSS, that token classes produce `var(--token)`, and that the generated theme is up to date.
 
 ## CI
 

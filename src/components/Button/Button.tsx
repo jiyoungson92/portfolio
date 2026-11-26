@@ -1,6 +1,5 @@
 import type { ComponentPropsWithRef } from "react";
 import { cx } from "../cx";
-import styles from "./Button.module.css";
 
 export type ButtonVariant = "primary" | "secondary";
 export type ButtonSize = "sm" | "md";
@@ -14,6 +13,31 @@ export type ButtonProps = ComponentPropsWithRef<"button"> & {
   type?: "button" | "submit" | "reset";
   /** Native disabled state. Disabled buttons are skipped by Tab. Default: false. */
   disabled?: boolean;
+};
+
+// Tailwind classes from tokens/component/button.json (docs/tokens.md → Tailwind).
+const BASE =
+  "m-[0] inline-flex items-center justify-center border-solid border-(length:--button-border-width) rounded-button-radius " +
+  "font-button-font-family font-button-font-weight leading-button-line-height cursor-pointer disabled:cursor-not-allowed " +
+  "transition-colors duration-(--button-transition-duration) ease-button-transition-easing " +
+  // The ring color is set at rest (invisible without an outline style), so transition-colors never fades it in.
+  "outline-button-focus-ring-color focus-visible:outline-solid focus-visible:outline-(length:--button-focus-ring-width) focus-visible:outline-offset-(--button-focus-ring-offset)";
+
+const SIZE: Record<ButtonSize, string> = {
+  md: "min-h-button-min-height-md py-button-padding-y-md px-button-padding-x-md text-button-font-size-md",
+  sm: "min-h-button-min-height-sm py-button-padding-y-sm px-button-padding-x-sm text-button-font-size-sm",
+};
+
+// Primary: border matches the background so both variants have the same size.
+const VARIANT: Record<ButtonVariant, string> = {
+  primary:
+    "bg-button-primary-background-default border-button-primary-background-default text-button-primary-text-default " +
+    "enabled:hover:bg-button-primary-background-hover enabled:hover:border-button-primary-background-hover " +
+    "disabled:bg-button-primary-background-disabled disabled:border-button-primary-background-disabled disabled:text-button-primary-text-disabled",
+  secondary:
+    "bg-button-secondary-background-default border-button-secondary-border-default text-button-secondary-text-default " +
+    "enabled:hover:bg-button-secondary-background-hover enabled:hover:border-button-secondary-border-hover enabled:hover:text-button-secondary-text-hover " +
+    "disabled:border-button-secondary-border-disabled disabled:text-button-secondary-text-disabled",
 };
 
 /**
@@ -40,7 +64,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={cx(styles.button, styles[variant], styles[size], className)}
+      className={cx(BASE, SIZE[size], VARIANT[variant], className)}
       {...rest}
     />
   );

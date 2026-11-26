@@ -46,3 +46,6 @@ next-env.d.ts
 
 # figma sync output (generated)
 /scripts/figma-sync/out
+
+# before/after comparison captures (scripts/compare)
+/.compare

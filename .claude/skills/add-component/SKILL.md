@@ -43,12 +43,12 @@ If the MCP server is unavailable, read `http://localhost:6006/manifests/componen
 
 ## 4. Component code
 
-- **New:** `src/components/{Name}/` with `{Name}.tsx`, `{Name}.module.css`, `index.ts` (export the component and its types).
+- **New:** `src/components/{Name}/` with `{Name}.tsx`, `index.ts` (export the component and its types). No CSS file.
 - Props type `{Name}Props` (exported) with a JSDoc line per prop; named unions for variants/sizes.
 - JSDoc **directly above** `export function {Name}`: what it is, **Use when**, **Don't use when**, and `@import import { {Name} } from "@/components/{Name}";`.
 - Native elements first, `type="button"` default for buttons, `className` passthrough via `cx`.
-- CSS: follow `docs/tokens.md` (no hard-coded values), `docs/states.md` (states, transitions) and `docs/accessibility.md` (focus ring, touch targets).
-- **Extend:** add the union member, CSS class (`.{variant}` matching the prop value) and tokens; don't change existing variants' look unless asked.
+- Styles: token-only Tailwind classes, written out in full in maps keyed by prop value (`docs/tokens.md` → Tailwind; no arbitrary values), plus `docs/states.md` (states, transitions) and `docs/accessibility.md` (focus ring, touch targets).
+- **Extend:** add the union member, its entry in the class map (key = prop value) and tokens; don't change existing variants' look unless asked.
 
 ## 5. Stories
 

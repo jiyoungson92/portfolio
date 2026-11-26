@@ -19,8 +19,8 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-const grid = { display: "flex", flexWrap: "wrap", gap: "var(--space-6)", alignItems: "flex-end" } as const;
-const cell = { display: "flex", flexDirection: "column", alignItems: "center", gap: "var(--space-2)" } as const;
+const grid = "flex flex-wrap gap-space-6";
+const cell = "flex flex-col items-center gap-space-2";
 
 export const Default: Story = {};
 
@@ -28,9 +28,9 @@ export const Default: Story = {};
 export const AllShapes: Story = {
   parameters: { controls: { include: ["color", "size"] } },
   render: (args) => (
-    <div style={grid}>
+    <div className={`${grid} items-end`}>
       {SHAPE_NAMES.map((name) => (
-        <div key={name} style={cell}>
+        <div key={name} className={cell}>
           <Shape {...args} name={name} />
           <Text as="span" size="sm" tone="secondary">
             {name}
@@ -45,9 +45,9 @@ export const AllShapes: Story = {
 export const Sizes: Story = {
   parameters: { controls: { include: ["color"] } },
   render: (args) => (
-    <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-6)" }}>
+    <div className="flex flex-col gap-space-6">
       {[16, 24, 96].map((size) => (
-        <div key={size} style={{ ...grid, alignItems: "center" }}>
+        <div key={size} className={`${grid} items-center`}>
           <Text as="span" size="sm" tone="secondary">
             {size}px
           </Text>
@@ -67,9 +67,9 @@ export const Large: Story = { args: { name: "lake", size: 400 } };
 export const Colors: Story = {
   parameters: { controls: { include: ["name", "size"] } },
   render: (args) => (
-    <div style={grid}>
+    <div className={`${grid} items-end`}>
       {SHAPE_COLORS.map((color) => (
-        <div key={color} style={cell}>
+        <div key={color} className={cell}>
           <Shape {...args} color={color} />
           <Text as="span" size="sm" tone="secondary">
             {color}
@@ -84,7 +84,7 @@ export const Colors: Story = {
 export const Composition: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
-    <div style={{ display: "flex", alignItems: "flex-start", gap: "var(--space-4)" }}>
+    <div className="flex items-start gap-space-4">
       <Shape name="lake" size={240} color="color.shape.1" />
       <Shape name="sun" size={48} color="color.shape.2" />
       <Shape name="fragment-2" size={24} color="color.shape.3" />
@@ -114,10 +114,10 @@ export const PebbleClick: Story = {
   args: { name: "pebble", size: 160, playful: true },
   play: async ({ canvasElement }) => {
     const pebble = canvasElement.querySelector<SVGSVGElement>('svg[data-shape="pebble"]')!;
-    const before = pebble.style.color;
+    await expect(pebble.getAttribute("class")).toMatch(/\btext-shape-color-1\b/);
     await userEvent.click(pebble);
-    await expect(pebble.style.color).not.toBe(before);
-    await expect(pebble.style.color).toBe("var(--shape-color-2)");
+    await expect(pebble.getAttribute("class")).not.toMatch(/\btext-shape-color-1\b/);
+    await expect(pebble.getAttribute("class")).toMatch(/\btext-shape-color-2\b/);
   },
 };
 

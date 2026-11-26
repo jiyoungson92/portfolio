@@ -12,7 +12,7 @@
 | Style Dictionary | 5.8.0 | Builds tokens. See `docs/tokens.md`. |
 | Storybook | 10.6.8 (`@storybook/nextjs-vite`) | Addons: docs, a11y, mcp, pseudo-states. Vite 8.3.8. See `docs/components.md`. |
 | Figma | Official Figma MCP via plugin `figma@claude-plugins-official` 2.2.211 | Personal account. See `docs/figma.md`. |
-| Styling | CSS Modules + CSS variables | No Tailwind yet; the next PR moves everything to token-only Tailwind (`docs/decisions.md`). |
+| Tailwind CSS | 4.3.5 (`tailwindcss`, `@tailwindcss/postcss`, `postcss` 8.5.33) | Token-only: default theme off, theme generated from tokens, no Preflight. Setup and rules: `docs/tokens.md` → Tailwind. |
 
 
 ## Node version (항상 `.nvmrc` 버전으로)
@@ -44,19 +44,22 @@ checks/                Check data: known-differences.json, contrast-pairs.json
 .github/workflows/     CI (ci.yml)
 scripts/               build-tokens.mjs (token build + reference check)
 scripts/checks/        Deterministic checks + their tests (docs/checks.md)
-scripts/lib/           Shared token helpers
+scripts/lib/           Shared token helpers (tokens.mjs, tailwind.mjs: token → Tailwind theme mapping)
 scripts/figma-sync/    Code → Figma sync generator (docs/figma.md)
-src/app/               Next.js routes, layout.tsx, globals.css
-src/components/{Name}/ Component, CSS Module, stories, index.ts
+scripts/compare/       Before/after Storybook comparison (docs/checks.md)
+src/app/               Next.js routes, layout.tsx, globals.css (tokens + Tailwind), body.ts (body classes)
+src/components/{Name}/ Component (Tailwind classes), stories, index.ts
 src/stories/           Storybook-only docs pages (Foundations/Tokens)
 src/styles/tokens.css  GENERATED from tokens/ — never edit
+src/styles/tailwind-theme.css  GENERATED Tailwind theme from tokens/ — never edit
+postcss.config.mjs     Tailwind PostCSS plugin (Next.js and Storybook)
 tokens/                Design tokens (DTCG JSON): primitive/, semantic/, component/
 manifests/             figma-manifest.json (exported from Figma with figma-plugin/)
 gaps.md                Open questions for the owner
 .mcp.json              Project MCP servers (Storybook)
 ```
 
-Generated and ignored: `.next/`, `storybook-static/`, `node_modules/`.
+Generated and ignored: `.next/`, `storybook-static/`, `node_modules/`, `.compare/` (comparison captures).
 
 ## npm scripts
 
@@ -67,12 +70,14 @@ Generated and ignored: `.next/`, `storybook-static/`, `node_modules/`.
 | `npm run start` | Serve the production build | |
 | `npm run lint` | ESLint | |
 | `npm run typecheck` | Generates Next.js route types (`next typegen`), then `tsc --noEmit` | |
-| `npm run tokens` | `tokens/*.json` → `src/styles/tokens.css`, fails on wrong reference direction | |
+| `npm run tokens` | `tokens/*.json` → `src/styles/tokens.css` + `src/styles/tailwind-theme.css`, fails on wrong reference direction or a token without a Tailwind mapping | |
 | `npm run storybook` | Storybook dev, http://localhost:6006 (+ `/mcp`, `/manifests/components.json`) | `npm run tokens` |
 | `npm run build-storybook` | Static Storybook in `storybook-static/` | `npm run tokens` |
 | `npm run check` | Builds Storybook, tests the checks, then runs contract, hard-coded values and contrast (`docs/checks.md`) | `npm run build-storybook` |
 | `npm run check:ci` | Same without the Storybook build (CI builds it in an earlier step) | |
 | `npm run test:checks` | Tests that each check fails when it should (`node --test`) | |
+| `npm run compare:capture -- --out=<dir>` | Captures a built Storybook (screens, computed styles, play, axe) for a before/after comparison (`docs/checks.md`) | |
+| `npm run compare -- <before> <after>` | Compares two captures, exit 1 on any difference | |
 
 Type check: `npm run typecheck` (route types are generated first, so it also works on a fresh clone).
 

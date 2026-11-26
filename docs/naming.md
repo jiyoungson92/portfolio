@@ -13,6 +13,11 @@
 | Semantic | `{category}.{role}.{variant}` | `color.background.surface`, `space.control.padding-x.md`, `radius.container` |
 | Component | `{component}.{…}` (see below) | `button.primary.background.hover`, `card.padding` |
 
+## Tailwind classes
+
+- **Class = Tailwind utility + the full token name** (dots → dashes): `color.text.primary` → `text-color-text-primary`, `button.padding-x.md` → `px-button-padding-x-md`. The mapping is in `docs/tokens.md` → Tailwind.
+- **No aliases or short names** (no `text-primary` for `text-color-text-primary`). Why: one naming system. Token path, CSS variable, Figma variable and Tailwind class all carry the same name, so any class can be traced to its token (and back) without a lookup table, and a short alias could never clash with a token's CSS variable (a theme key `--color-text-primary` would overwrite the token variable of the same name). The names are long on purpose.
+
 ## Meaning rules
 
 Some semantic names carry a contrast promise (e.g. `border.strong`, `accent.default`). They are listed once, in `checks/contrast-pairs.json` (checked by `npm run check`). Check them before giving a semantic color a new value.
@@ -43,7 +48,8 @@ Examples: `button.radius`, `button.min-height.md`, `card.padding`, `heading.size
 
 ## Components
 
-- Folder: `src/components/{Name}/` with `{Name}.tsx`, `{Name}.module.css` and `index.ts`.
+- Folder: `src/components/{Name}/` with `{Name}.tsx` and `index.ts`. No CSS file; styles are Tailwind classes (`docs/tokens.md` → Tailwind).
 - Component and file names use PascalCase. Props types are `{Name}Props`, plus named unions such as `ButtonVariant`.
-- CSS Module class names match prop values (`.primary`, `.sm`, `.title-lg`).
+- Class maps are keyed by prop values (`VARIANT.primary`, `SIZE.sm`, `SIZE["title-lg"]`) and hold complete Tailwind class names.
+- Tailwind classes are the utility + the full token name (`bg-button-primary-background-default`), so a class always names its token.
 - Figma components and their properties use the **same names and values** as the code (`Button`, `variant=primary`, `size=md`); text content is the TEXT property `children`.

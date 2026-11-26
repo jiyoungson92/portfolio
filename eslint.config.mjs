@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Storybook build output:
     "storybook-static/**",
+    // Before/after comparison captures and their Storybook builds (scripts/compare).
+    ".compare/**",
     // Figma sync: templates run inside Figma (top-level return), output is generated.
     "scripts/figma-sync/figma/**",
     "scripts/figma-sync/out/**",
