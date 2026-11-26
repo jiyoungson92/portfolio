@@ -9,9 +9,9 @@ import { ROOT, loadTokens } from "../../lib/tokens.mjs";
 
 const allowed = parseAllowedResets(readFileSync(path.join(ROOT, "docs/tokens.md"), "utf8"));
 const { primitive, semantic, component } = await loadTokens({ mode: "light" });
-const vars = tailwindTokenVars([...primitive, ...semantic, ...component]);
+const vars = tailwindTokenVars({ primitive, semantic, component });
 const css = (content) => checkHardcoded({ allowed, vars, files: [{ path: "x.css", content }] });
-const tsx = (content) => checkHardcoded({ allowed, vars, files: [{ path: "X.tsx", content }] });
+const tsx = (content, file = "X.tsx") => checkHardcoded({ allowed, vars, files: [{ path: file, content }] });
 const values = (r) => r.findings.map((f) => f.value);
 
 test("allowed reset values come from docs/tokens.md", () => {
@@ -82,6 +82,53 @@ test("the loader reads a project root: a component with p-[13px] fails", () => {
     assert.equal(r.ok, false);
     assert.deepEqual(r.findings.map((f) => [f.file, f.line, f.value]), [["src/components/Bad/Bad.tsx", 1, "p-[13px]"]]);
   });
+});
+
+// --- Token tiers: no primitives in components and pages ---------------------
+
+test("components and pages fail on primitive classes and variables", () => {
+  const component = tsx(
+    `const c = "gap-space-4 bg-color-warm-900 hover:text-color-ultramarine-500 rounded-radius-lg font-font-family-inter duration-(--motion-duration-short) border-(length:--border-width-1)";
+const s = { color: "var(--color-warm-900)" };`,
+    "src/components/Thing/Thing.tsx",
+  );
+  assert.deepEqual(values(component), ["gap-space-4", "bg-color-warm-900", "hover:text-color-ultramarine-500", "rounded-radius-lg", "font-font-family-inter", "duration-(--motion-duration-short)", "border-(length:--border-width-1)", "var(--color-warm-900)"]);
+  assert.match(component.findings[0].context, /primitive token in a component or page/);
+  const page = tsx(`export default function Page() { return <main className="p-space-8 bg-color-background-page" />; }`, "src/app/about/page.tsx");
+  assert.deepEqual(values(page), ["p-space-8"]);
+  const outsideCss = css(".x {\n  color: var(--color-warm-900);\n}\n"); // x.css: not in src/components or src/app
+  assert.equal(outsideCss.ok, true, "outside components and pages the tier rule does not apply");
+  const componentCss = checkHardcoded({ allowed, vars, files: [{ path: "src/components/Thing/Thing.css", content: ".x {\n  color: var(--color-warm-900);\n  @apply gap-space-2;\n}\n" }] });
+  assert.deepEqual(componentCss.findings.map((f) => [f.line, f.value]).sort(), [[2, "var(--color-warm-900)"], [3, "gap-space-2"]]);
+});
+
+test("components and pages may use semantic and component tokens", () => {
+  const r = tsx(
+    `const c = "text-color-text-primary bg-color-background-page px-space-control-padding-x-md rounded-radius-control font-font-family-body px-button-padding-x-md rounded-card-radius duration-(--button-transition-duration) border-(length:--card-border-width) outline-offset-(--focus-ring-offset)";
+const s = { color: "var(--shape-color-1)", gap: "var(--space-stack-md)" };`,
+    "src/components/Thing/Thing.tsx",
+  );
+  assert.equal(r.ok, true, JSON.stringify(r.findings));
+});
+
+test("a component token whose name ends like a primitive is not mistaken for one", () => {
+  const extra = tailwindTokenVars({ primitive, semantic, component: [...component, { path: ["badge", "radius", "lg"], type: "dimension" }] });
+  const r = checkHardcoded({ allowed, vars: extra, files: [{ path: "src/components/Badge/Badge.tsx", content: `const c = "rounded-badge-radius-lg";` }] });
+  assert.equal(r.ok, true, JSON.stringify(r.findings));
+});
+
+test("stories and Storybook docs pages may use primitives (layout and token demos)", () => {
+  const story = tsx(`const c = "grid gap-space-4"; const s = { height: "calc(var(--space-24) * 3)" };`, "src/components/Thing/Thing.stories.tsx");
+  const docs = tsx(`const c = "text-font-size-100 rounded-radius-sm";`, "src/stories/TokenDocs.tsx");
+  assert.equal(story.ok, true, JSON.stringify(story.findings));
+  assert.equal(docs.ok, true, JSON.stringify(docs.findings));
+});
+
+test("the real Button.tsx with a primitive class fails", () => {
+  const source = readFileSync(path.join(ROOT, "src/components/Button/Button.tsx"), "utf8");
+  const broken = source.replace("bg-button-primary-background-default ", "bg-color-warm-900 ");
+  const r = checkHardcoded({ allowed, vars, files: [{ path: "src/components/Button/Button.tsx", content: broken }] });
+  assert.deepEqual(values(r), ["bg-color-warm-900"]);
 });
 
 // --- Raw values (CSS and TS) ----------------------------------------------

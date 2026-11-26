@@ -46,6 +46,7 @@ scripts/               build-tokens.mjs (token build + reference check)
 scripts/checks/        Deterministic checks + their tests (docs/checks.md)
 scripts/lib/           Shared token helpers (tokens.mjs, tailwind.mjs: token → Tailwind theme mapping)
 scripts/figma-sync/    Code → Figma sync generator (docs/figma.md)
+scripts/compare/       Before/after Storybook comparison (docs/checks.md)
 src/app/               Next.js routes, layout.tsx, globals.css (tokens + Tailwind), body.ts (body classes)
 src/components/{Name}/ Component (Tailwind classes), stories, index.ts
 src/stories/           Storybook-only docs pages (Foundations/Tokens)
@@ -58,7 +59,7 @@ gaps.md                Open questions for the owner
 .mcp.json              Project MCP servers (Storybook)
 ```
 
-Generated and ignored: `.next/`, `storybook-static/`, `node_modules/`.
+Generated and ignored: `.next/`, `storybook-static/`, `node_modules/`, `.compare/` (comparison captures).
 
 ## npm scripts
 
@@ -75,6 +76,8 @@ Generated and ignored: `.next/`, `storybook-static/`, `node_modules/`.
 | `npm run check` | Builds Storybook, tests the checks, then runs contract, hard-coded values and contrast (`docs/checks.md`) | `npm run build-storybook` |
 | `npm run check:ci` | Same without the Storybook build (CI builds it in an earlier step) | |
 | `npm run test:checks` | Tests that each check fails when it should (`node --test`) | |
+| `npm run compare:capture -- --out=<dir>` | Captures a built Storybook (screens, computed styles, play, axe) for a before/after comparison (`docs/checks.md`) | |
+| `npm run compare -- <before> <after>` | Compares two captures, exit 1 on any difference | |
 
 Type check: `npm run typecheck` (route types are generated first, so it also works on a fresh clone).
 

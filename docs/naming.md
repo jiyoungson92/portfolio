@@ -13,6 +13,11 @@
 | Semantic | `{category}.{role}.{variant}` | `color.background.surface`, `space.control.padding-x.md`, `radius.container` |
 | Component | `{component}.{…}` (see below) | `button.primary.background.hover`, `card.padding` |
 
+## Tailwind classes
+
+- **Class = Tailwind utility + the full token name** (dots → dashes): `color.text.primary` → `text-color-text-primary`, `button.padding-x.md` → `px-button-padding-x-md`. The mapping is in `docs/tokens.md` → Tailwind.
+- **No aliases or short names** (no `text-primary` for `text-color-text-primary`). Why: one naming system. Token path, CSS variable, Figma variable and Tailwind class all carry the same name, so any class can be traced to its token (and back) without a lookup table, and a short alias could never clash with a token's CSS variable (a theme key `--color-text-primary` would overwrite the token variable of the same name). The names are long on purpose.
+
 ## Meaning rules
 
 Some semantic names carry a contrast promise (e.g. `border.strong`, `accent.default`). They are listed once, in `checks/contrast-pairs.json` (checked by `npm run check`). Check them before giving a semantic color a new value.

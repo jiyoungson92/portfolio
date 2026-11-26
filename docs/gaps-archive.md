@@ -2,6 +2,16 @@
 
 Resolved items and past check results moved out of `gaps.md` (Step 5). Open questions stay in `gaps.md`; current rules are in the topic docs.
 
+## Resolved items (Tailwind)
+
+| What | Decision | Status | Why |
+| --- | --- | --- | --- |
+| Tailwind class names are long (`text-color-text-primary`) | Keep them; no aliases | 해결됨 (`docs/naming.md` → Tailwind classes) | One naming system: token, CSS variable, Figma variable and class share one name. |
+| `hover:` applied on touch too (custom variant) | Tailwind's default: only on devices that can hover | 해결됨 (override removed; comparison: desktop 41/41 identical, touch loses only hover looks) | |
+| Preflight not imported | First task of Step 8, checked with the comparison tool | 보류 (`docs/decisions.md`) | |
+| `transition-colors` transitions more properties | OK as is | 해결됨 | No visible difference. |
+| Primitive tokens also get classes | Keep the classes; components and pages may not use them | 해결됨 (hard-coded check: tier rule) | Stories and token docs still need primitives. |
+
 ## Resolved items (Final style)
 
 | What | Decision | Status | Why |

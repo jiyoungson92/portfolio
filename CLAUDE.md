@@ -7,6 +7,7 @@
 - 코드가 진실이다. Figma는 코드에서 만든 사본이다.
 - 스타일은 토큰 전용 Tailwind 클래스로만 쓴다 (`bg-color-background-page`, `px-button-padding-x-md`). 기본 테마는 꺼져 있고, 임의 값(`p-[13px]`, `bg-[#333]`)·하드코딩 금지 (리셋 값 예외와 규칙: `docs/tokens.md` → Tailwind).
 - 새 CSS Module 금지. CSS 파일은 `globals.css`와 Tailwind가 표현 못 하는 것(키프레임 등)만.
+- 컴포넌트와 페이지에서는 semantic·component 토큰만. primitive 클래스(`bg-color-warm-900`, `gap-space-4`) 금지 (스토리 예외).
 - 토큰은 `tokens/*.json`만 수정하고 `npm run tokens`로 빌드. 생성 파일 `src/styles/tokens.css`, `src/styles/tailwind-theme.css` 직접 수정 금지.
 - NDA 콘텐츠 커밋 금지 (저장소 공개 여부는 `docs/decisions.md`).
 - 명령은 항상 `.nvmrc`의 Node 버전으로 실행: `source ~/.nvm/nvm.sh && nvm use >/dev/null && <명령>` (`docs/architecture.md`).
@@ -31,6 +32,7 @@
 | 폴더 구조, 스택·버전, npm 스크립트, 검사 | `docs/architecture.md` |
 | Next.js 코드 (라우트, 페이지, 설정) | `AGENTS.md` (번들된 Next.js 문서 먼저), `docs/architecture.md` |
 | 검사·CI (contract, 하드코딩, 명도 대비) | `docs/checks.md`. 실행 `npm run check`, 요약은 `/sync-check` (직접 실행 전용) |
+| 화면이 그대로인지 확인 (리팩터, 리셋, 스타일 설정) | `docs/checks.md` → Before/after comparison (`npm run compare`) |
 | Figma 작업 (코드 → Figma 동기화, export 플러그인) | `docs/figma.md` (Library만 쓰기, Playground 금지, MCP 호출 예산) |
 | 브랜치, 커밋, PR | `docs/branching.md` |
 | 보류·해결된 결정 | `docs/decisions.md` |

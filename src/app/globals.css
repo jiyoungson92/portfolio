@@ -13,6 +13,3 @@
 @import "tailwindcss/utilities.css" layer(utilities) source("..");
 /* Shape motion: keyframes + animate-shape-* utilities. */
 @import "../components/Shape/Shape.css";
-
-/* hover: on every pointer, as before Tailwind (v4's default applies it only to devices with hover). */
-@custom-variant hover (&:hover);

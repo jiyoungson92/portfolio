@@ -20,7 +20,9 @@
     "build-storybook": "storybook build",
     "test:checks": "node --test scripts/checks/tests/",
     "check": "npm run build-storybook && npm run check:ci",
-    "check:ci": "npm run test:checks && node scripts/checks/index.mjs"
+    "check:ci": "npm run test:checks && node scripts/checks/index.mjs",
+    "compare:capture": "node scripts/compare/capture.mjs",
+    "compare": "node scripts/compare/compare.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

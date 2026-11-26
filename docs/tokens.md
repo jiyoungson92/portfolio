@@ -18,7 +18,7 @@ Tokens are the single source for every design value. They live in `tokens/` as D
 ## No hard-coded values
 
 - Styles never contain raw colors, spacing, font sizes, font families, radii, durations or easings. Style with the token-only Tailwind classes (see **Tailwind** below); in the few CSS files, use token variables (`var(--…)`).
-- Components use their own component tokens. Pages and layout may use semantic tokens (and spacing primitives until layout tokens exist).
+- **Components and pages (`src/components/`, `src/app/`) use only semantic and component tokens, never primitives** (no `bg-color-warm-900`, `gap-space-4`, `var(--color-warm-900)`). Components use their own component tokens. Checked by `npm run check` (`docs/checks.md`). Stories and the Storybook docs pages may use primitives for demo layout and to show the tokens.
 - **Allowed reset values** (not design values, may be written directly, in Tailwind as `[…]`, e.g. `m-[0]`):
   - `0`
   - `none`
@@ -63,8 +63,8 @@ Rules (enforced by `npm run check`, `docs/checks.md`):
 
 - `postcss.config.mjs` loads `@tailwindcss/postcss` (Next.js and Storybook's Vite both read it).
 - `src/app/globals.css` imports `tokens.css`, `tailwind-theme.css` (`@theme inline`: utilities use `var(--token)` directly, so dark mode and token changes flow through), and `tailwindcss/utilities.css`, scanning `src/` only.
-- **Preflight (Tailwind's reset) is not imported**, so pages and components keep the browser defaults they were designed with; components set their own resets (`m-[0]`). Base body styles are classes in `src/app/body.ts`, used by `layout.tsx` and `.storybook/preview.tsx`.
-- `hover:` applies on every pointer, as before Tailwind (`@custom-variant hover (&:hover)` in `globals.css`; Tailwind 4's default applies it only to devices that can hover).
+- **Preflight (Tailwind's reset) is not imported yet**, so pages and components keep the browser defaults they were designed with; components set their own resets (`m-[0]`). Adding it is the first task of Step 8 (`docs/decisions.md`). Base body styles are classes in `src/app/body.ts`, used by `layout.tsx` and `.storybook/preview.tsx`.
+- `hover:` is Tailwind 4's default: it applies only on devices that can hover (`@media (hover: hover)`), so phones get no sticky hover after a tap. Taps still work (sun spin, pebble colors); only hover looks (button hover colors, shape wiggle) are mouse-only.
 - What Tailwind can't express stays in a small CSS file next to its component: keyframes and `@utility` for the Shape motion (`src/components/Shape/Shape.css`, imported by `globals.css`). No CSS Modules.
 
 ## Naming
