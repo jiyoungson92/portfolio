@@ -33,6 +33,8 @@ Code is the source of truth. Compares:
 
 Every failing row prints a **suggested Figma fix**. Nothing is changed automatically. After fixing Figma, re-export the manifest with the plugin (`docs/architecture.md`) and run the check again.
 
+Token types Figma variables can't hold (shadow) are reported per token as missing unless `known-differences.json` has a `{"type": "token-type", "tokenType": "shadow"}` entry. Colors with transparency are compared with their alpha (`#rrggbbaa`).
+
 **Known differences** (`checks/known-differences.json`): what Figma can't express (e.g. CSS states as a `state` variant, Heading `level`, dark mode on the free plan). Each entry has a `reason`. Entries with `match` are skipped by the contract; entries with `"compared": false` are visual differences the contract doesn't compare. Add an entry only when the owner accepts the difference.
 
 ## 2. Hard-coded values (`scripts/checks/hardcoded.mjs`)

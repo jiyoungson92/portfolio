@@ -37,7 +37,7 @@ Styling is **Tailwind CSS 4 with only our tokens** (decision: `docs/decisions.md
 | Token type | Tailwind namespace | Example token → class |
 | --- | --- | --- |
 | color | `--color-*` | `button.primary.background.default` → `bg-button-primary-background-default`; `color.text.primary` → `text-color-text-primary` |
-| spacing, padding, gap, min-height, size (dimension) | `--spacing-*` | `button.padding-x.md` → `px-button-padding-x-md`; `space.4` → `gap-space-4` |
+| spacing, padding, gap, min-height, size, offset, max-width, `layout.*` (dimension) | `--spacing-*` | `button.padding-x.md` → `px-button-padding-x-md`; `layout.content.max-width` → `max-w-layout-content-max-width` |
 | font size (`font.size.*`, `*.font-size.*`, `heading.size.*`, `text.size.*`) | `--text-*` | `heading.size.display-lg` → `text-heading-size-display-lg` |
 | font family | `--font-*` | `button.font-family` → `font-button-font-family` |
 | font weight | `--font-weight-*` | `button.font-weight` → `font-button-font-weight` |
@@ -45,8 +45,21 @@ Styling is **Tailwind CSS 4 with only our tokens** (decision: `docs/decisions.md
 | letter spacing | `--tracking-*` | `heading.letter-spacing.title-lg` → `tracking-heading-letter-spacing-title-lg` |
 | radius | `--radius-*` | `card.radius` → `rounded-card-radius` |
 | easing (cubicBezier) | `--ease-*` | `button.transition.easing` → `ease-button-transition-easing` |
+| shadow | `--shadow-*` | `shadow.floating` → `shadow-shadow-floating` |
+| breakpoint | `--breakpoint-*` (**literal value**, media queries can't read `var()`) | `breakpoint.desktop` → variant `breakpoint-desktop:` |
 
-Tailwind has **no theme namespace** for durations, border widths, outline widths and offsets. Those tokens are used with the variable shorthand, and only those (the generated file lists them):
+**One breakpoint.** `breakpoint-desktop:` (768px) is the only width where the layout changes (header links, page side padding, hero 7/5 split, bottom sheets → floating panel and modal). Don't add breakpoints for card grids: they drop columns on their own.
+
+**Generated layout utilities** (`scripts/lib/tailwind.mjs` → `tailwindUtilities`), for grid templates Tailwind can only write with an arbitrary value:
+
+| Token | Class | CSS |
+| --- | --- | --- |
+| `layout.grid.columns` | `grid-cols-layout-grid-columns` | `repeat(var(--layout-grid-columns), minmax(0, 1fr))` |
+| `layout.card.min-width.lg` / `.sm` | `grid-cols-fill-layout-card-min-width-lg` / `-sm` | `repeat(auto-fill, minmax(min(<min width>, 100%), 1fr))`: as many columns as fit, each at least the card min width |
+
+Column spans are numbers without a theme namespace: `col-span-(--layout-hero-span-text)`.
+
+Tailwind has **no theme namespace** for durations, border widths, outline widths and offsets, and grid column counts and spans. Those tokens are used with the variable shorthand, and only those (the generated file lists them):
 
 - `duration-(--button-transition-duration)`, `border-(length:--card-border-width)`, `focus-visible:outline-(length:--button-focus-ring-width)`, `focus-visible:outline-offset-(--button-focus-ring-offset)`
 
@@ -87,9 +100,18 @@ Tokens are **authored in px** in the JSON, because that's easiest to compare wit
 | --- | --- | --- |
 | Font size (`font.size.*`), spacing (`space.*`) | **rem** (16px = 1rem; 0 → `0`) | Scales with the user's browser font-size setting |
 | Line height (`font.line-height.*`) | **Unitless ratio** (e.g. `1.5`) | Stays proportional to whatever font size it's used with |
-| Small fixed values: radius, border widths, sizes (touch targets) | **px** | Should stay crisp and not scale with text |
+| Small fixed values: radius, border widths, sizes (touch targets, content width), breakpoints | **px** | Should stay crisp and not scale with text |
+| Fluid font sizes (`font.size.fluid.*`) | **`clamp(min, a rem + b vw, max)`** in rem | Grow linearly with the viewport between two widths, and still scale with the browser font-size setting |
 
-The conversion is the `size/px-to-rem-scales` transform in `scripts/build-tokens.mjs`. New scales that should be rem must be added to its filter.
+The conversions are the `size/px-to-rem-scales` and `size/fluid-clamp` transforms in `scripts/build-tokens.mjs`. New scales that should be rem must be added to its filter.
+
+**Fluid sizes** are authored as the largest size, with the smallest size and the viewport range in `$extensions`:
+
+```json
+"40-80": { "$value": "80px", "$extensions": { "portfolio.fluid": { "min": "40px", "from": "360px", "to": "1320px" } } }
+```
+
+→ `clamp(2.5rem, 1.5625rem + 4.1667vw, 5rem)`. 1320px = content max width 1240 + 2 × 40px side padding. Figma gets the largest size (`docs/figma.md`).
 
 ## Build
 
@@ -106,12 +128,15 @@ The conversion is the `size/px-to-rem-scales` transform in `scripts/build-tokens
 | `color.warm.100` | paper | Page background |
 | `color.warm.50` | surface | Surfaces (cards), text on filled buttons |
 | `color.warm.200`, `color.warm.300` | (derived) | Subtle background; quiet borders and disabled fills |
-| `color.warm.600` | muted | Supporting text, `border.strong` |
-| `color.warm.900` | ink | Default text, buttons at rest |
+| `color.warm.600` | muted | Supporting text |
+| `color.warm.900` | ink | Default text, buttons at rest, `border.strong` |
+| `color.overlay.40` | ink at 40% | `background.scrim` behind modal dialogs |
 | `color.ultramarine.500` | ultramarine | Accent, focus ring, button hover, `shape.1` |
 | `color.vermilion.500`, `color.lemon.500`, `color.viridian.500` | vermilion, lemon, viridian | `shape.2`–`4` only |
 
 - **포인트 컬러(ultramarine, vermilion, lemon, viridian)는 쉐입과 강조에만 쓴다. 버튼은 평소 잉크색이고, 호버할 때만 ultramarine.** (Point colors are for shapes and emphasis only. Buttons stay ink at rest and turn ultramarine on hover.)
+- **Lines: faint line = structure, strong line = something you can operate.** Section dividers, list and metric rules, card borders: `border.subtle` with `border-width.default` (1px). Borders of things you can operate (buttons, reading controller, header pill, presets, composer): `border.strong` (ink) with `border-width.strong` (1.5px).
+- Floating surfaces (header pill, reading controller) use `shadow.floating`.
 - Text colors must pass the contrast rules; `color.shape.*` is decorative and exempt (`docs/accessibility.md`).
 - More warm grays are allowed only inside the paper → ink range (mix toward `muted` or `ink`, no new hue).
 

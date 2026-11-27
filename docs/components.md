@@ -9,7 +9,7 @@ Import with the alias: `import { Button } from "@/components/Button";`
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `variant` | `"primary" \| "secondary"` | `"primary"` | Filled / outlined |
+| `variant` | `"primary" \| "secondary" \| "text"` | `"primary"` | Filled / outlined / underlined label without fill or visible border |
 | `size` | `"sm" \| "md"` | `"md"` | Touch target: md by default, sm for dense layouts (minimum heights: `docs/accessibility.md`) |
 | `type` | `"button" \| "submit" \| "reset"` | `"button"` | Never submits a form by accident |
 | `disabled` | `boolean` | `false` | Native attribute |
@@ -30,13 +30,16 @@ States: default, hover, focus-visible, disabled (`docs/states.md`).
 | `secondary.background.disabled` | ✗ | Disabled keeps the default background; only text and border fade |
 | `secondary.text.default / hover / disabled` | ✓ | |
 | `secondary.border.default / hover / disabled` | ✓ | |
+| `text.text.default / hover / disabled` | ✓ | Ink, ultramarine on hover (the spec's link rule), faded when disabled |
+| `text.background.*` | ✗ | No fill (`bg-transparent`) |
+| `text.border.*` | ✗ | Transparent border, only to keep the same size as the other variants |
 
 ## Heading
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
 | `level` | `1–6` | **required** | Renders `<h1>`–`<h6>` (document structure) |
-| `size` | `"display-lg" \| "display-md" \| "display-sm" \| "title-lg" \| "title-md" \| "title-sm"` | from level | Visual size only |
+| `size` | `"display-lg" \| "display-md" \| "display-sm" \| "title-lg" \| "title-md" \| "title-sm" \| "hero" \| "section"` | from level | Visual size only. `hero` (display font, fluid 40 → 80px) and `section` (heading font, fluid 30 → 48px) grow with the viewport (`docs/layout.md`). |
 | …rest | native heading props | | `id`, `className`, `ref` |
 
 Default size per level: 1 → display-lg (48px), 2 → display-md (36px), 3 → display-sm (30px), 4 → title-lg (24px), 5 → title-md (20px), 6 → title-sm (18px).
@@ -85,6 +88,59 @@ Decorative seeded pattern that fills its container. Rules: `docs/shapes.md`.
 | `playful` | `boolean` | `false` | Each pebble wiggles on hover; off under reduced motion |
 
 Always `aria-hidden`, never focusable.
+
+## SiteHeader
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `name` | `string` | **required** | Site name, links home |
+| `homeHref` | `string` | `"/"` | |
+| `links` | `{ href, label }[]` | `[]` | Hidden below `breakpoint.desktop` (mobile menu not decided) |
+| `scrolled` | `boolean` | follows scroll | Forces the pill look (stories). Otherwise the pill appears after 40px of scroll. |
+| …rest | native `<header>` props | | `className` (layout only: the app passes the content container) |
+
+Flat at the top (transparent border, so nothing moves), then a floating pill: `site-header.background.scrolled` (surface), `border-color.scrolled` (`border.strong`, 1.5px), `shadow.scrolled` (`shadow.floating`). Links: ink → ultramarine on hover, focus ring.
+
+## ReadingController
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `context` | `"home" \| "case"` | `"home"` | On a case page the right axis label reads "More work" and the map is named "More work and case depth" |
+| `className` | `string` | | Layout only |
+
+State comes from `ReadingProvider` (`useReading()` → `reading`, `setReading`, `open`, `setOpen`), in the root layout so it persists across navigation. Model and presets: `src/components/ReadingController/reading.ts` (`PRESETS`, `readingSummary`).
+
+- Collapsed: pill (`aria-expanded="false"`) with a small pebble and "5 min read" / "Everything" / "Custom: Recent, deep". Full width below the breakpoint.
+- Expanded: title, one line, 2 × 2 presets (`aria-pressed`), then the 3 × 3 map: a `radiogroup` of 9 radios ("Recent, deep"), roving tabindex, arrow keys move in 2D, tap or drag picks the nearest cell. The pebble puck moves with `motion.movement.*` (instant under reduced motion). Bottom sheet below the breakpoint.
+- Escape or the × collapses it; focus goes to the toggle that replaced the one used.
+
+## Dialog
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `open` | `boolean` | **required** | |
+| `onClose` | `() => void` | **required** | Called by ×, scrim click, Escape, or any native close |
+| `title` | `string` | **required** | Heading and accessible name |
+| `description` | `string` | | Accessible description |
+| `closeLabel` | `string` | `"Close"` | |
+| `children` | `ReactNode` | | Mark the element to focus on open with `data-autofocus` |
+
+Native `<dialog>` with `showModal()`. Centered modal with `dialog.scrim` on wide screens, bottom sheet below the breakpoint. Focus returns to the opener on close. No animation.
+
+## AskChat
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `answer` | `(question: string) => string` | **required** | Canned answers for now (real chat: Step 8.6) |
+| `suggestions` | `string[]` | `[]` | Chips (secondary Buttons); clicking one asks it |
+| `initialMessages` | `{ role, text }[]` | `[]` | Stories |
+| `inputLabel` | `string` | `"Your question"` | Visually hidden label |
+
+Enter sends, Shift+Enter adds a line, Enter while an IME is composing never sends. The thread is a polite live region (`role="log"`). The question field carries `data-autofocus`.
+
+## Shared icons
+
+`src/components/icons.tsx`: `CloseIcon`, `SendIcon`, `ChatIcon`. Inline SVG, `currentColor`, `size.icon.md`, always `aria-hidden`; the control that holds one carries the label. Not a component in Storybook.
 
 ## Storybook
 

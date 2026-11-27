@@ -59,6 +59,8 @@ Generates `scripts/figma-sync/out/variables.js`, `components.js`, `shapes.js` an
 | `font.family.*` (next/font variable + fallbacks) | Same family on text layers; variables not bound (`checks/known-differences.json`) |
 | Letter spacing in em (`heading.letter-spacing.*`) | Text letter spacing in percent (−0.03em → −3%) |
 
+- **Not variables:** shadow tokens (`shadow.*`) are effect styles in Figma, not variables; the sync skips them and the contract reports them as a known difference. Fluid font sizes sync their largest size (Figma can't `clamp()`). Breakpoints, column counts and the card-grid rule are layout code.
+
 What can't be expressed in Figma is listed, with reasons, in `checks/known-differences.json`. `npm run check` compares code and Figma and ignores only those entries (`docs/checks.md`).
 
 ## Export plugin

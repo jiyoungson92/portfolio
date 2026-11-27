@@ -47,6 +47,7 @@ Check with `node --version` (must print the `.nvmrc` version). If it isn't insta
 ```
 .claude/skills/        Claude Code skills (add-component)
 .storybook/            Storybook config (main.ts, preview.tsx)
+design/                Design references: prototype-spec.md (Step 8 pages), shapes-reference/
 docs/                  Rules and decisions, one topic per file
 figma-plugin/          Local Figma plugin: exports variables + components as JSON
 checks/                Check data: known-differences.json, contrast-pairs.json
@@ -56,8 +57,9 @@ scripts/checks/        Deterministic checks + their tests (docs/checks.md)
 scripts/lib/           Shared token helpers (tokens.mjs, tailwind.mjs: token → Tailwind theme mapping)
 scripts/figma-sync/    Code → Figma sync generator (docs/figma.md)
 scripts/compare/       Before/after Storybook comparison (docs/checks.md)
-src/app/               Next.js routes, layout.tsx, globals.css (tokens + Tailwind), body.ts (body classes)
-src/components/{Name}/ Component (Tailwind classes), stories, index.ts
+src/app/               Next.js routes, layout.tsx, globals.css (tokens + Tailwind), body.ts (body classes),
+                       app-shell.tsx (header, reading controller, Ask), layout-classes.ts (page layout classes)
+src/components/{Name}/ Component (Tailwind classes), stories, index.ts; icons.tsx = shared inline icons
 src/stories/           Storybook-only docs pages (Foundations/Tokens)
 src/styles/tokens.css  GENERATED from tokens/ — never edit
 src/styles/tailwind-theme.css  GENERATED Tailwind theme from tokens/ — never edit
