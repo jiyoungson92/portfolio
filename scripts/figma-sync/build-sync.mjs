@@ -6,7 +6,7 @@
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { FIGMA_TYPE, ROOT, flatten, listJson, loadTokens, rawValue, readJson, refName } from "../lib/tokens.mjs";
+import { FIGMA_TYPE, ROOT, flatten, isFigmaVariable, listJson, loadTokens, rawValue, readJson, refName } from "../lib/tokens.mjs";
 
 const OUT = path.join(ROOT, "scripts/figma-sync/out");
 const REPLACE = process.argv.includes("--replace");
@@ -44,7 +44,7 @@ function toVariable(token, scopes, values) {
 
 // ---------- collections ----------
 const primitiveTokens = [];
-for (const f of await listJson("tokens/primitive")) primitiveTokens.push(...flatten(await readJson(f)));
+for (const f of await listJson("tokens/primitive")) primitiveTokens.push(...flatten(await readJson(f)).filter(isFigmaVariable));
 const primitive = {
   name: "Primitive",
   modes: ["value"],
@@ -53,7 +53,7 @@ const primitive = {
 
 const semanticFiles = (await listJson("tokens/semantic")).filter((f) => !f.endsWith("color.dark.json"));
 const semanticTokens = [];
-for (const f of semanticFiles) semanticTokens.push(...flatten(await readJson(f)));
+for (const f of semanticFiles) semanticTokens.push(...flatten(await readJson(f)).filter(isFigmaVariable));
 const dark = new Map(flatten(await readJson("tokens/semantic/color.dark.json")).map((t) => [t.path.join("/"), t]));
 const semantic = {
   name: "Semantic",

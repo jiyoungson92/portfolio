@@ -7,6 +7,9 @@
 // so a class is always "utility + token name". Tokens whose CSS property has no Tailwind theme
 // namespace (durations, border/outline widths, outline offsets) get no theme variable; use them with
 // the variable shorthand instead, e.g. duration-(--button-transition-duration).
+// Two exceptions to "theme variable = var(--token)":
+//   - breakpoints are written with their literal value (media queries can't read var()), see LITERAL_NAMESPACES;
+//   - grid templates Tailwind can't write without an arbitrary value get generated @utility rules (tailwindUtilities).
 
 /** Token CSS variable name (same as Style Dictionary's name/kebab): ["font","size","body","md"] → "font-size-body-md". */
 export const tokenVarName = (path) => path.join("-");
@@ -31,15 +34,19 @@ export function tailwindNamespace({ path, type }) {
       return "ease";
     case "duration":
       return null; // duration-(--…)
+    case "shadow":
+      return "shadow"; // shadow-shadow-floating
     case "number":
       if (has(path, "line-height")) return "leading";
+      if (path[0] === "column" || (path[0] === "layout" && has(path, "grid", "span"))) return null; // col-span-(--…); grid columns: tailwindUtilities
       break;
     case "dimension":
+      if (path[0] === "breakpoint") return "breakpoint"; // variant breakpoint-desktop: (literal value, see LITERAL_NAMESPACES)
       if (has(path, "letter-spacing")) return "tracking";
       if (has(path, "font-size") || (["font", "heading", "text"].includes(path[0]) && has(path, "size"))) return "text";
       if (has(path, "radius")) return "radius";
       if (has(path, "border-width", "focus-ring") || (path[0] === "focus" && path[1] === "ring")) return null; // border-(length:--…), outline-(length:--…), outline-offset-(--…)
-      if (path[0] === "space" || path[0] === "size" || has(path, "padding", "padding-x", "padding-y", "gap", "min-height")) return "spacing";
+      if (path[0] === "space" || path[0] === "size" || path[0] === "layout" || has(path, "padding", "padding-x", "padding-y", "gap", "chips-gap", "min-height", "cell-min-height", "dot-size", "max-width", "offset")) return "spacing";
       break;
   }
   throw new Error(`No Tailwind namespace rule for token ${name} ($type ${type}). Add one in scripts/lib/tailwind.mjs and docs/tokens.md.`);
@@ -52,4 +59,27 @@ export function tailwindEntries(tokens) {
     const cssVar = `--${tokenVarName(token.path)}`;
     return { token, namespace, cssVar, themeVar: namespace ? `--${namespace}-${tokenVarName(token.path)}` : null };
   });
+}
+
+/** Namespaces Tailwind needs as literal values (media queries can't use var()). Written in a plain @theme block. */
+export const LITERAL_NAMESPACES = new Set(["breakpoint"]);
+
+/**
+ * Generated @utility rules for layout tokens that Tailwind can only express with an arbitrary value:
+ *   layout.grid.columns       → grid-cols-layout-grid-columns: repeat(var(--…), minmax(0, 1fr))
+ *   layout.card.min-width.*   → grid-cols-fill-layout-card-min-width-*: as many columns as fit, each at
+ *                               least the min width (never wider than the container), no breakpoints
+ * @param {Array<{path: string[]}>} tokens
+ * @returns {Array<{className: string, css: string}>}
+ */
+export function tailwindUtilities(tokens) {
+  const out = [];
+  for (const { path } of tokens) {
+    const name = tokenVarName(path);
+    if (path.join(".") === "layout.grid.columns")
+      out.push({ className: `grid-cols-${name}`, css: `grid-template-columns: repeat(var(--${name}), minmax(0, 1fr));` });
+    if (path.slice(0, 3).join(".") === "layout.card.min-width")
+      out.push({ className: `grid-cols-fill-${name}`, css: `grid-template-columns: repeat(auto-fill, minmax(min(var(--${name}), 100%), 1fr));` });
+  }
+  return out;
 }

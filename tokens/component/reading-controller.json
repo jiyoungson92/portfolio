@@ -1,0 +1,204 @@
+{
+  "reading-controller": {
+    "$description": "ReadingController: collapsed pill, expanded panel (bottom sheet on mobile), presets and the 3×3 map.",
+    "background": {
+      "$value": "{color.background.surface}",
+      "$type": "color"
+    },
+    "border-color": {
+      "$value": "{color.border.strong}",
+      "$type": "color"
+    },
+    "border-width": {
+      "$value": "{border-width.strong}",
+      "$type": "dimension"
+    },
+    "shadow": {
+      "$value": "{shadow.floating}",
+      "$type": "shadow"
+    },
+    "pill": {
+      "radius": {
+        "$value": "{radius.control}",
+        "$type": "dimension"
+      },
+      "min-height": {
+        "$value": "{size.control.min-height.md}",
+        "$type": "dimension"
+      },
+      "padding-x": {
+        "$value": "{space.control.padding-x.md}",
+        "$type": "dimension"
+      },
+      "gap": {
+        "$value": "{space.stack.md}",
+        "$type": "dimension"
+      }
+    },
+    "panel": {
+      "radius": {
+        "$value": "{radius.container}",
+        "$type": "dimension"
+      },
+      "padding": {
+        "$value": "{space.container.padding}",
+        "$type": "dimension"
+      },
+      "gap": {
+        "$value": "{space.container.padding}",
+        "$type": "dimension"
+      },
+      "max-width": {
+        "$value": "{layout.panel.max-width}",
+        "$type": "dimension"
+      }
+    },
+    "offset": {
+      "$value": "{layout.floating.offset}",
+      "$type": "dimension"
+    },
+    "text": {
+      "$type": "color",
+      "primary": {
+        "$value": "{color.text.primary}"
+      },
+      "secondary": {
+        "$value": "{color.text.secondary}"
+      }
+    },
+    "preset": {
+      "$type": "color",
+      "background": {
+        "default": {
+          "$value": "{color.background.surface}"
+        },
+        "hover": {
+          "$value": "{color.background.subtle}"
+        },
+        "selected": {
+          "$value": "{color.interactive.default}",
+          "$description": "Selected look is TEMPORARY (selected state not decided, docs/states.md)"
+        }
+      },
+      "text": {
+        "default": {
+          "$value": "{color.text.primary}"
+        },
+        "secondary": {
+          "$value": "{color.text.secondary}"
+        },
+        "selected": {
+          "$value": "{color.text.on-interactive}"
+        }
+      },
+      "border": {
+        "default": {
+          "$value": "{color.border.strong}"
+        },
+        "selected": {
+          "$value": "{color.interactive.default}"
+        }
+      },
+      "radius": {
+        "$value": "{radius.container}",
+        "$type": "dimension"
+      },
+      "padding": {
+        "$value": "{space.stack.md}",
+        "$type": "dimension"
+      },
+      "gap": {
+        "$value": "{space.stack.md}",
+        "$type": "dimension"
+      },
+      "min-height": {
+        "$value": "{size.control.min-height.md}",
+        "$type": "dimension"
+      }
+    },
+    "map": {
+      "$type": "color",
+      "background": {
+        "$value": "{color.background.subtle}"
+      },
+      "cell": {
+        "hover": {
+          "$value": "{color.background.page}"
+        }
+      },
+      "dot": {
+        "$value": "{color.border.strong}"
+      },
+      "radius": {
+        "$value": "{radius.container}",
+        "$type": "dimension"
+      },
+      "cell-min-height": {
+        "$value": "{size.control.min-height.md}",
+        "$type": "dimension"
+      },
+      "gap": {
+        "$value": "{space.control.padding-y.md}",
+        "$description": "Between axis labels and the map",
+        "$type": "dimension"
+      },
+      "font-size": {
+        "$value": "{font.size.body.sm}",
+        "$type": "dimension"
+      },
+      "dot-size": {
+        "$type": "dimension",
+        "$value": "{size.marker}"
+      }
+    },
+    "font-size": {
+      "$type": "dimension",
+      "md": {
+        "$value": "{font.size.body.md}"
+      },
+      "sm": {
+        "$value": "{font.size.body.sm}"
+      }
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "strong": {
+        "$value": "{font.weight.body-strong}"
+      }
+    },
+    "focus-ring": {
+      "color": {
+        "$value": "{color.focus.ring}",
+        "$type": "color"
+      },
+      "width": {
+        "$value": "{focus.ring.width}",
+        "$type": "dimension"
+      },
+      "offset": {
+        "$value": "{focus.ring.offset}",
+        "$type": "dimension"
+      }
+    },
+    "transition": {
+      "duration": {
+        "$value": "{motion.interaction.duration}",
+        "$type": "duration"
+      },
+      "easing": {
+        "$value": "{motion.interaction.easing}",
+        "$type": "cubicBezier"
+      }
+    },
+    "puck-transition": {
+      "duration": {
+        "$value": "{motion.movement.duration}",
+        "$type": "duration"
+      },
+      "easing": {
+        "$value": "{motion.movement.easing}",
+        "$type": "cubicBezier"
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "site-header": {
+    "$description": "SiteHeader: flat at the top of the page, a floating pill after scrolling (docs/components.md).",
+    "background": {
+      "$type": "color",
+      "scrolled": {
+        "$value": "{color.background.surface}"
+      }
+    },
+    "border-color": {
+      "$type": "color",
+      "scrolled": {
+        "$value": "{color.border.strong}"
+      }
+    },
+    "border-width": {
+      "$value": "{border-width.strong}",
+      "$type": "dimension"
+    },
+    "shadow": {
+      "$type": "shadow",
+      "scrolled": {
+        "$value": "{shadow.floating}"
+      }
+    },
+    "radius": {
+      "$value": "{radius.control}",
+      "$type": "dimension"
+    },
+    "offset": {
+      "$value": "{layout.floating.offset}",
+      "$type": "dimension"
+    },
+    "padding-x": {
+      "$value": "{space.control.padding-x.md}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.container.padding}",
+      "$description": "Between the name and the links, and between links. TEMPORARY.",
+      "$type": "dimension"
+    },
+    "min-height": {
+      "$value": "{size.control.min-height.md}",
+      "$type": "dimension"
+    },
+    "link": {
+      "$type": "color",
+      "text": {
+        "default": {
+          "$value": "{color.interactive.default}"
+        },
+        "hover": {
+          "$value": "{color.interactive.hover}"
+        }
+      }
+    },
+    "font-family": {
+      "$value": "{font.family.body}",
+      "$type": "fontFamily"
+    },
+    "font-weight": {
+      "$value": "{font.weight.body-strong}",
+      "$type": "fontWeight"
+    },
+    "font-size": {
+      "$value": "{font.size.body.md}",
+      "$type": "dimension"
+    },
+    "focus-ring": {
+      "color": {
+        "$value": "{color.focus.ring}",
+        "$type": "color"
+      },
+      "width": {
+        "$value": "{focus.ring.width}",
+        "$type": "dimension"
+      },
+      "offset": {
+        "$value": "{focus.ring.offset}",
+        "$type": "dimension"
+      }
+    },
+    "transition": {
+      "duration": {
+        "$value": "{motion.interaction.duration}",
+        "$type": "duration"
+      },
+      "easing": {
+        "$value": "{motion.interaction.easing}",
+        "$type": "cubicBezier"
+      }
+    }
+  }
+}

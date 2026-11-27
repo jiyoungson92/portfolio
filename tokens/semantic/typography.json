@@ -49,6 +49,14 @@
         "sm": {
           "$value": "{font.size.400}"
         }
+      },
+      "hero": {
+        "$value": "{font.size.fluid.40-80}",
+        "$description": "Hero sentence (display font), 40 → 80px with the viewport"
+      },
+      "section": {
+        "$value": "{font.size.fluid.30-48}",
+        "$description": "Section headings, 30 → 48px with the viewport. TEMPORARY range."
       }
     },
     "line-height": {

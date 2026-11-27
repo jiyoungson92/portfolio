@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { test } from "node:test";
-import { tailwindEntries, tailwindNamespace } from "../../lib/tailwind.mjs";
+import { LITERAL_NAMESPACES, tailwindEntries, tailwindNamespace, tailwindUtilities } from "../../lib/tailwind.mjs";
 import { ROOT, loadTokens } from "../../lib/tokens.mjs";
 
 const require = createRequire(path.join(ROOT, "package.json"));
@@ -51,13 +51,28 @@ test("the generated theme is up to date and has one entry per token with a names
   const entries = tailwindEntries([...primitive, ...semantic, ...component]);
   const theme = readFileSync(path.join(ROOT, "src/styles/tailwind-theme.css"), "utf8");
   assert.match(theme, /@theme inline \{\n {2}--\*: initial;/);
-  for (const e of entries.filter((x) => x.themeVar)) assert.ok(theme.includes(`  ${e.themeVar}: var(${e.cssVar});`), `${e.themeVar} missing; run npm run tokens`);
+  const viaVar = entries.filter((x) => x.themeVar && !LITERAL_NAMESPACES.has(x.namespace));
+  for (const e of viaVar) assert.ok(theme.includes(`  ${e.themeVar}: var(${e.cssVar});`), `${e.themeVar} missing; run npm run tokens`);
   const lines = theme.split("\n").filter((l) => /^ {2}--[\w-]+: var\(/.test(l));
-  assert.equal(lines.length, entries.filter((x) => x.themeVar).length);
+  assert.equal(lines.length, viaVar.length);
+  for (const e of entries.filter((x) => LITERAL_NAMESPACES.has(x.namespace))) assert.match(theme, new RegExp(`^  ${e.themeVar}: \\d+px;$`, "m"), `${e.themeVar} must be a literal value`);
+  for (const u of tailwindUtilities([...primitive, ...semantic])) assert.ok(theme.includes(`@utility ${u.className} {`), `${u.className} missing; run npm run tokens`);
 });
 
 test("a token with no mapping rule fails loudly", () => {
-  assert.throws(() => tailwindNamespace({ path: ["shadow", "md"], type: "shadow" }), /No Tailwind namespace rule for token shadow.md/);
+  assert.throws(() => tailwindNamespace({ path: ["elevation", "md"], type: "border" }), /No Tailwind namespace rule for token elevation.md/);
   assert.equal(tailwindNamespace({ path: ["button", "transition", "duration"], type: "duration" }), null);
   assert.equal(tailwindNamespace({ path: ["card", "padding"], type: "dimension" }), "spacing");
+});
+
+test("layout: the one breakpoint is a variant, card grids drop columns by min width, fluid sizes clamp", async () => {
+  const css = await build(["breakpoint-desktop:px-layout-page-padding-x-desktop", "grid-cols-fill-layout-card-min-width-lg", "grid-cols-layout-grid-columns", "col-span-(--layout-hero-span-text)", "max-w-layout-content-max-width", "shadow-shadow-floating", "text-heading-size-hero"]);
+  assert.match(css, /@media \(width >= 768px\)\s*\{[^@]*\.breakpoint-desktop\\:px-layout-page-padding-x-desktop\s*\{\s*padding-inline: var\(--layout-page-padding-x-desktop\)/);
+  assert.ok(css.includes("grid-template-columns: repeat(auto-fill, minmax(min(var(--layout-card-min-width-lg), 100%), 1fr))"));
+  assert.ok(css.includes("grid-template-columns: repeat(var(--layout-grid-columns), minmax(0, 1fr))"));
+  assert.ok(css.includes("grid-column: span var(--layout-hero-span-text) / span var(--layout-hero-span-text)"));
+  assert.ok(css.includes("max-width: var(--layout-content-max-width)"));
+  assert.ok(css.includes("--tw-shadow: var(--shadow-floating)"));
+  const tokensCss = readFileSync(path.join(ROOT, "src/styles/tokens.css"), "utf8");
+  assert.match(tokensCss, /--font-size-fluid-40-80: clamp\(2\.5rem, [\d.]+rem \+ [\d.]+vw, 5rem\);/);
 });

@@ -9,6 +9,10 @@
       "medium": {
         "$value": "350ms"
       },
+      "medium-long": {
+        "$value": "450ms",
+        "$description": "Owner's choice for the reading-controller puck (Step 8.1)."
+      },
       "long": {
         "$value": "560ms"
       }

@@ -34,6 +34,17 @@
           "$value": "{motion.easing.spring}"
         }
       }
+    },
+    "movement": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.medium-long}",
+        "$description": "Moving a thing to a new place (reading-controller puck). Off under reduced motion."
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.spring}"
+      }
     }
   }
 }

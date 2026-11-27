@@ -4,7 +4,7 @@
  */
 
 /* Tailwind theme: tokens only (docs/tokens.md → Tailwind). Class = utility + token name, e.g. bg-color-background-page. */
-/* No theme namespace in Tailwind, use the variable shorthand: --motion-duration-short, --motion-duration-medium, --motion-duration-long, --motion-interaction-duration, --motion-playful-wiggle-duration, --motion-playful-spin-duration, --border-width-1, --border-width-2, --border-width-default, --focus-ring-width, --focus-ring-offset, --button-border-width, --button-focus-ring-width, --button-focus-ring-offset, --button-transition-duration, --card-border-width, --shape-wiggle-duration, --shape-spin-duration */
+/* No theme namespace in Tailwind, use the variable shorthand: --column-5, --column-7, --column-12, --motion-duration-short, --motion-duration-medium, --motion-duration-medium-long, --motion-duration-long, --motion-interaction-duration, --motion-playful-wiggle-duration, --motion-playful-spin-duration, --motion-movement-duration, --border-width-1, --border-width-2, --border-width-1-5, --border-width-default, --border-width-strong, --layout-grid-columns, --layout-hero-span-text, --layout-hero-span-media, --focus-ring-width, --focus-ring-offset, --ask-chat-composer-border-width, --ask-chat-focus-ring-width, --ask-chat-focus-ring-offset, --button-border-width, --button-focus-ring-width, --button-focus-ring-offset, --button-transition-duration, --card-border-width, --dialog-border-width, --reading-controller-border-width, --reading-controller-focus-ring-width, --reading-controller-focus-ring-offset, --reading-controller-transition-duration, --reading-controller-puck-transition-duration, --shape-wiggle-duration, --shape-spin-duration, --site-header-border-width, --site-header-focus-ring-width, --site-header-focus-ring-offset, --site-header-transition-duration */
 @theme inline {
   --*: initial;
   --color-color-warm-50: var(--color-warm-50);
@@ -17,9 +17,11 @@
   --color-color-vermilion-500: var(--color-vermilion-500);
   --color-color-lemon-500: var(--color-lemon-500);
   --color-color-viridian-500: var(--color-viridian-500);
+  --color-color-overlay-40: var(--color-overlay-40);
   --color-color-background-page: var(--color-background-page);
   --color-color-background-surface: var(--color-background-surface);
   --color-color-background-subtle: var(--color-background-subtle);
+  --color-color-background-scrim: var(--color-background-scrim);
   --color-color-text-primary: var(--color-text-primary);
   --color-color-text-secondary: var(--color-text-secondary);
   --color-color-text-on-interactive: var(--color-text-on-interactive);
@@ -40,16 +42,27 @@
   --ease-motion-interaction-easing: var(--motion-interaction-easing);
   --ease-motion-playful-wiggle-easing: var(--motion-playful-wiggle-easing);
   --ease-motion-playful-spin-easing: var(--motion-playful-spin-easing);
+  --ease-motion-movement-easing: var(--motion-movement-easing);
   --radius-radius-sm: var(--radius-sm);
   --radius-radius-md: var(--radius-md);
   --radius-radius-lg: var(--radius-lg);
   --radius-radius-pill: var(--radius-pill);
   --radius-radius-control: var(--radius-control);
   --radius-radius-container: var(--radius-container);
+  --shadow-shadow-md: var(--shadow-md);
+  --shadow-shadow-floating: var(--shadow-floating);
+  --spacing-size-8: var(--size-8);
+  --spacing-size-20: var(--size-20);
   --spacing-size-32: var(--size-32);
   --spacing-size-44: var(--size-44);
+  --spacing-size-240: var(--size-240);
+  --spacing-size-320: var(--size-320);
+  --spacing-size-480: var(--size-480);
+  --spacing-size-1240: var(--size-1240);
   --spacing-size-control-min-height-sm: var(--size-control-min-height-sm);
   --spacing-size-control-min-height-md: var(--size-control-min-height-md);
+  --spacing-size-icon-md: var(--size-icon-md);
+  --spacing-size-marker: var(--size-marker);
   --spacing-space-0: var(--space-0);
   --spacing-space-1: var(--space-1);
   --spacing-space-2: var(--space-2);
@@ -61,6 +74,7 @@
   --spacing-space-10: var(--space-10);
   --spacing-space-12: var(--space-12);
   --spacing-space-16: var(--space-16);
+  --spacing-space-18: var(--space-18);
   --spacing-space-20: var(--space-20);
   --spacing-space-24: var(--space-24);
   --spacing-space-control-padding-x-sm: var(--space-control-padding-x-sm);
@@ -84,6 +98,8 @@
   --text-font-size-700: var(--font-size-700);
   --text-font-size-800: var(--font-size-800);
   --text-font-size-900: var(--font-size-900);
+  --text-font-size-fluid-40-80: var(--font-size-fluid-40-80);
+  --text-font-size-fluid-30-48: var(--font-size-fluid-30-48);
   --text-font-size-display-lg: var(--font-size-display-lg);
   --text-font-size-display-md: var(--font-size-display-md);
   --text-font-size-display-sm: var(--font-size-display-sm);
@@ -93,6 +109,8 @@
   --text-font-size-title-lg: var(--font-size-title-lg);
   --text-font-size-title-md: var(--font-size-title-md);
   --text-font-size-title-sm: var(--font-size-title-sm);
+  --text-font-size-hero: var(--font-size-hero);
+  --text-font-size-section: var(--font-size-section);
   --leading-font-line-height-tight: var(--font-line-height-tight);
   --leading-font-line-height-snug: var(--font-line-height-snug);
   --leading-font-line-height-normal: var(--font-line-height-normal);
@@ -117,6 +135,35 @@
   --tracking-font-letter-spacing-heading-lg: var(--font-letter-spacing-heading-lg);
   --tracking-font-letter-spacing-heading-md: var(--font-letter-spacing-heading-md);
   --tracking-font-letter-spacing-body: var(--font-letter-spacing-body);
+  --spacing-layout-content-max-width: var(--layout-content-max-width);
+  --spacing-layout-page-padding-x-desktop: var(--layout-page-padding-x-desktop);
+  --spacing-layout-page-padding-x-mobile: var(--layout-page-padding-x-mobile);
+  --spacing-layout-page-padding-bottom: var(--layout-page-padding-bottom);
+  --spacing-layout-section-gap: var(--layout-section-gap);
+  --spacing-layout-card-gap: var(--layout-card-gap);
+  --spacing-layout-card-min-width-lg: var(--layout-card-min-width-lg);
+  --spacing-layout-card-min-width-sm: var(--layout-card-min-width-sm);
+  --spacing-layout-panel-max-width: var(--layout-panel-max-width);
+  --spacing-layout-floating-offset: var(--layout-floating-offset);
+  --spacing-ask-chat-gap: var(--ask-chat-gap);
+  --spacing-ask-chat-chips-gap: var(--ask-chat-chips-gap);
+  --color-ask-chat-message-question-background: var(--ask-chat-message-question-background);
+  --color-ask-chat-message-question-text: var(--ask-chat-message-question-text);
+  --color-ask-chat-message-answer-text: var(--ask-chat-message-answer-text);
+  --color-ask-chat-message-label: var(--ask-chat-message-label);
+  --radius-ask-chat-message-radius: var(--ask-chat-message-radius);
+  --spacing-ask-chat-message-padding: var(--ask-chat-message-padding);
+  --spacing-ask-chat-message-gap: var(--ask-chat-message-gap);
+  --color-ask-chat-composer-background: var(--ask-chat-composer-background);
+  --color-ask-chat-composer-text: var(--ask-chat-composer-text);
+  --color-ask-chat-composer-border: var(--ask-chat-composer-border);
+  --radius-ask-chat-composer-radius: var(--ask-chat-composer-radius);
+  --spacing-ask-chat-composer-padding: var(--ask-chat-composer-padding);
+  --spacing-ask-chat-composer-min-height: var(--ask-chat-composer-min-height);
+  --spacing-ask-chat-composer-gap: var(--ask-chat-composer-gap);
+  --text-ask-chat-font-size-md: var(--ask-chat-font-size-md);
+  --text-ask-chat-font-size-sm: var(--ask-chat-font-size-sm);
+  --color-ask-chat-focus-ring-color: var(--ask-chat-focus-ring-color);
   --color-button-primary-background-default: var(--button-primary-background-default);
   --color-button-primary-background-hover: var(--button-primary-background-hover);
   --color-button-primary-background-disabled: var(--button-primary-background-disabled);
@@ -130,6 +177,9 @@
   --color-button-secondary-border-default: var(--button-secondary-border-default);
   --color-button-secondary-border-hover: var(--button-secondary-border-hover);
   --color-button-secondary-border-disabled: var(--button-secondary-border-disabled);
+  --color-button-text-text-default: var(--button-text-text-default);
+  --color-button-text-text-hover: var(--button-text-text-hover);
+  --color-button-text-text-disabled: var(--button-text-text-disabled);
   --spacing-button-min-height-sm: var(--button-min-height-sm);
   --spacing-button-min-height-md: var(--button-min-height-md);
   --spacing-button-padding-x-sm: var(--button-padding-x-sm);
@@ -150,6 +200,15 @@
   --spacing-card-padding: var(--card-padding);
   --spacing-card-gap: var(--card-gap);
   --color-card-media-background: var(--card-media-background);
+  --color-dialog-background: var(--dialog-background);
+  --color-dialog-scrim: var(--dialog-scrim);
+  --color-dialog-border-color: var(--dialog-border-color);
+  --radius-dialog-radius: var(--dialog-radius);
+  --spacing-dialog-padding: var(--dialog-padding);
+  --spacing-dialog-gap: var(--dialog-gap);
+  --spacing-dialog-max-width: var(--dialog-max-width);
+  --color-dialog-text-primary: var(--dialog-text-primary);
+  --color-dialog-text-secondary: var(--dialog-text-secondary);
   --color-heading-color: var(--heading-color);
   --font-heading-font-family-display-lg: var(--heading-font-family-display-lg);
   --font-heading-font-family-display-md: var(--heading-font-family-display-md);
@@ -157,26 +216,74 @@
   --font-heading-font-family-title-lg: var(--heading-font-family-title-lg);
   --font-heading-font-family-title-md: var(--heading-font-family-title-md);
   --font-heading-font-family-title-sm: var(--heading-font-family-title-sm);
+  --font-heading-font-family-hero: var(--heading-font-family-hero);
+  --font-heading-font-family-section: var(--heading-font-family-section);
   --font-weight-heading-font-weight-display-lg: var(--heading-font-weight-display-lg);
   --font-weight-heading-font-weight-display-md: var(--heading-font-weight-display-md);
   --font-weight-heading-font-weight-display-sm: var(--heading-font-weight-display-sm);
   --font-weight-heading-font-weight-title-lg: var(--heading-font-weight-title-lg);
   --font-weight-heading-font-weight-title-md: var(--heading-font-weight-title-md);
   --font-weight-heading-font-weight-title-sm: var(--heading-font-weight-title-sm);
+  --font-weight-heading-font-weight-hero: var(--heading-font-weight-hero);
+  --font-weight-heading-font-weight-section: var(--heading-font-weight-section);
   --tracking-heading-letter-spacing-display-lg: var(--heading-letter-spacing-display-lg);
   --tracking-heading-letter-spacing-display-md: var(--heading-letter-spacing-display-md);
   --tracking-heading-letter-spacing-display-sm: var(--heading-letter-spacing-display-sm);
   --tracking-heading-letter-spacing-title-lg: var(--heading-letter-spacing-title-lg);
   --tracking-heading-letter-spacing-title-md: var(--heading-letter-spacing-title-md);
   --tracking-heading-letter-spacing-title-sm: var(--heading-letter-spacing-title-sm);
+  --tracking-heading-letter-spacing-hero: var(--heading-letter-spacing-hero);
+  --tracking-heading-letter-spacing-section: var(--heading-letter-spacing-section);
   --text-heading-size-display-lg: var(--heading-size-display-lg);
   --text-heading-size-display-md: var(--heading-size-display-md);
   --text-heading-size-display-sm: var(--heading-size-display-sm);
   --text-heading-size-title-lg: var(--heading-size-title-lg);
   --text-heading-size-title-md: var(--heading-size-title-md);
   --text-heading-size-title-sm: var(--heading-size-title-sm);
+  --text-heading-size-hero: var(--heading-size-hero);
+  --text-heading-size-section: var(--heading-size-section);
   --leading-heading-line-height-display: var(--heading-line-height-display);
   --leading-heading-line-height-title: var(--heading-line-height-title);
+  --color-reading-controller-background: var(--reading-controller-background);
+  --color-reading-controller-border-color: var(--reading-controller-border-color);
+  --shadow-reading-controller-shadow: var(--reading-controller-shadow);
+  --radius-reading-controller-pill-radius: var(--reading-controller-pill-radius);
+  --spacing-reading-controller-pill-min-height: var(--reading-controller-pill-min-height);
+  --spacing-reading-controller-pill-padding-x: var(--reading-controller-pill-padding-x);
+  --spacing-reading-controller-pill-gap: var(--reading-controller-pill-gap);
+  --radius-reading-controller-panel-radius: var(--reading-controller-panel-radius);
+  --spacing-reading-controller-panel-padding: var(--reading-controller-panel-padding);
+  --spacing-reading-controller-panel-gap: var(--reading-controller-panel-gap);
+  --spacing-reading-controller-panel-max-width: var(--reading-controller-panel-max-width);
+  --spacing-reading-controller-offset: var(--reading-controller-offset);
+  --color-reading-controller-text-primary: var(--reading-controller-text-primary);
+  --color-reading-controller-text-secondary: var(--reading-controller-text-secondary);
+  --color-reading-controller-preset-background-default: var(--reading-controller-preset-background-default);
+  --color-reading-controller-preset-background-hover: var(--reading-controller-preset-background-hover);
+  --color-reading-controller-preset-background-selected: var(--reading-controller-preset-background-selected);
+  --color-reading-controller-preset-text-default: var(--reading-controller-preset-text-default);
+  --color-reading-controller-preset-text-secondary: var(--reading-controller-preset-text-secondary);
+  --color-reading-controller-preset-text-selected: var(--reading-controller-preset-text-selected);
+  --color-reading-controller-preset-border-default: var(--reading-controller-preset-border-default);
+  --color-reading-controller-preset-border-selected: var(--reading-controller-preset-border-selected);
+  --radius-reading-controller-preset-radius: var(--reading-controller-preset-radius);
+  --spacing-reading-controller-preset-padding: var(--reading-controller-preset-padding);
+  --spacing-reading-controller-preset-gap: var(--reading-controller-preset-gap);
+  --spacing-reading-controller-preset-min-height: var(--reading-controller-preset-min-height);
+  --color-reading-controller-map-background: var(--reading-controller-map-background);
+  --color-reading-controller-map-cell-hover: var(--reading-controller-map-cell-hover);
+  --color-reading-controller-map-dot: var(--reading-controller-map-dot);
+  --radius-reading-controller-map-radius: var(--reading-controller-map-radius);
+  --spacing-reading-controller-map-cell-min-height: var(--reading-controller-map-cell-min-height);
+  --spacing-reading-controller-map-gap: var(--reading-controller-map-gap);
+  --text-reading-controller-map-font-size: var(--reading-controller-map-font-size);
+  --spacing-reading-controller-map-dot-size: var(--reading-controller-map-dot-size);
+  --text-reading-controller-font-size-md: var(--reading-controller-font-size-md);
+  --text-reading-controller-font-size-sm: var(--reading-controller-font-size-sm);
+  --font-weight-reading-controller-font-weight-strong: var(--reading-controller-font-weight-strong);
+  --color-reading-controller-focus-ring-color: var(--reading-controller-focus-ring-color);
+  --ease-reading-controller-transition-easing: var(--reading-controller-transition-easing);
+  --ease-reading-controller-puck-transition-easing: var(--reading-controller-puck-transition-easing);
   --color-shape-color-1: var(--shape-color-1);
   --color-shape-color-2: var(--shape-color-2);
   --color-shape-color-3: var(--shape-color-3);
@@ -184,6 +291,21 @@
   --color-shape-color-paper: var(--shape-color-paper);
   --ease-shape-wiggle-easing: var(--shape-wiggle-easing);
   --ease-shape-spin-easing: var(--shape-spin-easing);
+  --color-site-header-background-scrolled: var(--site-header-background-scrolled);
+  --color-site-header-border-color-scrolled: var(--site-header-border-color-scrolled);
+  --shadow-site-header-shadow-scrolled: var(--site-header-shadow-scrolled);
+  --radius-site-header-radius: var(--site-header-radius);
+  --spacing-site-header-offset: var(--site-header-offset);
+  --spacing-site-header-padding-x: var(--site-header-padding-x);
+  --spacing-site-header-gap: var(--site-header-gap);
+  --spacing-site-header-min-height: var(--site-header-min-height);
+  --color-site-header-link-text-default: var(--site-header-link-text-default);
+  --color-site-header-link-text-hover: var(--site-header-link-text-hover);
+  --font-site-header-font-family: var(--site-header-font-family);
+  --font-weight-site-header-font-weight: var(--site-header-font-weight);
+  --text-site-header-font-size: var(--site-header-font-size);
+  --color-site-header-focus-ring-color: var(--site-header-focus-ring-color);
+  --ease-site-header-transition-easing: var(--site-header-transition-easing);
   --font-text-font-family: var(--text-font-family);
   --font-weight-text-font-weight: var(--text-font-weight);
   --leading-text-line-height: var(--text-line-height);
@@ -192,4 +314,21 @@
   --text-text-size-sm: var(--text-size-sm);
   --color-text-color-primary: var(--text-color-primary);
   --color-text-color-secondary: var(--text-color-secondary);
+}
+
+/* Breakpoints need literal values: media queries can't read var(). Variant = token name, e.g. breakpoint-desktop: */
+@theme {
+  --breakpoint-breakpoint-768: 768px;
+  --breakpoint-breakpoint-desktop: 768px;
+}
+
+/* Layout grids Tailwind can't write without an arbitrary value (scripts/lib/tailwind.mjs → tailwindUtilities). */
+@utility grid-cols-fill-layout-card-min-width-lg {
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--layout-card-min-width-lg), 100%), 1fr));
+}
+@utility grid-cols-fill-layout-card-min-width-sm {
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--layout-card-min-width-sm), 100%), 1fr));
+}
+@utility grid-cols-layout-grid-columns {
+  grid-template-columns: repeat(var(--layout-grid-columns), minmax(0, 1fr));
 }

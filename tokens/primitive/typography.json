@@ -66,6 +66,29 @@
       },
       "900": {
         "$value": "48px"
+      },
+      "fluid": {
+        "$description": "Fluid sizes: $value is the largest size; the build writes clamp(min, …vw, max), growing linearly between the viewport widths in $extensions (docs/tokens.md → Units). TEMPORARY values.",
+        "40-80": {
+          "$value": "80px",
+          "$extensions": {
+            "portfolio.fluid": {
+              "min": "40px",
+              "from": "360px",
+              "to": "1320px"
+            }
+          }
+        },
+        "30-48": {
+          "$value": "48px",
+          "$extensions": {
+            "portfolio.fluid": {
+              "min": "30px",
+              "from": "360px",
+              "to": "1320px"
+            }
+          }
+        }
       }
     },
     "line-height": {

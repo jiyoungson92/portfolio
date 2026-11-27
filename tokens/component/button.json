@@ -56,6 +56,20 @@
         }
       }
     },
+    "text": {
+      "$type": "color",
+      "text": {
+        "default": {
+          "$value": "{color.interactive.default}"
+        },
+        "hover": {
+          "$value": "{color.interactive.hover}"
+        },
+        "disabled": {
+          "$value": "{color.interactive.disabled}"
+        }
+      }
+    },
     "min-height": {
       "$type": "dimension",
       "sm": {

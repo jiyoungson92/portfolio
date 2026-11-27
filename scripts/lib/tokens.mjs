@@ -33,11 +33,15 @@ export const FIGMA_TYPE = {
   cubicBezier: "STRING",
 };
 
+/** "#rrggbb" → {r,g,b}; "#rrggbbaa" → {r,g,b,a} (0–1). */
 export function hexToRgb(hex) {
   const h = hex.replace("#", "");
   const n = (i) => parseInt(h.slice(i, i + 2), 16) / 255;
-  return { r: n(0), g: n(2), b: n(4) };
+  return h.length === 8 ? { r: n(0), g: n(2), b: n(4), a: n(6) } : { r: n(0), g: n(2), b: n(4) };
 }
+
+/** Token types Figma variables can hold. Others (shadow: a Figma effect style, not a variable) are not synced. */
+export const isFigmaVariable = (token) => token.type in FIGMA_TYPE;
 
 /** A raw (non-reference) token value as Figma stores it: color {r,g,b}, px/ms number, or string. */
 export function rawValue(token) {
