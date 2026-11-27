@@ -11,6 +11,7 @@
 - 토큰은 `tokens/*.json`만 수정하고 `npm run tokens`로 빌드. 생성 파일 `src/styles/tokens.css`, `src/styles/tailwind-theme.css` 직접 수정 금지.
 - NDA 콘텐츠 커밋 금지 (저장소 공개 여부는 `docs/decisions.md`).
 - 명령은 항상 `.nvmrc`의 Node 버전으로 실행: `source ~/.nvm/nvm.sh && nvm use >/dev/null && <명령>` (`docs/architecture.md`).
+- 개발 서버는 켠 세션이 정리한다. 켤 때 읽는 설정이 바뀌면 다시 켠다. 자세한 내용은 docs/architecture.md.
 - main에서 직접 작업 금지. 브랜치에서 작업하고 커밋. **푸시·PR·머지는 내가 확인한 뒤** (`docs/branching.md`).
 - UI 작업 전에는 Storybook MCP로 기존 컴포넌트를 먼저 확인 (`npm run storybook` → `storybook` MCP).
 - 정해지지 않은 것은 지어내지 말고 질문. 추측·창작·못 한 것은 `gaps.md`에 표로 (what / why / question).

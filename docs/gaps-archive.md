@@ -2,6 +2,13 @@
 
 Resolved items and past check results moved out of `gaps.md` (Step 5). Open questions stay in `gaps.md`; current rules are in the topic docs.
 
+## Resolved items (Step 8.1 page foundation)
+
+| What | Decision | Status | Why |
+| --- | --- | --- | --- |
+| Spacing multiples stay inline (`calc(var(--space-24) * 3)`) | Resolved by the layout tokens: the story frames and token-doc columns use layout/size token classes | 해결됨 (feat/page-foundation) | Layout tokens exist now (`docs/layout.md`). |
+| `fsevents` install script not approved | Not approved; left as is (like esbuild) | 해결됨 (feat/page-foundation) | Everything builds without it. |
+
 ## Resolved items (Tailwind)
 
 | What | Decision | Status | Why |
