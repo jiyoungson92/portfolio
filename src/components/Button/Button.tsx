@@ -1,7 +1,7 @@
 import type { ComponentPropsWithRef } from "react";
 import { cx } from "../cx";
 
-export type ButtonVariant = "primary" | "secondary";
+export type ButtonVariant = "primary" | "secondary" | "text";
 export type ButtonSize = "sm" | "md";
 
 export type ButtonProps = ComponentPropsWithRef<"button"> & {
@@ -38,13 +38,19 @@ const VARIANT: Record<ButtonVariant, string> = {
     "bg-button-secondary-background-default border-button-secondary-border-default text-button-secondary-text-default " +
     "enabled:hover:bg-button-secondary-background-hover enabled:hover:border-button-secondary-border-hover enabled:hover:text-button-secondary-text-hover " +
     "disabled:border-button-secondary-border-disabled disabled:text-button-secondary-text-disabled",
+  // Text: no fill or visible border (the transparent border keeps the size of the other variants), underlined label.
+  text:
+    "bg-transparent border-transparent underline text-button-text-text-default " +
+    "enabled:hover:text-button-text-text-hover disabled:text-button-text-text-disabled",
 };
 
 /**
  * A native `<button>` that triggers an action on the current page.
- * Variants: **primary** (filled) and **secondary** (outlined). Sizes: **md** (min 44px) and **sm** (min 32px).
+ * Variants: **primary** (filled), **secondary** (outlined) and **text** (underlined label, no fill or border).
+ * Sizes: **md** (min 44px) and **sm** (min 32px).
  *
  * **Use when** the user performs an action: submit a form, open a dialog, toggle something.
+ * Use **text** for a quiet action inside running content, e.g. "Ask about me" at the end of a case.
  *
  * **Don't use when** the click navigates to another page or URL. Use a link (`<a>` / `next/link`) instead.
  * Don't use `sm` for main touch targets on mobile; `md` meets the 44px minimum.

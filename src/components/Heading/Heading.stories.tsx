@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Heading, type HeadingLevel, type HeadingSize } from "./Heading";
 
 const LEVELS: HeadingLevel[] = [1, 2, 3, 4, 5, 6];
-const SIZES: HeadingSize[] = ["display-lg", "display-md", "display-sm", "title-lg", "title-md", "title-sm"];
+const SIZES: HeadingSize[] = ["display-lg", "display-md", "display-sm", "title-lg", "title-md", "title-sm", "hero", "section"];
 
 const meta = {
   title: "Components/Heading",
@@ -50,4 +50,19 @@ export const Sizes: Story = {
 /** A page-title `h1` that looks smaller than the default. */
 export const LevelDiffersFromSize: Story = {
   args: { level: 1, size: "title-lg", children: "h1 that looks like title-lg" },
+};
+
+/** Fluid sizes: resize the viewport (or the Storybook viewport toolbar) to see them scale between their min and max. */
+export const Fluid: Story = {
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="grid gap-space-6">
+      <Heading level={1} size="hero">
+        A placeholder hero sentence at the fluid hero size.
+      </Heading>
+      <Heading level={2} size="section">
+        Section heading
+      </Heading>
+    </div>
+  ),
 };

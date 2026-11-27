@@ -1,0 +1,52 @@
+// Small inline icons shared by components (not a component of their own). They draw with currentColor,
+// are sized by size.icon.md, and are always decorative: the control that holds one carries the label.
+import type { ReactNode, SVGAttributes } from "react";
+import { cx } from "./cx";
+
+type IconProps = Omit<SVGAttributes<SVGSVGElement>, "children">;
+
+function Icon({ className, children, ...rest }: IconProps & { children: ReactNode }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+      className={cx("inline-block flex-none size-size-icon-md", className)}
+      {...rest}
+    >
+      {children}
+    </svg>
+  );
+}
+
+/** Close (×). */
+export function CloseIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M5 5l10 10M15 5L5 15" />
+    </Icon>
+  );
+}
+
+/** Send (paper plane arrow). */
+export function SendIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M3 10h11M10 5l5 5-5 5" />
+    </Icon>
+  );
+}
+
+/** Chat bubble. */
+export function ChatIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4 4.5h12a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H9l-4 3v-3H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1z" />
+    </Icon>
+  );
+}
