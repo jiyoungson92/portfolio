@@ -63,7 +63,7 @@ Rules (enforced by `npm run check`, `docs/checks.md`):
 
 - `postcss.config.mjs` loads `@tailwindcss/postcss` (Next.js and Storybook's Vite both read it).
 - `src/app/globals.css` imports `tokens.css`, `tailwind-theme.css` (`@theme inline`: utilities use `var(--token)` directly, so dark mode and token changes flow through), and `tailwindcss/utilities.css`, scanning `src/` only.
-- **Preflight (Tailwind's reset) is not imported yet**, so pages and components keep the browser defaults they were designed with; components set their own resets (`m-[0]`). Adding it is the first task of Step 8 (`docs/decisions.md`). Base body styles are classes in `src/app/body.ts`, used by `layout.tsx` and `.storybook/preview.tsx`.
+- **Preflight (Tailwind's reset) is imported** (`@import "tailwindcss/preflight.css" layer(base)`, Step 8.1): `box-sizing: border-box`, no default margins, headings and lists unstyled, form controls inherit fonts. Components still set `m-[0]` themselves, which is harmless. Base body styles are classes in `src/app/body.ts`, used by `layout.tsx` and `.storybook/preview.tsx`.
 - `hover:` is Tailwind 4's default: it applies only on devices that can hover (`@media (hover: hover)`), so phones get no sticky hover after a tap. Taps still work (sun spin, pebble colors); only hover looks (button hover colors, shape wiggle) are mouse-only.
 - What Tailwind can't express stays in a small CSS file next to its component: keyframes and `@utility` for the Shape motion (`src/components/Shape/Shape.css`, imported by `globals.css`). No CSS Modules.
 

@@ -12,7 +12,7 @@
 | Style Dictionary | 5.8.0 | Builds tokens. See `docs/tokens.md`. |
 | Storybook | 10.6.8 (`@storybook/nextjs-vite`) | Addons: docs, a11y, mcp, pseudo-states. Vite 8.3.8. See `docs/components.md`. |
 | Figma | Official Figma MCP via plugin `figma@claude-plugins-official` 2.2.211 | Personal account. See `docs/figma.md`. |
-| Tailwind CSS | 4.3.5 (`tailwindcss`, `@tailwindcss/postcss`, `postcss` 8.5.33) | Token-only: default theme off, theme generated from tokens, no Preflight. Setup and rules: `docs/tokens.md` → Tailwind. |
+| Tailwind CSS | 4.3.5 (`tailwindcss`, `@tailwindcss/postcss`, `postcss` 8.5.33) | Token-only: default theme off, theme generated from tokens, Preflight on (Step 8.1). Setup and rules: `docs/tokens.md` → Tailwind. |
 
 
 ## Node version (항상 `.nvmrc` 버전으로)
