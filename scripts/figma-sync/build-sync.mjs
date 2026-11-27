@@ -6,7 +6,7 @@
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { FIGMA_TYPE, ROOT, flatten, isFigmaVariable, listJson, loadTokens, rawValue, readJson, refName } from "../lib/tokens.mjs";
+import { FIGMA_TYPE, ROOT, flatten, hexToRgb, isFigmaVariable, listJson, loadTokens, rawValue, readJson, refName } from "../lib/tokens.mjs";
 
 const OUT = path.join(ROOT, "scripts/figma-sync/out");
 const REPLACE = process.argv.includes("--replace");
@@ -21,6 +21,12 @@ function semanticScopes(p) {
     return ["ALL_FILLS", "STROKE_COLOR"]; // interactive, accent
   }
   if (a === "space") return ["GAP"];
+  if (a === "layout") {
+    if (b === "grid" || b === "hero") return []; // column counts: layout code, not a Figma property
+    if (b === "content" || b === "panel" || (b === "card" && p[2] === "min-width")) return ["WIDTH_HEIGHT"];
+    return ["GAP"]; // padding, section and card gaps, floating offset
+  }
+  if (a === "breakpoint") return []; // a media query, not a Figma property
   if (a === "radius") return ["CORNER_RADIUS"];
   if (a === "size") return ["WIDTH_HEIGHT"];
   if (a === "border-width") return ["STROKE_FLOAT"];
@@ -28,15 +34,14 @@ function semanticScopes(p) {
   if (a === "font" && b === "family") return ["FONT_FAMILY"];
   if (a === "font" && b === "size") return ["FONT_SIZE"];
   if (a === "font" && b === "weight") return ["FONT_WEIGHT"];
-  return []; // line-height (ratio, see docs/figma.md), motion
+  return []; // line-height (ratio, see docs/figma.md), motion, shadow (not a variable)
 }
 
 function toVariable(token, scopes, values) {
   return {
     name: token.path.join("/"),
     type: FIGMA_TYPE[token.type],
-    scopes,
-    web: `var(--${token.path.join("-")})`,
+    ...(scopes.length ? { scopes } : {}), // empty scopes (hidden) are the template's default
     description: token.description,
     values,
   };
@@ -150,6 +155,61 @@ const componentData = {
   card: { exampleWidth: 320 },
 };
 
+// ---------- extend: new variants and components, in place (extend.figma.js) ----------
+const readingSrc = await readFile(path.join(ROOT, "src/components/ReadingController/reading.ts"), "utf8");
+const presets = [...readingSrc.matchAll(/\{ id: "([^"]+)", label: "([^"]+)", breadth: "[^"]+", depth: "[^"]+", description: "([^"]+)" \}/g)].map((m) => ({ id: m[1], label: m[2], description: m[3] }));
+if (presets.length !== 4) throw new Error("Could not read the 4 PRESETS from reading.ts");
+const shadowToken = primitiveShadow("shadow.md");
+function primitiveShadow(name) {
+  const t = tk.byName.get(name);
+  const { r, g, b, a = 1 } = hexToRgb(t.value.color);
+  return { color: { r, g, b, a }, offset: { x: parseFloat(t.value.offsetX), y: parseFloat(t.value.offsetY) }, radius: parseFloat(t.value.blur), spread: parseFloat(t.value.spread) };
+}
+const extendData = {
+  fonts: {
+    body: fontOf("font.family.body", "font.weight.body"),
+    bodyStrong: fontOf("font.family.body", "font.weight.body-strong"),
+    headingTitle: fontOf("heading.font-family.title-md", "heading.font-weight.title-md", "heading.letter-spacing.title-md"),
+    hero: fontOf("heading.font-family.hero", "heading.font-weight.hero", "heading.letter-spacing.hero"),
+    section: fontOf("heading.font-family.section", "heading.font-weight.section", "heading.letter-spacing.section"),
+  },
+  lineHeight: {
+    body: lineHeightOf("font.line-height.body"),
+    bodyStrong: lineHeightOf("font.line-height.control"),
+    headingTitle: lineHeightOf("font.line-height.title"),
+    display: lineHeightOf("font.line-height.display"),
+  },
+  shadow: shadowToken,
+  descriptions: Object.fromEntries(await Promise.all(["Heading", "Button", "SiteHeader", "ReadingController", "Dialog", "AskChat"].map(async (n) => [n, await jsdoc(n)]))),
+  heading: [
+    { size: "hero", cloneFrom: "display-lg", font: "hero", sizeVar: "font/size/hero" },
+    { size: "section", cloneFrom: "display-md", font: "section", sizeVar: "font/size/section" },
+  ],
+  button: {
+    sizes: ["md", "sm"],
+    states: ["default", "hover", "focus-visible", "disabled"],
+    text: Object.fromEntries(["default", "hover", "disabled"].map((st) => [st, ref(bc.text.text[st])])),
+  },
+  siteHeader: { exampleWidth: 960, links: ["Work", "About", "Contact"] },
+  reading: {
+    title: "How much time do you have?",
+    subtitle: "It follows you into every case.",
+    presets,
+    selectedPreset: "5min",
+    summary: "5 min read",
+    breadths: ["Selected", "Recent", "All"],
+    depths: ["Brief", "Standard", "Deep"],
+    selectedCell: [0, 1],
+  },
+  ask: {
+    suggestions: ["[placeholder] Suggested question 1", "[placeholder] Suggested question 2"],
+    messages: [
+      ["question", "You asked", "[placeholder] A question"],
+      ["answer", "Answer", "[placeholder] An answer."],
+    ],
+  },
+};
+
 // ---------- emit ----------
 const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 async function emit(template, data, outName) {
@@ -176,6 +236,28 @@ const sizes = {
   "components.js": await emit("components.figma.js", componentData, "components.js"),
   "shapes.js": await emit("shapes.figma.js", await shapeData(), "shapes.js"),
   "text.js": await emit("text.figma.js", { fonts }, "text.js"),
+  "extend.js": await emit("extend.figma.js", extendData, "extend.js"),
 };
+// variables + extend in one use_figma call (fewer MCP calls): each part runs in its own scope.
+{
+  // Comment lines and indentation are dropped: use_figma accepts at most 50,000 characters.
+  const part = async (f) =>
+    (await readFile(path.join(OUT, f), "utf8"))
+      .split("\n")
+      .map((l) => l.trim())
+      .filter((l) => l && !l.startsWith("//"))
+      .join("\n");
+  const code = [
+    "// variables.js then extend.js in one call (generated by build-sync.mjs).",
+    `const variables = await (async () => {\n${await part("variables.js")}\n})();`,
+    `if (variables.aliasErrors && variables.aliasErrors.length) return { variables, extend: "skipped: alias errors" };`,
+    `const extend = await (async () => {\n${await part("extend.js")}\n})();`,
+    "return { variables, extend };",
+  ].join("\n");
+  new AsyncFunction("figma", code);
+  if (code.length > 50000) throw new Error(`variables-extend.js is ${code.length} characters; use_figma accepts 50,000. Run variables.js and extend.js separately.`);
+  await writeFile(path.join(OUT, "variables-extend.js"), code);
+  sizes["variables-extend.js"] = code.length;
+}
 console.log(`✓ Primitive ${primitive.tokens.length}, Semantic ${semantic.tokens.length} variables`);
 for (const [f, n] of Object.entries(sizes)) console.log(`✓ scripts/figma-sync/out/${f} (${(n / 1024).toFixed(1)} KB)`);

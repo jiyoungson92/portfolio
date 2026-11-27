@@ -226,6 +226,169 @@
       "code": "Font size and spacing output in rem",
       "figma": "px numbers",
       "reason": "Figma uses px; tokens are authored in px and rem is a CSS build step."
+    },
+    {
+      "id": "shadow-tokens",
+      "match": {
+        "type": "token-type",
+        "tokenType": "shadow"
+      },
+      "code": "shadow.md, shadow.floating (box-shadow)",
+      "figma": "Drop-shadow effect on the layers that use it (SiteHeader pill, ReadingController), not a variable",
+      "reason": "Figma variables can't hold shadows (Step 8.1). The values are applied as effects from the token by the sync."
+    },
+    {
+      "id": "classname-prop",
+      "match": {
+        "type": "prop-code-only",
+        "component": "*",
+        "prop": "className"
+      },
+      "code": "className passthrough (layout only)",
+      "figma": "Not represented",
+      "reason": "Layout-only class names from the page; not a design property."
+    },
+    {
+      "id": "siteheader-homehref-prop",
+      "match": {
+        "type": "prop-code-only",
+        "component": "SiteHeader",
+        "prop": "homeHref"
+      },
+      "code": "Home URL for the name link",
+      "figma": "Not represented",
+      "reason": "A link target, not a visual property."
+    },
+    {
+      "id": "siteheader-links-prop",
+      "match": {
+        "type": "prop-code-only",
+        "component": "SiteHeader",
+        "prop": "links"
+      },
+      "code": "Navigation links ({ href, label }[])",
+      "figma": "Not represented",
+      "reason": "An array of links; Figma shows three example link texts."
+    },
+    {
+      "id": "readingcontroller-state-variant",
+      "match": {
+        "type": "prop-figma-only",
+        "component": "ReadingController",
+        "prop": "state"
+      },
+      "code": "open / collapsed comes from ReadingProvider (useReading), not a prop",
+      "figma": "Variant state=collapsed | expanded",
+      "reason": "Figma needs both looks as variants; in code the state lives in the provider so it persists across pages."
+    },
+    {
+      "id": "dialog-open-prop",
+      "match": {
+        "type": "prop-code-only",
+        "component": "Dialog",
+        "prop": "open"
+      },
+      "code": "open: boolean",
+      "figma": "Not represented",
+      "reason": "Figma shows the open dialog; open/closed is behavior."
+    },
+    {
+      "id": "dialog-onclose-prop",
+      "match": {
+        "type": "prop-code-only",
+        "component": "Dialog",
+        "prop": "onClose"
+      },
+      "code": "onClose callback",
+      "figma": "Not represented",
+      "reason": "Behavior."
+    },
+    {
+      "id": "dialog-closelabel-prop",
+      "match": {
+        "type": "prop-code-only",
+        "component": "Dialog",
+        "prop": "closeLabel"
+      },
+      "code": "Accessible label of the × button",
+      "figma": "Not represented",
+      "reason": "Screen-reader text, not visible."
+    },
+    {
+      "id": "dialog-children-prop",
+      "match": {
+        "type": "prop-code-only",
+        "component": "Dialog",
+        "prop": "children"
+      },
+      "code": "Dialog content (ReactNode)",
+      "figma": "Not represented",
+      "reason": "A slot; Figma shows a content placeholder."
+    },
+    {
+      "id": "askchat-suggestions-prop",
+      "match": {
+        "type": "prop-code-only",
+        "component": "AskChat",
+        "prop": "suggestions"
+      },
+      "code": "Suggested questions (string[])",
+      "figma": "Not represented",
+      "reason": "Content; Figma shows two placeholder chips."
+    },
+    {
+      "id": "askchat-answer-prop",
+      "match": {
+        "type": "prop-code-only",
+        "component": "AskChat",
+        "prop": "answer"
+      },
+      "code": "answer(question) function",
+      "figma": "Not represented",
+      "reason": "Behavior (canned answers now, real chat in Step 8.6)."
+    },
+    {
+      "id": "askchat-initialmessages-prop",
+      "match": {
+        "type": "prop-code-only",
+        "component": "AskChat",
+        "prop": "initialMessages"
+      },
+      "code": "Starting messages (stories)",
+      "figma": "Not represented",
+      "reason": "Content; Figma shows one example question and answer."
+    },
+    {
+      "id": "askchat-inputlabel-prop",
+      "match": {
+        "type": "prop-code-only",
+        "component": "AskChat",
+        "prop": "inputLabel"
+      },
+      "code": "Visually hidden label of the question field",
+      "figma": "Not represented",
+      "reason": "Screen-reader text, not visible."
+    },
+    {
+      "id": "fluid-font-sizes",
+      "compared": false,
+      "code": "font.size.fluid.* = clamp(min, …vw, max) (hero 40 → 80, section 30 → 48)",
+      "figma": "The largest size (80, 48)",
+      "reason": "Figma has no fluid type; the variable holds the max and the description gives the range."
+    },
+    {
+      "id": "layout-code-only",
+      "compared": false,
+      "code": "breakpoint.desktop (768px), layout.grid.columns / hero spans, card-grid auto-fill rule",
+      "figma": "Variables exist (numbers) but nothing in Figma reacts to them",
+      "reason": "Media queries and CSS grid rules are layout code; Figma components here are fixed-width examples."
+    },
+    {
+      "id": "new-component-examples",
+      "compared": false,
+      "code": "SiteHeader, ReadingController, Dialog, AskChat: interactive, responsive (bottom sheets below the breakpoint), icons are inline SVG",
+      "figma": "Static desktop examples; × and → are text glyphs, the reading map rows are three rows with their own background",
+      "reason": "Figma copies show the look at desktop width only (Step 8.1); behavior, the mobile sheets and SVG icons stay in code."
     }
   ]
 }

@@ -22,6 +22,46 @@ Code is the source of truth; Figma is a copy built from code. Direction is alway
 - About **20 MCP read calls per month**; whether write calls count is unknown, so count every call.
 - Batch work: one `use_figma` call for all variables, one for all components (each returns its own audit and screenshots).
 - Count calls per session and report them in the review summary. Stop and ask when a task would go past ~10 calls.
+- Record every MCP call in the call log below, in the same commit as the work.
+
+### What counts (official)
+
+[Rate limits & access](https://developers.figma.com/docs/figma-mcp-server/rate-limits-access/), read 2026-11-27: Starter plan and View/Collab seats get **up to 20 tool calls per month**. "Rate limits apply to tools that read data from Figma. Some tools are exempt, including tools that write to Figma files", named examples: `whoami`, `create_new_file`, `generate_figma_design`, `add_code_connect_map`. `use_figma` and `create_session` are **not named**. When the month resets is not stated.
+
+| Tool | Counts toward the limit? |
+| --- | --- |
+| `whoami` | No (named exempt) |
+| `create_session` | Unknown (not named) |
+| `use_figma` | Unknown (a write tool, so probably exempt, but not named; a read-only script reads data) |
+| `get_*`, `search_design_system`, `get_libraries` | Yes (read tools) |
+
+### Call log
+
+Times are Helsinki time. Sources: Claude Code session logs (`~/.claude/projects/…`) for past calls.
+
+| Date | Time | Tool | What | Counts? |
+| --- | --- | --- | --- | --- |
+| 2026-11-23 | 23:35 | `whoami` | Account check | No |
+| 2026-11-23 | 23:35 | `create_session` | First sync | Unknown |
+| 2026-11-23 | 23:37 | `use_figma` | Variables (first sync) | Unknown |
+| 2026-11-23 | 23:39 | `use_figma` | Button, Heading, Text, Card | Unknown |
+| 2026-11-23 | 23:40 | `use_figma` | Read-only check of stroke-weight bindings | Unknown (read script) |
+| 2026-11-26 | 00:12 | `whoami` | Account check | No |
+| 2026-11-26 | 00:12 | `create_session` | Shapes and playful motion | Unknown |
+| 2026-11-26 | 00:13 | `use_figma` | Variables (shape colors, motion) | Unknown |
+| 2026-11-26 | 00:14 | `use_figma` | Shape component set | Unknown |
+| 2026-11-26 | 00:42 | `whoami` | Account check | No |
+| 2026-11-26 | 00:42 | `create_session` | Final style | Unknown |
+| 2026-11-26 | 00:44 | `use_figma` | Variables (final style) | Unknown |
+| 2026-11-26 | ~00:45 | `use_figma` | Fonts and letter spacing (`text.js`); exact time not in the log | Unknown |
+| 2026-11-26 | 01:04 | `whoami` | Account check | No |
+| 2026-11-26 | 01:04 | `create_session` | Pill radius and motion values | Unknown |
+| 2026-11-26 | 01:04 | `use_figma` | Three variable values | Unknown |
+| 2026-11-27 | | `whoami` | Account check (Step 8.1) | No |
+| 2026-11-27 | | `create_session` | Step 8.1 sync | Unknown |
+| 2026-11-27 | | `use_figma` | `variables-extend.js`: variables + Heading/Button in place + 4 new components | Unknown |
+
+**November 2026 so far:** 19 calls: `whoami` 5 (exempt), `create_session` 5, `use_figma` 9. If `create_session` and `use_figma` count: **14 of 20 used, 6 left**. If they don't: 0 used. Plan with the first number until Figma says otherwise (a rate-limit error, or `whoami` after hitting it).
 
 ## Sync
 
@@ -30,15 +70,18 @@ node scripts/figma-sync/build-sync.mjs            # first sync
 node scripts/figma-sync/build-sync.mjs --replace  # rebuild existing Library components
 ```
 
-Generates `scripts/figma-sync/out/variables.js`, `components.js`, `shapes.js` and `text.js` from `tokens/*.json`, component JSDoc and `Shape/shapes.ts`. Pass a file's content to `use_figma` (after `create_session`), variables first. The templates are in `scripts/figma-sync/figma/`.
+Generates `scripts/figma-sync/out/variables.js`, `components.js`, `shapes.js`, `text.js`, `extend.js` and `variables-extend.js` from `tokens/*.json`, component JSDoc and `Shape/shapes.ts`. Pass a file's content to `use_figma` (after `create_session`), variables first. The templates are in `scripts/figma-sync/figma/`.
 
 | Change in code | Calls (after `whoami` + `create_session`) |
 | --- | --- |
 | Token values only (colors, sizes; Shape colors follow `color/shape/*`) | `variables.js` |
 | Fonts or letter spacing | `variables.js` + `text.js` (updates text layers in place) |
 | Component structure (props, variants, layers) | `variables.js` + `components.js --replace` (rebuilds; instances outside Library lose their main component) |
+| New variants of existing components, or new components (keeps every existing component and instance) | `variables-extend.js` (one call: variables, then `extend.js`). Add the new variant or component to `extend.figma.js` first. |
 
 - Variables are upserted by name (safe to re-run), then variables in Primitive and Semantic that are no longer in code are **deleted** (returned as `deleted`). Pruning is skipped if any alias fails.
+- `extend.js` adds variants by cloning a sibling variant inside the existing set and creates components that don't exist yet; it skips anything already there, so it is safe to re-run. Prefer it over `--replace`.
+- `use_figma` accepts at most 50,000 characters; the generator fails if `variables-extend.js` is longer (then run `variables.js` and `extend.js` as two calls).
 - Components refuse to overwrite existing ones unless `--replace`. Prefer `text.js` for font changes: it keeps the components (and their instances) and stops before changing anything if a font is missing.
 - Fonts: the primitive `font.family.<key>` names the Figma family (`bricolage-grotesque` → "Bricolage Grotesque"), the weight picks the style (400 Regular, 600 Semi Bold, 700 Bold), and letter spacing is converted from em to percent.
 - The components call returns `unbound` (visual values not bound to a variable). It must be empty except for the known gaps below.
