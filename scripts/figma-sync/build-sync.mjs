@@ -4,7 +4,7 @@
 // Each output is passed as-is to the Figma MCP `use_figma` tool. Values come from
 // tokens/*.json and component JSDoc, never typed by hand.
 
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { FIGMA_TYPE, ROOT, flatten, hexToRgb, isFigmaVariable, listJson, loadTokens, rawValue, readJson, refName } from "../lib/tokens.mjs";
 
@@ -66,7 +66,8 @@ const semantic = {
   tokens: semanticTokens.map((t) => {
     const name = t.path.join("/");
     const values = { light: { alias: refName(t.value) } };
-    if (dark.has(name)) values.dark = { alias: refName(dark.get(name).value) };
+    // Same alias in both modes: send light only (the template falls back to the first mode).
+    if (dark.has(name) && refName(dark.get(name).value) !== values.light.alias) values.dark = { alias: refName(dark.get(name).value) };
     return toVariable(t, semanticScopes(t.path), values);
   }),
 };
@@ -128,7 +129,13 @@ const fontOf = (familyToken, weightToken, letterSpacingToken = "font.letter-spac
   const em = parseFloat(String(tk.resolve(letterSpacingToken).value));
   return { family: familyName(family.path[2]), weight, styles: WEIGHT_STYLES[weight], letterSpacingPercent: Math.round(em * 10000) / 100 };
 };
-const HEADING_SIZES = ["display-lg", "display-md", "display-sm", "title-lg", "title-md", "title-sm"];
+// Heading sizes come from tokens/component/heading.json; each binds the variable its size token points to.
+const headingTokens = (await readJson("tokens/component/heading.json")).heading;
+const HEADING_SIZES = Object.keys(headingTokens.size).filter((k) => !k.startsWith("$"));
+// Line-height group per size (heading.line-height.display / .title), as in Heading.tsx.
+const HEADING_LINE = { hero: "display", page: "display", section: "display", item: "title", small: "title" };
+for (const s of HEADING_SIZES) if (!HEADING_LINE[s]) throw new Error(`No line-height group for Heading size "${s}" in build-sync.mjs`);
+const headingSizeVar = Object.fromEntries(HEADING_SIZES.map((s) => [s, ref(headingTokens.size[s])]));
 const fonts = {
   button: fontOf("button.font-family", "button.font-weight"),
   text: fontOf("text.font-family", "text.font-weight"),
@@ -149,6 +156,8 @@ const componentData = {
   },
   heading: {
     sizes: HEADING_SIZES,
+    sizeVar: headingSizeVar,
+    lineGroup: HEADING_LINE,
     lineHeightPercent: { display: lineHeightOf("font.line-height.display"), title: lineHeightOf("font.line-height.title") },
   },
   text: { sizes: ["lg", "md", "sm"], tones: ["primary", "secondary"], lineHeightPercent: lineHeightOf("font.line-height.body") },
@@ -165,12 +174,16 @@ function primitiveShadow(name) {
   const { r, g, b, a = 1 } = hexToRgb(t.value.color);
   return { color: { r, g, b, a }, offset: { x: parseFloat(t.value.offsetX), y: parseFloat(t.value.offsetY) }, radius: parseFloat(t.value.blur), spread: parseFloat(t.value.spread) };
 }
+// Variants deleted in place (Step 8.1 cleanup). guard.figma.js stops the sync if any instance uses one.
+const REMOVED_HEADING = ["display-lg", "display-md", "display-sm", "title-lg"];
+const REMOVED_READING = ["context=case, state=collapsed", "context=case, state=expanded"];
 const extendData = {
   fonts: {
     body: fontOf("font.family.body", "font.weight.body"),
     bodyStrong: fontOf("font.family.body", "font.weight.body-strong"),
-    headingTitle: fontOf("heading.font-family.title-md", "heading.font-weight.title-md", "heading.letter-spacing.title-md"),
+    headingTitle: fontOf("heading.font-family.item", "heading.font-weight.item", "heading.letter-spacing.item"),
     hero: fontOf("heading.font-family.hero", "heading.font-weight.hero", "heading.letter-spacing.hero"),
+    page: fontOf("heading.font-family.page", "heading.font-weight.page", "heading.letter-spacing.page"),
     section: fontOf("heading.font-family.section", "heading.font-weight.section", "heading.letter-spacing.section"),
   },
   lineHeight: {
@@ -181,10 +194,18 @@ const extendData = {
   },
   shadow: shadowToken,
   descriptions: Object.fromEntries(await Promise.all(["Heading", "Button", "SiteHeader", "ReadingController", "Dialog", "AskChat"].map(async (n) => [n, await jsdoc(n)]))),
-  heading: [
-    { size: "hero", cloneFrom: "display-lg", font: "hero", sizeVar: "font/size/hero" },
-    { size: "section", cloneFrom: "display-md", font: "section", sizeVar: "font/size/section" },
-  ],
+  // Heading is reconciled to HEADING_SIZES in place: add (clone a sibling), rename, then remove.
+  // Renaming keeps every instance (Playground, Card) linked; removing is guarded (guard.figma.js).
+  heading: {
+    sizes: HEADING_SIZES,
+    add: [
+      { size: "hero", cloneFrom: "display-lg", font: "hero", sizeVar: headingSizeVar.hero },
+      { size: "section", cloneFrom: "display-md", font: "section", sizeVar: headingSizeVar.section },
+      { size: "page", cloneFrom: "section", font: "page", sizeVar: headingSizeVar.page },
+    ],
+    rename: { "title-md": "item", "title-sm": "small" },
+    remove: REMOVED_HEADING,
+  },
   button: {
     sizes: ["md", "sm"],
     states: ["default", "hover", "focus-visible", "disabled"],
@@ -200,6 +221,9 @@ const extendData = {
     breadths: ["Selected", "Recent", "All"],
     depths: ["Brief", "Standard", "Deep"],
     selectedCell: [0, 1],
+    // Before: context=home|case × state. Now one set: state only ("All" label everywhere).
+    removeVariants: REMOVED_READING,
+    renameContext: "home",
   },
   ask: {
     suggestions: ["[placeholder] Suggested question 1", "[placeholder] Suggested question 2"],
@@ -237,27 +261,47 @@ const sizes = {
   "shapes.js": await emit("shapes.figma.js", await shapeData(), "shapes.js"),
   "text.js": await emit("text.figma.js", { fonts }, "text.js"),
   "extend.js": await emit("extend.figma.js", extendData, "extend.js"),
+  "guard.js": await emit(
+    "guard.figma.js",
+    { removals: [{ set: "Heading", names: REMOVED_HEADING.map((n) => `size=${n}`) }, { set: "ReadingController", names: REMOVED_READING }] },
+    "guard.js",
+  ),
 };
-// variables + extend in one use_figma call (fewer MCP calls): each part runs in its own scope.
+// guard + variables + extend in one use_figma call (fewer MCP calls): each part runs in its own scope.
+// If that is over use_figma's 50,000-character limit, two files instead, each starting with the guard:
+// guard-variables.js, then guard-extend.js (run in that order).
 {
-  // Comment lines and indentation are dropped: use_figma accepts at most 50,000 characters.
+  // Comment lines and indentation are dropped to stay under the limit.
   const part = async (f) =>
     (await readFile(path.join(OUT, f), "utf8"))
       .split("\n")
       .map((l) => l.trim())
       .filter((l) => l && !l.startsWith("//"))
       .join("\n");
-  const code = [
-    "// variables.js then extend.js in one call (generated by build-sync.mjs).",
-    `const variables = await (async () => {\n${await part("variables.js")}\n})();`,
-    `if (variables.aliasErrors && variables.aliasErrors.length) return { variables, extend: "skipped: alias errors" };`,
-    `const extend = await (async () => {\n${await part("extend.js")}\n})();`,
-    "return { variables, extend };",
-  ].join("\n");
-  new AsyncFunction("figma", code);
-  if (code.length > 50000) throw new Error(`variables-extend.js is ${code.length} characters; use_figma accepts 50,000. Run variables.js and extend.js separately.`);
-  await writeFile(path.join(OUT, "variables-extend.js"), code);
-  sizes["variables-extend.js"] = code.length;
+  const scoped = async (name, f) => `const ${name} = await (async () => {\n${await part(f)}\n})();`;
+  const guard = [
+    await scoped("guard", "guard.js"),
+    `if (guard.error || guard.uses.length) return { stopped: "Nothing was changed: instances use variants that would be removed.", guard };`,
+  ];
+  const variables = [await scoped("variables", "variables.js"), `if (variables.aliasErrors && variables.aliasErrors.length) return { guard, variables, extend: "skipped: alias errors" };`];
+  const files = {
+    "variables-extend.js": ["// guard.js, then variables.js, then extend.js in one call (generated by build-sync.mjs).", ...guard, ...variables, await scoped("extend", "extend.js"), "return { guard, variables, extend };"],
+    "guard-variables.js": ["// Call 1 of 2: guard.js, then variables.js (generated by build-sync.mjs).", ...guard, ...variables, "return { guard, variables };"],
+    "guard-extend.js": ["// Call 2 of 2: guard.js, then extend.js (generated by build-sync.mjs).", ...guard, await scoped("extend", "extend.js"), "return { guard, extend };"],
+  };
+  const LIMIT = 50000;
+  const combined = files["variables-extend.js"].join("\n");
+  const chosen = combined.length <= LIMIT ? ["variables-extend.js"] : ["guard-variables.js", "guard-extend.js"];
+  for (const f of ["variables-extend.js", "guard-variables.js", "guard-extend.js"]) await rm(path.join(OUT, f), { force: true });
+  for (const f of chosen) {
+    const code = files[f].join("\n");
+    new AsyncFunction("figma", code);
+    if (code.length > LIMIT) throw new Error(`${f} is ${code.length} characters; use_figma accepts ${LIMIT}.`);
+    await writeFile(path.join(OUT, f), code);
+    sizes[f] = code.length;
+  }
+  if (chosen.length > 1) console.log(`ℹ variables-extend.js would be ${combined.length} characters (limit ${LIMIT}): use guard-variables.js, then guard-extend.js (2 calls).`);
+  else console.log("ℹ One call: variables-extend.js");
 }
 console.log(`✓ Primitive ${primitive.tokens.length}, Semantic ${semantic.tokens.length} variables`);
 for (const [f, n] of Object.entries(sizes)) console.log(`✓ scripts/figma-sync/out/${f} (${(n / 1024).toFixed(1)} KB)`);

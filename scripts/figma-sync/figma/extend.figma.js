@@ -2,8 +2,11 @@
 // Generated data is injected by scripts/figma-sync/build-sync.mjs. Do not run with Node.
 // Extends the Library in place (never --replace, so instances elsewhere keep their main component):
 //   1. adds missing variants to existing component sets by cloning a sibling variant
-//      (Heading size=hero / section, Button variant=text × size × state);
-//   2. adds new components that don't exist yet (SiteHeader, ReadingController, Dialog, AskChat).
+//      (Heading sizes, Button variant=text × size × state);
+//   2. reconciles Heading to the code's sizes: rename (instances stay linked), then remove the rest;
+//   3. adds new components that don't exist yet (SiteHeader, ReadingController, Dialog, AskChat) and
+//      reduces ReadingController to one state-only set (context=case removed, context=home renamed).
+// Removing is only safe after guard.figma.js found no instances (variables-extend.js runs it first).
 // Safe to re-run: existing variants and components are skipped.
 
 const DATA = /*__DATA__*/;
@@ -12,6 +15,8 @@ const missing = [];
 const created = [];
 const mutated = [];
 const skipped = [];
+const renamed = [];
+const removed = [];
 
 // ---------- variables ----------
 const collections = await figma.variables.getLocalVariableCollectionsAsync();
@@ -126,28 +131,45 @@ const place = (node) => {
   y += node.height + GAP;
 };
 
-// ---------- 1a. Heading: add size=hero and size=section ----------
+// ---------- 1a. Heading: add, rename, remove, then order like the code ----------
 const heading = sets.get("Heading");
 if (!heading) return { error: "Heading component set not found on Library." };
-for (const h of DATA.heading) {
-  const name = `size=${h.size}`;
-  if (heading.children.some((k) => k.name === name)) {
-    skipped.push(`Heading/${name}`);
+const hv = (size) => heading.children.find((k) => k.name === `size=${size}`);
+for (const h of DATA.heading.add) {
+  if (hv(h.size) || DATA.heading.rename[h.size]) {
+    skipped.push(`Heading/size=${h.size}`);
     continue;
   }
-  const from = heading.children.find((k) => k.name === `size=${h.cloneFrom}`);
+  const from = hv(h.cloneFrom);
   if (!from) return { error: `Heading/size=${h.cloneFrom} not found to clone from.` };
   const c = from.clone();
   heading.appendChild(c);
-  c.name = name;
+  c.name = `size=${h.size}`;
   const t = c.findOne((n) => n.type === "TEXT");
-  const fn = FONT[h.font];
   await figma.loadFontAsync(t.fontName);
-  t.fontName = fn;
+  t.fontName = FONT[h.font];
   t.letterSpacing = { unit: "PERCENT", value: DATA.fonts[h.font].letterSpacingPercent };
   t.lineHeight = { unit: "PERCENT", value: DATA.lineHeight.display };
   bind(t, "fontSize", h.sizeVar);
   created.push(c.id);
+}
+for (const [from, to] of Object.entries(DATA.heading.rename)) {
+  const k = hv(from);
+  if (!k) continue;
+  if (hv(to)) return { error: `Heading has both size=${from} and size=${to}; rename by hand is not allowed (docs/figma.md). Nothing renamed.` };
+  k.name = `size=${to}`;
+  renamed.push(`Heading/size=${from} → size=${to}`);
+}
+for (const size of DATA.heading.remove) {
+  const k = hv(size);
+  if (!k) continue;
+  removed.push(`Heading/${k.name}`);
+  k.remove();
+}
+for (const size of DATA.heading.sizes) {
+  const k = hv(size);
+  if (!k) return { error: `Heading/size=${size} missing after reconcile.` };
+  heading.appendChild(k);
 }
 gridVariants(heading, 1);
 heading.description = DATA.descriptions.Heading;
@@ -238,7 +260,7 @@ else {
   newRoots.push(c);
 }
 
-// ---------- 2b. ReadingController: context × state ----------
+// ---------- 2b. ReadingController: state only ----------
 async function pillContent(c, summary) {
   c.layoutMode = "HORIZONTAL";
   c.counterAxisAlignItems = "CENTER";
@@ -252,7 +274,7 @@ async function pillContent(c, summary) {
   if (p) c.appendChild(p);
   c.appendChild(await text(summary, "bodyStrong", "font/size/body/md", "color/text/primary", "summary"));
 }
-async function panelContent(c, context) {
+async function panelContent(c) {
   c.layoutMode = "VERTICAL";
   c.resize(480, 100);
   c.primaryAxisSizingMode = "AUTO";
@@ -320,25 +342,39 @@ async function panelContent(c, context) {
   axis.appendChild(spacer);
   const axisLabels = add(axis, row("labels"), "FILL");
   for (const b of DATA.reading.breadths) {
-    const label = context === "case" && b === "All" ? "More work" : b;
-    const t = add(axisLabels, await text(label, "body", "font/size/body/sm", "color/text/secondary", "label"), "FILL");
+    const t = add(axisLabels, await text(b, "body", "font/size/body/sm", "color/text/secondary", "label"), "FILL");
     t.textAlignHorizontal = "CENTER";
   }
 }
-if (sets.has("ReadingController")) skipped.push("ReadingController");
-else {
+const changedRoots = [];
+const rcExisting = sets.get("ReadingController");
+if (rcExisting) {
+  for (const k of [...rcExisting.children]) {
+    if (!DATA.reading.removeVariants.includes(k.name)) continue;
+    removed.push(`ReadingController/${k.name}`);
+    k.remove();
+  }
+  for (const k of [...rcExisting.children]) {
+    const m = new RegExp(`^context=${DATA.reading.renameContext}, (state=\\w+)$`).exec(k.name);
+    if (!m) continue;
+    renamed.push(`ReadingController/${k.name} → ${m[1]}`);
+    k.name = m[1];
+  }
+  rcExisting.description = DATA.descriptions.ReadingController;
+  gridVariants(rcExisting, 2);
+  mutated.push(rcExisting.id);
+  changedRoots.push(rcExisting);
+} else {
   const comps = [];
-  for (const context of ["home", "case"]) {
-    for (const state of ["collapsed", "expanded"]) {
-      const c = figma.createComponent();
-      c.name = `context=${context}, state=${state}`;
-      fillVar(c, "color/background/surface");
-      strokeVar(c, "color/border/strong", "border-width/strong");
-      c.effects = shadow();
-      if (state === "collapsed") await pillContent(c, DATA.reading.summary);
-      else await panelContent(c, context);
-      comps.push(c);
-    }
+  for (const state of ["collapsed", "expanded"]) {
+    const c = figma.createComponent();
+    c.name = `state=${state}`;
+    fillVar(c, "color/background/surface");
+    strokeVar(c, "color/border/strong", "border-width/strong");
+    c.effects = shadow();
+    if (state === "collapsed") await pillContent(c, DATA.reading.summary);
+    else await panelContent(c);
+    comps.push(c);
   }
   const set = figma.combineAsVariants(comps, page);
   set.name = "ReadingController";
@@ -432,7 +468,7 @@ else {
 
 // ---------- audit: visual values not bound to a variable (same rules as the export plugin) ----------
 const unbound = [];
-const auditRoots = [heading, button, ...newRoots];
+const auditRoots = [heading, button, ...changedRoots, ...newRoots];
 for (const root of auditRoots) {
   for (const n of [root, ...root.findAll(() => true)]) {
     let insideInstance = false;
@@ -450,13 +486,15 @@ for (const root of auditRoots) {
   }
 }
 
-for (const r of [heading, button, ...newRoots]) await r.screenshot();
+for (const r of auditRoots) await r.screenshot();
 
 return {
   page: { id: page.id, name: page.name },
   createdNodeIds: created,
   mutatedNodeIds: mutated,
   skipped,
+  renamed,
+  removed,
   components: auditRoots.map((r) => ({ id: r.id, name: r.name, type: r.type, variants: r.type === "COMPONENT_SET" ? r.children.length : 0 })),
   properties: Object.fromEntries(auditRoots.map((r) => [r.name, Object.keys(r.componentPropertyDefinitions)])),
   missingVariables: [...new Set(missing)],
