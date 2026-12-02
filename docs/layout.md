@@ -7,7 +7,7 @@ Page layout, grid, widths and the breakpoint. Decided in Step 8.1 from `design/p
 | What | Token | Value |
 | --- | --- | --- |
 | Content max width | `layout.content.max-width` | 1240px |
-| Page side padding | `layout.page.padding-x.desktop` / `.mobile` | 40px / 20px (temporary: the prototype says 18px, see `gaps.md`) |
+| Page side padding | `layout.page.padding-x.desktop` / `.mobile` | 40px / 16px (owner; the prototype's 18px is off the 4px scale) |
 | Space between sections | `layout.section.gap` | 72px |
 | Room under the last content (floating controller) | `layout.page.padding-bottom` | 96px (temporary) |
 | Breakpoint (the only one) | `breakpoint.desktop` | 768px |
@@ -20,7 +20,7 @@ Page layout, grid, widths and the breakpoint. Decided in Step 8.1 from `design/p
 
 - **One breakpoint.** Everything that changes with width uses `breakpoint-desktop:` (768px): header links, side padding, hero split, controller and Ask (bottom sheets below it).
 - **Card grids never use the breakpoint.** They drop columns automatically by the card min width (`grid-cols-fill-layout-card-min-width-lg` / `-sm`): 3 columns in the full content width, then 2, then 1.
-- **Fluid type.** The hero sentence (`Heading size="hero"`, display font, 40 → 80px) and section headings (`size="section"`, 30 → 48px, temporary range) grow linearly with the viewport between 360 and 1320px (`docs/tokens.md` → Units).
+- **Fluid type.** The hero sentence (`Heading size="hero"`, display font, 40 → 80px) page titles (`size="page"`) and section headings (`size="section"`), both 30 → 48px (temporary range; `page` has its own token so it can diverge) grow linearly with the viewport between 360 and 1320px (`docs/tokens.md` → Units).
 - Page structure (skeleton, Step 8.1): home = hero, Work, How I work now, Side projects, About, Contact; case page = back link, header media, meta, title, outcome, context, Results, depth layers, Ask, More work (`design/prototype-spec.md` §1). Shared layout classes: `src/app/layout-classes.ts`.
 - Header: sticky; flat at the top, a floating pill after 40px of scroll (`SiteHeader`, `docs/components.md`).
 - Spacing inside elements uses the spacing tokens (`space.*`, `space.control.*`, `space.container.padding`, `space.stack.md`).

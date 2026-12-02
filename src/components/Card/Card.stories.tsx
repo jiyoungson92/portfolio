@@ -19,7 +19,7 @@ const meta = {
   },
   render: (args) => (
     <Card {...args}>
-      <Heading level={3} size="title-md">
+      <Heading level={3} size="item">
         Card title
       </Heading>
       <Text tone="secondary">A static container with surface, border, radius and padding.</Text>
@@ -39,7 +39,7 @@ export const ArticleWithActions: Story = {
   args: { as: "article", media: <MediaPlaceholder /> },
   render: (args) => (
     <Card {...args}>
-      <Heading level={3} size="title-md">
+      <Heading level={3} size="item">
         Project name
       </Heading>
       <Text tone="secondary">Short project description.</Text>
@@ -60,7 +60,7 @@ export const InAList: Story = {
     <ul className="grid gap-space-6 m-[0] p-[0] list-none">
       {["One", "Two"].map((name) => (
         <Card key={name} as="li" media={<MediaPlaceholder />}>
-          <Heading level={3} size="title-md">
+          <Heading level={3} size="item">
             Card {name}
           </Heading>
           <Text tone="secondary">Inside a list.</Text>

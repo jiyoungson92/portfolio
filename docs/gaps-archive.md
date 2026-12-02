@@ -7,6 +7,11 @@ Resolved items and past check results moved out of `gaps.md` (Step 5). Open ques
 | What | Decision | Status | Why |
 | --- | --- | --- | --- |
 | Spacing multiples stay inline (`calc(var(--space-24) * 3)`) | Resolved by the layout tokens: the story frames and token-doc columns use layout/size token classes | 해결됨 (feat/page-foundation) | Layout tokens exist now (`docs/layout.md`). |
+| Page side padding on mobile (20px vs the spec's 18px) | 16px: `layout.page.padding-x.mobile` → `space.4` | 해결됨 (Step 8.1 review) | Owner's choice; stays on the 4px scale. |
+| Selected look in the reading controller | Keep: selected preset ink-filled, puck in `color.shape.1` (ultramarine) | 해결됨 (Step 8.1 review) | Owner approved. |
+| Button `text` variant look | Keep: ink, underlined, ultramarine on hover | 해결됨 (Step 8.1 review) | Owner approved; the hero version stays open in `gaps.md`. |
+| Controller on mobile: collapse on outside tap | Yes: tapping the scrim outside the bottom sheet collapses it | 해결됨 (Step 8.1 review) | Owner's choice (spec §10). |
+| Reading map label "More work" on case pages | Removed: the map reads Selected / Recent / All everywhere; `ReadingController` has no `context` prop | 해결됨 (Step 8.1 review) | Owner: one label set and one Figma component. |
 | `fsevents` install script not approved | Not approved; left as is (like esbuild) | 해결됨 (feat/page-foundation) | Everything builds without it. |
 
 ## Resolved items (Tailwind)

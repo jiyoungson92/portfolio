@@ -15,8 +15,8 @@
           "$description": "Page side padding from breakpoint.desktop up"
         },
         "mobile": {
-          "$value": "{space.5}",
-          "$description": "Page side padding below breakpoint.desktop. Spec says 18px (not on the 4px scale): TEMPORARY 20px, see gaps.md."
+          "$value": "{space.4}",
+          "$description": "Page side padding below breakpoint.desktop: 16px (owner, Step 8.1 review; the spec's 18px is off the 4px scale)."
         }
       },
       "padding-bottom": {

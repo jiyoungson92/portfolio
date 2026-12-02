@@ -9,8 +9,6 @@ type Args = React.ComponentProps<typeof ReadingController> & { initialOpen?: boo
 const meta = {
   title: "Components/ReadingController",
   component: ReadingController,
-  args: { context: "home" },
-  argTypes: { context: { control: "inline-radio", options: ["home", "case"] } },
   parameters: { layout: "fullscreen" },
   render: ({ initialOpen, initialReading, ...args }: Args) => (
     <ReadingProvider initialOpen={initialOpen} initialReading={initialReading}>
@@ -38,11 +36,21 @@ export const CollapsedCustom: Story = { args: { initialReading: { breadth: "rece
 /** Expanded: presets first, then the 3 × 3 map. */
 export const Expanded: Story = { args: { initialOpen: true } };
 
-/** On a case page the right label reads "More work". */
-export const ExpandedOnCase: Story = { args: { initialOpen: true, context: "case" } };
-
-/** Below breakpoint.desktop the expanded panel is a bottom sheet. */
+/** Below breakpoint.desktop the expanded panel is a bottom sheet over a scrim. */
 export const MobileSheet: Story = { args: { initialOpen: true }, globals: { viewport: { value: "mobile1", isRotated: false } } };
+
+/** Tapping the scrim outside the bottom sheet collapses it and focus goes to the pill. */
+export const MobileScrimTapCollapses: Story = {
+  args: { initialOpen: true },
+  globals: { viewport: { value: "mobile1", isRotated: false } },
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByTestId("reading-scrim"));
+    const pill = canvas.getByRole("button", { name: "Reading time: 5 min read" });
+    await expect(pill).toHaveAttribute("aria-expanded", "false");
+    await expect(pill).toHaveFocus();
+    await expect(canvas.queryByTestId("reading-scrim")).toBeNull();
+  },
+};
 
 /** Preset and map hover, forced with the pseudo-states addon. */
 export const Hover: Story = { args: { initialOpen: true }, parameters: { pseudo: { hover: true } } };

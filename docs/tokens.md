@@ -38,11 +38,11 @@ Styling is **Tailwind CSS 4 with only our tokens** (decision: `docs/decisions.md
 | --- | --- | --- |
 | color | `--color-*` | `button.primary.background.default` → `bg-button-primary-background-default`; `color.text.primary` → `text-color-text-primary` |
 | spacing, padding, gap, min-height, size, offset, max-width, `layout.*` (dimension) | `--spacing-*` | `button.padding-x.md` → `px-button-padding-x-md`; `layout.content.max-width` → `max-w-layout-content-max-width` |
-| font size (`font.size.*`, `*.font-size.*`, `heading.size.*`, `text.size.*`) | `--text-*` | `heading.size.display-lg` → `text-heading-size-display-lg` |
+| font size (`font.size.*`, `*.font-size.*`, `heading.size.*`, `text.size.*`) | `--text-*` | `heading.size.item` → `text-heading-size-item` |
 | font family | `--font-*` | `button.font-family` → `font-button-font-family` |
 | font weight | `--font-weight-*` | `button.font-weight` → `font-button-font-weight` |
 | line height (number) | `--leading-*` | `text.line-height` → `leading-text-line-height` |
-| letter spacing | `--tracking-*` | `heading.letter-spacing.title-lg` → `tracking-heading-letter-spacing-title-lg` |
+| letter spacing | `--tracking-*` | `heading.letter-spacing.section` → `tracking-heading-letter-spacing-section` |
 | radius | `--radius-*` | `card.radius` → `rounded-card-radius` |
 | easing (cubicBezier) | `--ease-*` | `button.transition.easing` → `ease-button-transition-easing` |
 | shadow | `--shadow-*` | `shadow.floating` → `shadow-shadow-floating` |
@@ -119,7 +119,16 @@ The conversions are the `size/px-to-rem-scales` and `size/fluid-clamp` transform
 - Script: `scripts/build-tokens.mjs` → writes `src/styles/tokens.css` and `src/styles/tailwind-theme.css`.
 - Both are generated files (core rule in `CLAUDE.md`).
 - `src/app/globals.css` imports `tokens.css`, and `layout.tsx` imports `globals.css`.
-- Expected warning "filtered out token references were found": the dark block only contains semantic colors, which refer to primitives that are defined in `:root`, not in the dark block itself.
+- Expected warning "filtered out token references were found" (intended, keep it): the dark block (`[data-theme="dark"]`) is built in its own pass filtered to `color.dark.json`, so Style Dictionary doesn't see the primitives its colors refer to. They are all defined in the `:root` block of the same `tokens.css`, and the dark block applies on `<html>` (see Modes), so every `var()` resolves. Referenced primitives (checked 2026-12-02):
+
+  | Dark semantic colors | Refer to (defined in `:root`) |
+  | --- | --- |
+  | `background.page` / `.surface` / `.subtle`, `text.on-interactive` | `color.warm.100`, `color.warm.50`, `color.warm.200` |
+  | `background.scrim` | `color.overlay.40` |
+  | `text.primary`, `text.secondary`, `text.disabled`, `border.strong`, `border.subtle`, `interactive.default`, `interactive.disabled` | `color.warm.900`, `color.warm.600`, `color.warm.300` |
+  | `interactive.hover`, `focus-ring`, `accent.default`, `shape.1`–`4` | `color.ultramarine.500`, `color.vermilion.500`, `color.lemon.500`, `color.viridian.500` |
+
+  A real broken reference is caught by the CSS variable check (`docs/checks.md` → 4), not by this warning.
 
 ## Color roles
 
@@ -146,7 +155,7 @@ Loaded with `next/font/google` in `src/app/fonts.ts`; each font sets a CSS varia
 
 | Role (semantic) | Font | Weight | Used by |
 | --- | --- | --- | --- |
-| `font.family.display` | Chelsea Market | 400 (only weight) | Only the largest text: Heading `display-lg` (name, hero) |
+| `font.family.display` | Chelsea Market | 400 (only weight) | Only the hero sentence: Heading `hero` |
 | `font.family.heading` | Bricolage Grotesque | 700 | All other Heading sizes |
 | `font.family.body` | Inter | 400 / 600 | Running text, Text, Button |
 
@@ -158,9 +167,9 @@ Letter spacing is in **em** (scales with the font size it's used with) and set p
 
 | Font and size | Token (semantic) | Value |
 | --- | --- | --- |
-| Chelsea Market (display-lg) | `font.letter-spacing.display` | −0.01em |
-| Bricolage Grotesque ≥ 36px (display-md) | `font.letter-spacing.heading-lg` | −0.03em |
-| Bricolage Grotesque 24–30px (display-sm, title-lg) | `font.letter-spacing.heading-md` | −0.02em |
-| Bricolage below 24px (title-md, title-sm), body text | `font.letter-spacing.body` | 0 (font default) |
+| Chelsea Market (hero) | `font.letter-spacing.display` | −0.01em |
+| Bricolage Grotesque, fluid 30 → 48px (page, section) | `font.letter-spacing.heading-lg` | −0.03em |
+| Bricolage Grotesque 24–30px (no Heading size now) | `font.letter-spacing.heading-md` | −0.02em |
+| Bricolage below 24px (item, small), body text | `font.letter-spacing.body` | 0 (font default) |
 
 When a font size changes, re-check which row it falls in and update `tokens/component/heading.json`.

@@ -17,6 +17,11 @@
       "$value": "{shadow.floating}",
       "$type": "shadow"
     },
+    "scrim": {
+      "$value": "{color.background.scrim}",
+      "$type": "color",
+      "$description": "Behind the bottom sheet below breakpoint.desktop; tapping it collapses the controller."
+    },
     "pill": {
       "radius": {
         "$value": "{radius.control}",

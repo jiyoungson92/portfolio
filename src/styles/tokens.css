@@ -124,8 +124,8 @@
   --space-control-padding-y-md: var(--space-2); /** Vertical padding inside medium controls */
   --space-container-padding: var(--space-6); /** Inner padding of containers such as cards */
   --space-stack-md: var(--space-3); /** Gap between vertically stacked items */
-  --font-family-display: var(--font-family-chelsea-market); /** Only the largest text (name, hero): Heading display-lg */
-  --font-family-heading: var(--font-family-bricolage-grotesque); /** Headings (every Heading size except display-lg) */
+  --font-family-display: var(--font-family-chelsea-market); /** Only the hero sentence: Heading hero */
+  --font-family-heading: var(--font-family-bricolage-grotesque); /** Headings (every Heading size except hero) */
   --font-family-body: var(--font-family-inter); /** Running text */
   --font-size-display-lg: var(--font-size-900);
   --font-size-display-md: var(--font-size-800);
@@ -137,6 +137,7 @@
   --font-size-title-md: var(--font-size-500);
   --font-size-title-sm: var(--font-size-400);
   --font-size-hero: var(--font-size-fluid-40-80); /** Hero sentence (display font), 40 → 80px with the viewport */
+  --font-size-page: var(--font-size-fluid-30-48); /** Page titles (case title), 30 → 48px with the viewport. Same range as section for now: TEMPORARY, adjust in Step 8.3. */
   --font-size-section: var(--font-size-fluid-30-48); /** Section headings, 30 → 48px with the viewport. TEMPORARY range. */
   --font-line-height-display: var(--font-line-height-tight);
   --font-line-height-body: var(--font-line-height-normal);
@@ -152,7 +153,7 @@
   --font-letter-spacing-body: var(--font-letter-spacing-normal); /** Font default: body text and headings below 24px */
   --layout-content-max-width: var(--size-1240); /** Widest the page content gets */
   --layout-page-padding-x-desktop: var(--space-10); /** Page side padding from breakpoint.desktop up */
-  --layout-page-padding-x-mobile: var(--space-5); /** Page side padding below breakpoint.desktop. Spec says 18px (not on the 4px scale): TEMPORARY 20px, see gaps.md. */
+  --layout-page-padding-x-mobile: var(--space-4); /** Page side padding below breakpoint.desktop: 16px (owner, Step 8.1 review; the spec's 18px is off the 4px scale). */
   --layout-page-padding-bottom: var(--space-24); /** Room under the last content so the floating reading controller never covers it. TEMPORARY. */
   --layout-section-gap: var(--space-18); /** Space between page sections */
   --layout-card-gap: var(--space-6); /** Gap between cards in a card grid. TEMPORARY. */
@@ -239,44 +240,33 @@
   --dialog-text-primary: var(--color-text-primary);
   --dialog-text-secondary: var(--color-text-secondary);
   --heading-color: var(--color-text-primary);
-  --heading-font-family-display-lg: var(--font-family-display);
-  --heading-font-family-display-md: var(--font-family-heading);
-  --heading-font-family-display-sm: var(--font-family-heading);
-  --heading-font-family-title-lg: var(--font-family-heading);
-  --heading-font-family-title-md: var(--font-family-heading);
-  --heading-font-family-title-sm: var(--font-family-heading);
   --heading-font-family-hero: var(--font-family-display);
+  --heading-font-family-page: var(--font-family-heading);
   --heading-font-family-section: var(--font-family-heading);
-  --heading-font-weight-display-lg: var(--font-weight-display);
-  --heading-font-weight-display-md: var(--font-weight-heading);
-  --heading-font-weight-display-sm: var(--font-weight-heading);
-  --heading-font-weight-title-lg: var(--font-weight-heading);
-  --heading-font-weight-title-md: var(--font-weight-heading);
-  --heading-font-weight-title-sm: var(--font-weight-heading);
+  --heading-font-family-item: var(--font-family-heading);
+  --heading-font-family-small: var(--font-family-heading);
   --heading-font-weight-hero: var(--font-weight-display);
+  --heading-font-weight-page: var(--font-weight-heading);
   --heading-font-weight-section: var(--font-weight-heading);
-  --heading-letter-spacing-display-lg: var(--font-letter-spacing-display);
-  --heading-letter-spacing-display-md: var(--font-letter-spacing-heading-lg);
-  --heading-letter-spacing-display-sm: var(--font-letter-spacing-heading-md);
-  --heading-letter-spacing-title-lg: var(--font-letter-spacing-heading-md);
-  --heading-letter-spacing-title-md: var(--font-letter-spacing-body);
-  --heading-letter-spacing-title-sm: var(--font-letter-spacing-body);
+  --heading-font-weight-item: var(--font-weight-heading);
+  --heading-font-weight-small: var(--font-weight-heading);
   --heading-letter-spacing-hero: var(--font-letter-spacing-display);
-  --heading-letter-spacing-section: var(--font-letter-spacing-heading-lg); /** heading-lg although the fluid size starts at 30px (heading-md range): it spends most widths at 36px and above. Check in gaps.md. */
-  --heading-size-display-lg: var(--font-size-display-lg);
-  --heading-size-display-md: var(--font-size-display-md);
-  --heading-size-display-sm: var(--font-size-display-sm);
-  --heading-size-title-lg: var(--font-size-title-lg);
-  --heading-size-title-md: var(--font-size-title-md);
-  --heading-size-title-sm: var(--font-size-title-sm);
-  --heading-size-hero: var(--font-size-hero); /** Fluid 40 → 80px */
-  --heading-size-section: var(--font-size-section); /** Fluid 30 → 48px */
-  --heading-line-height-display: var(--font-line-height-display);
-  --heading-line-height-title: var(--font-line-height-title);
+  --heading-letter-spacing-page: var(--font-letter-spacing-heading-lg); /** heading-lg although the fluid size starts at 30px (heading-md range): it spends most widths at 36px and above. */
+  --heading-letter-spacing-section: var(--font-letter-spacing-heading-lg); /** heading-lg although the fluid size starts at 30px (heading-md range): it spends most widths at 36px and above. */
+  --heading-letter-spacing-item: var(--font-letter-spacing-body);
+  --heading-letter-spacing-small: var(--font-letter-spacing-body);
+  --heading-size-hero: var(--font-size-hero); /** Fluid 40 → 80px. The one hero sentence (display font). */
+  --heading-size-page: var(--font-size-page); /** Fluid 30 → 48px (same range as section for now; adjust in Step 8.3). Page titles such as the case title. */
+  --heading-size-section: var(--font-size-section); /** Fluid 30 → 48px. Page section headings. */
+  --heading-size-item: var(--font-size-title-md); /** 20px. Titles of cards, list items and dialogs. */
+  --heading-size-small: var(--font-size-title-sm); /** 18px. Small block titles. */
+  --heading-line-height-display: var(--font-line-height-display); /** hero, page, section */
+  --heading-line-height-title: var(--font-line-height-title); /** item, small */
   --reading-controller-background: var(--color-background-surface);
   --reading-controller-border-color: var(--color-border-strong);
   --reading-controller-border-width: var(--border-width-strong);
   --reading-controller-shadow: var(--shadow-floating);
+  --reading-controller-scrim: var(--color-background-scrim); /** Behind the bottom sheet below breakpoint.desktop; tapping it collapses the controller. */
   --reading-controller-pill-radius: var(--radius-control);
   --reading-controller-pill-min-height: var(--size-control-min-height-md);
   --reading-controller-pill-padding-x: var(--space-control-padding-x-md);

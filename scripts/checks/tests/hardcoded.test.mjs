@@ -53,7 +53,7 @@ test("variable shorthand: only token variables without a theme class pass", () =
 });
 
 test("token classes, static utilities and unitless counts pass", () => {
-  const r = tsx(`const c = "bg-button-primary-background-default enabled:hover:bg-button-primary-background-hover px-button-padding-x-md text-heading-size-display-lg gap-space-4 grid grid-cols-3 inline-flex w-full h-auto motion-safe:hover:animate-shape-wiggle";`);
+  const r = tsx(`const c = "bg-button-primary-background-default enabled:hover:bg-button-primary-background-hover px-button-padding-x-md text-heading-size-item gap-space-4 grid grid-cols-3 inline-flex w-full h-auto motion-safe:hover:animate-shape-wiggle";`);
   assert.equal(r.ok, true, JSON.stringify(r.findings));
 });
 

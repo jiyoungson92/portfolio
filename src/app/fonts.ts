@@ -2,7 +2,7 @@
 // primitive tokens font.family.* use those variables, so components never name a font.
 import { Bricolage_Grotesque, Chelsea_Market, Inter } from "next/font/google";
 
-/** Display: only the largest text (Heading display-lg). Single weight. */
+/** Display: only the largest text (Heading hero). Single weight. */
 const chelseaMarket = Chelsea_Market({
   weight: "400",
   subsets: ["latin"],
@@ -10,7 +10,7 @@ const chelseaMarket = Chelsea_Market({
   variable: "--font-chelsea-market",
 });
 
-/** Headings: every Heading size except display-lg. */
+/** Headings: every Heading size except hero. */
 const bricolageGrotesque = Bricolage_Grotesque({
   weight: "700",
   subsets: ["latin"],

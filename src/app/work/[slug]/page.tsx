@@ -34,7 +34,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
             <Pattern motif="ribbon" />
           </div>
           <Text tone="secondary">[placeholder] Meta: role · year · team</Text>
-          <Heading id="case-title" level={1} size="section">
+          <Heading id="case-title" level={1} size="page">
             [placeholder] Case title
           </Heading>
           <Text size="lg">[placeholder] One-line outcome.</Text>
@@ -42,7 +42,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
 
           <section aria-labelledby="results-title" className={dividedSection}>
             <div className="flex flex-col gap-layout-card-gap">
-              <Heading id="results-title" level={2} size="title-lg">
+              <Heading id="results-title" level={2} size="section">
                 Results
               </Heading>
               <div className={slot} />

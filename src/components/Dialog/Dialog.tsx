@@ -112,7 +112,7 @@ export function Dialog({ open, onClose, title, description, closeLabel = "Close"
       <div className="flex flex-col gap-dialog-gap p-dialog-padding min-h-[0] overflow-y-auto">
         <div className="flex items-start gap-dialog-gap">
           <div className="flex flex-col flex-1">
-            <Heading id={titleId} level={2} size="title-md">
+            <Heading id={titleId} level={2} size="item">
               {title}
             </Heading>
             {description ? (

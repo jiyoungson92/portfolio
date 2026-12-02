@@ -39,10 +39,10 @@ States: default, hover, focus-visible, disabled (`docs/states.md`).
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
 | `level` | `1–6` | **required** | Renders `<h1>`–`<h6>` (document structure) |
-| `size` | `"display-lg" \| "display-md" \| "display-sm" \| "title-lg" \| "title-md" \| "title-sm" \| "hero" \| "section"` | from level | Visual size only. `hero` (display font, fluid 40 → 80px) and `section` (heading font, fluid 30 → 48px) grow with the viewport (`docs/layout.md`). |
+| `size` | `"hero" \| "page" \| "section" \| "item" \| "small"` | from level | Visual size only. `hero` (display font, fluid 40 → 80px): the one hero sentence. `page` (fluid 30 → 48px, same range as `section` for now): page titles. `section` (fluid 30 → 48px): page section headings. `item` (20px): card, list-item and dialog titles. `small` (18px): small block titles. Fluid sizes grow with the viewport (`docs/layout.md`). |
 | …rest | native heading props | | `id`, `className`, `ref` |
 
-Default size per level: 1 → display-lg (48px), 2 → display-md (36px), 3 → display-sm (30px), 4 → title-lg (24px), 5 → title-md (20px), 6 → title-sm (18px).
+Default size per level: 1 → `page`, 2 → `section`, 3 → `item`, 4–6 → `small`. Only the sizes pages use exist (Step 8.1 cleanup: `display-lg` merged into `hero`; `display-md`, `display-sm`, `title-lg` removed; `title-md` → `item`, `title-sm` → `small`).
 
 ## Text
 
@@ -105,13 +105,12 @@ Flat at the top (transparent border, so nothing moves), then a floating pill: `s
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `context` | `"home" \| "case"` | `"home"` | On a case page the right axis label reads "More work" and the map is named "More work and case depth" |
 | `className` | `string` | | Layout only |
 
 State comes from `ReadingProvider` (`useReading()` → `reading`, `setReading`, `open`, `setOpen`), in the root layout so it persists across navigation. Model and presets: `src/components/ReadingController/reading.ts` (`PRESETS`, `readingSummary`).
 
 - Collapsed: pill (`aria-expanded="false"`) with a small pebble and "5 min read" / "Everything" / "Custom: Recent, deep". Full width below the breakpoint.
-- Expanded: title, one line, 2 × 2 presets (`aria-pressed`), then the 3 × 3 map: a `radiogroup` of 9 radios ("Recent, deep"), roving tabindex, arrow keys move in 2D, tap or drag picks the nearest cell. The pebble puck moves with `motion.movement.*` (instant under reduced motion). Bottom sheet below the breakpoint.
+- Expanded: title, one line, 2 × 2 presets (`aria-pressed`), then the 3 × 3 map: a `radiogroup` of 9 radios ("Recent, deep"), roving tabindex, arrow keys move in 2D, tap or drag picks the nearest cell. The pebble puck moves with `motion.movement.*` (instant under reduced motion). Bottom sheet over a scrim below the breakpoint; tapping the scrim collapses it (like × and Escape) and focus returns to the pill.
 - Escape or the × collapses it; focus goes to the toggle that replaced the one used.
 
 ## Dialog

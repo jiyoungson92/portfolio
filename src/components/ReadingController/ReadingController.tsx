@@ -16,14 +16,7 @@ import {
 } from "./reading";
 import { useReading } from "./ReadingProvider";
 
-export type ReadingControllerContext = "home" | "case";
-
 export type ReadingControllerProps = {
-  /**
-   * Where it is shown. On a case page the horizontal axis is the number of items in "More work",
-   * so its right label reads "More work". Default: "home".
-   */
-  context?: ReadingControllerContext;
   /** Extra classes for the fixed wrapper (layout only). */
   className?: string;
 };
@@ -83,7 +76,8 @@ const LABEL = "text-reading-controller-map-font-size text-reading-controller-tex
  * Collapsed it is a pill at the bottom center with the current state ("5 min read",
  * "Custom: Recent, deep"). Expanded it shows four time presets first, then a 3 × 3 map that shows
  * where you are and can be tapped, dragged or used with the arrow keys for any of the nine states.
- * Below `breakpoint.desktop` the pill is full width and the panel is a bottom sheet. Esc collapses it.
+ * Below `breakpoint.desktop` the pill is full width and the panel is a bottom sheet over a scrim. Esc, ×, or a tap
+ * on the scrim collapses it.
  *
  * Reads and writes the state from `ReadingProvider` (put the provider in the root layout so the
  * state persists across navigation).
@@ -94,7 +88,7 @@ const LABEL = "text-reading-controller-map-font-size text-reading-controller-tex
  *
  * @import import { ReadingController } from "@/components/ReadingController";
  */
-export function ReadingController({ context = "home", className }: ReadingControllerProps) {
+export function ReadingController({ className }: ReadingControllerProps) {
   const { reading, setReading, open, setOpen } = useReading();
   const panelId = useId();
   const titleId = useId();
@@ -145,7 +139,6 @@ export function ReadingController({ context = "home", className }: ReadingContro
   }
 
   const current = presetOf(reading);
-  const breadthLabel = (b: (typeof BREADTHS)[number]) => (context === "case" && b === "all" ? "More work" : BREADTH_LABEL[b]);
 
   return (
     <div
@@ -158,10 +151,20 @@ export function ReadingController({ context = "home", className }: ReadingContro
       )}
     >
       {open ? (
+        // Mobile only: a scrim behind the bottom sheet. Tapping it collapses the controller, like ×.
+        // Hidden from assistive tech: keyboard users have × and Escape.
+        <div
+          aria-hidden="true"
+          data-testid="reading-scrim"
+          className="fixed inset-[0] pointer-events-auto bg-reading-controller-scrim breakpoint-desktop:hidden"
+          onClick={() => toggle(false)}
+        />
+      ) : null}
+      {open ? (
         <section
           id={panelId}
           aria-labelledby={titleId}
-          className={PANEL}
+          className={cx("relative", PANEL)}
           onKeyDown={(event) => {
             if (event.key === "Escape") {
               event.stopPropagation();
@@ -223,7 +226,7 @@ export function ReadingController({ context = "home", className }: ReadingContro
               <div
                 ref={mapRef}
                 role="radiogroup"
-                aria-label={context === "case" ? "More work and case depth" : "Work and depth"}
+                aria-label="Work and depth"
                 className="relative grid grid-cols-3 bg-reading-controller-map-background rounded-reading-controller-map-radius select-none touch-none"
                 onPointerDown={(event) => {
                   mapRef.current?.setPointerCapture(event.pointerId);
@@ -246,7 +249,7 @@ export function ReadingController({ context = "home", className }: ReadingContro
                         type="button"
                         role="radio"
                         aria-checked={checked}
-                        aria-label={`${breadthLabel(b)}, ${DEPTH_LABEL[d].toLowerCase()}`}
+                        aria-label={`${BREADTH_LABEL[b]}, ${DEPTH_LABEL[d].toLowerCase()}`}
                         tabIndex={checked ? 0 : -1}
                         className={CELL}
                         onClick={() => choose({ breadth: b, depth: d })}
@@ -272,7 +275,7 @@ export function ReadingController({ context = "home", className }: ReadingContro
               <div className="grid grid-cols-3 text-center" aria-hidden="true">
                 {BREADTHS.map((b) => (
                   <span key={b} className={LABEL}>
-                    {breadthLabel(b)}
+                    {BREADTH_LABEL[b]}
                   </span>
                 ))}
               </div>

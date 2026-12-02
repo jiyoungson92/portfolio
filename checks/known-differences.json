@@ -372,7 +372,7 @@
     {
       "id": "fluid-font-sizes",
       "compared": false,
-      "code": "font.size.fluid.* = clamp(min, …vw, max) (hero 40 → 80, section 30 → 48)",
+      "code": "font.size.fluid.* = clamp(min, …vw, max) (hero 40 → 80, page and section 30 → 48)",
       "figma": "The largest size (80, 48)",
       "reason": "Figma has no fluid type; the variable holds the max and the description gives the range."
     },

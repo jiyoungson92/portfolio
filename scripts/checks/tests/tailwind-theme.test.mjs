@@ -29,15 +29,15 @@ test("Tailwind's default theme is off: default classes produce no CSS", async ()
 });
 
 test("token classes produce CSS that uses the token variable", async () => {
-  const css = await build(["bg-color-background-page", "px-button-padding-x-md", "text-heading-size-display-lg", "font-font-family-body", "font-font-weight-body", "rounded-card-radius", "tracking-heading-letter-spacing-display-lg", "leading-font-line-height-body", "ease-button-transition-easing"]);
+  const css = await build(["bg-color-background-page", "px-button-padding-x-md", "text-heading-size-item", "font-font-family-body", "font-font-weight-body", "rounded-card-radius", "tracking-heading-letter-spacing-item", "leading-font-line-height-body", "ease-button-transition-easing"]);
   for (const [cls, decl] of [
     ["bg-color-background-page", "background-color: var(--color-background-page)"],
     ["px-button-padding-x-md", "padding-inline: var(--button-padding-x-md)"],
-    ["text-heading-size-display-lg", "font-size: var(--heading-size-display-lg)"],
+    ["text-heading-size-item", "font-size: var(--heading-size-item)"],
     ["font-font-family-body", "font-family: var(--font-family-body)"],
     ["font-font-weight-body", "font-weight: var(--font-weight-body)"],
     ["rounded-card-radius", "border-radius: var(--card-radius)"],
-    ["tracking-heading-letter-spacing-display-lg", "letter-spacing: var(--heading-letter-spacing-display-lg)"],
+    ["tracking-heading-letter-spacing-item", "letter-spacing: var(--heading-letter-spacing-item)"],
     ["leading-font-line-height-body", "line-height: var(--font-line-height-body)"],
     ["ease-button-transition-easing", "transition-timing-function: var(--button-transition-easing)"],
   ]) {
