@@ -10,6 +10,9 @@
       },
       "subtle": {
         "$value": "{color.warm.200}"
+      },
+      "scrim": {
+        "$value": "{color.overlay.40}"
       }
     },
     "text": {
@@ -28,7 +31,7 @@
     },
     "border": {
       "strong": {
-        "$value": "{color.warm.600}"
+        "$value": "{color.warm.900}"
       },
       "subtle": {
         "$value": "{color.warm.300}"

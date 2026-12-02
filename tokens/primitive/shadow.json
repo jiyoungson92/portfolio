@@ -1,0 +1,16 @@
+{
+  "shadow": {
+    "$type": "shadow",
+    "$description": "Shadows. TEMPORARY values.",
+    "md": {
+      "$value": {
+        "color": "#1e1a161f",
+        "offsetX": "0px",
+        "offsetY": "8px",
+        "blur": "24px",
+        "spread": "0px"
+      },
+      "$description": "Soft lift: ink at 12%."
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "dialog": {
+    "$description": "Dialog: modal on wide screens, bottom sheet below breakpoint.desktop.",
+    "background": {
+      "$value": "{color.background.surface}",
+      "$type": "color"
+    },
+    "scrim": {
+      "$value": "{color.background.scrim}",
+      "$type": "color"
+    },
+    "border-color": {
+      "$value": "{color.border.strong}",
+      "$type": "color"
+    },
+    "border-width": {
+      "$value": "{border-width.strong}",
+      "$type": "dimension"
+    },
+    "radius": {
+      "$value": "{radius.container}",
+      "$type": "dimension"
+    },
+    "padding": {
+      "$value": "{space.container.padding}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.stack.md}",
+      "$type": "dimension"
+    },
+    "max-width": {
+      "$value": "{layout.panel.max-width}",
+      "$type": "dimension"
+    },
+    "text": {
+      "$type": "color",
+      "primary": {
+        "$value": "{color.text.primary}"
+      },
+      "secondary": {
+        "$value": "{color.text.secondary}"
+      }
+    }
+  }
+}

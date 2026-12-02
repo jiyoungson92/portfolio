@@ -4,11 +4,11 @@
       "$type": "fontFamily",
       "display": {
         "$value": "{font.family.chelsea-market}",
-        "$description": "Only the largest text (name, hero): Heading display-lg"
+        "$description": "Only the hero sentence: Heading hero"
       },
       "heading": {
         "$value": "{font.family.bricolage-grotesque}",
-        "$description": "Headings (every Heading size except display-lg)"
+        "$description": "Headings (every Heading size except hero)"
       },
       "body": {
         "$value": "{font.family.inter}",
@@ -49,6 +49,18 @@
         "sm": {
           "$value": "{font.size.400}"
         }
+      },
+      "hero": {
+        "$value": "{font.size.fluid.40-80}",
+        "$description": "Hero sentence (display font), 40 → 80px with the viewport"
+      },
+      "page": {
+        "$value": "{font.size.fluid.30-48}",
+        "$description": "Page titles (case title), 30 → 48px with the viewport. Same range as section for now: TEMPORARY, adjust in Step 8.3."
+      },
+      "section": {
+        "$value": "{font.size.fluid.30-48}",
+        "$description": "Section headings, 30 → 48px with the viewport. TEMPORARY range."
       }
     },
     "line-height": {

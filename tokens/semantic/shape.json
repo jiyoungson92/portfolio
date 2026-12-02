@@ -1,27 +1,69 @@
 {
   "radius": {
     "$type": "dimension",
-    "control": { "$value": "{radius.pill}", "$description": "Small interactive controls such as buttons: pill (fully rounded ends)" },
-    "container": { "$value": "{radius.lg}", "$description": "Large containers such as cards" }
+    "control": {
+      "$value": "{radius.pill}",
+      "$description": "Small interactive controls such as buttons: pill (fully rounded ends)"
+    },
+    "container": {
+      "$value": "{radius.lg}",
+      "$description": "Large containers such as cards"
+    }
   },
   "size": {
     "$type": "dimension",
     "control": {
       "min-height": {
-        "sm": { "$value": "{size.32}", "$description": "Minimum touch target for small controls" },
-        "md": { "$value": "{size.44}", "$description": "Minimum touch target for medium controls" }
+        "sm": {
+          "$value": "{size.32}",
+          "$description": "Minimum touch target for small controls"
+        },
+        "md": {
+          "$value": "{size.44}",
+          "$description": "Minimum touch target for medium controls"
+        }
       }
+    },
+    "icon": {
+      "md": {
+        "$value": "{size.20}",
+        "$description": "Small inline icons (close, send, chat). TEMPORARY."
+      }
+    },
+    "marker": {
+      "$value": "{size.8}",
+      "$description": "Small dot marking a position, e.g. the reading map cells. TEMPORARY."
     }
   },
   "border-width": {
     "$type": "dimension",
-    "default": { "$value": "{border-width.1}", "$description": "Default border" }
+    "default": {
+      "$value": "{border-width.1}",
+      "$description": "Default border"
+    },
+    "strong": {
+      "$value": "{border-width.1-5}",
+      "$description": "Borders of things you can operate (with color.border.strong)"
+    }
   },
   "focus": {
     "ring": {
       "$type": "dimension",
-      "width": { "$value": "{border-width.2}", "$description": "Focus ring thickness" },
-      "offset": { "$value": "{border-width.2}", "$description": "Gap between element and focus ring" }
+      "width": {
+        "$value": "{border-width.2}",
+        "$description": "Focus ring thickness"
+      },
+      "offset": {
+        "$value": "{border-width.2}",
+        "$description": "Gap between element and focus ring"
+      }
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "floating": {
+      "$value": "{shadow.md}",
+      "$description": "Floating surfaces: header pill, reading controller"
     }
   }
 }

@@ -3,7 +3,7 @@
 // (exported with figma-plugin/). Known, accepted differences: checks/known-differences.json.
 // The verdict is purely mechanical; every failing row carries a suggestion for fixing Figma.
 
-import { figmaName, rawValue, refPath } from "../lib/tokens.mjs";
+import { figmaName, isFigmaVariable, rawValue, refPath } from "../lib/tokens.mjs";
 
 export const STATUS = { MATCH: "match", MISMATCH: "mismatch", MISSING: "missing", EXTRA: "extra", KNOWN: "known" };
 const FAILING = new Set([STATUS.MISMATCH, STATUS.MISSING, STATUS.EXTRA]);
@@ -39,14 +39,16 @@ export function codeComponentsFromManifest(sbManifest) {
 const FIGMA_KIND = { VARIANT: "union", BOOLEAN: "boolean", TEXT: "string" };
 
 // ---------- value helpers ----------
-const toHex = ({ r, g, b }) => "#" + [r, g, b].map((c) => Math.round(c * 255).toString(16).padStart(2, "0")).join("");
+const hex2 = (c) => Math.round(c * 255).toString(16).padStart(2, "0");
+// Alpha is appended only when the color is see-through, so opaque colors stay "#rrggbb" on both sides.
+const toHex = ({ r, g, b, a }) => "#" + [r, g, b].map(hex2).join("") + (a !== undefined && a < 1 ? hex2(a) : "");
 function codeRaw(token) {
   const v = rawValue(token);
   return typeof v === "object" ? toHex(v) : v;
 }
 function figmaRaw(val) {
   if (!val) return undefined;
-  if ("color" in val) return val.color.toLowerCase();
+  if ("color" in val) return val.color.toLowerCase() + (val.alpha !== undefined && val.alpha < 1 ? hex2(val.alpha) : "");
   if ("value" in val) return val.value;
   return undefined;
 }
@@ -167,6 +169,12 @@ export function checkContract({ codeComponents, tokens, figma, known }) {
   const expected = new Set();
   for (const [tier, { name: colName, mode }] of Object.entries(COLLECTIONS)) {
     for (const t of tokens[tier]) {
+      if (!isFigmaVariable(t)) {
+        // e.g. shadows: Figma has effect styles, not variables (docs/figma.md).
+        const k = isKnown("token-type", { tokenType: t.type });
+        add("variable", `${colName}/${figmaName(t.name)}`, k ? STATUS.KNOWN : STATUS.MISSING, k ? { known: k.id } : { code: t.type, figma: "—", suggestion: `Figma variables can't hold ${t.type}; add a known difference.` });
+        continue;
+      }
       const fname = figmaName(t.name);
       const key = `${colName}::${fname}`;
       expected.add(key);

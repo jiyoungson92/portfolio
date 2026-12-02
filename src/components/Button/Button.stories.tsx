@@ -6,7 +6,7 @@ const meta = {
   component: Button,
   args: { children: "Button", variant: "primary", size: "md", disabled: false },
   argTypes: {
-    variant: { control: "inline-radio", options: ["primary", "secondary"] },
+    variant: { control: "inline-radio", options: ["primary", "secondary", "text"] },
     size: { control: "inline-radio", options: ["md", "sm"] },
     type: { control: "inline-radio", options: ["button", "submit", "reset"] },
     onClick: { action: "clicked" },
@@ -20,6 +20,8 @@ export const Primary: Story = {};
 
 export const Secondary: Story = { args: { variant: "secondary" } };
 
+export const Text: Story = { args: { variant: "text" } };
+
 export const Small: Story = { args: { size: "sm" } };
 
 export const Disabled: Story = { args: { disabled: true } };
@@ -30,7 +32,7 @@ export const Hover: Story = { parameters: { pseudo: { hover: true } } };
 /** Keyboard focus state (`:focus-visible`), forced with the pseudo-states addon. */
 export const FocusVisible: Story = { parameters: { pseudo: { focusVisible: true } } };
 
-const VARIANTS: ButtonVariant[] = ["primary", "secondary"];
+const VARIANTS: ButtonVariant[] = ["primary", "secondary", "text"];
 const SIZES: ButtonSize[] = ["md", "sm"];
 const STATES = ["default", "hover", "focus-visible", "disabled"] as const;
 const id = (v: string, s: string, st: string) => `btn-${v}-${s}-${st}`;

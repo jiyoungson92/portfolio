@@ -1,0 +1,99 @@
+{
+  "ask-chat": {
+    "$description": "AskChat: suggested questions, thread and composer inside the Ask dialog.",
+    "gap": {
+      "$value": "{space.container.padding}",
+      "$type": "dimension"
+    },
+    "chips-gap": {
+      "$value": "{space.control.padding-y.md}",
+      "$type": "dimension"
+    },
+    "message": {
+      "$type": "color",
+      "question": {
+        "background": {
+          "$value": "{color.background.subtle}"
+        },
+        "text": {
+          "$value": "{color.text.primary}"
+        }
+      },
+      "answer": {
+        "text": {
+          "$value": "{color.text.primary}"
+        }
+      },
+      "label": {
+        "$value": "{color.text.secondary}"
+      },
+      "radius": {
+        "$value": "{radius.container}",
+        "$type": "dimension"
+      },
+      "padding": {
+        "$value": "{space.stack.md}",
+        "$type": "dimension"
+      },
+      "gap": {
+        "$value": "{space.stack.md}",
+        "$type": "dimension"
+      }
+    },
+    "composer": {
+      "$type": "color",
+      "background": {
+        "$value": "{color.background.page}"
+      },
+      "text": {
+        "$value": "{color.text.primary}"
+      },
+      "border": {
+        "$value": "{color.border.strong}"
+      },
+      "border-width": {
+        "$value": "{border-width.strong}",
+        "$type": "dimension"
+      },
+      "radius": {
+        "$value": "{radius.container}",
+        "$type": "dimension"
+      },
+      "padding": {
+        "$value": "{space.stack.md}",
+        "$type": "dimension"
+      },
+      "min-height": {
+        "$value": "{size.control.min-height.md}",
+        "$type": "dimension"
+      },
+      "gap": {
+        "$value": "{space.control.padding-y.md}",
+        "$type": "dimension"
+      }
+    },
+    "font-size": {
+      "$type": "dimension",
+      "md": {
+        "$value": "{font.size.body.md}"
+      },
+      "sm": {
+        "$value": "{font.size.body.sm}"
+      }
+    },
+    "focus-ring": {
+      "color": {
+        "$value": "{color.focus.ring}",
+        "$type": "color"
+      },
+      "width": {
+        "$value": "{focus.ring.width}",
+        "$type": "dimension"
+      },
+      "offset": {
+        "$value": "{focus.ring.offset}",
+        "$type": "dimension"
+      }
+    }
+  }
+}

@@ -193,8 +193,7 @@ for (const size of H.sizes) {
   c.layoutMode = "HORIZONTAL";
   c.primaryAxisSizingMode = "AUTO";
   c.counterAxisSizingMode = "AUTO";
-  const [group, step] = size.split("-");
-  c.appendChild(await makeText("Heading", FONT.heading[size], `font/size/${group}/${step}`, "color/text/primary", H.lineHeightPercent[group], DATA.fonts.heading[size]));
+  c.appendChild(await makeText("Heading", FONT.heading[size], H.sizeVar[size], "color/text/primary", H.lineHeightPercent[H.lineGroup[size]], DATA.fonts.heading[size]));
   headingComps.push(c);
 }
 const headingSet = figma.combineAsVariants(headingComps, page);
@@ -257,7 +256,7 @@ body.layoutSizingHorizontal = "FILL";
 body.fills = [];
 paddingVar(body, "space/container/padding", "space/container/padding");
 bind(body, "itemSpacing", "space/stack/md");
-const titleVariant = headingSet.children.find((k) => k.name === "size=title-md");
+const titleVariant = headingSet.children.find((k) => k.name === "size=item");
 const title = titleVariant.createInstance();
 title.name = "title (example)";
 body.appendChild(title);

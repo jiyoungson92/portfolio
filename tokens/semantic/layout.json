@@ -1,0 +1,90 @@
+{
+  "layout": {
+    "$type": "dimension",
+    "$description": "Page layout (docs/layout.md).",
+    "content": {
+      "max-width": {
+        "$value": "{size.1240}",
+        "$description": "Widest the page content gets"
+      }
+    },
+    "page": {
+      "padding-x": {
+        "desktop": {
+          "$value": "{space.10}",
+          "$description": "Page side padding from breakpoint.desktop up"
+        },
+        "mobile": {
+          "$value": "{space.4}",
+          "$description": "Page side padding below breakpoint.desktop: 16px (owner, Step 8.1 review; the spec's 18px is off the 4px scale)."
+        }
+      },
+      "padding-bottom": {
+        "$value": "{space.24}",
+        "$description": "Room under the last content so the floating reading controller never covers it. TEMPORARY."
+      }
+    },
+    "section": {
+      "gap": {
+        "$value": "{space.18}",
+        "$description": "Space between page sections"
+      }
+    },
+    "card": {
+      "gap": {
+        "$value": "{space.6}",
+        "$description": "Gap between cards in a card grid. TEMPORARY."
+      },
+      "min-width": {
+        "lg": {
+          "$value": "{size.320}",
+          "$description": "Narrowest a large card gets before the grid drops a column. TEMPORARY."
+        },
+        "sm": {
+          "$value": "{size.240}",
+          "$description": "Narrowest a small card gets before the grid drops a column. TEMPORARY."
+        }
+      }
+    },
+    "panel": {
+      "max-width": {
+        "$value": "{size.480}",
+        "$description": "Floating panels and dialogs on wide screens (reading controller, Ask). TEMPORARY."
+      }
+    },
+    "grid": {
+      "columns": {
+        "$type": "number",
+        "$value": "{column.12}",
+        "$description": "Columns of the page grid (from breakpoint.desktop up)"
+      }
+    },
+    "hero": {
+      "span": {
+        "text": {
+          "$type": "number",
+          "$value": "{column.7}",
+          "$description": "Hero text columns"
+        },
+        "media": {
+          "$type": "number",
+          "$value": "{column.5}",
+          "$description": "Hero composition columns"
+        }
+      }
+    },
+    "floating": {
+      "offset": {
+        "$value": "{space.3}",
+        "$description": "Distance of floating things (header pill, reading controller) from the viewport edge"
+      }
+    }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "desktop": {
+      "$value": "{breakpoint.768}",
+      "$description": "The only breakpoint: below it the mobile layout. Card grids don't use it; they drop columns by card min width."
+    }
+  }
+}

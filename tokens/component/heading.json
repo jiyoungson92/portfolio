@@ -6,96 +6,93 @@
     },
     "font-family": {
       "$type": "fontFamily",
-      "display-lg": {
+      "hero": {
         "$value": "{font.family.display}"
       },
-      "display-md": {
+      "page": {
         "$value": "{font.family.heading}"
       },
-      "display-sm": {
+      "section": {
         "$value": "{font.family.heading}"
       },
-      "title-lg": {
+      "item": {
         "$value": "{font.family.heading}"
       },
-      "title-md": {
-        "$value": "{font.family.heading}"
-      },
-      "title-sm": {
+      "small": {
         "$value": "{font.family.heading}"
       }
     },
     "font-weight": {
       "$type": "fontWeight",
-      "display-lg": {
+      "hero": {
         "$value": "{font.weight.display}"
       },
-      "display-md": {
+      "page": {
         "$value": "{font.weight.heading}"
       },
-      "display-sm": {
+      "section": {
         "$value": "{font.weight.heading}"
       },
-      "title-lg": {
+      "item": {
         "$value": "{font.weight.heading}"
       },
-      "title-md": {
-        "$value": "{font.weight.heading}"
-      },
-      "title-sm": {
+      "small": {
         "$value": "{font.weight.heading}"
       }
     },
     "letter-spacing": {
       "$type": "dimension",
       "$description": "Per size, from the rule in docs/tokens.md (Letter spacing).",
-      "display-lg": {
+      "hero": {
         "$value": "{font.letter-spacing.display}"
       },
-      "display-md": {
-        "$value": "{font.letter-spacing.heading-lg}"
+      "page": {
+        "$value": "{font.letter-spacing.heading-lg}",
+        "$description": "heading-lg although the fluid size starts at 30px (heading-md range): it spends most widths at 36px and above."
       },
-      "display-sm": {
-        "$value": "{font.letter-spacing.heading-md}"
+      "section": {
+        "$value": "{font.letter-spacing.heading-lg}",
+        "$description": "heading-lg although the fluid size starts at 30px (heading-md range): it spends most widths at 36px and above."
       },
-      "title-lg": {
-        "$value": "{font.letter-spacing.heading-md}"
-      },
-      "title-md": {
+      "item": {
         "$value": "{font.letter-spacing.body}"
       },
-      "title-sm": {
+      "small": {
         "$value": "{font.letter-spacing.body}"
       }
     },
     "size": {
       "$type": "dimension",
-      "display-lg": {
-        "$value": "{font.size.display.lg}"
+      "hero": {
+        "$value": "{font.size.hero}",
+        "$description": "Fluid 40 → 80px. The one hero sentence (display font)."
       },
-      "display-md": {
-        "$value": "{font.size.display.md}"
+      "page": {
+        "$value": "{font.size.page}",
+        "$description": "Fluid 30 → 48px (same range as section for now; adjust in Step 8.3). Page titles such as the case title."
       },
-      "display-sm": {
-        "$value": "{font.size.display.sm}"
+      "section": {
+        "$value": "{font.size.section}",
+        "$description": "Fluid 30 → 48px. Page section headings."
       },
-      "title-lg": {
-        "$value": "{font.size.title.lg}"
+      "item": {
+        "$value": "{font.size.title.md}",
+        "$description": "20px. Titles of cards, list items and dialogs."
       },
-      "title-md": {
-        "$value": "{font.size.title.md}"
-      },
-      "title-sm": {
-        "$value": "{font.size.title.sm}"
+      "small": {
+        "$value": "{font.size.title.sm}",
+        "$description": "18px. Small block titles."
       }
     },
     "line-height": {
       "$type": "number",
       "display": {
-        "$value": "{font.line-height.display}"
+        "$value": "{font.line-height.display}",
+        "$description": "hero, page, section"
       },
       "title": {
-        "$value": "{font.line-height.title}"
+        "$value": "{font.line-height.title}",
+        "$description": "item, small"
       }
     }
   }

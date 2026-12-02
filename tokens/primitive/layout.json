@@ -1,0 +1,22 @@
+{
+  "breakpoint": {
+    "$type": "dimension",
+    "$description": "Viewport widths where the layout changes. TEMPORARY values.",
+    "768": {
+      "$value": "768px"
+    }
+  },
+  "column": {
+    "$type": "number",
+    "$description": "Column counts and spans for layout grids.",
+    "5": {
+      "$value": 5
+    },
+    "7": {
+      "$value": 7
+    },
+    "12": {
+      "$value": 12
+    }
+  }
+}

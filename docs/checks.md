@@ -1,11 +1,11 @@
 # Checks
 
-Scripts decide pass or fail; nobody (and no AI) judges the result by eye. Three checks, each with tests that prove it fails when it should.
+Scripts decide pass or fail; nobody (and no AI) judges the result by eye. Four checks, each with tests that prove it fails when it should.
 
 ## Run
 
 ```bash
-npm run check          # build Storybook → test the checks → run all three checks
+npm run check          # build Storybook → test the checks → run all four checks
 npm run check:ci       # same, without the Storybook build (CI builds it first)
 node scripts/checks/index.mjs --only=contract   # one check (needs storybook-static/)
 ```
@@ -33,6 +33,8 @@ Code is the source of truth. Compares:
 
 Every failing row prints a **suggested Figma fix**. Nothing is changed automatically. After fixing Figma, re-export the manifest with the plugin (`docs/architecture.md`) and run the check again.
 
+Token types Figma variables can't hold (shadow) are reported per token as missing unless `known-differences.json` has a `{"type": "token-type", "tokenType": "shadow"}` entry. Colors with transparency are compared with their alpha (`#rrggbbaa`).
+
 **Known differences** (`checks/known-differences.json`): what Figma can't express (e.g. CSS states as a `state` variant, Heading `level`, dark mode on the free plan). Each entry has a `reason`. Entries with `match` are skipped by the contract; entries with `"compared": false` are visual differences the contract doesn't compare. Add an entry only when the owner accepts the difference.
 
 ## 2. Hard-coded values (`scripts/checks/hardcoded.mjs`)
@@ -59,6 +61,10 @@ Pairs, thresholds and token meaning rules: `checks/contrast-pairs.json`. Each pa
 
 To add a rule: add `{ id, fg, bg, kind, rule }` (bg can be `"$backgrounds"`). New semantic color roles used as text or boundaries need a rule.
 
+## 4. CSS variable references (`scripts/checks/css-vars.mjs`)
+
+Every `var(--x)` in the generated CSS (`src/styles/tokens.css`, `src/styles/tailwind-theme.css`) must point at a custom property defined there. A broken reference doesn't error in the browser: the property silently falls back to its initial value. A fallback (`var(--a, …)`) doesn't excuse it, and nested `var()` are checked too. The only variables defined elsewhere are the `next/font` variables (`--font-inter`, …), read from `variable: "…"` in `src/app/fonts.ts` (they are set on `<html>` at runtime). The table lists each undefined variable with file and line.
+
 ## Before/after comparison (`scripts/compare/`)
 
 For changes that must not change how anything looks (refactors, Tailwind setup, a reset), or to see exactly what does change. It is a tool you run, not part of `npm run check`.
@@ -84,9 +90,11 @@ npm run compare -- .compare/before .compare/after
 - Output: `.compare/<name>/results.json` and one PNG per entry (`.compare/` is git-ignored). For a changed screenshot, open both PNGs side by side.
 - Needs Google Chrome installed (`CHROME_PATH` to point elsewhere). Captures are compared on the same machine; another Chrome version can render text differently.
 
+Story viewport globals (e.g. `mobile1`) are not applied by the capture; it renders every entry at `--width` (default 1000px). Capture mobile-only stories separately, e.g. `npm run compare:capture -- --out=.compare/mobile --width=375 --only=mobile`. Mobile play tests check that the mobile layout is on and stop early when it isn't, so they don't fail (or pass falsely) at desktop width.
+
 ## Tests for the checks
 
-`npm run test:checks` (`scripts/checks/tests/`, Node's built-in test runner). The contract tests use a frozen, consistent snapshot (`scripts/checks/tests/fixtures/consistent/`), so they test the checker and stay green while code is ahead of Figma; live drift is reported by the check itself. They feed broken inputs and expect failures, e.g. a renamed Button in the Figma manifest, a changed variable value, `#333` in CSS, `padding: 8px`, `p-[13px]` / `bg-[#333]` / `duration-150` in classes (also in a broken copy of `Button.tsx`), primitive classes such as `gap-space-4` / `bg-color-warm-900` in a component or page, a token pair below 4.5:1, and the CLI exiting 1 on a broken manifest.
+`npm run test:checks` (`scripts/checks/tests/`, Node's built-in test runner). The contract tests use a frozen, consistent snapshot (`scripts/checks/tests/fixtures/consistent/`), so they test the checker and stay green while code is ahead of Figma; live drift is reported by the check itself. They feed broken inputs and expect failures, e.g. a renamed Button in the Figma manifest, a changed variable value, `#333` in CSS, `padding: 8px`, `p-[13px]` / `bg-[#333]` / `duration-150` in classes (also in a broken copy of `Button.tsx`), primitive classes such as `gap-space-4` / `bg-color-warm-900` in a component or page, a token pair below 4.5:1, a `var()` pointing at an undefined variable (also when it has a fallback, and with the generated CSS broken on purpose), and the CLI exiting 1 on a broken manifest.
 
 `tailwind-theme.test.mjs` builds the real `globals.css` and checks that Tailwind's default classes (`bg-red-500`, `p-4`, `rounded`, `font-sans`, …) produce no CSS, that token classes produce `var(--token)`, and that the generated theme is up to date.
 

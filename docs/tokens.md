@@ -37,16 +37,29 @@ Styling is **Tailwind CSS 4 with only our tokens** (decision: `docs/decisions.md
 | Token type | Tailwind namespace | Example token → class |
 | --- | --- | --- |
 | color | `--color-*` | `button.primary.background.default` → `bg-button-primary-background-default`; `color.text.primary` → `text-color-text-primary` |
-| spacing, padding, gap, min-height, size (dimension) | `--spacing-*` | `button.padding-x.md` → `px-button-padding-x-md`; `space.4` → `gap-space-4` |
-| font size (`font.size.*`, `*.font-size.*`, `heading.size.*`, `text.size.*`) | `--text-*` | `heading.size.display-lg` → `text-heading-size-display-lg` |
+| spacing, padding, gap, min-height, size, offset, max-width, `layout.*` (dimension) | `--spacing-*` | `button.padding-x.md` → `px-button-padding-x-md`; `layout.content.max-width` → `max-w-layout-content-max-width` |
+| font size (`font.size.*`, `*.font-size.*`, `heading.size.*`, `text.size.*`) | `--text-*` | `heading.size.item` → `text-heading-size-item` |
 | font family | `--font-*` | `button.font-family` → `font-button-font-family` |
 | font weight | `--font-weight-*` | `button.font-weight` → `font-button-font-weight` |
 | line height (number) | `--leading-*` | `text.line-height` → `leading-text-line-height` |
-| letter spacing | `--tracking-*` | `heading.letter-spacing.title-lg` → `tracking-heading-letter-spacing-title-lg` |
+| letter spacing | `--tracking-*` | `heading.letter-spacing.section` → `tracking-heading-letter-spacing-section` |
 | radius | `--radius-*` | `card.radius` → `rounded-card-radius` |
 | easing (cubicBezier) | `--ease-*` | `button.transition.easing` → `ease-button-transition-easing` |
+| shadow | `--shadow-*` | `shadow.floating` → `shadow-shadow-floating` |
+| breakpoint | `--breakpoint-*` (**literal value**, media queries can't read `var()`) | `breakpoint.desktop` → variant `breakpoint-desktop:` |
 
-Tailwind has **no theme namespace** for durations, border widths, outline widths and offsets. Those tokens are used with the variable shorthand, and only those (the generated file lists them):
+**One breakpoint.** `breakpoint-desktop:` (768px) is the only width where the layout changes (header links, page side padding, hero 7/5 split, bottom sheets → floating panel and modal). Don't add breakpoints for card grids: they drop columns on their own.
+
+**Generated layout utilities** (`scripts/lib/tailwind.mjs` → `tailwindUtilities`), for grid templates Tailwind can only write with an arbitrary value:
+
+| Token | Class | CSS |
+| --- | --- | --- |
+| `layout.grid.columns` | `grid-cols-layout-grid-columns` | `repeat(var(--layout-grid-columns), minmax(0, 1fr))` |
+| `layout.card.min-width.lg` / `.sm` | `grid-cols-fill-layout-card-min-width-lg` / `-sm` | `repeat(auto-fill, minmax(min(<min width>, 100%), 1fr))`: as many columns as fit, each at least the card min width |
+
+Column spans are numbers without a theme namespace: `col-span-(--layout-hero-span-text)`.
+
+Tailwind has **no theme namespace** for durations, border widths, outline widths and offsets, and grid column counts and spans. Those tokens are used with the variable shorthand, and only those (the generated file lists them):
 
 - `duration-(--button-transition-duration)`, `border-(length:--card-border-width)`, `focus-visible:outline-(length:--button-focus-ring-width)`, `focus-visible:outline-offset-(--button-focus-ring-offset)`
 
@@ -63,7 +76,7 @@ Rules (enforced by `npm run check`, `docs/checks.md`):
 
 - `postcss.config.mjs` loads `@tailwindcss/postcss` (Next.js and Storybook's Vite both read it).
 - `src/app/globals.css` imports `tokens.css`, `tailwind-theme.css` (`@theme inline`: utilities use `var(--token)` directly, so dark mode and token changes flow through), and `tailwindcss/utilities.css`, scanning `src/` only.
-- **Preflight (Tailwind's reset) is not imported yet**, so pages and components keep the browser defaults they were designed with; components set their own resets (`m-[0]`). Adding it is the first task of Step 8 (`docs/decisions.md`). Base body styles are classes in `src/app/body.ts`, used by `layout.tsx` and `.storybook/preview.tsx`.
+- **Preflight (Tailwind's reset) is imported** (`@import "tailwindcss/preflight.css" layer(base)`, Step 8.1): `box-sizing: border-box`, no default margins, headings and lists unstyled, form controls inherit fonts. Components still set `m-[0]` themselves, which is harmless. Base body styles are classes in `src/app/body.ts`, used by `layout.tsx` and `.storybook/preview.tsx`.
 - `hover:` is Tailwind 4's default: it applies only on devices that can hover (`@media (hover: hover)`), so phones get no sticky hover after a tap. Taps still work (sun spin, pebble colors); only hover looks (button hover colors, shape wiggle) are mouse-only.
 - What Tailwind can't express stays in a small CSS file next to its component: keyframes and `@utility` for the Shape motion (`src/components/Shape/Shape.css`, imported by `globals.css`). No CSS Modules.
 
@@ -87,9 +100,18 @@ Tokens are **authored in px** in the JSON, because that's easiest to compare wit
 | --- | --- | --- |
 | Font size (`font.size.*`), spacing (`space.*`) | **rem** (16px = 1rem; 0 → `0`) | Scales with the user's browser font-size setting |
 | Line height (`font.line-height.*`) | **Unitless ratio** (e.g. `1.5`) | Stays proportional to whatever font size it's used with |
-| Small fixed values: radius, border widths, sizes (touch targets) | **px** | Should stay crisp and not scale with text |
+| Small fixed values: radius, border widths, sizes (touch targets, content width), breakpoints | **px** | Should stay crisp and not scale with text |
+| Fluid font sizes (`font.size.fluid.*`) | **`clamp(min, a rem + b vw, max)`** in rem | Grow linearly with the viewport between two widths, and still scale with the browser font-size setting |
 
-The conversion is the `size/px-to-rem-scales` transform in `scripts/build-tokens.mjs`. New scales that should be rem must be added to its filter.
+The conversions are the `size/px-to-rem-scales` and `size/fluid-clamp` transforms in `scripts/build-tokens.mjs`. New scales that should be rem must be added to its filter.
+
+**Fluid sizes** are authored as the largest size, with the smallest size and the viewport range in `$extensions`:
+
+```json
+"40-80": { "$value": "80px", "$extensions": { "portfolio.fluid": { "min": "40px", "from": "360px", "to": "1320px" } } }
+```
+
+→ `clamp(2.5rem, 1.5625rem + 4.1667vw, 5rem)`. 1320px = content max width 1240 + 2 × 40px side padding. Figma gets the largest size (`docs/figma.md`).
 
 ## Build
 
@@ -97,7 +119,16 @@ The conversion is the `size/px-to-rem-scales` transform in `scripts/build-tokens
 - Script: `scripts/build-tokens.mjs` → writes `src/styles/tokens.css` and `src/styles/tailwind-theme.css`.
 - Both are generated files (core rule in `CLAUDE.md`).
 - `src/app/globals.css` imports `tokens.css`, and `layout.tsx` imports `globals.css`.
-- Expected warning "filtered out token references were found": the dark block only contains semantic colors, which refer to primitives that are defined in `:root`, not in the dark block itself.
+- Expected warning "filtered out token references were found" (intended, keep it): the dark block (`[data-theme="dark"]`) is built in its own pass filtered to `color.dark.json`, so Style Dictionary doesn't see the primitives its colors refer to. They are all defined in the `:root` block of the same `tokens.css`, and the dark block applies on `<html>` (see Modes), so every `var()` resolves. Referenced primitives (checked 2026-12-02):
+
+  | Dark semantic colors | Refer to (defined in `:root`) |
+  | --- | --- |
+  | `background.page` / `.surface` / `.subtle`, `text.on-interactive` | `color.warm.100`, `color.warm.50`, `color.warm.200` |
+  | `background.scrim` | `color.overlay.40` |
+  | `text.primary`, `text.secondary`, `text.disabled`, `border.strong`, `border.subtle`, `interactive.default`, `interactive.disabled` | `color.warm.900`, `color.warm.600`, `color.warm.300` |
+  | `interactive.hover`, `focus-ring`, `accent.default`, `shape.1`–`4` | `color.ultramarine.500`, `color.vermilion.500`, `color.lemon.500`, `color.viridian.500` |
+
+  A real broken reference is caught by the CSS variable check (`docs/checks.md` → 4), not by this warning.
 
 ## Color roles
 
@@ -106,12 +137,15 @@ The conversion is the `size/px-to-rem-scales` transform in `scripts/build-tokens
 | `color.warm.100` | paper | Page background |
 | `color.warm.50` | surface | Surfaces (cards), text on filled buttons |
 | `color.warm.200`, `color.warm.300` | (derived) | Subtle background; quiet borders and disabled fills |
-| `color.warm.600` | muted | Supporting text, `border.strong` |
-| `color.warm.900` | ink | Default text, buttons at rest |
+| `color.warm.600` | muted | Supporting text |
+| `color.warm.900` | ink | Default text, buttons at rest, `border.strong` |
+| `color.overlay.40` | ink at 40% | `background.scrim` behind modal dialogs |
 | `color.ultramarine.500` | ultramarine | Accent, focus ring, button hover, `shape.1` |
 | `color.vermilion.500`, `color.lemon.500`, `color.viridian.500` | vermilion, lemon, viridian | `shape.2`–`4` only |
 
 - **포인트 컬러(ultramarine, vermilion, lemon, viridian)는 쉐입과 강조에만 쓴다. 버튼은 평소 잉크색이고, 호버할 때만 ultramarine.** (Point colors are for shapes and emphasis only. Buttons stay ink at rest and turn ultramarine on hover.)
+- **Lines: faint line = structure, strong line = something you can operate.** Section dividers, list and metric rules, card borders: `border.subtle` with `border-width.default` (1px). Borders of things you can operate (buttons, reading controller, header pill, presets, composer): `border.strong` (ink) with `border-width.strong` (1.5px).
+- Floating surfaces (header pill, reading controller) use `shadow.floating`.
 - Text colors must pass the contrast rules; `color.shape.*` is decorative and exempt (`docs/accessibility.md`).
 - More warm grays are allowed only inside the paper → ink range (mix toward `muted` or `ink`, no new hue).
 
@@ -121,7 +155,7 @@ Loaded with `next/font/google` in `src/app/fonts.ts`; each font sets a CSS varia
 
 | Role (semantic) | Font | Weight | Used by |
 | --- | --- | --- | --- |
-| `font.family.display` | Chelsea Market | 400 (only weight) | Only the largest text: Heading `display-lg` (name, hero) |
+| `font.family.display` | Chelsea Market | 400 (only weight) | Only the hero sentence: Heading `hero` |
 | `font.family.heading` | Bricolage Grotesque | 700 | All other Heading sizes |
 | `font.family.body` | Inter | 400 / 600 | Running text, Text, Button |
 
@@ -133,9 +167,9 @@ Letter spacing is in **em** (scales with the font size it's used with) and set p
 
 | Font and size | Token (semantic) | Value |
 | --- | --- | --- |
-| Chelsea Market (display-lg) | `font.letter-spacing.display` | −0.01em |
-| Bricolage Grotesque ≥ 36px (display-md) | `font.letter-spacing.heading-lg` | −0.03em |
-| Bricolage Grotesque 24–30px (display-sm, title-lg) | `font.letter-spacing.heading-md` | −0.02em |
-| Bricolage below 24px (title-md, title-sm), body text | `font.letter-spacing.body` | 0 (font default) |
+| Chelsea Market (hero) | `font.letter-spacing.display` | −0.01em |
+| Bricolage Grotesque, fluid 30 → 48px (page, section) | `font.letter-spacing.heading-lg` | −0.03em |
+| Bricolage Grotesque 24–30px (no Heading size now) | `font.letter-spacing.heading-md` | −0.02em |
+| Bricolage below 24px (item, small), body text | `font.letter-spacing.body` | 0 (font default) |
 
 When a font size changes, re-check which row it falls in and update `tokens/component/heading.json`.

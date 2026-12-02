@@ -1,18 +1,35 @@
 # Layout
 
-> **아직 정해지지 않음. 지어내지 말고 질문할 것.**
-> (Not decided yet. Don't invent layouts, page structures, widths, columns or breakpoints. Ask the owner.)
+Page layout, grid, widths and the breakpoint. Decided in Step 8.1 from `design/prototype-spec.md`; values marked temporary are in `gaps.md`. Tokens: `tokens/semantic/layout.json`, classes: `docs/tokens.md` → Tailwind.
 
-This covers page layouts (home, case studies, about), grids, content width, columns and breakpoints.
+## Decided
 
-## Decided so far
+| What | Token | Value |
+| --- | --- | --- |
+| Content max width | `layout.content.max-width` | 1240px |
+| Page side padding | `layout.page.padding-x.desktop` / `.mobile` | 40px / 16px (owner; the prototype's 18px is off the 4px scale) |
+| Space between sections | `layout.section.gap` | 72px |
+| Room under the last content (floating controller) | `layout.page.padding-bottom` | 96px (temporary) |
+| Breakpoint (the only one) | `breakpoint.desktop` | 768px |
+| Page grid (desktop) | `layout.grid.columns` | 12 columns |
+| Hero split | `layout.hero.span.text` / `.media` | 7 / 5 columns (stacked below the breakpoint) |
+| Card grid gap | `layout.card.gap` | 24px (temporary) |
+| Card min width | `layout.card.min-width.lg` / `.sm` | 320 / 240px (temporary) |
+| Floating things from the edge (header pill, controller) | `layout.floating.offset` | 12px |
+| Floating panels and dialogs | `layout.panel.max-width` | 480px (temporary) |
 
-- Spacing between and inside elements uses the spacing tokens (`space.*`, `space.control.*`, `space.container.padding`, `space.stack.md`). See `docs/tokens.md`.
-- Layout tokens (content width, columns, breakpoints) are decided **in Step 8**, when the real pages are built. See `docs/decisions.md`.
+- **One breakpoint.** Everything that changes with width uses `breakpoint-desktop:` (768px): header links, side padding, hero split, controller and Ask (bottom sheets below it).
+- **Card grids never use the breakpoint.** They drop columns automatically by the card min width (`grid-cols-fill-layout-card-min-width-lg` / `-sm`): 3 columns in the full content width, then 2, then 1.
+- **Fluid type.** The hero sentence (`Heading size="hero"`, display font, 40 → 80px) page titles (`size="page"`) and section headings (`size="section"`), both 30 → 48px (temporary range; `page` has its own token so it can diverge) grow linearly with the viewport between 360 and 1320px (`docs/tokens.md` → Units).
+- Page structure (skeleton, Step 8.1): home = hero, Work, How I work now, Side projects, About, Contact; case page = back link, header media, meta, title, outcome, context, Results, depth layers, Ask, More work (`design/prototype-spec.md` §1). Shared layout classes: `src/app/layout-classes.ts`.
+- Header: sticky; flat at the top, a floating pill after 40px of scroll (`SiteHeader`, `docs/components.md`).
+- Spacing inside elements uses the spacing tokens (`space.*`, `space.control.*`, `space.container.padding`, `space.stack.md`).
 - A whole card as a link is deferred. See `docs/decisions.md`.
 
 ## Not decided (ask first)
 
-- Page structure for any page, including the case study page
-- Content width, grid, columns, breakpoints
-- Header, navigation and footer
+> **아직 정해지지 않음. 지어내지 말고 질문할 것.**
+
+- Mobile navigation (menu pattern); the header shows only the name below the breakpoint
+- Footer
+- Grid use beyond the hero split

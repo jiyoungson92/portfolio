@@ -11,6 +11,7 @@
 - 토큰은 `tokens/*.json`만 수정하고 `npm run tokens`로 빌드. 생성 파일 `src/styles/tokens.css`, `src/styles/tailwind-theme.css` 직접 수정 금지.
 - NDA 콘텐츠 커밋 금지 (저장소 공개 여부는 `docs/decisions.md`).
 - 명령은 항상 `.nvmrc`의 Node 버전으로 실행: `source ~/.nvm/nvm.sh && nvm use >/dev/null && <명령>` (`docs/architecture.md`).
+- 개발 서버는 켠 세션이 정리한다. 켤 때 읽는 설정이 바뀌면 다시 켠다. 자세한 내용은 docs/architecture.md.
 - main에서 직접 작업 금지. 브랜치에서 작업하고 커밋. **푸시·PR·머지는 내가 확인한 뒤** (`docs/branching.md`).
 - UI 작업 전에는 Storybook MCP로 기존 컴포넌트를 먼저 확인 (`npm run storybook` → `storybook` MCP).
 - 정해지지 않은 것은 지어내지 말고 질문. 추측·창작·못 한 것은 `gaps.md`에 표로 (what / why / question).
@@ -31,7 +32,7 @@
 | 애니메이션, 전환 | `docs/motion.md` |
 | 폴더 구조, 스택·버전, npm 스크립트, 검사 | `docs/architecture.md` |
 | Next.js 코드 (라우트, 페이지, 설정) | `AGENTS.md` (번들된 Next.js 문서 먼저), `docs/architecture.md` |
-| 검사·CI (contract, 하드코딩, 명도 대비) | `docs/checks.md`. 실행 `npm run check`, 요약은 `/sync-check` (직접 실행 전용) |
+| 검사·CI (contract, 하드코딩, 명도 대비, CSS 변수 참조) | `docs/checks.md`. 실행 `npm run check`, 요약은 `/sync-check` (직접 실행 전용) |
 | 화면이 그대로인지 확인 (리팩터, 리셋, 스타일 설정) | `docs/checks.md` → Before/after comparison (`npm run compare`) |
 | Figma 작업 (코드 → Figma 동기화, export 플러그인) | `docs/figma.md` (Library만 쓰기, Playground 금지, MCP 호출 예산) |
 | 브랜치, 커밋, PR | `docs/branching.md` |

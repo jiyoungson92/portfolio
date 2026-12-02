@@ -5,7 +5,6 @@ import { Pattern } from "./Pattern";
 const COLORS = [...SHAPE_COLORS, "color.background.page"] as const;
 
 // Frame heights are multiples of a spacing token: no class until layout tokens exist (docs/decisions.md).
-const frame = { height: "calc(var(--space-24) * 3)" } as const;
 
 const meta = {
   title: "Shapes/Pattern",
@@ -18,7 +17,7 @@ const meta = {
     seed: { control: { type: "number", min: 1, step: 1 } },
   },
   render: (args) => (
-    <div className="w-full" style={frame}>
+    <div className="w-full h-size-320">
       <Pattern {...args} />
     </div>
   ),
@@ -45,7 +44,7 @@ export const Seeds: Story = {
   render: (args) => (
     <div className="grid grid-cols-3 gap-space-4">
       {[7, 7, 8].map((seed, i) => (
-        <div key={i} className="w-full" style={{ height: "calc(var(--space-24) * 1.5)" }} title={`seed ${seed}`}>
+        <div key={i} className="w-full h-size-240" title={`seed ${seed}`}>
           <Pattern {...args} seed={seed} />
         </div>
       ))}

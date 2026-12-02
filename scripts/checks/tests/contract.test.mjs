@@ -112,3 +112,21 @@ test("CLI exits non-zero on a broken Figma manifest", () => {
     (e) => e.status === 1 && /Create component "Text"/.test(String(e.stdout)),
   );
 });
+
+test("a shadow token is missing unless the known list has its token type; see-through colors compare their alpha", () => {
+  const shadow = { path: ["shadow", "md"], name: "shadow.md", type: "shadow", value: { color: "#00000020", offsetX: "0px", offsetY: "8px", blur: "24px", spread: "0px" } };
+  const scrim = { path: ["color", "scrim"], name: "color.scrim", type: "color", value: "#11223366" };
+  const withExtra = { ...tokens, primitive: [...tokens.primitive, shadow, scrim] };
+  const f = structuredClone(figma);
+  f.variables.collections.find((c) => c.name === "Primitive").variables.push({ name: "color/scrim", type: "COLOR", valuesByMode: { value: { color: "#112233", alpha: 0.4 } } });
+
+  const r = run({ tokens: withExtra, figma: f, known: { differences: [] } });
+  assert.equal(statusOf(r, "variable", "Primitive/shadow/md"), "missing");
+  assert.equal(statusOf(r, "variable", "Primitive/color/scrim"), "match");
+
+  const listed = run({ tokens: withExtra, figma: f, known: { differences: [{ id: "shadow", match: { type: "token-type", tokenType: "shadow" } }] } });
+  assert.equal(statusOf(listed, "variable", "Primitive/shadow/md"), "known");
+
+  findVar(f, "Primitive", "color/scrim").valuesByMode.value.alpha = 1;
+  assert.equal(statusOf(run({ tokens: withExtra, figma: f }), "variable", "Primitive/color/scrim"), "mismatch");
+});

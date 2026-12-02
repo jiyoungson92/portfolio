@@ -4,24 +4,61 @@
     "$description": "Primitive colors from the final style board. Names in $description are the board's names.",
     "warm": {
       "$description": "Warm neutral scale (paper to ink). 200 and 300 are derived in between paper and muted (docs/tokens.md).",
-      "50": { "$value": "#fbf7f0", "$description": "surface" },
-      "100": { "$value": "#f3ecdf", "$description": "paper" },
-      "200": { "$value": "#ece5d7", "$description": "Derived: paper mixed 5% toward muted" },
-      "300": { "$value": "#dfd6c8", "$description": "Derived: paper mixed 15% toward muted" },
-      "600": { "$value": "#6b5a48", "$description": "muted" },
-      "900": { "$value": "#1e1a16", "$description": "ink" }
+      "50": {
+        "$value": "#fbf7f0",
+        "$description": "surface"
+      },
+      "100": {
+        "$value": "#f3ecdf",
+        "$description": "paper"
+      },
+      "200": {
+        "$value": "#ece5d7",
+        "$description": "Derived: paper mixed 5% toward muted"
+      },
+      "300": {
+        "$value": "#dfd6c8",
+        "$description": "Derived: paper mixed 15% toward muted"
+      },
+      "600": {
+        "$value": "#6b5a48",
+        "$description": "muted"
+      },
+      "900": {
+        "$value": "#1e1a16",
+        "$description": "ink"
+      }
     },
     "ultramarine": {
-      "500": { "$value": "#2c3fb8", "$description": "ultramarine (point color)" }
+      "500": {
+        "$value": "#2c3fb8",
+        "$description": "ultramarine (point color)"
+      }
     },
     "vermilion": {
-      "500": { "$value": "#e0442c", "$description": "vermilion (point color)" }
+      "500": {
+        "$value": "#e0442c",
+        "$description": "vermilion (point color)"
+      }
     },
     "lemon": {
-      "500": { "$value": "#f2c12e", "$description": "lemon (point color)" }
+      "500": {
+        "$value": "#f2c12e",
+        "$description": "lemon (point color)"
+      }
     },
     "viridian": {
-      "500": { "$value": "#1f7a4d", "$description": "viridian (point color)" }
+      "500": {
+        "$value": "#1f7a4d",
+        "$description": "viridian (point color)"
+      }
+    },
+    "overlay": {
+      "$description": "Ink with transparency, for layers over the page.",
+      "40": {
+        "$value": "#1e1a1666",
+        "$description": "ink at 40%. TEMPORARY."
+      }
     }
   }
 }

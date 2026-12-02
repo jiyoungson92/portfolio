@@ -51,8 +51,9 @@ async function applyCollection(def, lookup) {
     let v = existing.get(t.name);
     if (v && v.resolvedType !== t.type) { v.remove(); v = null; }
     if (!v) { v = figma.variables.createVariable(t.name, col, t.type); report.created++; } else { report.updated++; }
-    v.scopes = t.scopes;
-    v.setVariableCodeSyntax("WEB", t.web);
+    v.scopes = t.scopes ?? []; // no scopes = hidden from pickers (primitives)
+    // CSS variable = token path with dashes (docs/naming.md), e.g. color/text/primary → var(--color-text-primary).
+    v.setVariableCodeSyntax("WEB", `var(--${t.name.split("/").join("-")})`);
     if (t.description) v.description = t.description;
     for (const [mode, modeId] of Object.entries(modeIds)) {
       const src = t.values[mode] ?? t.values[def.modes[0]];

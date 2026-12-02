@@ -13,6 +13,10 @@
       "subtle": {
         "$value": "{color.warm.200}",
         "$description": "Quiet background for de-emphasised areas"
+      },
+      "scrim": {
+        "$value": "{color.overlay.40}",
+        "$description": "Dims the page behind a modal dialog"
       }
     },
     "text": {
@@ -35,12 +39,12 @@
     },
     "border": {
       "strong": {
-        "$value": "{color.warm.600}",
-        "$description": "UI boundaries such as control outlines. Must be at least 3:1 against backgrounds."
+        "$value": "{color.warm.900}",
+        "$description": "Borders of things you can operate (buttons, controller, header pill): ink. Must be at least 3:1 against backgrounds."
       },
       "subtle": {
         "$value": "{color.warm.300}",
-        "$description": "Quiet divider or border"
+        "$description": "Structure: section dividers, list and metric rules, card borders"
       }
     },
     "interactive": {

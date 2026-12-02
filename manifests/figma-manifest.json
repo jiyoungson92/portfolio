@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": "figma",
   "fileName": "Portfolio DS",
-  "exportedAt": "2026-11-25T23:06:40.617Z",
+  "exportedAt": "2026-12-02T20:20:38.016Z",
   "variables": {
     "collections": [
       {
@@ -860,6 +860,231 @@
                 "value": 0
               }
             }
+          },
+          {
+            "name": "color/overlay/40",
+            "type": "COLOR",
+            "description": "ink at 40%. TEMPORARY.",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--color-overlay-40)"
+            },
+            "valuesByMode": {
+              "value": {
+                "color": "#1e1a16",
+                "alpha": 0.4000000059604645
+              }
+            }
+          },
+          {
+            "name": "breakpoint/768",
+            "type": "FLOAT",
+            "description": "",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--breakpoint-768)"
+            },
+            "valuesByMode": {
+              "value": {
+                "value": 768
+              }
+            }
+          },
+          {
+            "name": "column/5",
+            "type": "FLOAT",
+            "description": "",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--column-5)"
+            },
+            "valuesByMode": {
+              "value": {
+                "value": 5
+              }
+            }
+          },
+          {
+            "name": "column/7",
+            "type": "FLOAT",
+            "description": "",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--column-7)"
+            },
+            "valuesByMode": {
+              "value": {
+                "value": 7
+              }
+            }
+          },
+          {
+            "name": "column/12",
+            "type": "FLOAT",
+            "description": "",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--column-12)"
+            },
+            "valuesByMode": {
+              "value": {
+                "value": 12
+              }
+            }
+          },
+          {
+            "name": "motion/duration/medium-long",
+            "type": "FLOAT",
+            "description": "Owner's choice for the reading-controller puck (Step 8.1).",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--motion-duration-medium-long)"
+            },
+            "valuesByMode": {
+              "value": {
+                "value": 450
+              }
+            }
+          },
+          {
+            "name": "size/8",
+            "type": "FLOAT",
+            "description": "",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--size-8)"
+            },
+            "valuesByMode": {
+              "value": {
+                "value": 8
+              }
+            }
+          },
+          {
+            "name": "size/20",
+            "type": "FLOAT",
+            "description": "",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--size-20)"
+            },
+            "valuesByMode": {
+              "value": {
+                "value": 20
+              }
+            }
+          },
+          {
+            "name": "size/240",
+            "type": "FLOAT",
+            "description": "",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--size-240)"
+            },
+            "valuesByMode": {
+              "value": {
+                "value": 240
+              }
+            }
+          },
+          {
+            "name": "size/320",
+            "type": "FLOAT",
+            "description": "",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--size-320)"
+            },
+            "valuesByMode": {
+              "value": {
+                "value": 320
+              }
+            }
+          },
+          {
+            "name": "size/480",
+            "type": "FLOAT",
+            "description": "",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--size-480)"
+            },
+            "valuesByMode": {
+              "value": {
+                "value": 480
+              }
+            }
+          },
+          {
+            "name": "size/1240",
+            "type": "FLOAT",
+            "description": "",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--size-1240)"
+            },
+            "valuesByMode": {
+              "value": {
+                "value": 1240
+              }
+            }
+          },
+          {
+            "name": "border-width/1-5",
+            "type": "FLOAT",
+            "description": "",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--border-width-1-5)"
+            },
+            "valuesByMode": {
+              "value": {
+                "value": 1.5
+              }
+            }
+          },
+          {
+            "name": "space/18",
+            "type": "FLOAT",
+            "description": "",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--space-18)"
+            },
+            "valuesByMode": {
+              "value": {
+                "value": 72
+              }
+            }
+          },
+          {
+            "name": "font/size/fluid/40-80",
+            "type": "FLOAT",
+            "description": "",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--font-size-fluid-40-80)"
+            },
+            "valuesByMode": {
+              "value": {
+                "value": 80
+              }
+            }
+          },
+          {
+            "name": "font/size/fluid/30-48",
+            "type": "FLOAT",
+            "description": "",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--font-size-fluid-30-48)"
+            },
+            "valuesByMode": {
+              "value": {
+                "value": 48
+              }
+            }
           }
         ]
       },
@@ -987,7 +1212,7 @@
           {
             "name": "color/border/strong",
             "type": "COLOR",
-            "description": "UI boundaries such as control outlines. Must be at least 3:1 against backgrounds.",
+            "description": "Borders of things you can operate (buttons, controller, header pill): ink. Must be at least 3:1 against backgrounds.",
             "scopes": [
               "STROKE_COLOR"
             ],
@@ -996,14 +1221,14 @@
             },
             "valuesByMode": {
               "light": {
-                "alias": "color/warm/600"
+                "alias": "color/warm/900"
               }
             }
           },
           {
             "name": "color/border/subtle",
             "type": "COLOR",
-            "description": "Quiet divider or border",
+            "description": "Structure: section dividers, list and metric rules, card borders",
             "scopes": [
               "STROKE_COLOR"
             ],
@@ -1131,7 +1356,7 @@
           {
             "name": "radius/control",
             "type": "FLOAT",
-            "description": "Small interactive controls such as buttons",
+            "description": "Small interactive controls such as buttons: pill (fully rounded ends)",
             "scopes": [
               "CORNER_RADIUS"
             ],
@@ -1337,7 +1562,7 @@
           {
             "name": "font/family/display",
             "type": "STRING",
-            "description": "Only the largest text (name, hero): Heading display-lg",
+            "description": "Only the hero sentence: Heading hero",
             "scopes": [
               "FONT_FAMILY"
             ],
@@ -1741,7 +1966,7 @@
           {
             "name": "font/family/heading",
             "type": "STRING",
-            "description": "Headings (every Heading size except display-lg)",
+            "description": "Headings (every Heading size except hero)",
             "scopes": [
               "FONT_FAMILY"
             ],
@@ -1825,6 +2050,363 @@
                 "alias": "font/letter-spacing/normal"
               }
             }
+          },
+          {
+            "name": "color/background/scrim",
+            "type": "COLOR",
+            "description": "Dims the page behind a modal dialog",
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--color-background-scrim)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "color/overlay/40"
+              }
+            }
+          },
+          {
+            "name": "layout/content/max-width",
+            "type": "FLOAT",
+            "description": "Widest the page content gets",
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--layout-content-max-width)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "size/1240"
+              }
+            }
+          },
+          {
+            "name": "layout/page/padding-x/desktop",
+            "type": "FLOAT",
+            "description": "Page side padding from breakpoint.desktop up",
+            "scopes": [
+              "GAP"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--layout-page-padding-x-desktop)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "space/10"
+              }
+            }
+          },
+          {
+            "name": "layout/page/padding-x/mobile",
+            "type": "FLOAT",
+            "description": "Page side padding below breakpoint.desktop: 16px (owner, Step 8.1 review; the spec's 18px is off the 4px scale).",
+            "scopes": [
+              "GAP"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--layout-page-padding-x-mobile)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "space/4"
+              }
+            }
+          },
+          {
+            "name": "layout/page/padding-bottom",
+            "type": "FLOAT",
+            "description": "Room under the last content so the floating reading controller never covers it. TEMPORARY.",
+            "scopes": [
+              "GAP"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--layout-page-padding-bottom)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "space/24"
+              }
+            }
+          },
+          {
+            "name": "layout/section/gap",
+            "type": "FLOAT",
+            "description": "Space between page sections",
+            "scopes": [
+              "GAP"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--layout-section-gap)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "space/18"
+              }
+            }
+          },
+          {
+            "name": "layout/card/gap",
+            "type": "FLOAT",
+            "description": "Gap between cards in a card grid. TEMPORARY.",
+            "scopes": [
+              "GAP"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--layout-card-gap)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "space/6"
+              }
+            }
+          },
+          {
+            "name": "layout/card/min-width/lg",
+            "type": "FLOAT",
+            "description": "Narrowest a large card gets before the grid drops a column. TEMPORARY.",
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--layout-card-min-width-lg)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "size/320"
+              }
+            }
+          },
+          {
+            "name": "layout/card/min-width/sm",
+            "type": "FLOAT",
+            "description": "Narrowest a small card gets before the grid drops a column. TEMPORARY.",
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--layout-card-min-width-sm)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "size/240"
+              }
+            }
+          },
+          {
+            "name": "layout/panel/max-width",
+            "type": "FLOAT",
+            "description": "Floating panels and dialogs on wide screens (reading controller, Ask). TEMPORARY.",
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--layout-panel-max-width)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "size/480"
+              }
+            }
+          },
+          {
+            "name": "layout/grid/columns",
+            "type": "FLOAT",
+            "description": "Columns of the page grid (from breakpoint.desktop up)",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--layout-grid-columns)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "column/12"
+              }
+            }
+          },
+          {
+            "name": "layout/hero/span/text",
+            "type": "FLOAT",
+            "description": "Hero text columns",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--layout-hero-span-text)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "column/7"
+              }
+            }
+          },
+          {
+            "name": "layout/hero/span/media",
+            "type": "FLOAT",
+            "description": "Hero composition columns",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--layout-hero-span-media)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "column/5"
+              }
+            }
+          },
+          {
+            "name": "layout/floating/offset",
+            "type": "FLOAT",
+            "description": "Distance of floating things (header pill, reading controller) from the viewport edge",
+            "scopes": [
+              "GAP"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--layout-floating-offset)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "space/3"
+              }
+            }
+          },
+          {
+            "name": "breakpoint/desktop",
+            "type": "FLOAT",
+            "description": "The only breakpoint: below it the mobile layout. Card grids don't use it; they drop columns by card min width.",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--breakpoint-desktop)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "breakpoint/768"
+              }
+            }
+          },
+          {
+            "name": "motion/movement/duration",
+            "type": "FLOAT",
+            "description": "Moving a thing to a new place (reading-controller puck). Off under reduced motion.",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--motion-movement-duration)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "motion/duration/medium-long"
+              }
+            }
+          },
+          {
+            "name": "motion/movement/easing",
+            "type": "STRING",
+            "description": "",
+            "scopes": [],
+            "codeSyntax": {
+              "WEB": "var(--motion-movement-easing)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "motion/easing/spring"
+              }
+            }
+          },
+          {
+            "name": "size/icon/md",
+            "type": "FLOAT",
+            "description": "Small inline icons (close, send, chat). TEMPORARY.",
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--size-icon-md)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "size/20"
+              }
+            }
+          },
+          {
+            "name": "size/marker",
+            "type": "FLOAT",
+            "description": "Small dot marking a position, e.g. the reading map cells. TEMPORARY.",
+            "scopes": [
+              "WIDTH_HEIGHT"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--size-marker)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "size/8"
+              }
+            }
+          },
+          {
+            "name": "border-width/strong",
+            "type": "FLOAT",
+            "description": "Borders of things you can operate (with color.border.strong)",
+            "scopes": [
+              "STROKE_FLOAT"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--border-width-strong)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "border-width/1-5"
+              }
+            }
+          },
+          {
+            "name": "font/size/hero",
+            "type": "FLOAT",
+            "description": "Hero sentence (display font), 40 → 80px with the viewport",
+            "scopes": [
+              "FONT_SIZE"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--font-size-hero)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "font/size/fluid/40-80"
+              }
+            }
+          },
+          {
+            "name": "font/size/section",
+            "type": "FLOAT",
+            "description": "Section headings, 30 → 48px with the viewport. TEMPORARY range.",
+            "scopes": [
+              "FONT_SIZE"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--font-size-section)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "font/size/fluid/30-48"
+              }
+            }
+          },
+          {
+            "name": "font/size/page",
+            "type": "FLOAT",
+            "description": "Page titles (case title), 30 → 48px with the viewport. Same range as section for now: TEMPORARY, adjust in Step 8.3.",
+            "scopes": [
+              "FONT_SIZE"
+            ],
+            "codeSyntax": {
+              "WEB": "var(--font-size-page)"
+            },
+            "valuesByMode": {
+              "light": {
+                "alias": "font/size/fluid/30-48"
+              }
+            }
           }
         ]
       }
@@ -1835,7 +2417,7 @@
       "name": "Button",
       "type": "COMPONENT_SET",
       "page": "Library",
-      "description": "A native `<button>` that triggers an action on the current page.\nVariants: primary (filled) and secondary (outlined). Sizes: md (min 44px) and sm (min 32px).\n\nUse when the user performs an action: submit a form, open a dialog, toggle something.\n\nDon't use when the click navigates to another page or URL. Use a link (`<a>` / `next/link`) instead.\nDon't use `sm` for main touch targets on mobile; `md` meets the 44px minimum.\n\n`type` defaults to `\"button\"`, so it never submits a form by accident.\nThe focus ring (`color.focus.ring`) shows on keyboard focus (`:focus-visible`).\n\nImport: import { Button } from \"@/components/Button\";",
+      "description": "A native `<button>` that triggers an action on the current page.\nVariants: primary (filled), secondary (outlined) and text (underlined label, no fill or border).\nSizes: md (min 44px) and sm (min 32px).\n\nUse when the user performs an action: submit a form, open a dialog, toggle something.\nUse text for a quiet action inside running content, e.g. \"Ask about me\" at the end of a case.\n\nDon't use when the click navigates to another page or URL. Use a link (`<a>` / `next/link`) instead.\nDon't use `sm` for main touch targets on mobile; `md` meets the 44px minimum.\n\n`type` defaults to `\"button\"`, so it never submits a form by accident.\nThe focus ring (`color.focus.ring`) shows on keyboard focus (`:focus-visible`).\n\nImport: import { Button } from \"@/components/Button\";",
       "properties": [
         {
           "name": "children",
@@ -1848,7 +2430,8 @@
           "defaultValue": "primary",
           "variantOptions": [
             "primary",
-            "secondary"
+            "secondary",
+            "text"
           ]
         },
         {
@@ -2548,6 +3131,296 @@
               "unbound": []
             }
           ]
+        },
+        {
+          "name": "variant=text, size=md, state=default",
+          "layers": [
+            {
+              "name": "variant=text, size=md, state=default",
+              "type": "COMPONENT",
+              "depth": 0,
+              "bound": {
+                "paddingLeft": "space/control/padding-x/md",
+                "paddingTop": "space/control/padding-y/md",
+                "paddingRight": "space/control/padding-x/md",
+                "paddingBottom": "space/control/padding-y/md",
+                "topLeftRadius": "radius/control",
+                "topRightRadius": "radius/control",
+                "bottomLeftRadius": "radius/control",
+                "bottomRightRadius": "radius/control",
+                "minHeight": "size/control/min-height/md"
+              },
+              "unbound": []
+            },
+            {
+              "name": "children",
+              "type": "TEXT",
+              "depth": 1,
+              "bound": {
+                "fontSize": "font/size/body/md",
+                "fills[0]": "color/interactive/default"
+              },
+              "unbound": []
+            }
+          ]
+        },
+        {
+          "name": "variant=text, size=md, state=hover",
+          "layers": [
+            {
+              "name": "variant=text, size=md, state=hover",
+              "type": "COMPONENT",
+              "depth": 0,
+              "bound": {
+                "paddingLeft": "space/control/padding-x/md",
+                "paddingTop": "space/control/padding-y/md",
+                "paddingRight": "space/control/padding-x/md",
+                "paddingBottom": "space/control/padding-y/md",
+                "topLeftRadius": "radius/control",
+                "topRightRadius": "radius/control",
+                "bottomLeftRadius": "radius/control",
+                "bottomRightRadius": "radius/control",
+                "minHeight": "size/control/min-height/md"
+              },
+              "unbound": []
+            },
+            {
+              "name": "children",
+              "type": "TEXT",
+              "depth": 1,
+              "bound": {
+                "fontSize": "font/size/body/md",
+                "fills[0]": "color/interactive/hover"
+              },
+              "unbound": []
+            }
+          ]
+        },
+        {
+          "name": "variant=text, size=md, state=focus-visible",
+          "layers": [
+            {
+              "name": "variant=text, size=md, state=focus-visible",
+              "type": "COMPONENT",
+              "depth": 0,
+              "bound": {
+                "paddingLeft": "space/control/padding-x/md",
+                "paddingTop": "space/control/padding-y/md",
+                "paddingRight": "space/control/padding-x/md",
+                "paddingBottom": "space/control/padding-y/md",
+                "topLeftRadius": "radius/control",
+                "topRightRadius": "radius/control",
+                "bottomLeftRadius": "radius/control",
+                "bottomRightRadius": "radius/control",
+                "minHeight": "size/control/min-height/md"
+              },
+              "unbound": []
+            },
+            {
+              "name": "children",
+              "type": "TEXT",
+              "depth": 1,
+              "bound": {
+                "fontSize": "font/size/body/md",
+                "fills[0]": "color/interactive/default"
+              },
+              "unbound": []
+            },
+            {
+              "name": "focus-ring",
+              "type": "RECTANGLE",
+              "depth": 1,
+              "bound": {
+                "topLeftRadius": "radius/control",
+                "topRightRadius": "radius/control",
+                "bottomLeftRadius": "radius/control",
+                "bottomRightRadius": "radius/control",
+                "strokeTopWeight": "focus/ring/width",
+                "strokeBottomWeight": "focus/ring/width",
+                "strokeLeftWeight": "focus/ring/width",
+                "strokeRightWeight": "focus/ring/width",
+                "strokes[0]": "color/focus/ring"
+              },
+              "unbound": []
+            }
+          ]
+        },
+        {
+          "name": "variant=text, size=md, state=disabled",
+          "layers": [
+            {
+              "name": "variant=text, size=md, state=disabled",
+              "type": "COMPONENT",
+              "depth": 0,
+              "bound": {
+                "paddingLeft": "space/control/padding-x/md",
+                "paddingTop": "space/control/padding-y/md",
+                "paddingRight": "space/control/padding-x/md",
+                "paddingBottom": "space/control/padding-y/md",
+                "topLeftRadius": "radius/control",
+                "topRightRadius": "radius/control",
+                "bottomLeftRadius": "radius/control",
+                "bottomRightRadius": "radius/control",
+                "minHeight": "size/control/min-height/md"
+              },
+              "unbound": []
+            },
+            {
+              "name": "children",
+              "type": "TEXT",
+              "depth": 1,
+              "bound": {
+                "fontSize": "font/size/body/md",
+                "fills[0]": "color/interactive/disabled"
+              },
+              "unbound": []
+            }
+          ]
+        },
+        {
+          "name": "variant=text, size=sm, state=default",
+          "layers": [
+            {
+              "name": "variant=text, size=sm, state=default",
+              "type": "COMPONENT",
+              "depth": 0,
+              "bound": {
+                "paddingLeft": "space/control/padding-x/sm",
+                "paddingTop": "space/control/padding-y/sm",
+                "paddingRight": "space/control/padding-x/sm",
+                "paddingBottom": "space/control/padding-y/sm",
+                "topLeftRadius": "radius/control",
+                "topRightRadius": "radius/control",
+                "bottomLeftRadius": "radius/control",
+                "bottomRightRadius": "radius/control",
+                "minHeight": "size/control/min-height/sm"
+              },
+              "unbound": []
+            },
+            {
+              "name": "children",
+              "type": "TEXT",
+              "depth": 1,
+              "bound": {
+                "fontSize": "font/size/body/sm",
+                "fills[0]": "color/interactive/default"
+              },
+              "unbound": []
+            }
+          ]
+        },
+        {
+          "name": "variant=text, size=sm, state=hover",
+          "layers": [
+            {
+              "name": "variant=text, size=sm, state=hover",
+              "type": "COMPONENT",
+              "depth": 0,
+              "bound": {
+                "paddingLeft": "space/control/padding-x/sm",
+                "paddingTop": "space/control/padding-y/sm",
+                "paddingRight": "space/control/padding-x/sm",
+                "paddingBottom": "space/control/padding-y/sm",
+                "topLeftRadius": "radius/control",
+                "topRightRadius": "radius/control",
+                "bottomLeftRadius": "radius/control",
+                "bottomRightRadius": "radius/control",
+                "minHeight": "size/control/min-height/sm"
+              },
+              "unbound": []
+            },
+            {
+              "name": "children",
+              "type": "TEXT",
+              "depth": 1,
+              "bound": {
+                "fontSize": "font/size/body/sm",
+                "fills[0]": "color/interactive/hover"
+              },
+              "unbound": []
+            }
+          ]
+        },
+        {
+          "name": "variant=text, size=sm, state=focus-visible",
+          "layers": [
+            {
+              "name": "variant=text, size=sm, state=focus-visible",
+              "type": "COMPONENT",
+              "depth": 0,
+              "bound": {
+                "paddingLeft": "space/control/padding-x/sm",
+                "paddingTop": "space/control/padding-y/sm",
+                "paddingRight": "space/control/padding-x/sm",
+                "paddingBottom": "space/control/padding-y/sm",
+                "topLeftRadius": "radius/control",
+                "topRightRadius": "radius/control",
+                "bottomLeftRadius": "radius/control",
+                "bottomRightRadius": "radius/control",
+                "minHeight": "size/control/min-height/sm"
+              },
+              "unbound": []
+            },
+            {
+              "name": "children",
+              "type": "TEXT",
+              "depth": 1,
+              "bound": {
+                "fontSize": "font/size/body/sm",
+                "fills[0]": "color/interactive/default"
+              },
+              "unbound": []
+            },
+            {
+              "name": "focus-ring",
+              "type": "RECTANGLE",
+              "depth": 1,
+              "bound": {
+                "topLeftRadius": "radius/control",
+                "topRightRadius": "radius/control",
+                "bottomLeftRadius": "radius/control",
+                "bottomRightRadius": "radius/control",
+                "strokeTopWeight": "focus/ring/width",
+                "strokeBottomWeight": "focus/ring/width",
+                "strokeLeftWeight": "focus/ring/width",
+                "strokeRightWeight": "focus/ring/width",
+                "strokes[0]": "color/focus/ring"
+              },
+              "unbound": []
+            }
+          ]
+        },
+        {
+          "name": "variant=text, size=sm, state=disabled",
+          "layers": [
+            {
+              "name": "variant=text, size=sm, state=disabled",
+              "type": "COMPONENT",
+              "depth": 0,
+              "bound": {
+                "paddingLeft": "space/control/padding-x/sm",
+                "paddingTop": "space/control/padding-y/sm",
+                "paddingRight": "space/control/padding-x/sm",
+                "paddingBottom": "space/control/padding-y/sm",
+                "topLeftRadius": "radius/control",
+                "topRightRadius": "radius/control",
+                "bottomLeftRadius": "radius/control",
+                "bottomRightRadius": "radius/control",
+                "minHeight": "size/control/min-height/sm"
+              },
+              "unbound": []
+            },
+            {
+              "name": "children",
+              "type": "TEXT",
+              "depth": 1,
+              "bound": {
+                "fontSize": "font/size/body/sm",
+                "fills[0]": "color/interactive/disabled"
+              },
+              "unbound": []
+            }
+          ]
         }
       ]
     },
@@ -2555,7 +3428,7 @@
       "name": "Heading",
       "type": "COMPONENT_SET",
       "page": "Library",
-      "description": "A section heading (`<h1>`–`<h6>`). `level` sets the document structure and `size` sets how big it looks.\nThey are separate on purpose.\n\nUse when a title starts a page or section. Pick `level` from the outline\n(one `h1` per page, no skipped levels), then set `size` only if the look must differ.\n\nDon't use when you only want big or bold text that doesn't start a section.\nUse `Text` instead, so screen-reader heading navigation stays meaningful.\n\nImport: import { Heading } from \"@/components/Heading\";",
+      "description": "A section heading (`<h1>`–`<h6>`). `level` sets the document structure and `size` sets how big it looks.\nThey are separate on purpose.\n\nUse when a title starts a page or section. Pick `level` from the outline\n(one `h1` per page, no skipped levels), then set `size` only if the look must differ.\nUse `size=\"hero\"` for the hero sentence, `\"page\"` for a page title, `\"section\"` for page section\nheadings (these three are fluid and scale with the screen width), `\"item\"` for card, list-item and dialog\ntitles, and `\"small\"` for small block titles.\n\nDon't use when you only want big or bold text that doesn't start a section.\nUse `Text` instead, so screen-reader heading navigation stays meaningful.\n\nImport: import { Heading } from \"@/components/Heading\";",
       "properties": [
         {
           "name": "children",
@@ -2565,23 +3438,22 @@
         {
           "name": "size",
           "type": "VARIANT",
-          "defaultValue": "display-lg",
+          "defaultValue": "hero",
           "variantOptions": [
-            "display-lg",
-            "display-md",
-            "display-sm",
-            "title-lg",
-            "title-md",
-            "title-sm"
+            "hero",
+            "section",
+            "page",
+            "item",
+            "small"
           ]
         }
       ],
       "variants": [
         {
-          "name": "size=display-lg",
+          "name": "size=hero",
           "layers": [
             {
-              "name": "size=display-lg",
+              "name": "size=hero",
               "type": "COMPONENT",
               "depth": 0,
               "bound": {},
@@ -2592,7 +3464,7 @@
               "type": "TEXT",
               "depth": 1,
               "bound": {
-                "fontSize": "font/size/display/lg",
+                "fontSize": "font/size/hero",
                 "fills[0]": "color/text/primary"
               },
               "unbound": []
@@ -2600,10 +3472,10 @@
           ]
         },
         {
-          "name": "size=display-md",
+          "name": "size=page",
           "layers": [
             {
-              "name": "size=display-md",
+              "name": "size=page",
               "type": "COMPONENT",
               "depth": 0,
               "bound": {},
@@ -2614,7 +3486,7 @@
               "type": "TEXT",
               "depth": 1,
               "bound": {
-                "fontSize": "font/size/display/md",
+                "fontSize": "font/size/page",
                 "fills[0]": "color/text/primary"
               },
               "unbound": []
@@ -2622,10 +3494,10 @@
           ]
         },
         {
-          "name": "size=display-sm",
+          "name": "size=section",
           "layers": [
             {
-              "name": "size=display-sm",
+              "name": "size=section",
               "type": "COMPONENT",
               "depth": 0,
               "bound": {},
@@ -2636,7 +3508,7 @@
               "type": "TEXT",
               "depth": 1,
               "bound": {
-                "fontSize": "font/size/display/sm",
+                "fontSize": "font/size/section",
                 "fills[0]": "color/text/primary"
               },
               "unbound": []
@@ -2644,32 +3516,10 @@
           ]
         },
         {
-          "name": "size=title-lg",
+          "name": "size=item",
           "layers": [
             {
-              "name": "size=title-lg",
-              "type": "COMPONENT",
-              "depth": 0,
-              "bound": {},
-              "unbound": []
-            },
-            {
-              "name": "children",
-              "type": "TEXT",
-              "depth": 1,
-              "bound": {
-                "fontSize": "font/size/title/lg",
-                "fills[0]": "color/text/primary"
-              },
-              "unbound": []
-            }
-          ]
-        },
-        {
-          "name": "size=title-md",
-          "layers": [
-            {
-              "name": "size=title-md",
+              "name": "size=item",
               "type": "COMPONENT",
               "depth": 0,
               "bound": {},
@@ -2688,10 +3538,10 @@
           ]
         },
         {
-          "name": "size=title-sm",
+          "name": "size=small",
           "layers": [
             {
-              "name": "size=title-sm",
+              "name": "size=small",
               "type": "COMPONENT",
               "depth": 0,
               "bound": {},
@@ -3202,6 +4052,1116 @@
               "unbound": []
             }
           ]
+        }
+      ]
+    },
+    {
+      "name": "SiteHeader",
+      "type": "COMPONENT",
+      "page": "Library",
+      "description": "The site header: the name (link home) and the main navigation, sticky at the top of every page.\nAt the top of the page it has no background; after scrolling it floats as a pill with the surface\ncolor, a strong (operable) border and a soft shadow, a little below the top edge.\nBelow `breakpoint.desktop` only the name shows (the mobile menu is not decided yet).\n\nUse when rendering the one header of the site, in the root layout.\n\nDon't use when you need a section title (use `Heading`) or in-page navigation such as a back link.\n\nImport: import { SiteHeader } from \"@/components/SiteHeader\";",
+      "properties": [
+        {
+          "name": "scrolled",
+          "type": "BOOLEAN",
+          "defaultValue": true
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "defaultValue": "Jiyoung Son"
+        }
+      ],
+      "layers": [
+        {
+          "name": "SiteHeader",
+          "type": "COMPONENT",
+          "depth": 0,
+          "bound": {
+            "itemSpacing": "space/container/padding",
+            "paddingLeft": "space/control/padding-x/md",
+            "paddingTop": "space/control/padding-y/md",
+            "paddingRight": "space/control/padding-x/md",
+            "paddingBottom": "space/control/padding-y/md",
+            "minHeight": "size/control/min-height/md"
+          },
+          "unbound": []
+        },
+        {
+          "name": "pill",
+          "type": "RECTANGLE",
+          "depth": 1,
+          "bound": {
+            "topLeftRadius": "radius/control",
+            "topRightRadius": "radius/control",
+            "bottomLeftRadius": "radius/control",
+            "bottomRightRadius": "radius/control",
+            "strokeTopWeight": "border-width/strong",
+            "strokeBottomWeight": "border-width/strong",
+            "strokeLeftWeight": "border-width/strong",
+            "strokeRightWeight": "border-width/strong",
+            "fills[0]": "color/background/surface",
+            "strokes[0]": "color/border/strong"
+          },
+          "unbound": []
+        },
+        {
+          "name": "name",
+          "type": "TEXT",
+          "depth": 1,
+          "bound": {
+            "fontSize": "font/size/body/md",
+            "fills[0]": "color/interactive/default"
+          },
+          "unbound": []
+        },
+        {
+          "name": "links",
+          "type": "FRAME",
+          "depth": 1,
+          "bound": {
+            "itemSpacing": "space/container/padding"
+          },
+          "unbound": []
+        },
+        {
+          "name": "link",
+          "type": "TEXT",
+          "depth": 2,
+          "bound": {
+            "fontSize": "font/size/body/md",
+            "fills[0]": "color/interactive/default"
+          },
+          "unbound": []
+        },
+        {
+          "name": "link",
+          "type": "TEXT",
+          "depth": 2,
+          "bound": {
+            "fontSize": "font/size/body/md",
+            "fills[0]": "color/interactive/default"
+          },
+          "unbound": []
+        },
+        {
+          "name": "link",
+          "type": "TEXT",
+          "depth": 2,
+          "bound": {
+            "fontSize": "font/size/body/md",
+            "fills[0]": "color/interactive/default"
+          },
+          "unbound": []
+        }
+      ]
+    },
+    {
+      "name": "ReadingController",
+      "type": "COMPONENT_SET",
+      "page": "Library",
+      "description": "The reading controller: one floating control, shared by every page, that sets how much work to show\n(Selected / Recent / All) and how deep each case goes (Brief / Standard / Deep).\nCollapsed it is a pill at the bottom center with the current state (\"5 min read\",\n\"Custom: Recent, deep\"). Expanded it shows four time presets first, then a 3 × 3 map that shows\nwhere you are and can be tapped, dragged or used with the arrow keys for any of the nine states.\nBelow `breakpoint.desktop` the pill is full width and the panel is a bottom sheet over a scrim. Esc, ×, or a tap\non the scrim collapses it.\n\nReads and writes the state from `ReadingProvider` (put the provider in the root layout so the\nstate persists across navigation).\n\nUse when rendering the site's one reading controller, in the root layout.\n\nDon't use when you need a generic choice control or tabs; this is a single site-wide control.\n\nImport: import { ReadingController } from \"@/components/ReadingController\";",
+      "properties": [
+        {
+          "name": "state",
+          "type": "VARIANT",
+          "defaultValue": "collapsed",
+          "variantOptions": [
+            "collapsed",
+            "expanded"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "name": "state=collapsed",
+          "layers": [
+            {
+              "name": "state=collapsed",
+              "type": "COMPONENT",
+              "depth": 0,
+              "bound": {
+                "itemSpacing": "space/stack/md",
+                "paddingLeft": "space/control/padding-x/md",
+                "paddingTop": "space/control/padding-y/md",
+                "paddingRight": "space/control/padding-x/md",
+                "paddingBottom": "space/control/padding-y/md",
+                "topLeftRadius": "radius/control",
+                "topRightRadius": "radius/control",
+                "bottomLeftRadius": "radius/control",
+                "bottomRightRadius": "radius/control",
+                "strokeTopWeight": "border-width/strong",
+                "strokeBottomWeight": "border-width/strong",
+                "strokeLeftWeight": "border-width/strong",
+                "strokeRightWeight": "border-width/strong",
+                "minHeight": "size/control/min-height/md",
+                "fills[0]": "color/background/surface",
+                "strokes[0]": "color/border/strong"
+              },
+              "unbound": []
+            },
+            {
+              "name": "pebble",
+              "type": "INSTANCE",
+              "depth": 1,
+              "bound": {},
+              "unbound": []
+            },
+            {
+              "name": "summary",
+              "type": "TEXT",
+              "depth": 1,
+              "bound": {
+                "fontSize": "font/size/body/md",
+                "fills[0]": "color/text/primary"
+              },
+              "unbound": []
+            }
+          ]
+        },
+        {
+          "name": "state=expanded",
+          "layers": [
+            {
+              "name": "state=expanded",
+              "type": "COMPONENT",
+              "depth": 0,
+              "bound": {
+                "itemSpacing": "space/container/padding",
+                "paddingLeft": "space/container/padding",
+                "paddingTop": "space/container/padding",
+                "paddingRight": "space/container/padding",
+                "paddingBottom": "space/container/padding",
+                "width": "layout/panel/max-width",
+                "topLeftRadius": "radius/container",
+                "topRightRadius": "radius/container",
+                "bottomLeftRadius": "radius/container",
+                "bottomRightRadius": "radius/container",
+                "strokeTopWeight": "border-width/strong",
+                "strokeBottomWeight": "border-width/strong",
+                "strokeLeftWeight": "border-width/strong",
+                "strokeRightWeight": "border-width/strong",
+                "fills[0]": "color/background/surface",
+                "strokes[0]": "color/border/strong"
+              },
+              "unbound": []
+            },
+            {
+              "name": "header",
+              "type": "FRAME",
+              "depth": 1,
+              "bound": {
+                "itemSpacing": "space/stack/md"
+              },
+              "unbound": []
+            },
+            {
+              "name": "titles",
+              "type": "FRAME",
+              "depth": 2,
+              "bound": {},
+              "unbound": []
+            },
+            {
+              "name": "title",
+              "type": "TEXT",
+              "depth": 3,
+              "bound": {
+                "fontSize": "font/size/body/md",
+                "fills[0]": "color/text/primary"
+              },
+              "unbound": []
+            },
+            {
+              "name": "subtitle",
+              "type": "TEXT",
+              "depth": 3,
+              "bound": {
+                "fontSize": "font/size/body/sm",
+                "fills[0]": "color/text/secondary"
+              },
+              "unbound": []
+            },
+            {
+              "name": "close",
+              "type": "TEXT",
+              "depth": 2,
+              "bound": {
+                "fontSize": "font/size/title/md",
+                "fills[0]": "color/text/primary"
+              },
+              "unbound": []
+            },
+            {
+              "name": "presets",
+              "type": "FRAME",
+              "depth": 1,
+              "bound": {
+                "itemSpacing": "space/stack/md"
+              },
+              "unbound": []
+            },
+            {
+              "name": "row",
+              "type": "FRAME",
+              "depth": 2,
+              "bound": {
+                "itemSpacing": "space/stack/md"
+              },
+              "unbound": []
+            },
+            {
+              "name": "preset 1 min",
+              "type": "FRAME",
+              "depth": 3,
+              "bound": {
+                "itemSpacing": "space/stack/md",
+                "paddingLeft": "space/stack/md",
+                "paddingTop": "space/stack/md",
+                "paddingRight": "space/stack/md",
+                "paddingBottom": "space/stack/md",
+                "topLeftRadius": "radius/container",
+                "topRightRadius": "radius/container",
+                "bottomLeftRadius": "radius/container",
+                "bottomRightRadius": "radius/container",
+                "strokeTopWeight": "border-width/strong",
+                "strokeBottomWeight": "border-width/strong",
+                "strokeLeftWeight": "border-width/strong",
+                "strokeRightWeight": "border-width/strong",
+                "minHeight": "size/control/min-height/md",
+                "fills[0]": "color/background/surface",
+                "strokes[0]": "color/border/strong"
+              },
+              "unbound": []
+            },
+            {
+              "name": "label",
+              "type": "TEXT",
+              "depth": 4,
+              "bound": {
+                "fontSize": "font/size/body/md",
+                "fills[0]": "color/text/primary"
+              },
+              "unbound": []
+            },
+            {
+              "name": "description",
+              "type": "TEXT",
+              "depth": 4,
+              "bound": {
+                "fontSize": "font/size/body/sm",
+                "fills[0]": "color/text/secondary"
+              },
+              "unbound": []
+            },
+            {
+              "name": "preset 5 min",
+              "type": "FRAME",
+              "depth": 3,
+              "bound": {
+                "itemSpacing": "space/stack/md",
+                "paddingLeft": "space/stack/md",
+                "paddingTop": "space/stack/md",
+                "paddingRight": "space/stack/md",
+                "paddingBottom": "space/stack/md",
+                "topLeftRadius": "radius/container",
+                "topRightRadius": "radius/container",
+                "bottomLeftRadius": "radius/container",
+                "bottomRightRadius": "radius/container",
+                "strokeTopWeight": "border-width/strong",
+                "strokeBottomWeight": "border-width/strong",
+                "strokeLeftWeight": "border-width/strong",
+                "strokeRightWeight": "border-width/strong",
+                "minHeight": "size/control/min-height/md",
+                "fills[0]": "color/interactive/default",
+                "strokes[0]": "color/interactive/default"
+              },
+              "unbound": []
+            },
+            {
+              "name": "label",
+              "type": "TEXT",
+              "depth": 4,
+              "bound": {
+                "fontSize": "font/size/body/md",
+                "fills[0]": "color/text/on-interactive"
+              },
+              "unbound": []
+            },
+            {
+              "name": "description",
+              "type": "TEXT",
+              "depth": 4,
+              "bound": {
+                "fontSize": "font/size/body/sm",
+                "fills[0]": "color/text/on-interactive"
+              },
+              "unbound": []
+            },
+            {
+              "name": "row",
+              "type": "FRAME",
+              "depth": 2,
+              "bound": {
+                "itemSpacing": "space/stack/md"
+              },
+              "unbound": []
+            },
+            {
+              "name": "preset 15 min",
+              "type": "FRAME",
+              "depth": 3,
+              "bound": {
+                "itemSpacing": "space/stack/md",
+                "paddingLeft": "space/stack/md",
+                "paddingTop": "space/stack/md",
+                "paddingRight": "space/stack/md",
+                "paddingBottom": "space/stack/md",
+                "topLeftRadius": "radius/container",
+                "topRightRadius": "radius/container",
+                "bottomLeftRadius": "radius/container",
+                "bottomRightRadius": "radius/container",
+                "strokeTopWeight": "border-width/strong",
+                "strokeBottomWeight": "border-width/strong",
+                "strokeLeftWeight": "border-width/strong",
+                "strokeRightWeight": "border-width/strong",
+                "minHeight": "size/control/min-height/md",
+                "fills[0]": "color/background/surface",
+                "strokes[0]": "color/border/strong"
+              },
+              "unbound": []
+            },
+            {
+              "name": "label",
+              "type": "TEXT",
+              "depth": 4,
+              "bound": {
+                "fontSize": "font/size/body/md",
+                "fills[0]": "color/text/primary"
+              },
+              "unbound": []
+            },
+            {
+              "name": "description",
+              "type": "TEXT",
+              "depth": 4,
+              "bound": {
+                "fontSize": "font/size/body/sm",
+                "fills[0]": "color/text/secondary"
+              },
+              "unbound": []
+            },
+            {
+              "name": "preset Everything",
+              "type": "FRAME",
+              "depth": 3,
+              "bound": {
+                "itemSpacing": "space/stack/md",
+                "paddingLeft": "space/stack/md",
+                "paddingTop": "space/stack/md",
+                "paddingRight": "space/stack/md",
+                "paddingBottom": "space/stack/md",
+                "topLeftRadius": "radius/container",
+                "topRightRadius": "radius/container",
+                "bottomLeftRadius": "radius/container",
+                "bottomRightRadius": "radius/container",
+                "strokeTopWeight": "border-width/strong",
+                "strokeBottomWeight": "border-width/strong",
+                "strokeLeftWeight": "border-width/strong",
+                "strokeRightWeight": "border-width/strong",
+                "minHeight": "size/control/min-height/md",
+                "fills[0]": "color/background/surface",
+                "strokes[0]": "color/border/strong"
+              },
+              "unbound": []
+            },
+            {
+              "name": "label",
+              "type": "TEXT",
+              "depth": 4,
+              "bound": {
+                "fontSize": "font/size/body/md",
+                "fills[0]": "color/text/primary"
+              },
+              "unbound": []
+            },
+            {
+              "name": "description",
+              "type": "TEXT",
+              "depth": 4,
+              "bound": {
+                "fontSize": "font/size/body/sm",
+                "fills[0]": "color/text/secondary"
+              },
+              "unbound": []
+            },
+            {
+              "name": "map",
+              "type": "FRAME",
+              "depth": 1,
+              "bound": {
+                "itemSpacing": "space/control/padding-y/md"
+              },
+              "unbound": []
+            },
+            {
+              "name": "row Brief",
+              "type": "FRAME",
+              "depth": 2,
+              "bound": {
+                "itemSpacing": "space/control/padding-y/md"
+              },
+              "unbound": []
+            },
+            {
+              "name": "label",
+              "type": "TEXT",
+              "depth": 3,
+              "bound": {
+                "fontSize": "font/size/body/sm",
+                "fills[0]": "color/text/secondary"
+              },
+              "unbound": []
+            },
+            {
+              "name": "cells",
+              "type": "FRAME",
+              "depth": 3,
+              "bound": {
+                "topLeftRadius": "radius/container",
+                "topRightRadius": "radius/container",
+                "bottomLeftRadius": "radius/container",
+                "bottomRightRadius": "radius/container",
+                "fills[0]": "color/background/subtle"
+              },
+              "unbound": []
+            },
+            {
+              "name": "cell",
+              "type": "FRAME",
+              "depth": 4,
+              "bound": {
+                "minHeight": "size/control/min-height/md"
+              },
+              "unbound": []
+            },
+            {
+              "name": "dot",
+              "type": "ELLIPSE",
+              "depth": 5,
+              "bound": {
+                "width": "size/marker",
+                "height": "size/marker",
+                "fills[0]": "color/border/strong"
+              },
+              "unbound": []
+            },
+            {
+              "name": "cell",
+              "type": "FRAME",
+              "depth": 4,
+              "bound": {
+                "minHeight": "size/control/min-height/md"
+              },
+              "unbound": []
+            },
+            {
+              "name": "dot",
+              "type": "ELLIPSE",
+              "depth": 5,
+              "bound": {
+                "width": "size/marker",
+                "height": "size/marker",
+                "fills[0]": "color/border/strong"
+              },
+              "unbound": []
+            },
+            {
+              "name": "cell",
+              "type": "FRAME",
+              "depth": 4,
+              "bound": {
+                "minHeight": "size/control/min-height/md"
+              },
+              "unbound": []
+            },
+            {
+              "name": "dot",
+              "type": "ELLIPSE",
+              "depth": 5,
+              "bound": {
+                "width": "size/marker",
+                "height": "size/marker",
+                "fills[0]": "color/border/strong"
+              },
+              "unbound": []
+            },
+            {
+              "name": "row Standard",
+              "type": "FRAME",
+              "depth": 2,
+              "bound": {
+                "itemSpacing": "space/control/padding-y/md"
+              },
+              "unbound": []
+            },
+            {
+              "name": "label",
+              "type": "TEXT",
+              "depth": 3,
+              "bound": {
+                "fontSize": "font/size/body/sm",
+                "fills[0]": "color/text/secondary"
+              },
+              "unbound": []
+            },
+            {
+              "name": "cells",
+              "type": "FRAME",
+              "depth": 3,
+              "bound": {
+                "topLeftRadius": "radius/container",
+                "topRightRadius": "radius/container",
+                "bottomLeftRadius": "radius/container",
+                "bottomRightRadius": "radius/container",
+                "fills[0]": "color/background/subtle"
+              },
+              "unbound": []
+            },
+            {
+              "name": "cell",
+              "type": "FRAME",
+              "depth": 4,
+              "bound": {
+                "minHeight": "size/control/min-height/md"
+              },
+              "unbound": []
+            },
+            {
+              "name": "pebble",
+              "type": "INSTANCE",
+              "depth": 5,
+              "bound": {},
+              "unbound": []
+            },
+            {
+              "name": "cell",
+              "type": "FRAME",
+              "depth": 4,
+              "bound": {
+                "minHeight": "size/control/min-height/md"
+              },
+              "unbound": []
+            },
+            {
+              "name": "dot",
+              "type": "ELLIPSE",
+              "depth": 5,
+              "bound": {
+                "width": "size/marker",
+                "height": "size/marker",
+                "fills[0]": "color/border/strong"
+              },
+              "unbound": []
+            },
+            {
+              "name": "cell",
+              "type": "FRAME",
+              "depth": 4,
+              "bound": {
+                "minHeight": "size/control/min-height/md"
+              },
+              "unbound": []
+            },
+            {
+              "name": "dot",
+              "type": "ELLIPSE",
+              "depth": 5,
+              "bound": {
+                "width": "size/marker",
+                "height": "size/marker",
+                "fills[0]": "color/border/strong"
+              },
+              "unbound": []
+            },
+            {
+              "name": "row Deep",
+              "type": "FRAME",
+              "depth": 2,
+              "bound": {
+                "itemSpacing": "space/control/padding-y/md"
+              },
+              "unbound": []
+            },
+            {
+              "name": "label",
+              "type": "TEXT",
+              "depth": 3,
+              "bound": {
+                "fontSize": "font/size/body/sm",
+                "fills[0]": "color/text/secondary"
+              },
+              "unbound": []
+            },
+            {
+              "name": "cells",
+              "type": "FRAME",
+              "depth": 3,
+              "bound": {
+                "topLeftRadius": "radius/container",
+                "topRightRadius": "radius/container",
+                "bottomLeftRadius": "radius/container",
+                "bottomRightRadius": "radius/container",
+                "fills[0]": "color/background/subtle"
+              },
+              "unbound": []
+            },
+            {
+              "name": "cell",
+              "type": "FRAME",
+              "depth": 4,
+              "bound": {
+                "minHeight": "size/control/min-height/md"
+              },
+              "unbound": []
+            },
+            {
+              "name": "dot",
+              "type": "ELLIPSE",
+              "depth": 5,
+              "bound": {
+                "width": "size/marker",
+                "height": "size/marker",
+                "fills[0]": "color/border/strong"
+              },
+              "unbound": []
+            },
+            {
+              "name": "cell",
+              "type": "FRAME",
+              "depth": 4,
+              "bound": {
+                "minHeight": "size/control/min-height/md"
+              },
+              "unbound": []
+            },
+            {
+              "name": "dot",
+              "type": "ELLIPSE",
+              "depth": 5,
+              "bound": {
+                "width": "size/marker",
+                "height": "size/marker",
+                "fills[0]": "color/border/strong"
+              },
+              "unbound": []
+            },
+            {
+              "name": "cell",
+              "type": "FRAME",
+              "depth": 4,
+              "bound": {
+                "minHeight": "size/control/min-height/md"
+              },
+              "unbound": []
+            },
+            {
+              "name": "dot",
+              "type": "ELLIPSE",
+              "depth": 5,
+              "bound": {
+                "width": "size/marker",
+                "height": "size/marker",
+                "fills[0]": "color/border/strong"
+              },
+              "unbound": []
+            },
+            {
+              "name": "axis",
+              "type": "FRAME",
+              "depth": 2,
+              "bound": {
+                "itemSpacing": "space/control/padding-y/md"
+              },
+              "unbound": []
+            },
+            {
+              "name": "spacer",
+              "type": "FRAME",
+              "depth": 3,
+              "bound": {},
+              "unbound": []
+            },
+            {
+              "name": "labels",
+              "type": "FRAME",
+              "depth": 3,
+              "bound": {},
+              "unbound": []
+            },
+            {
+              "name": "label",
+              "type": "TEXT",
+              "depth": 4,
+              "bound": {
+                "fontSize": "font/size/body/sm",
+                "fills[0]": "color/text/secondary"
+              },
+              "unbound": []
+            },
+            {
+              "name": "label",
+              "type": "TEXT",
+              "depth": 4,
+              "bound": {
+                "fontSize": "font/size/body/sm",
+                "fills[0]": "color/text/secondary"
+              },
+              "unbound": []
+            },
+            {
+              "name": "label",
+              "type": "TEXT",
+              "depth": 4,
+              "bound": {
+                "fontSize": "font/size/body/sm",
+                "fills[0]": "color/text/secondary"
+              },
+              "unbound": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Dialog",
+      "type": "COMPONENT",
+      "page": "Library",
+      "description": "A modal dialog on top of the page: centered with a scrim on wide screens, a bottom sheet below\n`breakpoint.desktop`. Built on the native `<dialog>` (`showModal()`), so the page behind is inert and\nfocus stays inside. On open, focus moves to the element marked `data-autofocus` (or the close button);\non close it returns to the element that opened it. Closes with the × button, a click on the scrim\nand Escape. No open/close animation.\n\nUse when a short, focused task must interrupt the page, e.g. asking a question (Ask about me).\n\nDon't use when the content belongs in the page flow, or for non-blocking panels such as the\nreading controller.\n\nImport: import { Dialog } from \"@/components/Dialog\";",
+      "properties": [
+        {
+          "name": "title",
+          "type": "TEXT",
+          "defaultValue": "Dialog title"
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "defaultValue": "One line that explains the dialog."
+        }
+      ],
+      "layers": [
+        {
+          "name": "Dialog",
+          "type": "COMPONENT",
+          "depth": 0,
+          "bound": {
+            "itemSpacing": "space/stack/md",
+            "paddingLeft": "space/container/padding",
+            "paddingTop": "space/container/padding",
+            "paddingRight": "space/container/padding",
+            "paddingBottom": "space/container/padding",
+            "width": "layout/panel/max-width",
+            "topLeftRadius": "radius/container",
+            "topRightRadius": "radius/container",
+            "bottomLeftRadius": "radius/container",
+            "bottomRightRadius": "radius/container",
+            "strokeTopWeight": "border-width/strong",
+            "strokeBottomWeight": "border-width/strong",
+            "strokeLeftWeight": "border-width/strong",
+            "strokeRightWeight": "border-width/strong",
+            "fills[0]": "color/background/surface",
+            "strokes[0]": "color/border/strong"
+          },
+          "unbound": []
+        },
+        {
+          "name": "header",
+          "type": "FRAME",
+          "depth": 1,
+          "bound": {
+            "itemSpacing": "space/stack/md"
+          },
+          "unbound": []
+        },
+        {
+          "name": "titles",
+          "type": "FRAME",
+          "depth": 2,
+          "bound": {},
+          "unbound": []
+        },
+        {
+          "name": "title",
+          "type": "TEXT",
+          "depth": 3,
+          "bound": {
+            "fontSize": "font/size/title/md",
+            "fills[0]": "color/text/primary"
+          },
+          "unbound": []
+        },
+        {
+          "name": "description",
+          "type": "TEXT",
+          "depth": 3,
+          "bound": {
+            "fontSize": "font/size/body/sm",
+            "fills[0]": "color/text/secondary"
+          },
+          "unbound": []
+        },
+        {
+          "name": "close",
+          "type": "TEXT",
+          "depth": 2,
+          "bound": {
+            "fontSize": "font/size/title/md",
+            "fills[0]": "color/text/primary"
+          },
+          "unbound": []
+        },
+        {
+          "name": "content",
+          "type": "FRAME",
+          "depth": 1,
+          "bound": {
+            "paddingLeft": "space/container/padding",
+            "paddingTop": "space/container/padding",
+            "paddingRight": "space/container/padding",
+            "paddingBottom": "space/container/padding",
+            "topLeftRadius": "radius/container",
+            "topRightRadius": "radius/container",
+            "bottomLeftRadius": "radius/container",
+            "bottomRightRadius": "radius/container",
+            "fills[0]": "color/background/subtle"
+          },
+          "unbound": []
+        },
+        {
+          "name": "placeholder",
+          "type": "TEXT",
+          "depth": 2,
+          "bound": {
+            "fontSize": "font/size/body/md",
+            "fills[0]": "color/text/secondary"
+          },
+          "unbound": []
+        }
+      ]
+    },
+    {
+      "name": "AskChat",
+      "type": "COMPONENT",
+      "page": "Library",
+      "description": "The Ask about me conversation: suggested questions, the thread and a composer. Sits inside a\n`Dialog`. Enter sends, Shift+Enter adds a new line, and Enter while composing with an input method\n(IME, e.g. Korean or Japanese) never sends. New answers are announced politely to screen readers.\n\nUse when rendering the content of the Ask dialog.\n\nDon't use when you need a general form or a comment field.\n\nThe question field is marked `data-autofocus`, so `Dialog` focuses it when it opens.\n\nImport: import { AskChat } from \"@/components/AskChat\";",
+      "properties": [],
+      "layers": [
+        {
+          "name": "AskChat",
+          "type": "COMPONENT",
+          "depth": 0,
+          "bound": {
+            "itemSpacing": "space/container/padding"
+          },
+          "unbound": []
+        },
+        {
+          "name": "suggestions",
+          "type": "FRAME",
+          "depth": 1,
+          "bound": {
+            "itemSpacing": "space/control/padding-y/md",
+            "counterAxisSpacing": "space/control/padding-y/md"
+          },
+          "unbound": []
+        },
+        {
+          "name": "suggestion",
+          "type": "INSTANCE",
+          "depth": 2,
+          "bound": {
+            "paddingLeft": "space/control/padding-x/md",
+            "paddingTop": "space/control/padding-y/md",
+            "paddingRight": "space/control/padding-x/md",
+            "paddingBottom": "space/control/padding-y/md",
+            "topLeftRadius": "radius/control",
+            "topRightRadius": "radius/control",
+            "bottomLeftRadius": "radius/control",
+            "bottomRightRadius": "radius/control",
+            "strokeTopWeight": "border-width/default",
+            "strokeBottomWeight": "border-width/default",
+            "strokeLeftWeight": "border-width/default",
+            "strokeRightWeight": "border-width/default",
+            "minHeight": "size/control/min-height/md",
+            "fills[0]": "color/background/page",
+            "strokes[0]": "color/interactive/default"
+          },
+          "unbound": []
+        },
+        {
+          "name": "suggestion",
+          "type": "INSTANCE",
+          "depth": 2,
+          "bound": {
+            "paddingLeft": "space/control/padding-x/md",
+            "paddingTop": "space/control/padding-y/md",
+            "paddingRight": "space/control/padding-x/md",
+            "paddingBottom": "space/control/padding-y/md",
+            "topLeftRadius": "radius/control",
+            "topRightRadius": "radius/control",
+            "bottomLeftRadius": "radius/control",
+            "bottomRightRadius": "radius/control",
+            "strokeTopWeight": "border-width/default",
+            "strokeBottomWeight": "border-width/default",
+            "strokeLeftWeight": "border-width/default",
+            "strokeRightWeight": "border-width/default",
+            "minHeight": "size/control/min-height/md",
+            "fills[0]": "color/background/page",
+            "strokes[0]": "color/interactive/default"
+          },
+          "unbound": []
+        },
+        {
+          "name": "thread",
+          "type": "FRAME",
+          "depth": 1,
+          "bound": {
+            "itemSpacing": "space/stack/md"
+          },
+          "unbound": []
+        },
+        {
+          "name": "question",
+          "type": "FRAME",
+          "depth": 2,
+          "bound": {
+            "itemSpacing": "space/stack/md",
+            "paddingLeft": "space/stack/md",
+            "paddingTop": "space/stack/md",
+            "paddingRight": "space/stack/md",
+            "paddingBottom": "space/stack/md",
+            "topLeftRadius": "radius/container",
+            "topRightRadius": "radius/container",
+            "bottomLeftRadius": "radius/container",
+            "bottomRightRadius": "radius/container",
+            "fills[0]": "color/background/subtle"
+          },
+          "unbound": []
+        },
+        {
+          "name": "label",
+          "type": "TEXT",
+          "depth": 3,
+          "bound": {
+            "fontSize": "font/size/body/sm",
+            "fills[0]": "color/text/secondary"
+          },
+          "unbound": []
+        },
+        {
+          "name": "text",
+          "type": "TEXT",
+          "depth": 3,
+          "bound": {
+            "fontSize": "font/size/body/md",
+            "fills[0]": "color/text/primary"
+          },
+          "unbound": []
+        },
+        {
+          "name": "answer",
+          "type": "FRAME",
+          "depth": 2,
+          "bound": {
+            "itemSpacing": "space/stack/md",
+            "paddingLeft": "space/stack/md",
+            "paddingTop": "space/stack/md",
+            "paddingRight": "space/stack/md",
+            "paddingBottom": "space/stack/md",
+            "topLeftRadius": "radius/container",
+            "topRightRadius": "radius/container",
+            "bottomLeftRadius": "radius/container",
+            "bottomRightRadius": "radius/container"
+          },
+          "unbound": []
+        },
+        {
+          "name": "label",
+          "type": "TEXT",
+          "depth": 3,
+          "bound": {
+            "fontSize": "font/size/body/sm",
+            "fills[0]": "color/text/secondary"
+          },
+          "unbound": []
+        },
+        {
+          "name": "text",
+          "type": "TEXT",
+          "depth": 3,
+          "bound": {
+            "fontSize": "font/size/body/md",
+            "fills[0]": "color/text/primary"
+          },
+          "unbound": []
+        },
+        {
+          "name": "composer",
+          "type": "FRAME",
+          "depth": 1,
+          "bound": {
+            "itemSpacing": "space/control/padding-y/md",
+            "paddingLeft": "space/stack/md",
+            "paddingTop": "space/stack/md",
+            "paddingRight": "space/stack/md",
+            "paddingBottom": "space/stack/md",
+            "topLeftRadius": "radius/container",
+            "topRightRadius": "radius/container",
+            "bottomLeftRadius": "radius/container",
+            "bottomRightRadius": "radius/container",
+            "strokeTopWeight": "border-width/strong",
+            "strokeBottomWeight": "border-width/strong",
+            "strokeLeftWeight": "border-width/strong",
+            "strokeRightWeight": "border-width/strong",
+            "minHeight": "size/control/min-height/md",
+            "fills[0]": "color/background/page",
+            "strokes[0]": "color/border/strong"
+          },
+          "unbound": []
+        },
+        {
+          "name": "placeholder",
+          "type": "TEXT",
+          "depth": 2,
+          "bound": {
+            "fontSize": "font/size/body/md",
+            "fills[0]": "color/text/secondary"
+          },
+          "unbound": []
+        },
+        {
+          "name": "send",
+          "type": "INSTANCE",
+          "depth": 2,
+          "bound": {
+            "paddingLeft": "space/control/padding-x/md",
+            "paddingTop": "space/control/padding-y/md",
+            "paddingRight": "space/control/padding-x/md",
+            "paddingBottom": "space/control/padding-y/md",
+            "topLeftRadius": "radius/control",
+            "topRightRadius": "radius/control",
+            "bottomLeftRadius": "radius/control",
+            "bottomRightRadius": "radius/control",
+            "strokeTopWeight": "border-width/default",
+            "strokeBottomWeight": "border-width/default",
+            "strokeLeftWeight": "border-width/default",
+            "strokeRightWeight": "border-width/default",
+            "minHeight": "size/control/min-height/md",
+            "fills[0]": "color/interactive/default",
+            "strokes[0]": "color/interactive/default"
+          },
+          "unbound": []
         }
       ]
     }

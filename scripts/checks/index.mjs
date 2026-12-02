@@ -1,11 +1,12 @@
 // Runs the deterministic checks and prints the results as tables. Exit code 1 if any check fails.
-// Usage: node scripts/checks/index.mjs [--only=contract,hardcoded,contrast]
+// Usage: node scripts/checks/index.mjs [--only=contract,hardcoded,contrast,css-vars]
 // Needs storybook-static/manifests/components.json (npm run build-storybook) for the contract check.
 
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { checkContract, codeComponentsFromManifest } from "./contract.mjs";
 import { checkContrast } from "./contrast.mjs";
+import { checkCssVars, loadCssVarsInput } from "./css-vars.mjs";
 import { checkHardcoded, loadHardcodedInput } from "./hardcoded.mjs";
 import { ROOT, loadTokens, readJson } from "../lib/tokens.mjs";
 
@@ -14,7 +15,7 @@ const SB_MANIFEST = process.env.CHECKS_SB_MANIFEST ?? "storybook-static/manifest
 const FIGMA_MANIFEST = process.env.CHECKS_FIGMA_MANIFEST ?? "manifests/figma-manifest.json";
 
 const onlyArg = process.argv.find((a) => a.startsWith("--only="));
-const only = onlyArg ? onlyArg.slice(7).split(",") : ["contract", "hardcoded", "contrast"];
+const only = onlyArg ? onlyArg.slice(7).split(",") : ["contract", "hardcoded", "contrast", "css-vars"];
 
 const table = (headers, rows) =>
   [`| ${headers.join(" | ")} |`, `| ${headers.map(() => "---").join(" | ")} |`, ...rows.map((r) => `| ${r.map((c) => String(c ?? "").replace(/\|/g, "\\|")).join(" | ")} |`)].join("\n");
@@ -77,6 +78,15 @@ if (only.includes("contrast")) {
     console.log(`Mode: ${mode}\n`);
     console.log(table(["Result", "Foreground", "Background", "Ratio", "Min", "Rule"], r.rows.map((x) => [STATUS[x.status], `${x.fg} (${x.fgHex})`, `${x.bg} (${x.bgHex})`, `${x.ratio}:1`, `${x.min}:1`, x.id])));
   }
+}
+
+if (only.includes("css-vars")) {
+  console.log("\n## CSS variable references\n");
+  const r = checkCssVars(await loadCssVarsInput());
+  results.push(r);
+  console.log(`Scanned ${r.referenced} var() references in the generated CSS against ${r.defined} defined variables (incl. next/font variables from src/app/fonts.ts).`);
+  if (r.missing.length) console.log("\n" + table(["File:line", "Undefined variable"], r.missing.map((m) => [`${m.file}:${m.line}`, m.name])));
+  else console.log("Every var() points at a defined variable.");
 }
 
 console.log("\n## Summary\n");
