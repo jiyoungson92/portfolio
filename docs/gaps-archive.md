@@ -12,6 +12,8 @@ Resolved items and past check results moved out of `gaps.md` (Step 5). Open ques
 | Button `text` variant look | Keep: ink, underlined, ultramarine on hover | 해결됨 (Step 8.1 review) | Owner approved; the hero version stays open in `gaps.md`. |
 | Controller on mobile: collapse on outside tap | Yes: tapping the scrim outside the bottom sheet collapses it | 해결됨 (Step 8.1 review) | Owner's choice (spec §10). |
 | Reading map label "More work" on case pages | Removed: the map reads Selected / Recent / All everywhere; `ReadingController` has no `context` prop | 해결됨 (Step 8.1 review) | Owner: one label set and one Figma component. |
+| Mobile controller sheet: modal or not | Modal for the keyboard below `breakpoint.desktop`: Tab and Shift+Tab cycle inside the sheet while it is open; the desktop panel stays non-modal. Play tests `MobileSheetTrapsFocus` and `DesktopPanelIsNonModal`. | 해결됨 (Step 8.1 review) | Owner's choice. |
+| Hero version of the Ask text button | Built with the Step 8.3 hero composition (`docs/decisions.md`) | 해결됨 (Step 8.1 review, deferred) | Owner's choice. |
 | `fsevents` install script not approved | Not approved; left as is (like esbuild) | 해결됨 (feat/page-foundation) | Everything builds without it. |
 
 ## Resolved items (Tailwind)

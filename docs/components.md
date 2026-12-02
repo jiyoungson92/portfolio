@@ -110,7 +110,7 @@ Flat at the top (transparent border, so nothing moves), then a floating pill: `s
 State comes from `ReadingProvider` (`useReading()` → `reading`, `setReading`, `open`, `setOpen`), in the root layout so it persists across navigation. Model and presets: `src/components/ReadingController/reading.ts` (`PRESETS`, `readingSummary`).
 
 - Collapsed: pill (`aria-expanded="false"`) with a small pebble and "5 min read" / "Everything" / "Custom: Recent, deep". Full width below the breakpoint.
-- Expanded: title, one line, 2 × 2 presets (`aria-pressed`), then the 3 × 3 map: a `radiogroup` of 9 radios ("Recent, deep"), roving tabindex, arrow keys move in 2D, tap or drag picks the nearest cell. The pebble puck moves with `motion.movement.*` (instant under reduced motion). Bottom sheet over a scrim below the breakpoint; tapping the scrim collapses it (like × and Escape) and focus returns to the pill.
+- Expanded: title, one line, 2 × 2 presets (`aria-pressed`), then the 3 × 3 map: a `radiogroup` of 9 radios ("Recent, deep"), roving tabindex, arrow keys move in 2D, tap or drag picks the nearest cell. The pebble puck moves with `motion.movement.*` (instant under reduced motion). Bottom sheet over a scrim below the breakpoint, modal for the keyboard (Tab and Shift+Tab cycle inside it); tapping the scrim collapses it (like × and Escape) and focus returns to the pill. On desktop the panel is non-modal.
 - Escape or the × collapses it; focus goes to the toggle that replaced the one used.
 
 ## Dialog

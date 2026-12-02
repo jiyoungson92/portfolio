@@ -76,8 +76,9 @@ const LABEL = "text-reading-controller-map-font-size text-reading-controller-tex
  * Collapsed it is a pill at the bottom center with the current state ("5 min read",
  * "Custom: Recent, deep"). Expanded it shows four time presets first, then a 3 × 3 map that shows
  * where you are and can be tapped, dragged or used with the arrow keys for any of the nine states.
- * Below `breakpoint.desktop` the pill is full width and the panel is a bottom sheet over a scrim. Esc, ×, or a tap
- * on the scrim collapses it.
+ * Below `breakpoint.desktop` the pill is full width and the panel is a bottom sheet over a scrim that works like a
+ * modal: Tab and Shift+Tab stay inside it, and Esc, × or a tap on the scrim collapses it. On wider screens the
+ * panel is non-modal (Tab moves on to the page).
  *
  * Reads and writes the state from `ReadingProvider` (put the provider in the root layout so the
  * state persists across navigation).
@@ -95,6 +96,8 @@ export function ReadingController({ className }: ReadingControllerProps) {
   const pillRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const mapRef = useRef<HTMLDivElement>(null);
+  const scrimRef = useRef<HTMLDivElement>(null);
+  const sheetRef = useRef<HTMLElement>(null);
   const cellRefs = useRef(new Map<string, HTMLButtonElement>());
   const moveFocus = useRef<"pill" | "close" | null>(null);
 
@@ -140,6 +143,29 @@ export function ReadingController({ className }: ReadingControllerProps) {
 
   const current = presetOf(reading);
 
+  // Below breakpoint.desktop the panel is a bottom sheet and acts like a modal: Tab and Shift+Tab cycle
+  // inside it. The scrim is shown only there (breakpoint-desktop:hidden), so it tells which layout is on
+  // without repeating the breakpoint in script. On desktop the panel stays non-modal.
+  function trapTab(event: KeyboardEvent<HTMLElement>) {
+    const scrim = scrimRef.current;
+    const sheet = sheetRef.current;
+    if (!scrim || !sheet || getComputedStyle(scrim).display === "none") return;
+    const items = [...sheet.querySelectorAll<HTMLElement>("button, [href], input, textarea, select, [tabindex]")].filter(
+      (el) => el.tabIndex >= 0 && !el.hasAttribute("disabled"),
+    );
+    if (items.length === 0) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    const active = document.activeElement;
+    if (event.shiftKey && (active === first || !sheet.contains(active))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (active === last || !sheet.contains(active))) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
   return (
     <div
       className={cx(
@@ -152,8 +178,9 @@ export function ReadingController({ className }: ReadingControllerProps) {
     >
       {open ? (
         // Mobile only: a scrim behind the bottom sheet. Tapping it collapses the controller, like ×.
-        // Hidden from assistive tech: keyboard users have × and Escape.
+        // Hidden from assistive tech: keyboard users have × and Escape (and Tab stays inside the sheet).
         <div
+          ref={scrimRef}
           aria-hidden="true"
           data-testid="reading-scrim"
           className="fixed inset-[0] pointer-events-auto bg-reading-controller-scrim breakpoint-desktop:hidden"
@@ -162,6 +189,7 @@ export function ReadingController({ className }: ReadingControllerProps) {
       ) : null}
       {open ? (
         <section
+          ref={sheetRef}
           id={panelId}
           aria-labelledby={titleId}
           className={cx("relative", PANEL)}
@@ -169,6 +197,8 @@ export function ReadingController({ className }: ReadingControllerProps) {
             if (event.key === "Escape") {
               event.stopPropagation();
               toggle(false);
+            } else if (event.key === "Tab") {
+              trapTab(event);
             }
           }}
         >

@@ -1,9 +1,10 @@
 // Before/after comparison, step 1: capture a built Storybook (docs/checks.md → Before/after comparison).
 //
-//   node scripts/compare/capture.mjs --out=.compare/before [--storybook=storybook-static] [--device=desktop|touch] [--only=<id substring>]
+//   node scripts/compare/capture.mjs --out=.compare/before [--storybook=storybook-static] [--device=desktop|touch] [--width=1000] [--only=<id substring>]
 //
 // For every story and docs entry in <storybook>/index.json it records, in <out>/:
-//   - <id>.png              full-page screenshot (1000px wide, scale 1)
+//   - <id>.png              full-page screenshot (--width px wide, default 1000, scale 1). Story viewport globals are
+//                           not applied: capture mobile stories with e.g. --width=375 --only=mobile.
 //   - results.json          per entry: play result (from Storybook's own events), axe violations, the computed styles
 //                           of every rendered element, the screenshot hash, and hover / click / reduced-motion probes
 //                           for the playful shapes.
@@ -22,9 +23,10 @@ const SB = path.resolve(ROOT, arg("storybook", "storybook-static"));
 const OUT = arg("out");
 const DEVICE = arg("device", "desktop");
 const ONLY = arg("only");
+const WIDTH = Number(arg("width", "1000"));
 const CHROME = process.env.CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-if (!OUT || !["desktop", "touch"].includes(DEVICE)) {
-  console.error("Usage: node scripts/compare/capture.mjs --out=<dir> [--storybook=storybook-static] [--device=desktop|touch] [--only=<id>]");
+if (!OUT || !["desktop", "touch"].includes(DEVICE) || !(WIDTH > 0)) {
+  console.error("Usage: node scripts/compare/capture.mjs --out=<dir> [--storybook=storybook-static] [--device=desktop|touch] [--width=<px>] [--only=<id>]");
   process.exit(2);
 }
 const out = path.resolve(ROOT, OUT);
@@ -92,7 +94,7 @@ const evaluate = async (expression) => {
 };
 await cdp("Page.enable");
 await cdp("Runtime.enable");
-await cdp("Emulation.setDeviceMetricsOverride", { width: 1000, height: 800, deviceScaleFactor: 1, mobile: false });
+await cdp("Emulation.setDeviceMetricsOverride", { width: WIDTH, height: 800, deviceScaleFactor: 1, mobile: false });
 await cdp("Emulation.setTouchEmulationEnabled", DEVICE === "touch" ? { enabled: true, maxTouchPoints: 5 } : { enabled: false });
 
 // Listen to Storybook's own events from the first moment the channel exists: a failing play function
@@ -182,7 +184,7 @@ async function probe(url, entryId) {
 
 const axeSource = await readFile(path.join(ROOT, "node_modules/axe-core/axe.min.js"), "utf8");
 const index = JSON.parse(await readFile(path.join(SB, "index.json"), "utf8"));
-const results = { meta: { storybook: path.relative(ROOT, SB) || ".", device: DEVICE, chrome: (await send("Browser.getVersion")).product }, entries: {} };
+const results = { meta: { storybook: path.relative(ROOT, SB) || ".", device: DEVICE, width: WIDTH, chrome: (await send("Browser.getVersion")).product }, entries: {} };
 await cdp("Page.navigate", { url: `${base}/iframe.html` });
 await sleep(300);
 results.meta.media = await evaluate(`({ hover: matchMedia("(hover: hover)").matches, pointerFine: matchMedia("(pointer: fine)").matches })`);

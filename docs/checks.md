@@ -90,6 +90,8 @@ npm run compare -- .compare/before .compare/after
 - Output: `.compare/<name>/results.json` and one PNG per entry (`.compare/` is git-ignored). For a changed screenshot, open both PNGs side by side.
 - Needs Google Chrome installed (`CHROME_PATH` to point elsewhere). Captures are compared on the same machine; another Chrome version can render text differently.
 
+Story viewport globals (e.g. `mobile1`) are not applied by the capture; it renders every entry at `--width` (default 1000px). Capture mobile-only stories separately, e.g. `npm run compare:capture -- --out=.compare/mobile --width=375 --only=mobile`. Mobile play tests check that the mobile layout is on and stop early when it isn't, so they don't fail (or pass falsely) at desktop width.
+
 ## Tests for the checks
 
 `npm run test:checks` (`scripts/checks/tests/`, Node's built-in test runner). The contract tests use a frozen, consistent snapshot (`scripts/checks/tests/fixtures/consistent/`), so they test the checker and stay green while code is ahead of Figma; live drift is reported by the check itself. They feed broken inputs and expect failures, e.g. a renamed Button in the Figma manifest, a changed variable value, `#333` in CSS, `padding: 8px`, `p-[13px]` / `bg-[#333]` / `duration-150` in classes (also in a broken copy of `Button.tsx`), primitive classes such as `gap-space-4` / `bg-color-warm-900` in a component or page, a token pair below 4.5:1, a `var()` pointing at an undefined variable (also when it has a fallback, and with the generated CSS broken on purpose), and the CLI exiting 1 on a broken manifest.
