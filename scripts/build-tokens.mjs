@@ -170,6 +170,9 @@ const render = async (sd) => {
 };
 
 const css = [HEADER, await render(base), await render(dark)].join("\n\n") + "\n";
+// The dark pass warns "filtered out token references were found": its colors refer to primitives defined
+// in the :root block of the same file. Intended (docs/tokens.md → Build); `npm run check` (css-vars) catches real breaks.
+console.log("ℹ The warning above is expected: dark colors refer to primitives defined in :root (docs/tokens.md → Build).");
 
 await mkdir(path.dirname(OUTPUT), { recursive: true });
 await writeFile(OUTPUT, css);
