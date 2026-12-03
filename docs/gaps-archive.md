@@ -2,6 +2,12 @@
 
 Resolved items and past check results moved out of `gaps.md` (Step 5). Open questions stay in `gaps.md`; current rules are in the topic docs.
 
+## Resolved items (Step 8.2a public repository)
+
+| What | Decision | Status | Why |
+| --- | --- | --- | --- |
+| No LICENSE file | No license: all rights reserved, the code can be viewed for reference only | 해결됨 (Step 8.2a review) | Code and design (shapes, tokens) can't be separated (`docs/decisions.md` → 라이선스). |
+
 ## Resolved items (Step 8.1 page foundation)
 
 | What | Decision | Status | Why |

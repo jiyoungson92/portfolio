@@ -33,4 +33,6 @@ All scripts are listed in [docs/architecture.md](docs/architecture.md).
 
 ## Copyright
 
-The code is public so you can read it for reference. The design, writing and images are © Jiyoung Son, all rights reserved; please don't reuse them.
+© Jiyoung Son. All rights reserved.
+
+The repository is public so you can read the code for reference. There is no open-source license: the code, design (shapes, patterns, tokens), writing and images may not be copied, reused or redistributed. Code and design aren't separable here (the shapes and token values live in the code), so nothing is licensed separately.

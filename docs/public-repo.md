@@ -15,7 +15,7 @@ How:
 | # | What | Where (file · first commit) | Now or history only | Risk |
 | --- | --- | --- | --- | --- |
 | 1 | Secrets (keys, tokens, `.env`) | None found in any commit (gitleaks: 0) | — | None |
-| 2 | Absolute path with the Mac user name: `/Users/jiyoung/Projects/portfolio/src/components/…` (4 lines, field `definedInFile`) | `scripts/checks/tests/fixtures/consistent/components.json` · `b21830d` | Now and history | Low: shows the user name `jiyoung` (already public as the site owner's first name) and the folder layout. No script reads this field. |
+| 2 | Absolute path with the Mac user name: `/Users/jiyoung/Projects/portfolio/src/components/…` (4 lines, field `definedInFile`) | `scripts/checks/tests/fixtures/consistent/components.json` · `b21830d` | History only (current file fixed in Step 8.2a) | Low: shows the user name `jiyoung` (already public as the site owner's first name) and the folder layout. No script reads this field. |
 | 3 | Figma file URL and file key (`ePLcibJhSHXKaxdAgKdTXS`), personal account, Starter plan | `docs/figma.md` · `15f9b9a` | Now and history | Low: the key alone gives no access; it depends on the file's share setting. If the file's link is set to "Anyone with the link", anyone could open the Library. |
 | 4 | Mentions of a separate **work (company) account** for Figma, without a company name | `docs/figma.md`, `docs/decisions.md` · `4f95883` | Now and history | Low: says a work account exists, nothing about the company. |
 | 5 | MCP call log with dates and times, citing local Claude Code session logs (`~/.claude/projects/…`) | `docs/figma.md` · `d7b9092` | Now and history | Low: shows working hours and that local logs exist, no content from them. |
@@ -27,16 +27,16 @@ How:
 | 11 | Deleted files in history | Only old CSS Modules and the removed `/dev` page | History only | None |
 | 12 | gitleaks hits in the working tree | `.compare/*/.chrome-profile/` (Chrome's own preference hashes), `.next/`, `storybook-static/`, `.compare/sb-before/` | Ignored folders, never committed | None (not in the repo) |
 
-### Proposed fixes (not applied; owner decides)
+### Fixes (owner decisions, Step 8.2a review)
 
 No finding needs a history rewrite: nothing secret is in any commit, and items 2–5 are low risk. History rewrite (`git filter-repo`) changes every commit hash after the first changed one, breaks links to old commits and PRs, and needs a force push to `main`. Recommended only if a real secret is ever found, and then **after** rotating the secret (a rewrite never un-leaks it).
 
 | # | Fix | Effort |
 | --- | --- | --- |
-| 2 | Change the four `definedInFile` values in the fixture to relative paths (`src/components/Button/Button.tsx`). Leave history as is. Optional: `git filter-repo --replace-text` with `/Users/jiyoung/Projects/portfolio/==>` if you want the user name gone from history too (rewrite: see above). | Small, current file only |
-| 3 | In Figma, check the Portfolio-DS share setting: link access "Only people invited". Keep the key in the docs (the sync scripts and Claude need it). Or move the key out of the docs into an ignored local file if you'd rather not show it. | Setting check |
-| 4, 5 | Keep, or reword to "a separate account" and drop the `~/.claude/projects/…` mention. | Small |
-| 9 | Add `.claude/settings.local.json` to the repo's `.gitignore` so the protection doesn't depend on one computer's global setting. | One line |
+| 2 | Change the four `definedInFile` values in the fixture to relative paths (`src/components/Button/Button.tsx`). Leave history as is. Optional: `git filter-repo --replace-text` with `/Users/jiyoung/Projects/portfolio/==>` if you want the user name gone from history too (rewrite: see above). | **Done** (current file; history kept as is) |
+| 3 | In Figma, check the Portfolio-DS share setting: link access "Only people invited". Keep the key in the docs (the sync scripts and Claude need it). | **Kept** (owner set the file to "Only people invited") |
+| 4, 5 | Keep, or reword to "a separate account" and drop the `~/.claude/projects/…` mention. | Kept (no change asked) |
+| 9 | Add `.claude/settings.local.json` to the repo's `.gitignore` so the protection doesn't depend on one computer's global setting. | **Done** |
 
 ## GitHub settings after going public
 

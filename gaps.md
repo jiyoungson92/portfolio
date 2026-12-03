@@ -16,7 +16,6 @@ Open questions: things Claude guessed, invented or couldn't do. Answered items m
 | Icon and marker sizes | `size.icon.md` 20px (close, send, chat) and `size.marker` 8px (map dots) are mine. Icons are simple strokes I drew. | 유지. 8.3에서 실제 콘텐츠로 보고 조정 (kept; adjust in Step 8.3 with real content). |
 | Case header media is a 16:9 ribbon pattern | No height in the spec; `aspect-video` with the ribbon `Pattern` as a stand-in. | 유지. 8.3에서 실제 콘텐츠로 보고 조정 (kept; adjust in Step 8.3 with real content). |
 | Storybook docs pages show duplicate landmarks | Autodocs render several SiteHeader / ReadingController stories on one page, so axe reports duplicate `banner` / landmarks there (stories themselves: 0 violations). | None, unless you want those docs pages to show one story only. |
-| No LICENSE file (Step 8.2a) | README says the code can be read for reference and design, writing and images are the owner's copyright. With no license file, the code is "all rights reserved" by default: people may view it on GitHub but not reuse it. I didn't add a license. | Keep it that way, or add a license for the code only (e.g. MIT for `src/`, `scripts/`) while content stays reserved? |
 
 ## Figma에서 표현 못 한 것
 
