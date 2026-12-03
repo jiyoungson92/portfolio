@@ -28,7 +28,7 @@
 | Contrast, focus, touch targets, keyboard | `docs/accessibility.md` |
 | States: hover, focus, disabled, … | `docs/states.md` |
 | Page layout, grid, widths | `docs/layout.md` |
-| Copy, content, metadata | `docs/content.md` |
+| Copy, content, metadata, content schema (Keystatic) | `docs/content.md` |
 | Shapes and patterns (decorative Shape, Pattern) | `docs/shapes.md` |
 | Animation, transitions | `docs/motion.md` |
 | Folder structure, stack and versions, npm scripts, checks | `docs/architecture.md` |
@@ -48,4 +48,4 @@ Used in chat (owner's language) and in PR descriptions (English).
 1. **Results**: what was installed or changed (with versions), check results (build, lint, type check, other checks)
 2. **Changes from the plan**: what, and why
 3. **Decisions needed**: only open items in `gaps.md`, as questions
-4. **For the owner to check**: URLs to open in the browser and what to look for
+4. **For the owner to check**: URLs to open in the browser and what to look for. When a protected (NDA) case is added or changed: confirm its title is already public or fine to be public (a human check, `docs/content.md` → Protected)

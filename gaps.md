@@ -16,6 +16,16 @@ Open questions: things Claude guessed, invented or couldn't do. Answered items m
 | Icon and marker sizes | `size.icon.md` 20px (close, send, chat) and `size.marker` 8px (map dots) are mine. Icons are simple strokes I drew. | Kept; adjust in Step 8.3 with real content. |
 | Case header media is a 16:9 ribbon pattern | No height in the spec; `aspect-video` with the ribbon `Pattern` as a stand-in. | Kept; adjust in Step 8.3 with real content. |
 | Storybook docs pages show duplicate landmarks | Autodocs render several SiteHeader / ReadingController stories on one page, so axe reports duplicate `banner` / landmarks there (stories themselves: 0 violations). | None, unless you want those docs pages to show one story only. |
+| Case list rules partly invented (8.2b) | Not in the spec: a `current` flag puts a case under "Now"; Recent = the newest 6 by timeline year; ties by featured order, then title. "More work" at Selected shows featured cases and tops up from the timeline to 3. | OK, or another rule for Recent and "More work"? |
+| UI labels invented (8.2b) | "Protected (NDA)" on stub cards, "Key decision: …", "No cases yet.", "More cases are on the way.", case headings "The challenge" / "Key decisions" / "Process" / "What I learned", link "Visit the website", About headings "Experience" / "Skills" / "Outside work". | Polish in Step 8.5 (content). |
+| Card and side-project media are stand-ins (8.2b) | Case cards without a cover alternate ribbon / pebble patterns with the shape colors by position. Side projects: pebble pattern, ribbon pattern and a moon on `background.subtle`, not yet the exact treatments of spec §6 (tone-on-tone, lemon, moon on viridian). | Refine in Step 8.3 with the composition. |
+| Content images use a plain `<img>` (8.2b) | Keystatic stores no image dimensions, which `next/image` needs. No images exist yet. | When images arrive: add width/height fields, or measure at build time, and switch to `next/image`? |
+| Case page loading fallback (8.2b) | The case body sits in `<Suspense>` (Next's instant-navigation rule for `params`); the fallback is the back link and an empty media slot. Prerendered cases never show it on a direct load. | OK? |
+| 404 page has no header (8.2b) | The site chrome moved into the `(site)` group so the editor renders without it; unknown URLs use the root layout only. | Design a 404 page in Step 8.3? |
+| Not in the content model yet (8.2b) | "How I work now", Contact, and where the About portrait is shown. | Add when the copy exists? |
+| Editor shows the timeline year as "2,021" (8.2b) | Keystatic's number field formats with a thousands separator. Cosmetic, only in the editor. | None, unless it bothers you. |
+| Side project file names don't match their titles (8.2b) | Placeholder entries are `side-project-1…3`; Keystatic would name them from the title. Renaming happens when real titles are entered. | None. |
+| npm audit: 5 findings (1 critical) existed before 8.2b | `cross-spawn` (via eslint, Windows only) and `glob`/`minimatch` (via style-dictionary). Not from the Keystatic install. | Update style-dictionary / eslint in a separate step? |
 
 ## What Figma can't express
 

@@ -12,6 +12,7 @@
 | Style Dictionary | 5.8.0 | Builds tokens. See `docs/tokens.md`. |
 | Storybook | 10.6.8 (`@storybook/nextjs-vite`) | Addons: docs, a11y, mcp, pseudo-states. Vite 8.3.8. See `docs/components.md`. |
 | Figma | Official Figma MCP via plugin `figma@claude-plugins-official` 2.2.211 | Personal account. See `docs/figma.md`. |
+| Keystatic | `@keystatic/core` 0.6.10, `@keystatic/next` 5.0.5, `@markdoc/markdoc` 0.4.0 (the version Keystatic uses) | Content, local mode only; editor at `/keystatic` in development only. `yaml` 2.9.1 (dev) for the content check. See `docs/content.md`. |
 | Tailwind CSS | 4.3.5 (`tailwindcss`, `@tailwindcss/postcss`, `postcss` 8.5.33) | Token-only: default theme off, theme generated from tokens, Preflight on (Step 8.1). Setup and rules: `docs/tokens.md` → Tailwind. |
 
 
@@ -57,8 +58,14 @@ scripts/checks/        Deterministic checks + their tests (docs/checks.md)
 scripts/lib/           Shared token helpers (tokens.mjs, tailwind.mjs: token → Tailwind theme mapping)
 scripts/figma-sync/    Code → Figma sync generator (docs/figma.md)
 scripts/compare/       Before/after Storybook comparison (docs/checks.md)
-src/app/               Next.js routes, layout.tsx, globals.css (tokens + Tailwind), body.ts (body classes),
-                       app-shell.tsx (header, reading controller, Ask), layout-classes.ts (page layout classes)
+src/app/               Root layout.tsx (document, fonts), globals.css (tokens + Tailwind), body.ts (body classes), fonts.ts
+src/app/(site)/        Site pages and their layout: app-shell.tsx (header, reading controller, Ask), layout-classes.ts,
+                       work-bits.tsx / reading-bits.tsx (parts that follow the reading controller), markdoc.tsx, content-image.tsx
+src/app/keystatic/     Content editor UI; src/app/api/keystatic/ its API (development only)
+src/proxy.ts           Blocks the editor outside development
+src/lib/               content.ts (reads content/ with Keystatic's reader), work.ts (list rules), keystatic-enabled.ts
+keystatic.config.ts    Content schema
+content/               Content files (docs/content.md); images in public/images/
 src/components/{Name}/ Component (Tailwind classes), stories, index.ts; icons.tsx = shared inline icons
 src/stories/           Storybook-only docs pages (Foundations/Tokens)
 src/styles/tokens.css  GENERATED from tokens/ — never edit
@@ -87,6 +94,7 @@ Generated and ignored: `.next/`, `storybook-static/`, `node_modules/`, `.compare
 | `npm run check` | Builds Storybook, tests the checks, then runs contract, hard-coded values and contrast (`docs/checks.md`) | `npm run build-storybook` |
 | `npm run check:ci` | Same without the Storybook build (CI builds it in an earlier step) | |
 | `npm run test:checks` | Tests that each check fails when it should (`node --test`) | |
+| `npm run test:admin-route` | Starts the production build and checks the editor answers 404 (`docs/checks.md`) | needs `npm run build` |
 | `npm run compare:capture -- --out=<dir>` | Captures a built Storybook (screens, computed styles, play, axe) for a before/after comparison (`docs/checks.md`) | |
 | `npm run compare -- <before> <after>` | Compares two captures, exit 1 on any difference | |
 
@@ -107,4 +115,4 @@ Exports the Figma file's variables and components as JSON (`figma-plugin/`, read
 
 ## Checks before a PR
 
-`npm run lint`, `npm run typecheck`, `npm run build`, `npm run check`, and the a11y panel for changed stories (`docs/accessibility.md`). CI runs the same on every PR (`docs/checks.md`).
+`npm run lint`, `npm run typecheck`, `npm run build`, `npm run test:admin-route`, `npm run check`, and the a11y panel for changed stories (`docs/accessibility.md`). CI runs the same on every PR (`docs/checks.md`).
