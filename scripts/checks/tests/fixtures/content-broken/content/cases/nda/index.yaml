@@ -1,0 +1,16 @@
+# Deliberately wrong: a protected case with NDA content (client, metrics) in the public repository.
+title: Secret Project
+role: Lead designer
+disciplines:
+  - Service design
+timelineYear: 2024
+current: false
+featured:
+  discriminant: false
+client: Example Client Oy
+visibility:
+  discriminant: protected
+  value:
+    metrics:
+      - value: '40%'
+        label: faster

@@ -1,0 +1,41 @@
+title: Sokos
+role: '[placeholder] Role'
+disciplines:
+  - '[placeholder] Discipline'
+timelineYear: 2021
+current: false
+featured:
+  discriminant: true
+  value:
+    order: 1
+visibility:
+  discriminant: public
+  value:
+    period: '[placeholder] Period'
+    client: '[placeholder] Client'
+    website: null
+    cover:
+      image: null
+      alt: '[placeholder] Cover image for the Sokos case'
+    metrics:
+      - value: '[placeholder]'
+        label: '[placeholder] Metric label'
+        description: '[placeholder] Metric description'
+    awards: []
+    brief:
+      outcome: '[placeholder] One-line outcome'
+      context: '[placeholder] Short context'
+      contextImage:
+        image: null
+        alt: '[placeholder] Context image'
+    standard:
+      challenge: '[placeholder] Challenge'
+      challengeImage:
+        image: null
+        alt: '[placeholder] Challenge image'
+      decisions:
+        - title: '[placeholder] Key decision 1'
+          body: '[placeholder] Decision description'
+          image:
+            image: null
+            alt: '[placeholder] Decision 1 image'

@@ -1,0 +1,14 @@
+# Correct protected stub: listing fields only.
+title: Fine To Be Public Title
+role: Lead designer
+disciplines:
+  - Service design
+timelineYear: 2024
+current: true
+featured:
+  discriminant: true
+  value:
+    order: 2
+visibility:
+  discriminant: protected
+  value: {}
