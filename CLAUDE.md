@@ -36,6 +36,7 @@
 | 화면이 그대로인지 확인 (리팩터, 리셋, 스타일 설정) | `docs/checks.md` → Before/after comparison (`npm run compare`) |
 | Figma 작업 (코드 → Figma 동기화, export 플러그인) | `docs/figma.md` (Library만 쓰기, Playground 금지, MCP 호출 예산) |
 | 브랜치, 커밋, PR | `docs/branching.md` |
+| 저장소 공개, 비밀 값 검사, GitHub 설정 | `docs/public-repo.md` |
 | 보류·해결된 결정 | `docs/decisions.md` |
 | 열린 질문 / 지난 질문 | `gaps.md` / `docs/gaps-archive.md` |
 
