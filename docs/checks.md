@@ -25,11 +25,11 @@ Code is the source of truth. Compares:
 
 | Status | Meaning | Fails? |
 | --- | --- | --- |
-| 일치 (match) | Same | no |
-| 불일치 (mismatch) | Both exist, different | **yes** |
-| 누락 (missing) | In code, not in Figma | **yes** |
-| 초과 (extra) | In Figma, not in code | **yes** |
-| 알려진 차이 (known) | Listed in `checks/known-differences.json` | no |
+| match | Same | no |
+| mismatch | Both exist, different | **yes** |
+| missing | In code, not in Figma | **yes** |
+| extra | In Figma, not in code | **yes** |
+| known | Listed in `checks/known-differences.json` | no |
 
 Every failing row prints a **suggested Figma fix**. Nothing is changed automatically. After fixing Figma, re-export the manifest with the plugin (`docs/architecture.md`) and run the check again.
 

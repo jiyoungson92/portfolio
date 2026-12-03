@@ -8,7 +8,7 @@ Scope: every commit on every branch (52 commits, 41 without merges) plus the wor
 
 How:
 - **Secrets**: gitleaks 8.30.1, `gitleaks git --redact .` (history) and `gitleaks dir` (working tree, including ignored folders).
-- **Personal info and company content**: `git log --all -p` searched for absolute paths (`/Users/`, `/home/`), e-mail addresses, phone numbers (Korean and Finnish formats), `KONE` and company words (employer, Jira, Confluence, 회사, 사내…), `NDA` / confidential, Figma file keys; commit author and committer e-mails; files that existed in history but were deleted since; every tracked file under `.claude/` and `.mcp.json`.
+- **Personal info and company content**: `git log --all -p` searched for absolute paths (`/Users/`, `/home/`), e-mail addresses, phone numbers (Korean and Finnish formats), `KONE` and company words (employer, Jira, Confluence, and the Korean words for company and in-house), `NDA` / confidential, Figma file keys; commit author and committer e-mails; files that existed in history but were deleted since; every tracked file under `.claude/` and `.mcp.json`.
 
 ### Findings
 

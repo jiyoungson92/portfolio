@@ -143,7 +143,7 @@ The conversions are the `size/px-to-rem-scales` and `size/fluid-clamp` transform
 | `color.ultramarine.500` | ultramarine | Accent, focus ring, button hover, `shape.1` |
 | `color.vermilion.500`, `color.lemon.500`, `color.viridian.500` | vermilion, lemon, viridian | `shape.2`–`4` only |
 
-- **포인트 컬러(ultramarine, vermilion, lemon, viridian)는 쉐입과 강조에만 쓴다. 버튼은 평소 잉크색이고, 호버할 때만 ultramarine.** (Point colors are for shapes and emphasis only. Buttons stay ink at rest and turn ultramarine on hover.)
+- **Point colors (ultramarine, vermilion, lemon, viridian) are for shapes and emphasis only. Buttons stay ink at rest and turn ultramarine on hover.**
 - **Lines: faint line = structure, strong line = something you can operate.** Section dividers, list and metric rules, card borders: `border.subtle` with `border-width.default` (1px). Borders of things you can operate (buttons, reading controller, header pill, presets, composer): `border.strong` (ink) with `border-width.strong` (1.5px).
 - Floating surfaces (header pill, reading controller) use `shadow.floating`.
 - Text colors must pass the contrast rules; `color.shape.*` is decorative and exempt (`docs/accessibility.md`).

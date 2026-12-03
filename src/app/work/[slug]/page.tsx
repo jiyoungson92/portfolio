@@ -8,7 +8,7 @@ import { container, dividedSection, sections, slot } from "../../layout-classes"
 import { DepthHint, MoreWorkSlots, ReadingSlot } from "../../reading-bits";
 
 // Case page (design/prototype-spec.md §1). Skeleton only, one placeholder case. Real cases and how
-// their content is stored are decided later (docs/decisions.md → 저장소 공개 여부); no NDA content here.
+// their content is stored are decided later (docs/decisions.md → repository visibility); no NDA content here.
 const CASES = ["example"];
 
 // Cache Components needs at least one param (node_modules/next/dist/docs → generate-static-params).

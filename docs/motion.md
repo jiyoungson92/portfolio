@@ -1,6 +1,6 @@
 # Motion
 
-> **아직 정해지지 않음. 지어내지 말고 질문할 것.**
+> **Not decided yet. Don't invent it; ask.**
 > (Mostly not decided. Don't add animations, transitions or motion patterns beyond what's listed here. Ask the owner.)
 
 ## Decided so far

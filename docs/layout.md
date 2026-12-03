@@ -28,7 +28,7 @@ Page layout, grid, widths and the breakpoint. Decided in Step 8.1 from `design/p
 
 ## Not decided (ask first)
 
-> **아직 정해지지 않음. 지어내지 말고 질문할 것.**
+> **Not decided yet. Don't invent it; ask.**
 
 - Mobile navigation (menu pattern); the header shows only the name below the breakpoint
 - Footer

@@ -1,6 +1,6 @@
 # Shape language: reference assets
 
-Exported from the approved "쉐입 언어: 정리" board. These files are the visual reference
+Exported from the approved "Shape language: summary" board. These files are the visual reference
 for implementing shapes in code. Code stays the source of truth once implemented.
 
 ## Principles
