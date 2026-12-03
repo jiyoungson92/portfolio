@@ -38,27 +38,30 @@ No finding needs a history rewrite: nothing secret is in any commit, and items 2
 | 4, 5 | Keep, or reword to "a separate account" and drop the `~/.claude/projects/…` mention. | Kept (no change asked) |
 | 9 | Add `.claude/settings.local.json` to the repo's `.gitignore` so the protection doesn't depend on one computer's global setting. | **Done** |
 
-## GitHub settings after going public
+## GitHub settings
 
-Turn on right after the switch (needs the owner; these are repository settings). Branch protection and rulesets become available on public repositories with a free account.
+Turned on on 2026-12-03, right after the repository went public (owner's OK; Claude applied them through the GitHub API). Branch protection and rulesets are available on public repositories with a free account. Changing them needs the owner's OK.
 
-**Ruleset for `main`** (Settings → Rules → Rulesets → New branch ruleset, target `main`, enforcement **Active**, bypass list **empty** so it applies to the owner too):
+**Ruleset `Protect main`** (Settings → Rules → Rulesets; target: default branch `main`, enforcement **Active**, bypass list **empty** so it applies to the owner too):
 
 | Setting | Value | Why |
 | --- | --- | --- |
 | Restrict deletions | On | `main` can't be deleted |
 | Require a pull request before merging | On, required approvals **0** | Every change goes through a PR. 0 because a solo owner can't approve their own PR; 1 would block every merge. |
-| Require status checks to pass | On: `Lint, types, build, Storybook, checks` and `Secret scan (gitleaks, full history)` | A red CI blocks the merge (replaces the "don't merge on red" rule in `docs/branching.md`) |
+| Require status checks to pass | On: `Lint, types, build, Storybook, checks` and `Secret scan (gitleaks, full history)` (GitHub Actions) | A red or missing CI blocks the merge (`docs/branching.md` → CI and merging) |
 | Require branches to be up to date before merging | On | CI ran on what will actually land |
 | Block force pushes | On | History on `main` can't be rewritten |
 
-**Also recommended:**
+**Repository settings:**
 
-| Where | Setting | Why |
-| --- | --- | --- |
-| Settings → Advanced Security | Secret scanning **and push protection** on (free for public repos) | GitHub blocks a push that contains a known key format, before it reaches the history; CI gitleaks is the second net |
-| Settings → Advanced Security | Dependabot alerts on | Vulnerable dependencies are reported |
-| Settings → Actions → General | Workflow permissions: read repository contents (default); fork PR workflows from outside collaborators: require approval | Strangers' PRs can't run workflows without your OK |
-| Settings → General | Automatically delete head branches | Merged branches disappear on GitHub (local cleanup stays manual) |
+| Where | Setting | Value | Why |
+| --- | --- | --- | --- |
+| Settings → Advanced Security | Secret scanning | On | GitHub reports known key formats in the repository |
+| Settings → Advanced Security | Push protection | On | GitHub blocks a push that contains a known key format, before it reaches the history; CI gitleaks is the second net |
+| Settings → Advanced Security | Dependabot alerts | On | Vulnerable dependencies are reported |
+| Settings → Advanced Security | Dependabot security updates, validity checks | **Off** (owner's choice) | |
+| Settings → Actions → General | Workflow permissions | Read repository contents | Workflows can't write to the repository |
+| Settings → Actions → General | Approval for fork PR workflows | All external contributors | Strangers' PRs can't run workflows without the owner's OK |
+| Settings → General | Automatically delete head branches | On | Merged branches disappear on GitHub (local cleanup stays manual) |
 
-After turning them on, update `docs/branching.md` → "CI and merging" and `docs/checks.md` → CI: merges are now blocked by GitHub.
+**Verified (Step 8.2a):** a direct push of an empty commit to `main` was rejected: "Changes must be made through a pull request", "2 of 2 required status checks are expected", `push declined due to repository rule violations`.

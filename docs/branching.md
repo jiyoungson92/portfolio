@@ -28,7 +28,10 @@
 
 ## CI and merging
 
-- On a free private repo GitHub can't block merges, so **a PR with failing CI is not merged.** (Once the repo is public, GitHub blocks it: `docs/public-repo.md` → GitHub settings.)
+- **GitHub blocks the merge until CI passes.** The `Protect main` ruleset (`docs/public-repo.md` → GitHub settings) requires both CI jobs (`Lint, types, build, Storybook, checks` and `Secret scan (gitleaks, full history)`) to pass on a branch that is up to date with `main`. The bypass list is empty, so this applies to the owner too.
+- **`main` only changes through a PR.** A direct push to `main`, a force push and deleting `main` are rejected by GitHub (tested in Step 8.2a: `push declined due to repository rule violations`).
+- Required approvals are 0: the owner merges their own PRs.
+- If a branch is behind `main`, update it (merge `main` into it, or "Update branch" on the PR) and let CI run again before merging.
 - **Claude never suggests merging while CI is failing.**
 - What CI runs: `docs/checks.md`.
 
