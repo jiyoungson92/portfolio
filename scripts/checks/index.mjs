@@ -19,7 +19,7 @@ const only = onlyArg ? onlyArg.slice(7).split(",") : ["contract", "hardcoded", "
 
 const table = (headers, rows) =>
   [`| ${headers.join(" | ")} |`, `| ${headers.map(() => "---").join(" | ")} |`, ...rows.map((r) => `| ${r.map((c) => String(c ?? "").replace(/\|/g, "\\|")).join(" | ")} |`)].join("\n");
-const LABEL = { match: "일치", mismatch: "불일치", missing: "누락", extra: "초과", known: "알려진 차이" };
+const LABEL = { match: "match", mismatch: "mismatch", missing: "missing", extra: "extra", known: "known" };
 
 const results = [];
 

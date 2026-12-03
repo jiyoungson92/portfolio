@@ -1,6 +1,6 @@
 # Page prototype spec (from the canvas prototype)
 
-Source: the approved interactive prototype on the design canvas ("프로토타입: 홈과 케이스", desktop and mobile).
+Source: the approved interactive prototype on the design canvas ("Prototype: home and case", desktop and mobile).
 This file is a design reference for Step 8. Code stays the source of truth once implemented.
 Values marked [placeholder] are content to be written later. No NDA content is included.
 

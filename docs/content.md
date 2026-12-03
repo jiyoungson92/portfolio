@@ -1,6 +1,6 @@
 # Content
 
-> **아직 정해지지 않음. 지어내지 말고 질문할 것.**
+> **Not decided yet. Don't invent it; ask.**
 > (Not decided yet. Don't write copy, bios, project descriptions or case-study text. Ask the owner.)
 
 ## Decided so far

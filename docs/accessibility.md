@@ -8,8 +8,8 @@ Thresholds (text 4.5:1, large text 3:1, non-text 3:1), the token meaning rules (
 
 `npm run check` calculates every pair from the resolved tokens and fails below the threshold (light mode for now). How to read and change it: `docs/checks.md`.
 
-- **글자에 쓰는 색은 대비 검사를 통과한 것만.** (Only colors that pass a text rule in `checks/contrast-pairs.json` may be used for text.) If a new value fails, don't lower the threshold: give the color a different role, or ask.
-- **`color.shape.*`는 장식이라 글자 대비 기준을 적용하지 않는다.** (Shape colors are decorative and exempt from text contrast.) They are calculated and reported as `exempt`, never fail, and must never be used for text or UI boundaries. Vermilion (3.55:1 on page) and lemon (1.44:1) would fail as text; ultramarine reaches text contrast only through its own roles (`accent.default`, `interactive.hover`, `focus.ring`).
+- **Only colors that pass a text rule in `checks/contrast-pairs.json` may be used for text.** If a new value fails, don't lower the threshold: give the color a different role, or ask.
+- **Shape colors (`color.shape.*`) are decorative and exempt from text contrast.** They are calculated and reported as `exempt`, never fail, and must never be used for text or UI boundaries. Vermilion (3.55:1 on page) and lemon (1.44:1) would fail as text; ultramarine reaches text contrast only through its own roles (`accent.default`, `interactive.hover`, `focus.ring`).
 
 ## Focus
 
@@ -28,13 +28,13 @@ Tokens: `size.control.min-height.{sm,md}` (px, not rem).
 
 ## Reduced motion
 
-- **`prefers-reduced-motion: reduce`일 때 꼭 필요하지 않은 모션은 끈다.** (When the user prefers reduced motion, turn off motion that isn't essential.)
-- **What to turn off:** 모션 감소 설정에서 끄는 건 움직임 (위치, 크기, 회전 변화). 색이나 투명도 전환은 유지. (Under reduced motion, turn off movement: changes in position, size or rotation. Keep color and opacity transitions, such as the Button hover color change.)
+- **Under `prefers-reduced-motion: reduce`, turn off motion that isn't essential.**
+- **What to turn off:** movement, meaning changes in position, size or rotation. Keep color and opacity transitions, such as the Button hover color change.
 - Concrete motion values are not decided yet (`docs/motion.md`).
 
 ## Decorative interactions
 
-- **장식 쉐입의 클릭·호버 인터랙션은 정보나 기능이 없는 즐거움일 때만 마우스·터치 전용으로 둔다. 기능이 붙으면 반드시 button으로 바꾼다.** (Clicks and hovers on decorative shapes may be mouse/touch-only only when they are pure delight with no information or function. As soon as they do something, they must become a `<button>`.)
+- **Clicks and hovers on decorative shapes may be mouse/touch-only only when they are pure delight with no information or function. As soon as they do something, they must become a `<button>`.**
 - Mouse/touch-only shapes stay `aria-hidden`, are not focusable and are not in the Tab order. Example: `Shape` with `playful` (`docs/shapes.md`).
 
 ## Keyboard and semantics

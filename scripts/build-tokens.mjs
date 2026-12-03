@@ -22,8 +22,8 @@ const DARK_FILE = "tokens/semantic/color.dark.json";
 
 const HEADER = [
   "/**",
-  " * 자동 생성 파일 — 직접 수정 금지 (Auto-generated, do not edit).",
-  " * 원본: tokens/*.json · 빌드: npm run tokens",
+  " * Auto-generated, do not edit.",
+  " * Source: tokens/*.json · Build: npm run tokens",
   " */",
 ].join("\n");
 

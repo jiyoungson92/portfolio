@@ -56,7 +56,7 @@
       "fg": "color.accent.default",
       "bg": "$backgrounds",
       "kind": "text",
-      "rule": "accent.default는 page, surface, subtle 위에서 4.5:1 이상, so it works as normal-size text."
+      "rule": "accent.default at 4.5:1 or more on page, surface and subtle, so it works as normal-size text."
     },
     {
       "id": "on-interactive",
@@ -80,7 +80,7 @@
       "fg": "color.border.strong",
       "bg": "$backgrounds",
       "kind": "non-text",
-      "rule": "border.strong은 UI 경계용, 배경 대비 3:1 이상."
+      "rule": "border.strong is for UI boundaries: 3:1 or more against the backgrounds."
     },
     {
       "id": "interactive-border",

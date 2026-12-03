@@ -11,13 +11,13 @@ Code is the source of truth; Figma is a copy built from code. Direction is alway
 | **Library** | Variables and components synced from code | Only the sync (MCP `use_figma`), never edited by hand. Fix things in code and sync again. |
 | **Playground** | Experiments | People only. The sync never writes it; the guard only reads it to find instances of variants about to be removed. |
 
-**Library는 직접 수정하지 않는다. 실험은 Playground에서 하고, 바꿀 안은 코드로 요청한다.** (Never edit the Library by hand. Experiment in Playground, and ask for the change in code; the sync then brings it to the Library.)
+**Never edit the Library by hand. Experiment in Playground, and ask for the change in code; the sync then brings it to the Library.**
 
 ## Connection
 
 - Official Figma MCP server via the Claude Code plugin `figma@claude-plugins-official` (user scope). The owner signs in with the **personal** account.
 - Before any Figma work, call `whoami` and confirm the personal account and plan. Stop if it's the work account.
-- **Keep the claude.ai Figma connector off for this project.** It may be signed in with the work (company) account; using only the plugin's server keeps personal and company accounts from mixing (회사 계정과 섞이지 않게).
+- **Keep the claude.ai Figma connector off for this project.** It may be signed in with the work (company) account; using only the plugin's server keeps personal and company accounts from mixing.
 
 ## Call budget (Starter plan)
 

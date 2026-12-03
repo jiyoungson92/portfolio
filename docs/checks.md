@@ -25,11 +25,11 @@ Code is the source of truth. Compares:
 
 | Status | Meaning | Fails? |
 | --- | --- | --- |
-| 일치 (match) | Same | no |
-| 불일치 (mismatch) | Both exist, different | **yes** |
-| 누락 (missing) | In code, not in Figma | **yes** |
-| 초과 (extra) | In Figma, not in code | **yes** |
-| 알려진 차이 (known) | Listed in `checks/known-differences.json` | no |
+| match | Same | no |
+| mismatch | Both exist, different | **yes** |
+| missing | In code, not in Figma | **yes** |
+| extra | In Figma, not in code | **yes** |
+| known | Listed in `checks/known-differences.json` | no |
 
 Every failing row prints a **suggested Figma fix**. Nothing is changed automatically. After fixing Figma, re-export the manifest with the plugin (`docs/architecture.md`) and run the check again.
 
@@ -102,4 +102,6 @@ Story viewport globals (e.g. `mobile1`) are not applied by the capture; it rende
 
 `.github/workflows/ci.yml` runs on every pull request and on pushes to `main`: Node from `.nvmrc` → `npm ci` → lint → type check (`npm run typecheck`) → build → Storybook build → `npm run check:ci`.
 
-**Merging is not blocked by CI.** On this private repository with a free GitHub account, branch protection and rulesets are not available: the GitHub API answers 403 "Upgrade to GitHub Pro or make this repository public to enable this feature." Until that changes, check the CI result on the PR before merging. Changing repository settings needs the owner's OK.
+A second job, **Secret scan**, runs gitleaks 8.30.1 (Docker image `ghcr.io/gitleaks/gitleaks`) over **every commit** (`fetch-depth: 0`), not only the PR's changes: a key that was committed and later deleted still fails it, because it stays in the history. Values are redacted in the log. Tested in Step 8.2a with a fake GitHub token on a throwaway branch: exit 1 with the file, still exit 1 after deleting the file, exit 0 on the clean branch. Run it locally with `gitleaks git --redact .` (`brew install gitleaks`). If a finding is a false positive, add a `.gitleaks.toml` allowlist entry with the reason, only with the owner's OK. If it is real: rotate the key first, then decide on a history rewrite (`docs/public-repo.md`).
+
+**Merging is not blocked by CI.** On this private repository with a free GitHub account, branch protection and rulesets are not available: the GitHub API answers 403 "Upgrade to GitHub Pro or make this repository public to enable this feature." Until that changes, check the CI result on the PR before merging. After the repository goes public, turn on the settings in `docs/public-repo.md` → GitHub settings. Changing repository settings needs the owner's OK.

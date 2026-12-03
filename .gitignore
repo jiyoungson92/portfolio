@@ -49,3 +49,6 @@ next-env.d.ts
 
 # before/after comparison captures (scripts/compare)
 /.compare
+
+# Claude Code personal settings
+.claude/settings.local.json

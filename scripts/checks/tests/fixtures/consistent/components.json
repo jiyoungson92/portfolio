@@ -15,7 +15,7 @@
     "description": "A native `<button>` that triggers an action on the current page.\nVariants: **primary** (filled) and **secondary** (outlined). Sizes: **md** (min 44px) and **sm** (min 32px).\n\n**Use when** the user performs an action: submit a form, open a dialog, toggle something.\n\n**Don't use when** the click navigates to another page or URL. Use a link (`<a>` / `next/link`) instead.\nDon't use `sm` for main touch targets on mobile; `md` meets the 44px minimum.\n\n`type` defaults to `\"button\"`, so it never submits a form by accident.\nThe focus ring (`color.focus.ring`) shows on keyboard focus (`:focus-visible`).\n\n@import import { Button } from \"@/components/Button\";",
     "methods": [],
     "displayName": "Button",
-    "definedInFile": "/Users/jiyoung/Projects/portfolio/src/components/Button/Button.tsx",
+    "definedInFile": "src/components/Button/Button.tsx",
     "actualName": "Button",
     "exportName": "Button",
     "props": {
@@ -154,7 +154,7 @@
     "description": "A static container with a surface background, border, rounded corners and inner padding.\nAn optional `media` area sits edge to edge at the top.\n\n**Use when** grouping related content into one visual unit, e.g. a project preview.\nUse `as` to pick the right element (`article` for standalone content, `li` inside a list).\n\n**Don't use when** the whole card must be clickable (not supported yet, see `docs/decisions.md`),\nor you only want spacing or a background (use layout CSS instead).\n\n@import import { Card } from \"@/components/Card\";",
     "methods": [],
     "displayName": "Card",
-    "definedInFile": "/Users/jiyoung/Projects/portfolio/src/components/Card/Card.tsx",
+    "definedInFile": "src/components/Card/Card.tsx",
     "actualName": "Card",
     "exportName": "Card",
     "props": {
@@ -264,7 +264,7 @@
     "description": "A section heading (`<h1>`–`<h6>`). `level` sets the document structure and `size` sets how big it looks.\nThey are separate on purpose.\n\n**Use when** a title starts a page or section. Pick `level` from the outline\n(one `h1` per page, no skipped levels), then set `size` only if the look must differ.\n\n**Don't use when** you only want big or bold text that doesn't start a section.\nUse `Text` instead, so screen-reader heading navigation stays meaningful.\n\n@import import { Heading } from \"@/components/Heading\";",
     "methods": [],
     "displayName": "Heading",
-    "definedInFile": "/Users/jiyoung/Projects/portfolio/src/components/Heading/Heading.tsx",
+    "definedInFile": "src/components/Heading/Heading.tsx",
     "actualName": "Heading",
     "exportName": "Heading",
     "props": {
@@ -379,7 +379,7 @@
     "description": "Body text as a paragraph (`<p>`) or inline run (`<span>`), in three sizes and two tones.\n\n**Use when** showing running text, descriptions, captions or labels next to other content.\n`tone=\"secondary\"` is for supporting information, not for the main message.\n\n**Don't use when** the text starts a section (use `Heading`), is a link (use `<a>` / `next/link`),\nor is a button label (put it inside `Button`).\n\n@import import { Text } from \"@/components/Text\";",
     "methods": [],
     "displayName": "Text",
-    "definedInFile": "/Users/jiyoung/Projects/portfolio/src/components/Text/Text.tsx",
+    "definedInFile": "src/components/Text/Text.tsx",
     "actualName": "Text",
     "exportName": "Text",
     "props": {
