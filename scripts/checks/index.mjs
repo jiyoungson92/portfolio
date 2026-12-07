@@ -1,9 +1,10 @@
 // Runs the deterministic checks and prints the results as tables. Exit code 1 if any check fails.
-// Usage: node scripts/checks/index.mjs [--only=contract,hardcoded,contrast,css-vars]
+// Usage: node scripts/checks/index.mjs [--only=contract,hardcoded,contrast,css-vars,content]
 // Needs storybook-static/manifests/components.json (npm run build-storybook) for the contract check.
 
 import { existsSync } from "node:fs";
 import path from "node:path";
+import { checkContent, loadContentInput } from "./content.mjs";
 import { checkContract, codeComponentsFromManifest } from "./contract.mjs";
 import { checkContrast } from "./contrast.mjs";
 import { checkCssVars, loadCssVarsInput } from "./css-vars.mjs";
@@ -15,7 +16,7 @@ const SB_MANIFEST = process.env.CHECKS_SB_MANIFEST ?? "storybook-static/manifest
 const FIGMA_MANIFEST = process.env.CHECKS_FIGMA_MANIFEST ?? "manifests/figma-manifest.json";
 
 const onlyArg = process.argv.find((a) => a.startsWith("--only="));
-const only = onlyArg ? onlyArg.slice(7).split(",") : ["contract", "hardcoded", "contrast", "css-vars"];
+const only = onlyArg ? onlyArg.slice(7).split(",") : ["contract", "hardcoded", "contrast", "css-vars", "content"];
 
 const table = (headers, rows) =>
   [`| ${headers.join(" | ")} |`, `| ${headers.map(() => "---").join(" | ")} |`, ...rows.map((r) => `| ${r.map((c) => String(c ?? "").replace(/\|/g, "\\|")).join(" | ")} |`)].join("\n");
@@ -89,9 +90,27 @@ if (only.includes("css-vars")) {
   else console.log("Every var() points at a defined variable.");
 }
 
+if (only.includes("content")) {
+  console.log("\n## Content\n");
+  const r = checkContent(loadContentInput());
+  results.push(r);
+  console.log(`Scanned ${r.scanned} files in content/ (${r.cases} cases) and public/images/.`);
+  if (r.failures.length) console.log("\n### Failing\n\n" + table(["File", "Problem"], r.failures.map((f) => [f.file, f.problem])));
+  else console.log("No NDA content in protected cases; every image has alt text.");
+  if (r.warnings.length) {
+    console.log(`\n### Warnings: ${r.warnings.length} placeholder(s) left (not a failure; replace before launch)\n`);
+    console.log(table(["File:line", "Text"], r.warnings.map((w) => [w.file, w.text])));
+  }
+}
+
 console.log("\n## Summary\n");
 const byName = new Map();
-for (const r of results) byName.set(r.name, (byName.get(r.name) ?? true) && r.ok);
-console.log(table(["Check", "Result"], [...byName].map(([n, ok]) => [n, ok ? "✓ pass" : "✗ FAIL"])));
+const warningCount = new Map();
+for (const r of results) {
+  byName.set(r.name, (byName.get(r.name) ?? true) && r.ok);
+  if (r.warnings?.length) warningCount.set(r.name, (warningCount.get(r.name) ?? 0) + r.warnings.length);
+}
+const label = (n, ok) => (ok ? "✓ pass" : "✗ FAIL") + (warningCount.get(n) ? ` (${warningCount.get(n)} warnings)` : "");
+console.log(table(["Check", "Result"], [...byName].map(([n, ok]) => [n, label(n, ok)])));
 const failed = [...byName.values()].some((ok) => !ok);
 process.exit(failed ? 1 : 0);

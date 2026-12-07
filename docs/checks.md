@@ -1,11 +1,11 @@
 # Checks
 
-Scripts decide pass or fail; nobody (and no AI) judges the result by eye. Four checks, each with tests that prove it fails when it should.
+Scripts decide pass or fail; nobody (and no AI) judges the result by eye. Five checks, each with tests that prove it fails when it should, plus an end-to-end test that the content editor is blocked in production.
 
 ## Run
 
 ```bash
-npm run check          # build Storybook → test the checks → run all four checks
+npm run check          # build Storybook → test the checks → run all five checks
 npm run check:ci       # same, without the Storybook build (CI builds it first)
 node scripts/checks/index.mjs --only=contract   # one check (needs storybook-static/)
 ```
@@ -65,6 +65,25 @@ To add a rule: add `{ id, fg, bg, kind, rule }` (bg can be `"$backgrounds"`). Ne
 
 Every `var(--x)` in the generated CSS (`src/styles/tokens.css`, `src/styles/tailwind-theme.css`) must point at a custom property defined there. A broken reference doesn't error in the browser: the property silently falls back to its initial value. A fallback (`var(--a, …)`) doesn't excuse it, and nested `var()` are checked too. The only variables defined elsewhere are the `next/font` variables (`--font-inter`, …), read from `variable: "…"` in `src/app/fonts.ts` (they are set on `<html>` at runtime). The table lists each undefined variable with file and line.
 
+## 5. Content (`scripts/checks/content.mjs`)
+
+Reads `content/` and `public/images/` as files (rules: `docs/content.md` → Rules).
+
+| Finding | Result |
+| --- | --- |
+| `[placeholder]` left in any content file | **warning**, listed with file:line; never fails. The summary shows `✓ pass (N warnings)` |
+| Protected (NDA) case with a field outside the listing stub, or anything under `visibility` | **fail** |
+| Protected case with a non-empty `process.mdoc` / `learnings.mdoc`, or any other file in its folder | **fail** |
+| Any file in `public/images/cases/<protected slug>/` | **fail** |
+| Image without alt text (YAML `{ image, alt }` pairs and Markdoc `![](…)`) | **fail** |
+| Image path whose file is missing from `public/` | **fail** |
+
+Not checkable by a script: whether a protected case's **title** may be public. That is a human check in every review summary (`docs/content.md` → Protected).
+
+## Editor blocked in production (`scripts/checks/admin-route.mjs`)
+
+`npm run test:admin-route` (after `npm run build`) starts `next start` with `NODE_ENV=production` on a free port and expects **404** for `/keystatic`, `/keystatic/collection/cases`, `/keystatic/singleton/hero`, `GET /api/keystatic/tree`, `POST /api/keystatic/update`, and **200** for `/` and `/work/sokos`. Exit 1 otherwise. CI runs it right after the build. Proven to fail (Step 8.2b): with the flag forced on, the editor answered 200 and the API 400, and the test exited 1.
+
 ## Before/after comparison (`scripts/compare/`)
 
 For changes that must not change how anything looks (refactors, Tailwind setup, a reset), or to see exactly what does change. It is a tool you run, not part of `npm run check`.
@@ -96,11 +115,13 @@ Story viewport globals (e.g. `mobile1`) are not applied by the capture; it rende
 
 `npm run test:checks` (`scripts/checks/tests/`, Node's built-in test runner). The contract tests use a frozen, consistent snapshot (`scripts/checks/tests/fixtures/consistent/`), so they test the checker and stay green while code is ahead of Figma; live drift is reported by the check itself. They feed broken inputs and expect failures, e.g. a renamed Button in the Figma manifest, a changed variable value, `#333` in CSS, `padding: 8px`, `p-[13px]` / `bg-[#333]` / `duration-150` in classes (also in a broken copy of `Button.tsx`), primitive classes such as `gap-space-4` / `bg-color-warm-900` in a component or page, a token pair below 4.5:1, a `var()` pointing at an undefined variable (also when it has a fallback, and with the generated CSS broken on purpose), and the CLI exiting 1 on a broken manifest.
 
+`content.test.mjs` uses deliberately wrong fixtures (`fixtures/content-broken/`: a protected case with `client` and metrics, with a `process.mdoc`, with an image; an image without alt in YAML and in Markdoc; a missing image file) and a correct one (`fixtures/content-ok/`: a protected stub, placeholders only warn). `work.test.mjs` checks the list rules in `src/lib/work.ts` (featured order, timeline order and year groups, Recent = 6, "More work" never shows the current case) with a made-up list, since one real case can't prove ordering. `keystatic-enabled.test.mjs` checks the editor flag (on only for `development`).
+
 `tailwind-theme.test.mjs` builds the real `globals.css` and checks that Tailwind's default classes (`bg-red-500`, `p-4`, `rounded`, `font-sans`, …) produce no CSS, that token classes produce `var(--token)`, and that the generated theme is up to date.
 
 ## CI
 
-`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`: Node from `.nvmrc` → `npm ci` → lint → type check (`npm run typecheck`) → build → Storybook build → `npm run check:ci`.
+`.github/workflows/ci.yml` runs on every pull request and on pushes to `main`: Node from `.nvmrc` → `npm ci` → lint → type check (`npm run typecheck`) → build → editor blocked in production (`npm run test:admin-route`) → Storybook build → `npm run check:ci`.
 
 A second job, **Secret scan**, runs gitleaks 8.30.1 (Docker image `ghcr.io/gitleaks/gitleaks`) over **every commit** (`fetch-depth: 0`), not only the PR's changes: a key that was committed and later deleted still fails it, because it stays in the history. Values are redacted in the log. Tested in Step 8.2a with a fake GitHub token on a throwaway branch: exit 1 with the file, still exit 1 after deleting the file, exit 0 on the clean branch. Run it locally with `gitleaks git --redact .` (`brew install gitleaks`). If a finding is a false positive, add a `.gitleaks.toml` allowlist entry with the reason, only with the owner's OK. If it is real: rotate the key first, then decide on a history rewrite (`docs/public-repo.md`).
 

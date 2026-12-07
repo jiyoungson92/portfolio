@@ -2,6 +2,12 @@
 
 Resolved items and past check results moved out of `gaps.md` (Step 5). Open questions stay in `gaps.md`; current rules are in the topic docs.
 
+## Resolved items (Step 8.2b content structure)
+
+| What | Decision | Status | Why |
+| --- | --- | --- | --- |
+| Case list rules | Kept as built: `current` → "Now"; Recent = newest 6 by timeline year; ties by featured order, then title; "More work" at Selected = featured cases topped up from the timeline to 3 | Resolved (owner, Step 8.2b review) | Rules in `docs/content.md` → Lists and `src/lib/work.ts`. |
+
 ## Resolved items (Step 8.2a public repository)
 
 | What | Decision | Status | Why |

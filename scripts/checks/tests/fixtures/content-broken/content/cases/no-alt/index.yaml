@@ -1,0 +1,15 @@
+# Deliberately wrong: an image without alt text, and an image path whose file doesn't exist.
+title: No Alt
+role: Designer
+disciplines:
+  - UI
+timelineYear: 2023
+current: false
+featured:
+  discriminant: false
+visibility:
+  discriminant: public
+  value:
+    cover:
+      image: /images/cases/no-alt/cover.png
+      alt: ''

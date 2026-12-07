@@ -16,3 +16,10 @@ export const cardGridSmall = "grid grid-cols-fill-layout-card-min-width-sm gap-l
 
 /** Empty slot placeholder: shows where content goes in this skeleton. */
 export const slot = "min-h-size-control-min-height-md p-space-container-padding rounded-radius-container bg-color-background-subtle text-color-text-secondary";
+
+/** Text link (interactive color, underline, focus ring). Adds no font settings, so a link inside a heading keeps the heading font. */
+export const textLink =
+  "text-color-interactive-default hover:text-color-interactive-hover underline outline-color-focus-ring focus-visible:outline-solid focus-visible:outline-(length:--focus-ring-width) focus-visible:outline-offset-(--focus-ring-offset)";
+
+/** Plain list reset for lists of cards or rows. */
+export const plainList = "list-none m-[0] p-[0]";

@@ -1,0 +1,16 @@
+title: Open Case
+role: Designer
+disciplines:
+  - UI
+timelineYear: 2022
+current: false
+featured:
+  discriminant: false
+visibility:
+  discriminant: public
+  value:
+    brief:
+      outcome: '[placeholder] One-line outcome'
+    cover:
+      image: null
+      alt: '[placeholder] Cover image'

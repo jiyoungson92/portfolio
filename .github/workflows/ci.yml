@@ -56,8 +56,11 @@ jobs:
       - name: Build (Next.js, runs the token build first)
         run: npm run build
 
+      - name: Content editor blocked in production (next start, expects 404 for /keystatic and its API)
+        run: npm run test:admin-route
+
       - name: Build Storybook (creates the components manifest)
         run: npm run build-storybook
 
-      - name: Deterministic checks (tests + contract, hard-coded values, contrast)
+      - name: Deterministic checks (tests + contract, hard-coded values, contrast, CSS variables, content)
         run: npm run check:ci

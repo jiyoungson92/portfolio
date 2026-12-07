@@ -1,0 +1,12 @@
+intro: '[placeholder] Introduction'
+experience:
+  - company: '[placeholder] Company'
+    role: '[placeholder] Role'
+    period: '[placeholder] Period'
+    description: '[placeholder] Description'
+skills:
+  - '[placeholder] Skill'
+outsideWork: '[placeholder] Outside work'
+portrait:
+  image: null
+  alt: '[placeholder] Portrait'

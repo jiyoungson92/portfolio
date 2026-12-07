@@ -1,0 +1,207 @@
+// Reads the content in content/ through Keystatic's reader (server only; docs/content.md).
+// Cache Components is on, so every file read sits in a `use cache` scope and becomes part of the
+// prerendered page. The returned data is plain (serialisable) so it can be cached and sent to client parts.
+import { readdirSync, statSync } from "node:fs";
+import path from "node:path";
+import Markdoc, { type Node as MarkdocNode, type RenderableTreeNode } from "@markdoc/markdoc";
+import { createReader } from "@keystatic/core/reader";
+import { cacheLife } from "next/cache";
+import keystaticConfig from "../../keystatic.config";
+import type { CaseSummary } from "./work";
+
+const reader = () => createReader(process.cwd(), keystaticConfig);
+
+/**
+ * Part of every cache key. In development it is the newest modification time in content/, so a save in
+ * the editor shows on the next page load instead of the cached read. In production the content is fixed at build time.
+ * (Synchronous fs reads are allowed during prerendering; node_modules/next/dist/docs → caching.)
+ */
+function contentVersion(): string {
+  if (process.env.NODE_ENV !== "development") return "build";
+  let newest = 0;
+  const walk = (dir: string) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      newest = Math.max(newest, statSync(full).mtimeMs);
+    }
+  };
+  walk(path.join(process.cwd(), "content"));
+  return String(newest);
+}
+
+export type ContentImage = { src: string | null; alt: string };
+
+export type CaseDetail = CaseSummary & {
+  period: string;
+  client: string;
+  website: string | null;
+  cover: ContentImage;
+  metrics: { value: string; label: string; description: string }[];
+  awards: { name: string; year: number | null }[];
+  brief: { outcome: string; context: string; contextImage: ContentImage };
+  standard: {
+    challenge: string;
+    challengeImage: ContentImage;
+    decisions: { title: string; body: string; image: ContentImage }[];
+  };
+  /** Markdoc render trees (plain objects), rendered by src/app/(site)/markdoc.tsx. */
+  deep: { process: RenderableTreeNode; learnings: RenderableTreeNode };
+};
+
+type CaseEntry = NonNullable<Awaited<ReturnType<ReturnType<typeof reader>["collections"]["cases"]["read"]>>>;
+
+const image = (value: { image: string | null; alt: string }): ContentImage => ({ src: value.image, alt: value.alt });
+
+function summarise(slug: string, entry: CaseEntry): CaseSummary {
+  const pub = entry.visibility.discriminant === "public" ? entry.visibility.value : null;
+  return {
+    slug,
+    title: entry.title,
+    role: entry.role,
+    disciplines: [...entry.disciplines],
+    timelineYear: entry.timelineYear,
+    current: entry.current,
+    featuredOrder: entry.featured.discriminant ? entry.featured.value.order : null,
+    isProtected: pub === null,
+    outcome: pub?.brief.outcome ?? null,
+    firstDecision: pub?.standard.decisions[0]?.title ?? null,
+    cover: pub ? image(pub.cover) : null,
+  };
+}
+
+/** Markdoc → a plain render tree. JSON round trip: Markdoc's Tag instances become plain objects for the cache. */
+async function renderTree(field: () => Promise<{ node: MarkdocNode }>): Promise<RenderableTreeNode> {
+  const { node } = await field();
+  const errors = Markdoc.validate(node);
+  if (errors.length) throw new Error(`Markdoc: ${errors.map((e) => e.error.message).join("; ")}`);
+  return JSON.parse(JSON.stringify(Markdoc.transform(node)));
+}
+
+/** Every case (public and protected) for the lists. */
+export async function getCaseSummaries(): Promise<CaseSummary[]> {
+  return getCaseSummariesCached(contentVersion());
+}
+
+async function getCaseSummariesCached(version: string): Promise<CaseSummary[]> {
+  "use cache";
+  cacheLife("max");
+  void version; // only part of the cache key (contentVersion)
+  const all = await reader().collections.cases.all();
+  return all.map(({ slug, entry }) => summarise(slug, entry));
+}
+
+/** Slugs that get a page: public cases only. */
+export async function getPublicCaseSlugs(): Promise<string[]> {
+  return (await getCaseSummaries()).filter((c) => !c.isProtected).map((c) => c.slug);
+}
+
+/** One public case with all depths, or null (unknown or protected). */
+export async function getCase(slug: string): Promise<CaseDetail | null> {
+  return getCaseCached(contentVersion(), slug);
+}
+
+async function getCaseCached(version: string, slug: string): Promise<CaseDetail | null> {
+  "use cache";
+  cacheLife("max");
+  void version; // only part of the cache key (contentVersion)
+  const entry = await reader().collections.cases.read(slug);
+  if (!entry || entry.visibility.discriminant !== "public") return null;
+  const pub = entry.visibility.value;
+  return {
+    ...summarise(slug, entry),
+    period: pub.period,
+    client: pub.client,
+    website: pub.website,
+    cover: image(pub.cover),
+    metrics: pub.metrics.map((m) => ({ ...m })),
+    awards: pub.awards.map((a) => ({ ...a })),
+    brief: { outcome: pub.brief.outcome, context: pub.brief.context, contextImage: image(pub.brief.contextImage) },
+    standard: {
+      challenge: pub.standard.challenge,
+      challengeImage: image(pub.standard.challengeImage),
+      decisions: pub.standard.decisions.map((d) => ({ title: d.title, body: d.body, image: image(d.image) })),
+    },
+    deep: { process: await renderTree(entry.process), learnings: await renderTree(entry.learnings) },
+  };
+}
+
+export type SideProject = {
+  slug: string;
+  title: string;
+  year: number;
+  description: string;
+  link: string | null;
+  media: "pebble-check" | "ribbon" | "moon";
+  image: ContentImage;
+};
+
+export async function getSideProjects(): Promise<SideProject[]> {
+  return getSideProjectsCached(contentVersion());
+}
+
+async function getSideProjectsCached(version: string): Promise<SideProject[]> {
+  "use cache";
+  cacheLife("max");
+  void version; // only part of the cache key (contentVersion)
+  const all = await reader().collections.sideProjects.all();
+  return all
+    .toSorted((a, b) => a.entry.order - b.entry.order)
+    .map(({ slug, entry }) => ({
+      slug,
+      title: entry.title,
+      year: entry.year,
+      description: entry.description,
+      link: entry.link,
+      media: entry.media,
+      image: image(entry.image),
+    }));
+}
+
+export type Hero = { eyebrow: string; headline: string };
+
+export async function getHero(): Promise<Hero> {
+  return getHeroCached(contentVersion());
+}
+
+async function getHeroCached(version: string): Promise<Hero> {
+  "use cache";
+  cacheLife("max");
+  void version; // only part of the cache key (contentVersion)
+  const hero = await reader().singletons.hero.readOrThrow();
+  return { eyebrow: hero.eyebrow, headline: hero.headline };
+}
+
+export type About = {
+  intro: string;
+  experience: { company: string; role: string; period: string; description: string }[];
+  skills: string[];
+  outsideWork: string;
+  portrait: ContentImage;
+};
+
+export async function getAbout(): Promise<About> {
+  return getAboutCached(contentVersion());
+}
+
+async function getAboutCached(version: string): Promise<About> {
+  "use cache";
+  cacheLife("max");
+  void version; // only part of the cache key (contentVersion)
+  const about = await reader().singletons.about.readOrThrow();
+  return {
+    intro: about.intro,
+    experience: about.experience.map((e) => ({ ...e })),
+    skills: [...about.skills],
+    outsideWork: about.outsideWork,
+    portrait: image(about.portrait),
+  };
+}
+
+/** Multiline text → paragraphs (blank line = new paragraph). */
+export function paragraphs(text: string): string[] {
+  return text
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+}
