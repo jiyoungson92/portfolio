@@ -85,6 +85,7 @@
   --radius-radius-container: var(--radius-container);
   --shadow-shadow-md: var(--shadow-md);
   --shadow-shadow-floating: var(--shadow-floating);
+  --spacing-size-6: var(--size-6);
   --spacing-size-8: var(--size-8);
   --spacing-size-20: var(--size-20);
   --spacing-size-32: var(--size-32);
@@ -101,6 +102,7 @@
   --spacing-size-control-min-height-md: var(--size-control-min-height-md);
   --spacing-size-icon-md: var(--size-icon-md);
   --spacing-size-marker: var(--size-marker);
+  --spacing-size-marker-sm: var(--size-marker-sm);
   --spacing-size-marker-lg: var(--size-marker-lg);
   --spacing-space-0: var(--space-0);
   --spacing-space-1: var(--space-1);

@@ -3,14 +3,13 @@ import { Heading } from "@/components/Heading";
 import { Pattern } from "@/components/Pattern";
 import { Shape } from "@/components/Shape";
 import { Text } from "@/components/Text";
-import { getAbout, getCaseSummaries, getContact, getHero, getHowIWork, getSideProjects, paragraphs, type SideProject } from "@/lib/content";
-import { selectedCases } from "@/lib/work";
+import { getAbout, getCaseSummaries, getContact, getHero, getHowIWork, getSideProjects, getWorkIntro, paragraphs, type SideProject } from "@/lib/content";
 import { AskTrigger } from "./ask";
 import { ContactEmail } from "./contact-email";
 import { ContentImageView } from "./content-image";
 import { HeroComposition } from "./hero-composition";
 import { cardGridSmall, container, dividedSection, plainList, sections, textLink } from "./layout-classes";
-import { WorkList } from "./work-bits";
+import { WorkIntroText, WorkList } from "./work-bits";
 
 // Home (design/prototype-spec.md §1). Content comes from content/ (docs/content.md).
 // Sections sit in the page container, except the full-width bands (Work's sand background, Contact's ribbon).
@@ -38,15 +37,15 @@ function SideMedia({ project, index }: { project: SideProject; index: number }) 
 }
 
 export default async function Home() {
-  const [hero, cases, howIWork, sideProjects, about, contact] = await Promise.all([
+  const [hero, cases, workIntro, howIWork, sideProjects, about, contact] = await Promise.all([
     getHero(),
     getCaseSummaries(),
+    getWorkIntro(),
     getHowIWork(),
     getSideProjects(),
     getAbout(),
     getContact(),
   ]);
-  const selectedCount = selectedCases(cases).length;
 
   return (
     <main>
@@ -74,9 +73,7 @@ export default async function Home() {
               <Heading id="work-title" level={2} size="section">
                 Work, 2018 to now
               </Heading>
-              <Text tone="secondary">
-                {selectedCount} selected, {cases.length} in total
-              </Text>
+              <WorkIntroText intro={workIntro} />
             </div>
             <WorkList cases={cases} />
           </div>

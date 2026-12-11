@@ -1442,6 +1442,28 @@
       "code": "Semantic variable layout/timeline/sticky-top (new in 8.3b)",
       "figma": "Not created yet",
       "reason": "Step 8.3b (sticky year labels on the Work timeline): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-size-6",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "size/6"
+      },
+      "code": "Primitive variable size/6 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (quiet timeline rows in Highlights): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-size-marker-sm",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "size/marker-sm"
+      },
+      "code": "Semantic variable size/marker-sm (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (quiet timeline rows in Highlights): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
     }
   ]
 }

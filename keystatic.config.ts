@@ -170,6 +170,15 @@ export default config({
         supportingLine: fields.text({ label: "Supporting line", description: "One or two sentences under the headline.", multiline: true, ...required }),
       },
     }),
+    work: singleton({
+      label: "Work (home section intro)",
+      path: "content/work",
+      format: { data: "yaml" },
+      schema: {
+        introHighlights: fields.text({ label: "Intro in Highlights", description: "One or two sentences under \"Work, 2018 to now\".", multiline: true, ...required }),
+        introDeepDive: fields.text({ label: "Intro in Deep dive", description: "One or two sentences under \"Work, 2018 to now\".", multiline: true, ...required }),
+      },
+    }),
     howIWork: singleton({
       label: "How I work now",
       path: "content/how-i-work",

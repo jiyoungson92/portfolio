@@ -126,13 +126,16 @@ Results, then the full story (Deep dive). In Highlights, a hint offers "Take the
 
 ## 5. Work section
 
-- Title "Work, 2018 to now"; note "3 selected, 9 in total". Full-width sand background (#ECE5D7 / surface sunken),
+- Title "Work, 2018 to now"; under it one intro line per reading mode (owner, 8.3b; editable in Keystatic, Work). Full-width sand background (#ECE5D7 / surface sunken),
   no border above or below.
 - One timeline, newest first, grouped by year ("Now" for current work). Year labels 26px, right-aligned next to
   the rail, on the line of the first dot of the year (desktop).
 - **Selected** (featured order: Sokos, Finnair onboard, Tender): large horizontal cards inside the timeline,
   media left (one-motif pattern) and body right in Highlights (Deep dive: see §4); surface color, no border, no shadow; a lemon pebble (no outline)
   on the rail. No "Selected" tag.
+- **Other cases** (owner, 8.3b: weaker than Selected). Highlights: a quiet line, title only, body size, secondary
+  text, a smaller dot (`size.marker-sm`). Deep dive: a public case is a low container (card surface, radius) that is a
+  link as a whole, with an arrow; a protected case has no page, so it stays a plain row with "On request".
 - **Mobile:** no rail and no year column (owner, 8.3b): the year is a small heading above its rows. Selected cards
   stack: image on top (16:10), text below; the 4 metrics become a 2 × 2 grid.
 - **Scroll (desktop):** each year label is sticky inside its year: it follows the reader until the next year

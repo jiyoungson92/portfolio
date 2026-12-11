@@ -21,6 +21,7 @@ Keystatic **0.6.10** (`@keystatic/core`, `@keystatic/next` 5.0.5), **local mode 
 | Cases | `content/cases/<slug>/index.yaml` + `body.mdoc` (public only) |
 | Side projects | `content/side-projects/<slug>.yaml` |
 | Hero | `content/hero.yaml` |
+| Work section intro (one line per reading mode) | `content/work.yaml` |
 | How I work now | `content/how-i-work.yaml` |
 | Contact | `content/contact.yaml` (heading, LinkedIn; the email is not here, see below) |
 | About | `content/about.yaml` |

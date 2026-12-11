@@ -7,10 +7,11 @@ import { Pattern } from "@/components/Pattern";
 import { useReading } from "@/components/ReadingController";
 import { Shape, SHAPE_COLORS } from "@/components/Shape";
 import { Text } from "@/components/Text";
+import type { WorkIntro } from "@/lib/content";
 import { groupByYear, moreWork, type CaseSummary } from "@/lib/work";
 import { CaseVisuals } from "./case-visuals";
 import { ContentImageView } from "./content-image";
-import { cardGridSmall, plainList, textLink } from "./layout-classes";
+import { cardGridSmall, focusRing, plainList, textLink } from "./layout-classes";
 
 // Work lists that follow the reading switch (design/prototype-spec.md §4–5).
 // One timeline with every case; Selected cases are large cards inside it, the others thin rows.
@@ -110,16 +111,55 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
   );
 }
 
-/** Any other case: a compact row, title left, period · category right (stacked below breakpoint.desktop). */
+/**
+ * Any other case (owner, 8.3b: weaker than Selected).
+ * Highlights: a quiet line, title only, body size in secondary text.
+ * Deep dive: a public case is a low container (card surface and radius); the whole row is the link, with an arrow;
+ * hover turns the title and arrow to the link hover color. A protected (NDA) case has no page, so it gets no container
+ * and no arrow (a box would look clickable): the same row on the band, with "On request" where the arrow goes.
+ */
 function CaseRow({ c, deep }: { c: CaseSummary; deep: boolean }) {
-  return (
-    <div className="flex flex-col breakpoint-desktop:flex-row breakpoint-desktop:items-baseline breakpoint-desktop:justify-between gap-space-stack-xs">
-      <CaseTitle c={c} level={4} linked={deep} />
-      <Text tone="secondary" size="sm" className="breakpoint-desktop:text-right">
-        {c.period} · {category(c)}
+  if (!deep) {
+    return (
+      <Text tone="secondary" as="p">
+        {c.title}
       </Text>
-    </div>
+    );
+  }
+  const body = (
+    <>
+      <div className="flex-1 min-w-[0] flex flex-col breakpoint-desktop:flex-row breakpoint-desktop:items-baseline breakpoint-desktop:justify-between gap-space-stack-xs">
+        <Heading level={4} size="item" className={c.isProtected ? undefined : "group-hover:text-color-interactive-hover"}>
+          {c.title}
+        </Heading>
+        <Text tone="secondary" size="sm" className="breakpoint-desktop:text-right">
+          {c.period} · {category(c)}
+        </Text>
+      </div>
+      {c.isProtected ? (
+        <Text tone="secondary" size="sm" className="flex-none">
+          On request
+        </Text>
+      ) : (
+        <span aria-hidden="true" className={`${TITLE_LINE} flex-none text-color-text-secondary group-hover:text-color-interactive-hover`}>
+          →
+        </span>
+      )}
+    </>
   );
+  const box = "flex items-start gap-space-stack-md rounded-card-radius px-card-padding py-space-stack-md";
+  if (c.isProtected) return <div className={box}>{body}</div>;
+  return (
+    <Link href={`/work/${c.slug}`} className={`group ${box} bg-card-background no-underline text-color-text-primary ${focusRing}`}>
+      {body}
+    </Link>
+  );
+}
+
+/** Work section intro under the title: one line per reading mode (content/work.yaml). */
+export function WorkIntroText({ intro }: { intro: WorkIntro }) {
+  const { mode } = useReading();
+  return <Text tone="secondary">{mode === "deep" ? intro.deepDive : intro.highlights}</Text>;
 }
 
 // Timeline (spec v3 §5; owner 8.3b: the year follows the reader, as on benshih.design).
@@ -131,12 +171,30 @@ function CaseRow({ c, deep }: { c: CaseSummary; deep: boolean }) {
 // Below breakpoint.desktop (owner, 8.3b): no year column and no rail, just the year as a small heading above its rows.
 const TITLE_LINE = "text-heading-size-item leading-heading-line-height-title";
 const YEAR_COLUMN = "hidden breakpoint-desktop:block flex-none w-layout-timeline-year-width";
-const RAIL_CELL = `relative hidden breakpoint-desktop:flex flex-none w-layout-timeline-rail-width justify-center ${TITLE_LINE}`;
+const RAIL_CELL = "relative hidden breakpoint-desktop:flex flex-none w-layout-timeline-rail-width justify-center";
 const RAIL_LINE = "absolute inset-y-[0] w-(length:--border-width-default) bg-color-border-subtle";
 const YEAR_LABEL =
   "m-[0] font-heading-font-family-section font-heading-font-weight-section text-font-size-timeline-year leading-heading-line-height-display text-color-text-secondary";
-// Space above a row's first title line: compact rows only have their own padding; Selected rows add the card padding.
-const LINE_OFFSET = { compact: "pt-space-stack-md", selected: "pt-space-stack-lg [&>*]:mt-card-padding" };
+// Row kinds (owner, 8.3b): Selected cards; the other cases as quiet lines (Highlights) or linked containers (Deep dive).
+type RowKind = "selected" | "quiet" | "linked";
+const rowKind = (c: CaseSummary, deep: boolean): RowKind => (c.featuredOrder !== null ? "selected" : deep ? "linked" : "quiet");
+// The first line of each kind: its font size and line height, so `h-lh` matches it.
+const LINE: Record<RowKind, string> = { selected: TITLE_LINE, linked: TITLE_LINE, quiet: "text-text-size-md leading-text-line-height" };
+// Space above a row's first line: the row's own padding, plus the card or container padding.
+const LINE_OFFSET: Record<RowKind, string> = {
+  selected: "pt-space-stack-lg [&>*]:mt-card-padding",
+  linked: "pt-space-stack-xs [&>*]:mt-space-stack-md",
+  quiet: "pt-space-stack-xs",
+};
+const ROW_CELL: Record<RowKind, string> = {
+  selected: "flex-1 min-w-[0] py-space-stack-xs breakpoint-desktop:py-space-stack-lg",
+  linked: "flex-1 min-w-[0] py-space-stack-xs",
+  quiet: "flex-1 min-w-[0] py-space-stack-xs",
+};
+const MARKER: Record<Exclude<RowKind, "selected">, string> = {
+  linked: "block size-size-marker rounded-radius-control bg-color-text-secondary",
+  quiet: "block size-size-marker-sm rounded-radius-control bg-color-text-secondary",
+};
 
 /** Home Work section body: one timeline, newest first, grouped by year ("Now" for current work). */
 export function WorkList({ cases }: { cases: CaseSummary[] }) {
@@ -147,13 +205,13 @@ export function WorkList({ cases }: { cases: CaseSummary[] }) {
   return (
     <div className="flex flex-col gap-layout-card-gap breakpoint-desktop:gap-[0]">
       {groupByYear(cases).map((group) => {
-        const first = group.cases[0].featuredOrder !== null ? "selected" : "compact";
+        const first = rowKind(group.cases[0], deep);
         return (
           <div key={group.label} className="flex">
             {/* Desktop: the sticky year beside the rail. Mobile: the same heading above the rows. Only one is ever
                 displayed, so assistive technology meets the year once. */}
             <div className={YEAR_COLUMN}>
-              <div className={`sticky top-layout-timeline-sticky-top flex justify-end ${LINE_OFFSET[first]} ${TITLE_LINE}`}>
+              <div className={`sticky top-layout-timeline-sticky-top flex justify-end ${LINE_OFFSET[first]} ${LINE[first]}`}>
                 <div className="flex items-center h-lh">
                   <h3 className={YEAR_LABEL}>
                     {group.label}
@@ -165,26 +223,20 @@ export function WorkList({ cases }: { cases: CaseSummary[] }) {
               <h3 className={`breakpoint-desktop:hidden ${YEAR_LABEL}`}>{group.label}</h3>
               <ol className={`${plainList} flex flex-col`}>
                 {group.cases.map((c) => {
-                  const kind = c.featuredOrder !== null ? "selected" : "compact";
+                  const kind = rowKind(c, deep);
                   return (
                     <li key={c.slug} className="flex gap-space-stack-md">
-                      <div className={`${RAIL_CELL} items-start ${LINE_OFFSET[kind]}`} aria-hidden="true">
+                      <div className={`${RAIL_CELL} items-start ${LINE_OFFSET[kind]} ${LINE[kind]}`} aria-hidden="true">
                         <span className={RAIL_LINE} />
                         <span className="relative flex items-center h-lh">
                           {kind === "selected" ? (
                             <Shape name="pebble" color="color.shape.3" className="size-size-marker-lg" />
                           ) : (
-                            <span className="block size-size-marker rounded-radius-control bg-color-text-secondary" />
+                            <span className={MARKER[kind]} />
                           )}
                         </span>
                       </div>
-                      <div
-                        className={
-                          kind === "selected"
-                            ? "flex-1 min-w-[0] breakpoint-desktop:py-space-stack-lg"
-                            : `flex-1 min-w-[0] py-space-stack-md border-b-solid border-b-(length:--border-width-default) border-b-color-border-subtle`
-                        }
-                      >
+                      <div className={ROW_CELL[kind]}>
                         {kind === "selected" ? <SelectedCard c={c} index={selectedIndex++} deep={deep} /> : <CaseRow c={c} deep={deep} />}
                       </div>
                     </li>

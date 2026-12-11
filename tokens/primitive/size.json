@@ -2,6 +2,9 @@
   "size": {
     "$type": "dimension",
     "$description": "Fixed sizes such as minimum touch targets. TEMPORARY values.",
+    "6": {
+      "$value": "6px"
+    },
     "8": {
       "$value": "8px"
     },

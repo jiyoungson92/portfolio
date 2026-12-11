@@ -38,6 +38,10 @@
       "$value": "{size.8}",
       "$description": "Small dot marking a position, e.g. timeline rows. TEMPORARY."
     },
+    "marker-sm": {
+      "$value": "{size.6}",
+      "$description": "Quiet marker, e.g. the other cases on the timeline in Highlights (owner, 8.3b: weaker than Selected). TEMPORARY."
+    },
     "marker-lg": {
       "$value": "{size.20}",
       "$description": "Larger marker for milestones, e.g. the lemon pebble of a Selected case on the timeline. TEMPORARY."
