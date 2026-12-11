@@ -107,7 +107,7 @@ Spec v3 (`design/prototype-spec.md` §2):
 - **Pill**: `site-header.background` (surface at 72%) + `backdrop-blur` (16px), 1px hairline (`border.hairline`, ink at 10%), no shadow, 4px inner padding. Items 40px from the breakpoint up, 44px below it (touch targets). Fixed at the top center (16px) from `breakpoint.desktop`; fixed at the bottom center below it, offset by `env(safe-area-inset-bottom)` (`bottom-site-header-safe`, `SiteHeader.css`; needs `viewport-fit=cover`). Pages add room at the bottom with `pb-page-safe-bottom`.
 - **Fold** (from the breakpoint only): past 40px of scroll the large name shrinks (`fold.scale`) and fades; "Jiyoung" fades in at the left of the pill (`aria-label="Jiyoung Son, home"`). When the large name has no room beside the centered pill (narrow desktop widths, about 768 to 940px), it starts folded. The hidden one is `inert` and `aria-hidden`. Reduced motion: fade only.
 - **Highlighter**: hover and keyboard focus on either name fill the lower 40% with lemon (`name.highlight`) from the left in 0.35s; under reduced motion it fades in. Removed on mouse out.
-- **Menu** (below the breakpoint): a disclosure, not a dialog. The button (`aria-expanded`, `aria-controls`) opens a panel just above the pill, in the pill's look (translucent surface, blur, hairline; `panel.radius` = the card radius, `panel.gap` above the pill) with the name (display font, ultramarine, with the highlighter) and the links (same items as the desktop pill, sand pill on the current one). Open, the button reads "Close", so there is no × button. Focus moves to the name; Escape closes it and focus returns to the button; a tap on the scrim (`panel.scrim`) also returns focus there; Tab past the last link or choosing a link closes it. The panel is in the "Main" nav (after the pill in the tab order, shown above it). Fades in (opacity only).
+- **Menu** (below the breakpoint): a disclosure, not a dialog. The button (`aria-expanded`, `aria-controls`) opens a panel just above the pill, in the pill's look (translucent surface, blur, hairline; `panel.radius` = the card radius, `panel.gap` above the pill) with the name (display font, ultramarine, with the highlighter) and the links (same items as the desktop pill, sand pill on the current one). The button is an icon: three lines (`MenuIcon`, named "Menu"); open, it shows × (`CloseIcon`, named "Close menu") in the same place, so the panel needs no close button of its own. Focus moves to the name; Escape closes it and focus returns to the button; a tap on the scrim (`panel.scrim`) also returns focus there; Tab past the last link or choosing a link closes it. The panel is in the "Main" nav (after the pill in the tab order, shown above it). Fades in (opacity only).
 
 ### Color token combinations (`site-header.*`)
 
@@ -166,7 +166,7 @@ Enter sends, Shift+Enter adds a line, Enter while an IME is composing never send
 
 ## Shared icons
 
-`src/components/icons.tsx`: `CloseIcon`, `SendIcon`, `ChatIcon`. Inline SVG, `currentColor`, `size.icon.md`, always `aria-hidden`; the control that holds one carries the label. Not a component in Storybook.
+`src/components/icons.tsx`: `CloseIcon`, `MenuIcon`, `SendIcon`, `ChatIcon`. Inline SVG, `currentColor`, `size.icon.md`, always `aria-hidden`; the control that holds one carries the label. Not a component in Storybook.
 
 ## Storybook
 

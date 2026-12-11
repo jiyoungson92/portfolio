@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type ComponentPropsWithRef, type ReactNode } from "react";
 import { cx } from "../cx";
+import { CloseIcon, MenuIcon } from "../icons";
 
 export type SiteHeaderLink = {
   /** Link target, e.g. "/#work" or "/about". */
@@ -91,7 +92,7 @@ const isCurrent = (href: string, path: string) => !href.includes("#") && href ==
  * Below `breakpoint.desktop` the same pill is fixed at the bottom center (above the browser toolbar,
  * with the safe-area inset), and the links collapse into a "Menu" button. Menu opens a panel just
  * above the pill, in the same translucent look: the name (display font) and the links. The button
- * then reads "Close"; Escape, a tap on the scrim and moving focus out also close it, and choosing a
+ * (a menu icon) then shows × and is named "Close menu"; Escape, a tap on the scrim and moving focus out also close it, and choosing a
  * link closes it. The name stays at the top and scrolls away without folding.
  * The current page's link gets a sand pill and `aria-current="page"`.
  *
@@ -251,10 +252,11 @@ export function SiteHeader({ name, shortName, homeHref = "/", links = [], curren
                   type="button"
                   aria-expanded={panelOpen}
                   aria-controls={panelId}
-                  className={cx(ITEM, "breakpoint-desktop:hidden")}
+                  aria-label={panelOpen ? "Close menu" : "Menu"}
+                  className={cx(ITEM, "justify-center breakpoint-desktop:hidden")}
                   onClick={() => (panelOpen ? closeMenu(true) : setMenuOpen(true))}
                 >
-                  {panelOpen ? "Close" : "Menu"}
+                  {panelOpen ? <CloseIcon /> : <MenuIcon />}
                 </button>
               </>
             ) : null}

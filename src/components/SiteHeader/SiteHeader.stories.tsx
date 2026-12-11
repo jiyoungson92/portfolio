@@ -99,7 +99,7 @@ export const Mobile: Story = {
 };
 
 /**
- * "Menu" opens a panel above the pill (same translucent look) with the name and the links; the button reads "Close".
+ * The menu icon button opens a panel above the pill (same translucent look) with the name and the links; it then shows × ("Close menu").
  * Focus moves to the name; Escape closes the panel and focus returns to the button.
  */
 export const MobileMenu: Story = {
@@ -109,7 +109,7 @@ export const MobileMenu: Story = {
     const menu = canvas.getByRole("button", { name: "Menu" });
     if (getComputedStyle(menu).display === "none") return; // wider than breakpoint.desktop: no Menu button
     await userEvent.click(menu);
-    await expect(menu).toHaveAccessibleName("Close");
+    await expect(menu).toHaveAccessibleName("Close menu");
     await expect(menu).toHaveAttribute("aria-expanded", "true");
     const panel = within(canvasElement.ownerDocument.getElementById(menu.getAttribute("aria-controls") ?? "") ?? canvasElement);
     await waitFor(() => expect(panel.getByRole("link", { name: "Jiyoung Son" })).toHaveFocus());
