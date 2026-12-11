@@ -37,6 +37,10 @@ test("image path whose file is missing fails", () => {
   assert.match(problems(broken()), /cover: image file \/images\/cases\/no-alt\/cover\.png not found/);
 });
 
+test("Deep dive video path whose file is missing fails", () => {
+  assert.match(problems(broken()), /visuals\[0\]: video file \/videos\/cases\/no-alt\/recording\.mp4 not found/);
+});
+
 test("correct protected stub passes; placeholders are warnings, not failures", () => {
   const r = checkContent(loadContentInput({ root: path.join(FIXTURES, "content-ok") }));
   assert.equal(r.ok, true, problems(r));

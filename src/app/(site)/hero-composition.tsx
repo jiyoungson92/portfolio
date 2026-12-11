@@ -1,30 +1,14 @@
 "use client";
 
-import { useState, useSyncExternalStore, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { cx } from "@/components/cx";
 import { Shape } from "@/components/Shape";
+import { useReducedMotion } from "./use-reduced-motion";
 
 // Hero shape composition (design/prototype-spec.md §3). One square frame; every shape is placed and sized in % of
 // the frame width (layout.hero.shape.* tokens), so the whole composition scales as one unit.
 // Decorative shapes wiggle on hover (mouse only). The sun turns slowly and is a real button that pauses and plays it
 // (WCAG 2.2.2); under prefers-reduced-motion it starts paused.
-
-const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
-
-function subscribeReducedMotion(onChange: () => void) {
-  const query = window.matchMedia(REDUCED_MOTION);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-}
-
-/** Whether the user asked for reduced motion (false on the server, where the CSS `motion-safe:` variant decides). */
-function useReducedMotion() {
-  return useSyncExternalStore(
-    subscribeReducedMotion,
-    () => window.matchMedia(REDUCED_MOTION).matches,
-    () => false,
-  );
-}
 
 /** The slowly turning sun: a toggle button. Until the user presses it, it follows prefers-reduced-motion. */
 function Sun() {

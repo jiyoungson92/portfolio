@@ -114,8 +114,11 @@ Results, then the full story (Deep dive). In Highlights, a hint offers "Take the
   State persists across pages.
 - Highlights: home Selected cards show the case summary (outcome, context, 4 numbers, award); other items show title,
   period and category only. No links to case pages.
-- Deep dive: cards are short (outcome, role, key decision) and titles link to the case pages; case pages show the
-  full story.
+- Deep dive: titles link to the case pages; case pages show the full story. Selected cards drop the cover and the
+  left/right layout (owner, 8.3b): the body takes the full card width with outcome, up to 2 visuals (e.g. screen
+  recordings, each at its own size; 2 side by side on desktop, stacked on mobile), the metrics, role and key
+  decision. Videos play muted and looped while on screen, with a Pause/Play video button (WCAG 2.2.2); under
+  reduced motion they start paused.
 - Content model per case (built in 8.3a, PR #16): a summary group (outcome, context, up to 4 metrics, award,
   one-line key decision) + one Markdoc body written in order (challenge, decisions, process, what I learned).
   Sokos metrics: +24% bookings, +20% revenue, +40% conversion, 4.5/5 CES; +16% rooms sold moves to the body.
@@ -128,7 +131,7 @@ Results, then the full story (Deep dive). In Highlights, a hint offers "Take the
 - One timeline, newest first, grouped by year ("Now" for current work). Year labels 26px, right-aligned next to
   the rail, on the line of the first dot of the year (desktop).
 - **Selected** (featured order: Sokos, Finnair onboard, Tender): large horizontal cards inside the timeline,
-  media left (one-motif pattern), body right; surface color, no border, no shadow; a lemon pebble (no outline)
+  media left (one-motif pattern) and body right in Highlights (Deep dive: see §4); surface color, no border, no shadow; a lemon pebble (no outline)
   on the rail. No "Selected" tag.
 - **Mobile:** no rail and no year column (owner, 8.3b): the year is a small heading above its rows. Selected cards
   stack: image on top (16:10), text below; the 4 metrics become a 2 × 2 grid.

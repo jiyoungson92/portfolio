@@ -73,6 +73,32 @@ export default config({
               client: fields.text({ label: "Client", ...required }),
               website: fields.url({ label: "Website" }),
               cover: imageWithAlt("Cover", "cases", "Card and case header media. A pattern stands in until there is an image."),
+              visuals: fields.array(
+                fields.object({
+                  video: fields.file({
+                    label: "Video (e.g. a screen recording)",
+                    description: "Optional. Plays muted and looped on the Deep dive card, with a pause button. Keep it short and small (MP4).",
+                    directory: "public/videos/cases",
+                    publicPath: "/videos/cases/",
+                  }),
+                  image: fields.image({
+                    label: "Image, or the video's poster",
+                    directory: "public/images/cases",
+                    publicPath: "/images/cases/",
+                  }),
+                  alt: fields.text({
+                    label: "Alt text",
+                    description: "Required. What the visual shows (for a video: what happens in it). Until the file exists, start with [placeholder].",
+                    ...required,
+                  }),
+                }),
+                {
+                  label: "Deep dive visuals",
+                  description: "Up to 2. The home card shows them in Deep dive mode instead of the cover, sized to the card; 2 sit side by side from breakpoint.desktop.",
+                  itemLabel: (props) => props.fields.alt.value || "Visual",
+                  validation: { length: { max: 2 } },
+                },
+              ),
               summary: fields.object(
                 {
                   outcome: fields.text({ label: "One-line outcome", ...required }),

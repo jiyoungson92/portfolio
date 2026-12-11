@@ -19,6 +19,10 @@ visibility:
     cover:
       image: null
       alt: "[placeholder] Cover image for the Finnair onboard service case"
+    visuals:
+      - video: null
+        image: null
+        alt: "[placeholder] Screen recording: a crew member takes an order and payment in SkyControl"
     summary:
       outcome: SkyControl lets cabin crew handle onboard orders and payments from their phones, so they can spend more time with passengers.
       context: On an A350 long-haul flight, about 280 Economy passengers are served by 4 to 6 of the 7 to 9 cabin crew. Juggling payments, terminals and other tasks left crew only a few minutes per passenger.

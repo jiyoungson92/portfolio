@@ -72,6 +72,7 @@ function summarise(slug: string, entry: CaseEntry): CaseSummary {
     role: pub?.role ?? null,
     summary: pub ? summaryGroup(pub.summary) : null,
     cover: pub ? image(pub.cover) : null,
+    visuals: pub ? pub.visuals.map((v) => ({ video: v.video, image: v.image, alt: v.alt })) : [],
   };
 }
 

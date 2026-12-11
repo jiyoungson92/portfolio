@@ -1,4 +1,4 @@
-# Deliberately wrong: an image without alt text, and an image path whose file doesn't exist.
+# Deliberately wrong: an image without alt text, and an image and a video path whose files don't exist.
 title: No Alt
 period: "2023"
 disciplines:
@@ -14,3 +14,7 @@ visibility:
     cover:
       image: /images/cases/no-alt/cover.png
       alt: ''
+    visuals:
+      - video: /videos/cases/no-alt/recording.mp4
+        image: null
+        alt: Screen recording

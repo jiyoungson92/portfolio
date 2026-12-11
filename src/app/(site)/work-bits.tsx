@@ -8,6 +8,7 @@ import { useReading } from "@/components/ReadingController";
 import { Shape, SHAPE_COLORS } from "@/components/Shape";
 import { Text } from "@/components/Text";
 import { groupByYear, moreWork, type CaseSummary } from "@/lib/work";
+import { CaseVisuals } from "./case-visuals";
 import { ContentImageView } from "./content-image";
 import { cardGridSmall, plainList, textLink } from "./layout-classes";
 
@@ -69,11 +70,16 @@ export function Metrics({ metrics }: { metrics: { value: string; label: string }
   );
 }
 
-/** A Selected case: a large horizontal card (media left, body right; stacked on mobile). */
+/**
+ * A Selected case. Highlights: a horizontal card with a brief cover on the left (stacked on mobile).
+ * Deep dive (owner, 8.3b): no cover; the card body takes the full width and shows the case's visuals (up to 2,
+ * e.g. screen recordings) before the metrics, then role and key decision.
+ */
 function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep: boolean }) {
   const s = c.summary;
+  const showDeep = deep && s !== null;
   return (
-    <Card as="div" variant="horizontal" media={<CaseMedia c={c} index={index} fill />}>
+    <Card as="div" variant="horizontal" media={showDeep ? undefined : <CaseMedia c={c} index={index} fill />}>
       <CaseTitle c={c} level={4} linked={deep} />
       <Text tone="secondary" size="sm">
         {c.period} · {category(c)}
@@ -83,6 +89,8 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
       ) : deep ? (
         <>
           <Text>{s.outcome}</Text>
+          <CaseVisuals visuals={c.visuals} />
+          <Metrics metrics={s.metrics} />
           {c.role && <Text tone="secondary">{c.role}</Text>}
           <Text tone="secondary">Key decision: {s.keyDecision}</Text>
         </>

@@ -16,6 +16,7 @@ const c = (slug, timelineYear, extra = {}) => ({
   role: "Designer",
   summary: null,
   cover: null,
+  visuals: [],
   ...extra,
 });
 

@@ -52,6 +52,7 @@ Fields in **bold** are the listing stub: the only fields a protected case may ha
 | client | text | ✓ | |
 | website | URL | | |
 | cover | image + alt | alt ✓ | card and case header; a pattern stands in without an image |
+| visuals | up to 2 × (video file, image, alt) | alt ✓ | Deep dive home card only, before the metrics. Video (`public/videos/cases/`) plays muted and looped with the image as its poster; image alone is a still; neither = a placeholder showing the alt text. The content check fails a missing video or image file |
 | Summary: outcome | text, one line | ✓ | |
 | Summary: context | multiline text | ✓ | |
 | Summary: metrics | up to 4 × value, label, description | | "Results"; the description shows on the case page only |
