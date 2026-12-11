@@ -193,7 +193,7 @@ export function WorkIntroText({ intro }: { intro: WorkIntro }) {
   return <Text tone="secondary">{mode === "deep" ? intro.deepDive : intro.highlights}</Text>;
 }
 
-// Timeline (spec v3 §5; owner 8.3b: the year follows the reader, as on benshih.design).
+// Timeline (spec v3 §5; owner 8.3b: the year follows the reader).
 // From breakpoint.desktop: each year is a group of [year column | rail | rows]. The year label is sticky inside its
 // group, so it stays beside the rows while that year scrolls past and the next year's group pushes it out.
 // The rail is one continuous line: each row draws its own piece edge to edge, and rows and groups have no gaps.

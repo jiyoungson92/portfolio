@@ -140,7 +140,7 @@ Results, then the full story (Deep dive). In Highlights, a hint offers "Take the
 - **Mobile:** no rail and no year column (owner, 8.3b): the year is a small heading above its rows. Selected cards
   stack: image on top (16:10), text below; the 4 metrics become a 2 × 2 grid.
 - **Scroll (desktop):** each year label is sticky inside its year: it follows the reader until the next year
-  pushes it out (owner, 8.3b, after benshih.design).
+  pushes it out (owner, 8.3b).
 - **Other items:** thin rows (title left, period · category right; stacked on mobile), thin `border.subtle`
   dividers, a small muted dot on the rail.
 - One continuous rail through the whole list (no gaps between year groups); year labels sit in a narrow column
