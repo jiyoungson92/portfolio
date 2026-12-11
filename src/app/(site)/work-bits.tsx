@@ -164,20 +164,12 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
 }
 
 /**
- * Any other case (owner, 8.3b: weaker than Selected).
- * Highlights: a quiet line, title only, body size in secondary text.
- * Deep dive: a low container (card surface and radius) with the title and the disciplines under it (no period: the
+ * Any other case, in Deep dive only (owner, 8.3b: Highlights shows the Selected cases alone).
+ * A low container (card surface and radius) with the title and the disciplines under it (no period: the
  * timeline already shows the year) that links as a whole to the case page, with an arrow; hover
  * turns the title and arrow to the link hover color. Protected cases link to their public summary page.
  */
-function CaseRow({ c, deep }: { c: CaseSummary; deep: boolean }) {
-  if (!deep) {
-    return (
-      <Text tone="secondary" as="p">
-        {c.title}
-      </Text>
-    );
-  }
+function CaseRow({ c }: { c: CaseSummary }) {
   return (
     <CaseLink c={c} className="bg-card-background px-card-padding py-space-stack-md">
       <div className="flex items-center gap-space-stack-md">
@@ -214,37 +206,38 @@ const RAIL_CELL = "relative hidden breakpoint-desktop:flex flex-none w-layout-ti
 const RAIL_LINE = "absolute inset-y-[0] w-(length:--border-width-default) bg-color-border-subtle";
 const YEAR_LABEL =
   "m-[0] font-heading-font-family-section font-heading-font-weight-section text-font-size-timeline-year leading-heading-line-height-display text-color-text-secondary";
-// Row kinds (owner, 8.3b): Selected cards; the other cases as quiet lines (Highlights) or linked containers (Deep dive).
-type RowKind = "selected" | "quiet" | "linked";
-const rowKind = (c: CaseSummary, deep: boolean): RowKind => (c.featuredOrder !== null ? "selected" : deep ? "linked" : "quiet");
+// Row kinds: Selected cards, and the other cases as linked containers (Deep dive only).
+type RowKind = "selected" | "linked";
+const rowKind = (c: CaseSummary): RowKind => (c.featuredOrder !== null ? "selected" : "linked");
 // The first line of each kind: its font size and line height, so `h-lh` matches it.
-const LINE: Record<RowKind, string> = { selected: TITLE_LINE, linked: TITLE_LINE, quiet: "text-text-size-md leading-text-line-height" };
+const LINE: Record<RowKind, string> = { selected: TITLE_LINE, linked: TITLE_LINE };
 // Space above a row's first line: the row's own padding, plus the card or container padding.
 const LINE_OFFSET: Record<RowKind, string> = {
   selected: "pt-space-stack-lg [&>*]:mt-card-padding",
   linked: "pt-space-stack-xs [&>*]:mt-space-stack-md",
-  quiet: "pt-space-stack-xs",
 };
 const ROW_CELL: Record<RowKind, string> = {
   selected: "flex-1 min-w-[0] py-space-stack-xs breakpoint-desktop:py-space-stack-lg",
   linked: "flex-1 min-w-[0] py-space-stack-xs",
-  quiet: "flex-1 min-w-[0] py-space-stack-xs",
 };
 const MARKER: Record<Exclude<RowKind, "selected">, string> = {
   linked: "block size-size-marker rounded-radius-control bg-color-text-secondary",
-  quiet: "block size-size-marker-sm rounded-radius-control bg-color-text-secondary",
 };
 
-/** Home Work section body: one timeline, newest first, grouped by year ("Now" for current work). */
-export function WorkList({ cases }: { cases: CaseSummary[] }) {
+/**
+ * Home Work section body: one timeline, newest first, grouped by year ("Now" for current work).
+ * Highlights shows the Selected cases only (owner, 8.3b); Deep dive shows every case.
+ */
+export function WorkList({ cases: all }: { cases: CaseSummary[] }) {
   const { mode } = useReading();
   const deep = mode === "deep";
+  const cases = deep ? all : all.filter((c) => c.featuredOrder !== null);
   if (cases.length === 0) return <Text tone="secondary">No cases yet.</Text>;
   let selectedIndex = 0;
   return (
     <div className="flex flex-col gap-layout-card-gap breakpoint-desktop:gap-[0]">
       {groupByYear(cases).map((group) => {
-        const first = rowKind(group.cases[0], deep);
+        const first = rowKind(group.cases[0]);
         return (
           <div key={group.label} className="flex">
             {/* Desktop: the sticky year beside the rail. Mobile: the same heading above the rows. Only one is ever
@@ -262,7 +255,7 @@ export function WorkList({ cases }: { cases: CaseSummary[] }) {
               <h3 className={`breakpoint-desktop:hidden ${YEAR_LABEL}`}>{group.label}</h3>
               <ol className={`${plainList} flex flex-col`}>
                 {group.cases.map((c) => {
-                  const kind = rowKind(c, deep);
+                  const kind = rowKind(c);
                   return (
                     <li key={c.slug} className="flex gap-space-stack-md">
                       <div className={`${RAIL_CELL} items-start ${LINE_OFFSET[kind]} ${LINE[kind]}`} aria-hidden="true">
@@ -276,7 +269,7 @@ export function WorkList({ cases }: { cases: CaseSummary[] }) {
                         </span>
                       </div>
                       <div className={ROW_CELL[kind]}>
-                        {kind === "selected" ? <SelectedCard c={c} index={selectedIndex++} deep={deep} /> : <CaseRow c={c} deep={deep} />}
+                        {kind === "selected" ? <SelectedCard c={c} index={selectedIndex++} deep={deep} /> : <CaseRow c={c} />}
                       </div>
                     </li>
                   );

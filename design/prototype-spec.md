@@ -115,7 +115,7 @@ Results, then the full story (Deep dive). In Highlights, a hint offers "Take the
 - Highlights (owner, 8.3b: a one-pager to skim; it looks detailed and holds a bit more on the page): Selected cards
   are full width with outcome, context, up to 2 visuals shown large (e.g. screen recordings, each at its own size;
   2 side by side on desktop, stacked on mobile; the cover pattern when there are none), the 4 numbers and the
-  award. Other items are quiet title-only lines. No links to case pages. Videos play muted and looped while on
+  award. Other cases are not shown. No links to case pages. Videos play muted and looped while on
   screen, with a Pause/Play video button (WCAG 2.2.2); under reduced motion they start paused.
 - Deep dive (owner, 8.3b: case by case; every case has a page): Selected cards are horizontal (cover left; outcome,
   role and key decision right) and other cases are low containers; each card or row is one link with an arrow.
@@ -134,8 +134,7 @@ Results, then the full story (Deep dive). In Highlights, a hint offers "Take the
 - **Selected** (featured order: Sokos, Finnair onboard, Tender): large horizontal cards inside the timeline,
   full width in Highlights, media left (one-motif pattern) and body right in Deep dive (see §4); surface color, no border, no shadow; a lemon pebble (no outline)
   on the rail. No "Selected" tag.
-- **Other cases** (owner, 8.3b: weaker than Selected). Highlights: a quiet line, title only, body size, secondary
-  text, a smaller dot (`size.marker-sm`). Deep dive: a low container (card surface, radius) that is a link as a whole:
+- **Other cases**: not shown in Highlights (owner, 8.3b: the Selected cases alone). Deep dive: a low container (card surface, radius) that is a link as a whole:
   title, the disciplines under it (no period: the timeline shows the year) and an arrow icon (protected cases link
   to their public summary page).
 - **Mobile:** no rail and no year column (owner, 8.3b): the year is a small heading above its rows. Selected cards

@@ -60,7 +60,6 @@
   --radius-lg: 16px;
   --radius-pill: 999px;
   --shadow-md: 0px 8px 24px 0px #1e1a161f; /** Soft lift: ink at 12%. */
-  --size-6: 6px;
   --size-8: 8px;
   --size-20: 20px;
   --size-32: 32px;
@@ -169,7 +168,6 @@
   --size-control-min-height-md: var(--size-44); /** Minimum touch target for medium controls */
   --size-icon-md: var(--size-20); /** Small inline icons (close, send, chat). TEMPORARY. */
   --size-marker: var(--size-8); /** Small dot marking a position, e.g. timeline rows. TEMPORARY. */
-  --size-marker-sm: var(--size-6); /** Quiet marker, e.g. the other cases on the timeline in Highlights (owner, 8.3b: weaker than Selected). TEMPORARY. */
   --size-marker-lg: var(--size-20); /** Larger marker for milestones, e.g. the lemon pebble of a Selected case on the timeline. TEMPORARY. */
   --border-width-default: var(--border-width-1); /** Default border */
   --border-width-strong: var(--border-width-1-5); /** Borders of things you can operate (with color.border.strong) */
