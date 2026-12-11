@@ -14,8 +14,8 @@ import { cardGridSmall, plainList, textLink } from "./layout-classes";
 // Work lists that follow the reading switch (design/prototype-spec.md §4–5).
 // One timeline with every case; Selected cases are large cards inside it, the others thin rows.
 // Highlights: Selected cards show the case summary, no links. Deep dive: short cards whose titles link to the case pages.
-// Look (Step 8.3b): a sand band (page.tsx), one continuous rail, year labels beside it, a lemon pebble for
-// Selected cases and a small muted dot for the others.
+// Look (Step 8.3b): a sand band (page.tsx), one continuous rail, sticky year labels beside it, a lemon pebble for
+// Selected cases and a small muted dot for the others; no rail on mobile.
 
 /** Line shown instead of the summary for a protected (NDA) case. */
 const PROTECTED_LINE = "The full story is shared on request.";
@@ -114,16 +114,21 @@ function CaseRow({ c, deep }: { c: CaseSummary; deep: boolean }) {
   );
 }
 
-// Timeline row cells (spec v3 §5). Cells start at the title's first line: `h-lh` is one line of the item title
-// (the cell carries the title's font size and line height), so year labels and dots center on that line.
-// A Selected row centers its pebble and year on the card instead.
+// Timeline (spec v3 §5; owner 8.3b: the year follows the reader, as on benshih.design).
+// From breakpoint.desktop: each year is a group of [year column | rail | rows]. The year label is sticky inside its
+// group, so it stays beside the rows while that year scrolls past and the next year's group pushes it out.
+// The rail is one continuous line: each row draws its own piece edge to edge, and rows and groups have no gaps.
+// Markers and the label sit on the first line of a row's title (`h-lh` is one line of the item title: the cells carry
+// the title's font size and line height); in a Selected row that line is inside the card, below its padding.
+// Below breakpoint.desktop (owner, 8.3b): no year column and no rail, just the year as a small heading above its rows.
 const TITLE_LINE = "text-heading-size-item leading-heading-line-height-title";
-const YEAR_CELL = `flex-none w-layout-timeline-year-width flex justify-end ${TITLE_LINE}`;
-const RAIL_CELL = `relative flex-none w-layout-timeline-rail-width flex justify-center ${TITLE_LINE}`;
-// One continuous rail: each row draws its own piece edge to edge, and rows have no gap between them.
+const YEAR_COLUMN = "hidden breakpoint-desktop:block flex-none w-layout-timeline-year-width";
+const RAIL_CELL = `relative hidden breakpoint-desktop:flex flex-none w-layout-timeline-rail-width justify-center ${TITLE_LINE}`;
 const RAIL_LINE = "absolute inset-y-[0] w-(length:--border-width-default) bg-color-border-subtle";
 const YEAR_LABEL =
   "m-[0] font-heading-font-family-section font-heading-font-weight-section text-font-size-timeline-year leading-heading-line-height-display text-color-text-secondary";
+// Space above a row's first title line: compact rows only have their own padding; Selected rows add the card padding.
+const LINE_OFFSET = { compact: "pt-space-stack-md", selected: "pt-space-stack-lg [&>*]:mt-card-padding" };
 
 /** Home Work section body: one timeline, newest first, grouped by year ("Now" for current work). */
 export function WorkList({ cases }: { cases: CaseSummary[] }) {
@@ -132,44 +137,57 @@ export function WorkList({ cases }: { cases: CaseSummary[] }) {
   if (cases.length === 0) return <Text tone="secondary">No cases yet.</Text>;
   let selectedIndex = 0;
   return (
-    <ol className={`${plainList} flex flex-col`}>
-      {groupByYear(cases).flatMap((group) =>
-        group.cases.map((c, i) => {
-          const selected = c.featuredOrder !== null;
-          const align = selected ? "items-center" : "items-start";
-          return (
-            <li key={c.slug} className="flex gap-space-stack-md">
-              <div className={`${YEAR_CELL} ${align}`}>
-                {i === 0 ? (
-                  <div className="flex items-center h-lh">
-                    <h3 className={YEAR_LABEL}>{group.label}</h3>
-                  </div>
-                ) : null}
+    <div className="flex flex-col gap-layout-card-gap breakpoint-desktop:gap-[0]">
+      {groupByYear(cases).map((group) => {
+        const first = group.cases[0].featuredOrder !== null ? "selected" : "compact";
+        return (
+          <div key={group.label} className="flex">
+            {/* Desktop: the sticky year beside the rail. Mobile: the same heading above the rows. Only one is ever
+                displayed, so assistive technology meets the year once. */}
+            <div className={YEAR_COLUMN}>
+              <div className={`sticky top-layout-timeline-sticky-top flex justify-end ${LINE_OFFSET[first]} ${TITLE_LINE}`}>
+                <div className="flex items-center h-lh">
+                  <h3 className={YEAR_LABEL}>
+                    {group.label}
+                  </h3>
+                </div>
               </div>
-              <div className={`${RAIL_CELL} ${align}`} aria-hidden="true">
-                <span className={RAIL_LINE} />
-                <span className="relative flex items-center h-lh">
-                  {selected ? (
-                    <Shape name="pebble" color="color.shape.3" className="size-size-marker-lg" />
-                  ) : (
-                    <span className="block size-size-marker rounded-radius-control bg-color-text-secondary" />
-                  )}
-                </span>
-              </div>
-              <div
-                className={
-                  selected
-                    ? "flex-1 min-w-[0] py-space-stack-lg"
-                    : "flex-1 min-w-[0] py-space-stack-md border-b-solid border-b-(length:--border-width-default) border-b-color-border-subtle"
-                }
-              >
-                {selected ? <SelectedCard c={c} index={selectedIndex++} deep={deep} /> : <CaseRow c={c} deep={deep} />}
-              </div>
-            </li>
-          );
-        }),
-      )}
-    </ol>
+            </div>
+            <div className="flex-1 min-w-[0] flex flex-col gap-space-stack-md breakpoint-desktop:gap-[0]">
+              <h3 className={`breakpoint-desktop:hidden ${YEAR_LABEL}`}>{group.label}</h3>
+              <ol className={`${plainList} flex flex-col`}>
+                {group.cases.map((c) => {
+                  const kind = c.featuredOrder !== null ? "selected" : "compact";
+                  return (
+                    <li key={c.slug} className="flex gap-space-stack-md">
+                      <div className={`${RAIL_CELL} items-start ${LINE_OFFSET[kind]}`} aria-hidden="true">
+                        <span className={RAIL_LINE} />
+                        <span className="relative flex items-center h-lh">
+                          {kind === "selected" ? (
+                            <Shape name="pebble" color="color.shape.3" className="size-size-marker-lg" />
+                          ) : (
+                            <span className="block size-size-marker rounded-radius-control bg-color-text-secondary" />
+                          )}
+                        </span>
+                      </div>
+                      <div
+                        className={
+                          kind === "selected"
+                            ? "flex-1 min-w-[0] breakpoint-desktop:py-space-stack-lg"
+                            : `flex-1 min-w-[0] py-space-stack-md border-b-solid border-b-(length:--border-width-default) border-b-color-border-subtle`
+                        }
+                      >
+                        {kind === "selected" ? <SelectedCard c={c} index={selectedIndex++} deep={deep} /> : <CaseRow c={c} deep={deep} />}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          </div>
+        );
+      })}
+    </div>
   );
 }
 

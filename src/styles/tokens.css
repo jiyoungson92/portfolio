@@ -248,6 +248,7 @@
   --layout-measure-lead: var(--measure-34); /** Widest a lead paragraph gets (hero supporting line, spec v3 §3: ~34em) */
   --layout-timeline-year-width: var(--size-72); /** Year label column, labels right-aligned. TEMPORARY. */
   --layout-timeline-rail-width: var(--size-32); /** Column the rail line and its markers sit in. TEMPORARY. */
+  --layout-timeline-sticky-top: var(--space-24); /** From breakpoint.desktop: how far below the viewport top a year label stops while its year scrolls past (clears the header pill: 16px offset + 48px pill + room). TEMPORARY. */
   --layout-divider-ribbon-height: var(--size-72); /** Height of the full-width ribbon band above Contact (spec v3 §9). TEMPORARY. */
   --layout-aspect-media: var(--ratio-16-9); /** Card and case header media without an image of their own (patterns, shape treatments): 16:9. TEMPORARY. */
   --layout-aspect-media-feature: var(--ratio-16-10); /** Featured media stacked on top of a card below breakpoint.desktop (spec v3 §5: Selected cards, 16:10). */

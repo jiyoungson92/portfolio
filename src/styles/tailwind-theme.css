@@ -214,6 +214,7 @@
   --spacing-layout-measure-lead: var(--layout-measure-lead);
   --spacing-layout-timeline-year-width: var(--layout-timeline-year-width);
   --spacing-layout-timeline-rail-width: var(--layout-timeline-rail-width);
+  --spacing-layout-timeline-sticky-top: var(--layout-timeline-sticky-top);
   --spacing-layout-divider-ribbon-height: var(--layout-divider-ribbon-height);
   --aspect-layout-aspect-media: var(--layout-aspect-media);
   --aspect-layout-aspect-media-feature: var(--layout-aspect-media-feature);

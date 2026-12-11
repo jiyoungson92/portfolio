@@ -126,11 +126,14 @@ Results, then the full story (Deep dive). In Highlights, a hint offers "Take the
 - Title "Work, 2018 to now"; note "3 selected, 9 in total". Full-width sand background (#ECE5D7 / surface sunken),
   no border above or below.
 - One timeline, newest first, grouped by year ("Now" for current work). Year labels 26px, right-aligned next to
-  the rail, vertically centered on the first dot of the year.
+  the rail, on the line of the first dot of the year (desktop).
 - **Selected** (featured order: Sokos, Finnair onboard, Tender): large horizontal cards inside the timeline,
   media left (one-motif pattern), body right; surface color, no border, no shadow; a lemon pebble (no outline)
   on the rail. No "Selected" tag.
-- **Mobile:** Selected cards stack: image on top (16:10), text below; the 4 metrics become a 2 × 2 grid.
+- **Mobile:** no rail and no year column (owner, 8.3b): the year is a small heading above its rows. Selected cards
+  stack: image on top (16:10), text below; the 4 metrics become a 2 × 2 grid.
+- **Scroll (desktop):** each year label is sticky inside its year: it follows the reader until the next year
+  pushes it out (owner, 8.3b, after benshih.design).
 - **Other items:** thin rows (title left, period · category right; stacked on mobile), thin `border.subtle`
   dividers, a small muted dot on the rail.
 - One continuous rail through the whole list (no gaps between year groups); year labels sit in a narrow column

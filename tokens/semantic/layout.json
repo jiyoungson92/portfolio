@@ -191,6 +191,10 @@
       "rail-width": {
         "$value": "{size.32}",
         "$description": "Column the rail line and its markers sit in. TEMPORARY."
+      },
+      "sticky-top": {
+        "$value": "{space.24}",
+        "$description": "From breakpoint.desktop: how far below the viewport top a year label stops while its year scrolls past (clears the header pill: 16px offset + 48px pill + room). TEMPORARY."
       }
     },
     "divider": {

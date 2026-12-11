@@ -1431,6 +1431,17 @@
       "code": "variant: stacked | horizontal",
       "figma": "No variant property (one stacked card)",
       "reason": "Step 8.3b (Card horizontal for Selected cases): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b). Remove when the Figma Card gets a variant property with stacked and horizontal."
+    },
+    {
+      "id": "v3b-semantic-layout-timeline-sticky-top",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/timeline/sticky-top"
+      },
+      "code": "Semantic variable layout/timeline/sticky-top (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (sticky year labels on the Work timeline): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
     }
   ]
 }
