@@ -21,6 +21,6 @@ How interactive components look and behave in each state. Token names for states
 
 - Active / pressed
 - Loading
-- Selected / current (e.g. navigation). Temporary look in the reading controller only: the selected preset is ink-filled (`aria-pressed`), the map shows the pebble puck (`aria-checked`). See `gaps.md`.
+- Selected / current, beyond the header: spec v3 gives the header a sand pill (`background.subtle`) for both the current page's link (`aria-current="page"`) and the selected reading option (`aria-checked`). Elsewhere not decided.
 - Error / invalid (forms)
 - Visited links

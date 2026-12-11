@@ -13,12 +13,14 @@
 | `motion.easing.spring` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Primitive, overshooting ease (temporary) |
 | `motion.playful.wiggle.duration` / `easing` | → medium / standard | Decorative shape wiggle on hover (`docs/shapes.md`) |
 | `motion.playful.spin.duration` / `easing` | → long / spring | One springy turn (sun click) |
-| `motion.duration.medium-long` | 450ms | Primitive, the owner's value for the reading-controller puck (Step 8.1) |
-| `motion.movement.duration` / `easing` | → medium-long / spring | Moving a thing to a new place: the reading-controller puck. Instant under reduced motion. |
+| `motion.duration.medium-long` | 450ms | Primitive, the owner's value for the reading-controller puck (Step 8.1), now the switch selection |
+| `motion.movement.duration` / `easing` | → medium-long / spring | Moving a thing to a new place: the reading switch's sand pill. Instant under reduced motion. |
+| `motion.fold.duration` / `easing` / `scale` | → medium / standard / 0.6 | The header name folding into the pill on scroll. Reduced motion: fade only (no scale). |
+| `motion.highlight.duration` / `easing` | → medium / standard | The lemon highlighter on the header names (0.35s, spec v3). Reduced motion: fades in. |
 
 - Components use their component tokens (e.g. `button.transition.*`), which reference `motion.interaction.*`.
-- Controls only transition color-type properties (Tailwind `transition-colors`: `background-color`, `border-color`, `color`, …). The header pill also fades its shadow in. Movement exists only in the decorative `playful` shapes and the reading-controller puck, and it is turned off under reduced motion (`docs/accessibility.md`).
-- Opening and closing the reading controller and dialogs has no animation (temporary, `gaps.md`).
+- Controls only transition color-type properties (Tailwind `transition-colors`: `background-color`, `border-color`, `color`, …). Movement exists only in the decorative `playful` shapes, the reading switch's sliding selection, the header name fold (scale) and the highlighter (width), and it is turned off under reduced motion (`docs/accessibility.md`): there the fold and the highlighter only fade.
+- Opening and closing dialogs (Ask, the mobile Menu sheet) has no animation (temporary, `gaps.md`).
 
 ## Reduced motion
 

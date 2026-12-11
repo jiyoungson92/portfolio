@@ -18,11 +18,11 @@ Page layout, grid, widths and the breakpoint. Decided in Step 8.1 from `design/p
 | Floating things from the edge (header pill, controller) | `layout.floating.offset` | 12px |
 | Floating panels and dialogs | `layout.panel.max-width` | 480px (temporary) |
 
-- **One breakpoint.** Everything that changes with width uses `breakpoint-desktop:` (768px): header links, side padding, hero split, controller and Ask (bottom sheets below it).
+- **One breakpoint.** Everything that changes with width uses `breakpoint-desktop:` (768px): the header pill (top center with links and the name fold above it; bottom center with "Menu" below it), side padding, hero split, Ask and the Menu sheet (bottom sheets below it).
 - **Card grids never use the breakpoint.** They drop columns automatically by the card min width (`grid-cols-fill-layout-card-min-width-lg` / `-sm`): 3 columns in the full content width, then 2, then 1.
 - **Fluid type.** The hero sentence (`Heading size="hero"`, display font, 40 → 80px) page titles (`size="page"`) and section headings (`size="section"`), both 30 → 48px (temporary range; `page` has its own token so it can diverge) grow linearly with the viewport between 360 and 1320px (`docs/tokens.md` → Units).
-- Page structure (skeleton, Step 8.1): home = hero, Work, How I work now, Side projects, About, Contact; case page = back link, header media, meta, title, outcome, context, Results, depth layers, Ask, More work (`design/prototype-spec.md` §1). Shared layout classes: `src/app/(site)/layout-classes.ts`.
-- Header: sticky; flat at the top, a floating pill after 40px of scroll (`SiteHeader`, `docs/components.md`).
+- Page structure (skeleton, Step 8.1): home = hero, Work, How I work now, Side projects, About, Contact; case page = back link, header media, meta, title, outcome, context, Results, then the full story in Deep dive (a "Take the deep dive" hint in Highlights), Ask, More work (`design/prototype-spec.md` §1). Shared layout classes: `src/app/(site)/layout-classes.ts`.
+- Header (spec v3): the large name at the top left scrolls with the page; the translucent pill stays at the top center from the breakpoint (the name folds into it after 40px) and at the bottom center below it. Pages keep room at the bottom for the mobile pill (`pb-page-safe-bottom`, in `sections`). `SiteHeader`, `docs/components.md`.
 - Spacing inside elements uses the spacing tokens (`space.*`, `space.control.*`, `space.container.padding`, `space.stack.md`).
 - A whole card as a link is deferred. See `docs/decisions.md`.
 
