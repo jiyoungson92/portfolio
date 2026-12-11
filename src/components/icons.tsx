@@ -51,6 +51,15 @@ export function SendIcon(props: IconProps) {
   );
 }
 
+/** Arrow right: "go to this page", e.g. a whole card or row that links to a case. */
+export function ArrowRightIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4 10h12M11 5l5 5-5 5" />
+    </Icon>
+  );
+}
+
 /** Chat bubble. */
 export function ChatIcon(props: IconProps) {
   return (

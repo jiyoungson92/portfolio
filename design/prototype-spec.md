@@ -135,8 +135,9 @@ Results, then the full story (Deep dive). In Highlights, a hint offers "Take the
   full width in Highlights, media left (one-motif pattern) and body right in Deep dive (see §4); surface color, no border, no shadow; a lemon pebble (no outline)
   on the rail. No "Selected" tag.
 - **Other cases** (owner, 8.3b: weaker than Selected). Highlights: a quiet line, title only, body size, secondary
-  text, a smaller dot (`size.marker-sm`). Deep dive: a low container (card surface, radius) that is a link as a whole,
-  with an arrow (protected cases link to their public summary page).
+  text, a smaller dot (`size.marker-sm`). Deep dive: a low container (card surface, radius) that is a link as a whole:
+  title, the disciplines under it (no period: the timeline shows the year) and an arrow icon (protected cases link
+  to their public summary page).
 - **Mobile:** no rail and no year column (owner, 8.3b): the year is a small heading above its rows. Selected cards
   stack: image on top (16:10), text below; the 4 metrics become a 2 × 2 grid.
 - **Scroll (desktop):** each year label is sticky inside its year: it follows the reader until the next year

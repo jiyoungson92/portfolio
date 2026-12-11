@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Card } from "@/components/Card";
 import { Heading, type HeadingLevel } from "@/components/Heading";
+import { ArrowRightIcon } from "@/components/icons";
 import { Pattern } from "@/components/Pattern";
 import { useReading } from "@/components/ReadingController";
 import { Shape, SHAPE_COLORS } from "@/components/Shape";
@@ -72,11 +73,11 @@ export function Metrics({ metrics }: { metrics: { value: string; label: string }
   );
 }
 
-/** The arrow at the end of a linked card or row; it takes the link hover color with its `group`. */
+/** The arrow at the end of a linked card or row, centered on the title's first line; it takes the link hover color with its `group`. */
 function Arrow() {
   return (
-    <span aria-hidden="true" className={`${TITLE_LINE} flex-none text-color-text-secondary group-hover:text-color-interactive-hover`}>
-      →
+    <span className={`${TITLE_LINE} flex-none flex items-center h-lh text-color-text-secondary group-hover:text-color-interactive-hover`}>
+      <ArrowRightIcon />
     </span>
   );
 }
@@ -161,7 +162,8 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
 /**
  * Any other case (owner, 8.3b: weaker than Selected).
  * Highlights: a quiet line, title only, body size in secondary text.
- * Deep dive: a low container (card surface and radius) that links as a whole to the case page, with an arrow; hover
+ * Deep dive: a low container (card surface and radius) with the title and the disciplines under it (no period: the
+ * timeline already shows the year) that links as a whole to the case page, with an arrow; hover
  * turns the title and arrow to the link hover color. Protected cases link to their public summary page.
  */
 function CaseRow({ c, deep }: { c: CaseSummary; deep: boolean }) {
@@ -175,12 +177,12 @@ function CaseRow({ c, deep }: { c: CaseSummary; deep: boolean }) {
   return (
     <CaseLink c={c} className="bg-card-background px-card-padding py-space-stack-md">
       <div className="flex items-start gap-space-stack-md">
-        <div className="flex-1 min-w-[0] flex flex-col breakpoint-desktop:flex-row breakpoint-desktop:items-baseline breakpoint-desktop:justify-between gap-space-stack-xs">
+        <div className="flex-1 min-w-[0] flex flex-col gap-space-stack-xs">
           <Heading level={4} size="item" className="group-hover:text-color-interactive-hover">
             {c.title}
           </Heading>
-          <Text tone="secondary" size="sm" className="breakpoint-desktop:text-right">
-            {c.period} · {category(c)}
+          <Text tone="secondary" size="sm">
+            {category(c)}
           </Text>
         </div>
         <Arrow />
