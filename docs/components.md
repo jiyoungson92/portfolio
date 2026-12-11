@@ -105,7 +105,7 @@ Always `aria-hidden`, never focusable.
 Spec v3 (`design/prototype-spec.md` §2):
 - **Large name**: display font, ultramarine (`site-header.name.*`), top left on the content edge, not sticky.
 - **Pill**: `site-header.background` (surface at 72%) + `backdrop-blur` (16px), 1px hairline (`border.hairline`, ink at 10%), no shadow, 4px inner padding. Items 40px from the breakpoint up, 44px below it (touch targets). Fixed at the top center (16px) from `breakpoint.desktop`; fixed at the bottom center below it, offset by `env(safe-area-inset-bottom)` (`bottom-site-header-safe`, `SiteHeader.css`; needs `viewport-fit=cover`). Pages add room at the bottom with `pb-page-safe-bottom`.
-- **Fold** (from the breakpoint only): past 40px of scroll the large name shrinks (`fold.scale`) and fades; "Jiyoung" fades in at the left of the pill (`aria-label="Jiyoung Son, home"`). The hidden one is `inert` and `aria-hidden`. Reduced motion: fade only.
+- **Fold** (from the breakpoint only): past 40px of scroll the large name shrinks (`fold.scale`) and fades; "Jiyoung" fades in at the left of the pill (`aria-label="Jiyoung Son, home"`). When the large name has no room beside the centered pill (narrow desktop widths, about 768 to 940px), it starts folded. The hidden one is `inert` and `aria-hidden`. Reduced motion: fade only.
 - **Highlighter**: hover and keyboard focus on either name fill the lower 40% with lemon (`name.highlight`) from the left in 0.35s; under reduced motion it fades in. Removed on mouse out.
 - **Menu** (below the breakpoint): `aria-haspopup="dialog"`, opens a `Dialog` bottom sheet titled with the name; focus goes to "Close menu", Escape and the scrim close it, focus returns to Menu. Choosing a link closes it.
 
