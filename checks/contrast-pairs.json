@@ -197,6 +197,33 @@
       "bg": "$backgrounds",
       "kind": "non-text",
       "exempt": "Decorative only (viridian): shapes and patterns never carry meaning, so text contrast rules don't apply. Never use color.shape.* for text or UI boundaries."
+    },
+    {
+      "id": "interactive-inverse",
+      "fg": "color.interactive.inverse.default",
+      "bg": [
+        "color.background.accent"
+      ],
+      "kind": "text",
+      "rule": "Text controls on the accent surface (Button text-inverse on the hero lake) are at least 4.5:1."
+    },
+    {
+      "id": "interactive-inverse-hover",
+      "fg": "color.interactive.inverse.hover",
+      "bg": [
+        "color.background.accent"
+      ],
+      "kind": "text",
+      "rule": "Their hover color (lemon) is at least 4.5:1 on the accent surface too."
+    },
+    {
+      "id": "focus-ring-inverse",
+      "fg": "color.focus.ring-inverse",
+      "bg": [
+        "color.background.accent"
+      ],
+      "kind": "non-text",
+      "rule": "The inverse focus ring is at least 3:1 against the accent surface it sits on."
     }
   ]
 }

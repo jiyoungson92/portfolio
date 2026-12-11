@@ -108,7 +108,11 @@ export function checkContract({ codeComponents, tokens, figma, known }) {
         const have = [...(fp.variantOptions ?? [])].sort();
         const addV = want.filter((v) => !have.includes(v));
         const removeV = have.filter((v) => !want.includes(v));
+        // Values that exist only in code (a new variant ahead of a Figma sync) are known when each one is listed as
+        // variant-code-only. A value removed in code, or one not listed, still fails.
+        const knownAdds = addV.map((value) => isKnown("variant-code-only", { component: comp.name, prop, value }));
         if (!addV.length && !removeV.length) add("property", subject, STATUS.MATCH, { code: want.join(" | "), figma: have.join(" | ") });
+        else if (!removeV.length && knownAdds.every(Boolean)) add("property", subject, STATUS.KNOWN, { known: knownAdds.map((k) => k.id).join(", ") });
         else add("property", subject, STATUS.MISMATCH, { code: want.join(" | "), figma: have.join(" | "), suggestion: `Set the "${prop}" variant values on Figma "${comp.name}" to ${want.join(", ")}${addV.length ? ` (add ${addV.join(", ")})` : ""}${removeV.length ? ` (remove ${removeV.join(", ")})` : ""}.` });
       } else {
         add("property", subject, STATUS.MATCH, { code: cp.kind, figma: fp.type });

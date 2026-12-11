@@ -63,7 +63,7 @@ function Placed({ slot, children }: { slot: string; children: ReactNode }) {
 
 const shapeFill = "block w-full h-auto";
 
-/** The hero composition. `children` sit on the lake (the Ask about me button). */
+/** The hero composition. `children` sit on the lake, centered on layout.hero.ask (the Ask about me button). */
 export function HeroComposition({ children }: { children?: ReactNode }) {
   return (
     <div className="relative w-full max-w-layout-hero-frame-max-width aspect-square">
@@ -81,7 +81,10 @@ export function HeroComposition({ children }: { children?: ReactNode }) {
         {/* The spec's fragment is ink, which Shape doesn't offer (color.shape.* only): ultramarine until it does (gaps.md). */}
         <Shape name="fragment-1" color="color.shape.1" playful className={shapeFill} />
       </Placed>
-      {children}
+      {/* On the lake, centered on its point (a zero-size box lets the button overflow it evenly). */}
+      {children ? (
+        <div className="absolute left-layout-hero-ask-left top-layout-hero-ask-top w-[0] h-[0] flex items-center justify-center">{children}</div>
+      ) : null}
     </div>
   );
 }

@@ -1276,6 +1276,106 @@
       "code": "Semantic variable layout/aspect/media (new in 8.3b)",
       "figma": "Not created yet",
       "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-percent-65",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "percent/65"
+      },
+      "code": "Primitive variable percent/65 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (Button text-inverse, hero Ask on the lake): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-percent-66",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "percent/66"
+      },
+      "code": "Primitive variable percent/66 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (Button text-inverse, hero Ask on the lake): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-color-background-accent",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "color/background/accent"
+      },
+      "code": "Semantic variable color/background/accent (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (Button text-inverse, hero Ask on the lake): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-color-interactive-inverse-default",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "color/interactive/inverse/default"
+      },
+      "code": "Semantic variable color/interactive/inverse/default (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (Button text-inverse, hero Ask on the lake): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-color-interactive-inverse-hover",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "color/interactive/inverse/hover"
+      },
+      "code": "Semantic variable color/interactive/inverse/hover (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (Button text-inverse, hero Ask on the lake): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-color-focus-ring-inverse",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "color/focus/ring-inverse"
+      },
+      "code": "Semantic variable color/focus/ring-inverse (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (Button text-inverse, hero Ask on the lake): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-hero-ask-left",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/ask/left"
+      },
+      "code": "Semantic variable layout/hero/ask/left (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (Button text-inverse, hero Ask on the lake): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-hero-ask-top",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/ask/top"
+      },
+      "code": "Semantic variable layout/hero/ask/top (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (Button text-inverse, hero Ask on the lake): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-button-text-inverse",
+      "match": {
+        "type": "variant-code-only",
+        "component": "Button",
+        "prop": "variant",
+        "value": "text-inverse"
+      },
+      "code": "variant: primary | secondary | text | text-inverse",
+      "figma": "variant: primary | secondary | text",
+      "reason": "Step 8.3b (Button text-inverse, hero Ask on the lake): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b). Remove when the Figma Button gets the text-inverse variant."
     }
   ]
 }

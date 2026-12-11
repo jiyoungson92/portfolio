@@ -26,6 +26,7 @@
   --color-color-background-scrim: var(--color-background-scrim);
   --color-color-background-translucent: var(--color-background-translucent);
   --color-color-background-highlight: var(--color-background-highlight);
+  --color-color-background-accent: var(--color-background-accent);
   --color-color-text-primary: var(--color-text-primary);
   --color-color-text-secondary: var(--color-text-secondary);
   --color-color-text-on-interactive: var(--color-text-on-interactive);
@@ -36,7 +37,10 @@
   --color-color-interactive-default: var(--color-interactive-default);
   --color-color-interactive-hover: var(--color-interactive-hover);
   --color-color-interactive-disabled: var(--color-interactive-disabled);
+  --color-color-interactive-inverse-default: var(--color-interactive-inverse-default);
+  --color-color-interactive-inverse-hover: var(--color-interactive-inverse-hover);
   --color-color-focus-ring: var(--color-focus-ring);
+  --color-color-focus-ring-inverse: var(--color-focus-ring-inverse);
   --color-color-accent-default: var(--color-accent-default);
   --color-color-shape-1: var(--color-shape-1);
   --color-color-shape-2: var(--color-shape-2);
@@ -51,6 +55,8 @@
   --spacing-percent-27: var(--percent-27);
   --spacing-percent-28: var(--percent-28);
   --spacing-percent-52: var(--percent-52);
+  --spacing-percent-65: var(--percent-65);
+  --spacing-percent-66: var(--percent-66);
   --spacing-percent-78: var(--percent-78);
   --spacing-percent-80: var(--percent-80);
   --spacing-percent-88: var(--percent-88);
@@ -199,6 +205,8 @@
   --spacing-layout-hero-shape-fragment-left: var(--layout-hero-shape-fragment-left);
   --spacing-layout-hero-shape-fragment-top: var(--layout-hero-shape-fragment-top);
   --spacing-layout-hero-shape-fragment-width: var(--layout-hero-shape-fragment-width);
+  --spacing-layout-hero-ask-left: var(--layout-hero-ask-left);
+  --spacing-layout-hero-ask-top: var(--layout-hero-ask-top);
   --spacing-layout-floating-offset: var(--layout-floating-offset);
   --spacing-layout-measure-lead: var(--layout-measure-lead);
   --spacing-layout-timeline-year-width: var(--layout-timeline-year-width);
@@ -240,6 +248,9 @@
   --color-button-text-text-default: var(--button-text-text-default);
   --color-button-text-text-hover: var(--button-text-text-hover);
   --color-button-text-text-disabled: var(--button-text-text-disabled);
+  --color-button-text-inverse-text-default: var(--button-text-inverse-text-default);
+  --color-button-text-inverse-text-hover: var(--button-text-inverse-text-hover);
+  --color-button-text-inverse-focus-ring-color: var(--button-text-inverse-focus-ring-color);
   --spacing-button-min-height-sm: var(--button-min-height-sm);
   --spacing-button-min-height-md: var(--button-min-height-md);
   --spacing-button-padding-x-sm: var(--button-padding-x-sm);

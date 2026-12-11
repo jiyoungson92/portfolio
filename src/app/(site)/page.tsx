@@ -62,9 +62,9 @@ export default async function Home() {
             </Text>
           </div>
           <div className="col-span-(--layout-grid-columns) breakpoint-desktop:col-span-(--layout-hero-span-media) flex flex-col items-center gap-space-stack-md">
-            <HeroComposition />
-            {/* Moves onto the lake with the Button variant for dark surfaces (owner's /add-component, docs/decisions.md). */}
-            <AskTrigger />
+            <HeroComposition>
+              <AskTrigger inverse />
+            </HeroComposition>
           </div>
         </section>
 

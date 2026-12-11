@@ -70,6 +70,23 @@
         }
       }
     },
+    "text-inverse": {
+      "$type": "color",
+      "$description": "Text button on dark surfaces (color.background.accent), e.g. Ask about me on the hero lake. No disabled look (owner, 8.3b).",
+      "text": {
+        "default": {
+          "$value": "{color.interactive.inverse.default}"
+        },
+        "hover": {
+          "$value": "{color.interactive.inverse.hover}"
+        }
+      },
+      "focus-ring": {
+        "color": {
+          "$value": "{color.focus.ring-inverse}"
+        }
+      }
+    },
     "min-height": {
       "$type": "dimension",
       "sm": {

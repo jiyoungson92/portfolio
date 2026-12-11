@@ -9,7 +9,7 @@ Import with the alias: `import { Button } from "@/components/Button";`
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `variant` | `"primary" \| "secondary" \| "text"` | `"primary"` | Filled / outlined / underlined label without fill or visible border |
+| `variant` | `"primary" \| "secondary" \| "text" \| "text-inverse"` | `"primary"` | Filled / outlined / underlined label without fill or visible border / the same text button on a dark accent surface (`color.background.accent`, e.g. the hero lake): surface label, lemon on hover, surface focus ring, no disabled look |
 | `size` | `"sm" \| "md"` | `"md"` | Touch target: md by default, sm for dense layouts (minimum heights: `docs/accessibility.md`) |
 | `type` | `"button" \| "submit" \| "reset"` | `"button"` | Never submits a form by accident |
 | `disabled` | `boolean` | `false` | Native attribute |
@@ -33,6 +33,10 @@ States: default, hover, focus-visible, disabled (`docs/states.md`).
 | `text.text.default / hover / disabled` | ✓ | Ink, ultramarine on hover (the spec's link rule), faded when disabled |
 | `text.background.*` | ✗ | No fill (`bg-transparent`) |
 | `text.border.*` | ✗ | Transparent border, only to keep the same size as the other variants |
+| `text-inverse.text.default / hover` | ✓ | Surface label, lemon on hover (spec v3 §3), via `color.interactive.inverse.*`; checked against `color.background.accent` (7.83:1 / 4.96:1) |
+| `text-inverse.focus-ring.color` | ✓ | Surface ring (owner, 8.3b) via `color.focus.ring-inverse`: the ultramarine ring would vanish on the lake (7.83:1). Not a `{property}.{state}` color; the only per-variant ring |
+| `text-inverse.text.disabled` | ✗ | No disabled look (owner, 8.3b): the variant is only for actions that are never disabled. The `AllStates` grid leaves that cell empty |
+| `text-inverse.background.*` / `border.*` | ✗ | No fill; transparent border, as `text` |
 
 ## Heading
 

@@ -155,6 +155,15 @@
             "$value": "{angle.20}"
           }
         }
+      },
+      "ask": {
+        "$description": "Center point of the Ask about me button on the lake, in % of the frame (spec v3 §3: about 66% / 65%).",
+        "left": {
+          "$value": "{percent.66}"
+        },
+        "top": {
+          "$value": "{percent.65}"
+        }
       }
     },
     "floating": {

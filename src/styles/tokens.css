@@ -26,6 +26,8 @@
   --percent-27: 27%;
   --percent-28: 28%;
   --percent-52: 52%;
+  --percent-65: 65%;
+  --percent-66: 66%;
   --percent-78: 78%;
   --percent-80: 80%;
   --percent-88: 88%;
@@ -119,6 +121,7 @@
   --color-background-scrim: var(--color-overlay-40); /** Dims the page behind a modal dialog */
   --color-background-translucent: var(--color-surface-alpha-72); /** Translucent bar over the page (header pill), always with blur.translucent behind it. TEMPORARY. */
   --color-background-highlight: var(--color-lemon-500); /** Highlighter behind text on hover and focus (header short name). Text on it: accent.default or text.primary. */
+  --color-background-accent: var(--color-ultramarine-500); /** Ultramarine surface that inverse controls sit on, e.g. the hero lake (spec v3 §3). */
   --color-text-primary: var(--color-warm-900); /** Default text */
   --color-text-secondary: var(--color-warm-600); /** Supporting text */
   --color-text-on-interactive: var(--color-warm-50); /** Text on filled interactive backgrounds */
@@ -129,7 +132,10 @@
   --color-interactive-default: var(--color-warm-900); /** Interactive element, resting. Ink: buttons stay ink at rest (docs/tokens.md, color roles). */
   --color-interactive-hover: var(--color-ultramarine-500); /** Interactive element, hovered. Ultramarine. */
   --color-interactive-disabled: var(--color-warm-300); /** Interactive element, disabled */
+  --color-interactive-inverse-default: var(--color-warm-50); /** Interactive text on color.background.accent (surface color). */
+  --color-interactive-inverse-hover: var(--color-lemon-500); /** Hover on color.background.accent (lemon, spec v3 §3). */
   --color-focus-ring: var(--color-ultramarine-500); /** Keyboard focus ring */
+  --color-focus-ring-inverse: var(--color-warm-50); /** Focus ring on color.background.accent, where the ultramarine ring would vanish (owner, 8.3b: surface color). */
   --color-accent-default: var(--color-ultramarine-500); /** Single accent for highlights. At least 4.5:1 on page, surface and subtle. */
   --color-shape-1: var(--color-ultramarine-500);
   --color-shape-2: var(--color-vermilion-500);
@@ -233,6 +239,8 @@
   --layout-hero-shape-fragment-top: var(--percent-88);
   --layout-hero-shape-fragment-width: var(--percent-3-8);
   --layout-hero-shape-fragment-rotate: var(--angle-20);
+  --layout-hero-ask-left: var(--percent-66);
+  --layout-hero-ask-top: var(--percent-65);
   --layout-floating-offset: var(--space-4); /** Distance of floating things (header pill) from the viewport edge: 16px (spec v3) */
   --layout-measure-lead: var(--measure-34); /** Widest a lead paragraph gets (hero supporting line, spec v3 §3: ~34em) */
   --layout-timeline-year-width: var(--size-72); /** Year label column, labels right-aligned. TEMPORARY. */
@@ -279,6 +287,9 @@
   --button-text-text-default: var(--color-interactive-default);
   --button-text-text-hover: var(--color-interactive-hover);
   --button-text-text-disabled: var(--color-interactive-disabled);
+  --button-text-inverse-text-default: var(--color-interactive-inverse-default);
+  --button-text-inverse-text-hover: var(--color-interactive-inverse-hover);
+  --button-text-inverse-focus-ring-color: var(--color-focus-ring-inverse);
   --button-min-height-sm: var(--size-control-min-height-sm);
   --button-min-height-md: var(--size-control-min-height-md);
   --button-padding-x-sm: var(--space-control-padding-x-sm);
@@ -426,6 +437,7 @@
   --color-background-scrim: var(--color-overlay-40);
   --color-background-translucent: var(--color-surface-alpha-72);
   --color-background-highlight: var(--color-lemon-500);
+  --color-background-accent: var(--color-ultramarine-500);
   --color-text-primary: var(--color-warm-900);
   --color-text-secondary: var(--color-warm-600);
   --color-text-on-interactive: var(--color-warm-50);
@@ -436,7 +448,10 @@
   --color-interactive-default: var(--color-warm-900);
   --color-interactive-hover: var(--color-ultramarine-500);
   --color-interactive-disabled: var(--color-warm-300);
+  --color-interactive-inverse-default: var(--color-warm-50);
+  --color-interactive-inverse-hover: var(--color-lemon-500);
   --color-focus-ring: var(--color-ultramarine-500);
+  --color-focus-ring-inverse: var(--color-warm-50);
   --color-accent-default: var(--color-ultramarine-500);
   --color-shape-1: var(--color-ultramarine-500);
   --color-shape-2: var(--color-vermilion-500);

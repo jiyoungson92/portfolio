@@ -25,6 +25,10 @@
       "highlight": {
         "$value": "{color.lemon.500}",
         "$description": "Highlighter behind text on hover and focus (header short name). Text on it: accent.default or text.primary."
+      },
+      "accent": {
+        "$value": "{color.ultramarine.500}",
+        "$description": "Ultramarine surface that inverse controls sit on, e.g. the hero lake (spec v3 §3)."
       }
     },
     "text": {
@@ -71,12 +75,26 @@
       "disabled": {
         "$value": "{color.warm.300}",
         "$description": "Interactive element, disabled"
+      },
+      "inverse": {
+        "default": {
+          "$value": "{color.warm.50}",
+          "$description": "Interactive text on color.background.accent (surface color)."
+        },
+        "hover": {
+          "$value": "{color.lemon.500}",
+          "$description": "Hover on color.background.accent (lemon, spec v3 §3)."
+        }
       }
     },
     "focus": {
       "ring": {
         "$value": "{color.ultramarine.500}",
         "$description": "Keyboard focus ring"
+      },
+      "ring-inverse": {
+        "$value": "{color.warm.50}",
+        "$description": "Focus ring on color.background.accent, where the ultramarine ring would vanish (owner, 8.3b: surface color)."
       }
     },
     "accent": {
