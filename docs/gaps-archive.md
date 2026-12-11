@@ -6,6 +6,7 @@ Resolved items and past check results moved out of `gaps.md` (Step 5). Open ques
 
 | What | Decision | Status | Why |
 | --- | --- | --- | --- |
+| Email in git history (8.3b) | Leave it: no history rewrite; `mailto:` stays built at runtime; commit authors stay noreply. | Resolved (owner, after 8.3b) | The address is public on the site; details in `docs/decisions.md` → Email in git history. |
 | Selected cards are stacked on desktop too (8.3a) | Card variant `horizontal` (owner ran `/add-component Card horizontal`): media left 40%, body right; stacked with 16:10 media below the breakpoint; no border | Resolved (Step 8.3b) | Spec v3 §5; values in `card.horizontal.*`. |
 
 ## Resolved items (Step 8.2b content structure)

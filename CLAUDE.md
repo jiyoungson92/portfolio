@@ -14,6 +14,7 @@
 - Always run commands with the Node version in `.nvmrc`: `source ~/.nvm/nvm.sh && nvm use >/dev/null && <command>` (`docs/architecture.md`).
 - The session that starts a dev server cleans it up. Restart it when a setting it reads at startup changes. Details: `docs/architecture.md`.
 - Never work on main directly. Work and commit on a branch. **Push, PR and merge only after the owner confirms** (`docs/branching.md`).
+- When running git commands in a row, stop as soon as one fails: chain them with `&&` (or `set -e`), never `;` or separate lines, and resolve a failed merge or rebase before going on. `npm run check` fails on leftover conflict markers (`docs/checks.md`).
 - Before UI work, check existing components with the Storybook MCP first (`npm run storybook` → `storybook` MCP).
 - Don't invent what hasn't been decided; ask. Record guesses, inventions and things you couldn't do in `gaps.md` as a table (what / why / question).
 - When a deferred decision's review time comes, ask before starting the work (`docs/decisions.md`).
@@ -33,7 +34,7 @@
 | Animation, transitions | `docs/motion.md` |
 | Folder structure, stack and versions, npm scripts, checks | `docs/architecture.md` |
 | Next.js code (routes, pages, config) | `AGENTS.md` (bundled Next.js docs first), `docs/architecture.md` |
-| Checks and CI (contract, hard-coded values, contrast, CSS variable references, secret scan) | `docs/checks.md`. Run `npm run check`; for a summary the owner runs `/sync-check` |
+| Checks and CI (contract, hard-coded values, contrast, CSS variable references, content, conflict markers, secret scan) | `docs/checks.md`. Run `npm run check`; for a summary the owner runs `/sync-check` |
 | Confirm nothing changed on screen (refactor, reset, style setup) | `docs/checks.md` → Before/after comparison (`npm run compare`) |
 | Figma work (code → Figma sync, export plugin) | `docs/figma.md` (write only the Library, never Playground, MCP call budget) |
 | Branches, commits, PRs | `docs/branching.md` |

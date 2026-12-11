@@ -1,11 +1,11 @@
 # Checks
 
-Scripts decide pass or fail; nobody (and no AI) judges the result by eye. Five checks, each with tests that prove it fails when it should, plus an end-to-end test that the content editor is blocked in production.
+Scripts decide pass or fail; nobody (and no AI) judges the result by eye. Six checks, each with tests that prove it fails when it should, plus an end-to-end test that the content editor is blocked in production.
 
 ## Run
 
 ```bash
-npm run check          # build Storybook → test the checks → run all five checks
+npm run check          # build Storybook → test the checks → run all six checks
 npm run check:ci       # same, without the Storybook build (CI builds it first)
 node scripts/checks/index.mjs --only=contract   # one check (needs storybook-static/)
 ```
@@ -80,6 +80,10 @@ Reads `content/` and `public/images/` as files (rules: `docs/content.md` → Rul
 
 Not checkable by a script: whether a protected case's **title** may be public. That is a human check in every review summary (`docs/content.md` → Protected).
 
+## 6. Conflict markers (`scripts/checks/conflict-markers.mjs`)
+
+No file git tracks may contain leftover merge conflict markers. A merge or rebase that is committed before every conflict is resolved leaves them behind, and in Markdown they don't break anything, so nothing else would notice (it happened once in `docs/decisions.md`, caught before pushing). Scans every tracked text file (`git ls-files`, binary files skipped). Fails on a line that starts with seven `<`, `>` or `|` followed by a space or the line end, and on a line of exactly seven `=` between an opening and a closing marker (on its own that line is a Markdown heading underline, so it passes). The table lists each marker with file and line.
+
 ## Editor blocked in production (`scripts/checks/admin-route.mjs`)
 
 `npm run test:admin-route` (after `npm run build`) starts `next start` with `NODE_ENV=production` on a free port and expects **404** for `/keystatic`, `/keystatic/collection/cases`, `/keystatic/singleton/hero`, `GET /api/keystatic/tree`, `POST /api/keystatic/update`, and **200** for `/` and `/work/sokos`. Exit 1 otherwise. CI runs it right after the build. Proven to fail (Step 8.2b): with the flag forced on, the editor answered 200 and the API 400, and the test exited 1.
@@ -116,6 +120,8 @@ Story viewport globals (e.g. `mobile1`) are not applied by the capture; it rende
 `npm run test:checks` (`scripts/checks/tests/`, Node's built-in test runner). The contract tests use a frozen, consistent snapshot (`scripts/checks/tests/fixtures/consistent/`), so they test the checker and stay green while code is ahead of Figma; live drift is reported by the check itself. They feed broken inputs and expect failures, e.g. a renamed Button in the Figma manifest, a changed variable value, `#333` in CSS, `padding: 8px`, `p-[13px]` / `bg-[#333]` / `duration-150` in classes (also in a broken copy of `Button.tsx`), primitive classes such as `gap-space-4` / `bg-color-warm-900` in a component or page, a token pair below 4.5:1, a `var()` pointing at an undefined variable (also when it has a fallback, and with the generated CSS broken on purpose), and the CLI exiting 1 on a broken manifest.
 
 `content.test.mjs` uses deliberately wrong fixtures (`fixtures/content-broken/`: a protected case with `role`, `client` and metrics, with a `body.mdoc`, with an image; an image without alt in YAML and in Markdoc; a missing image file) and a correct one (`fixtures/content-ok/`: a protected stub, placeholders only warn). `work.test.mjs` checks the list rules in `src/lib/work.ts` (featured order, timeline order and year groups, "More work" = 3 and never the current case) with a made-up list, since one real case can't prove ordering. `keystatic-enabled.test.mjs` checks the editor flag (on only for `development`).
+
+`conflict-markers.test.mjs` checks that the repository is clean, that a committed conflict fails with every marker, file and line (also diff3 base markers, CRLF and a lone closing marker), and that look-alikes pass (setext underlines, longer runs, markers mid-line).
 
 `tailwind-theme.test.mjs` builds the real `globals.css` and checks that Tailwind's default classes (`bg-red-500`, `p-4`, `rounded`, `font-sans`, …) produce no CSS, that token classes produce `var(--token)`, and that the generated theme is up to date.
 

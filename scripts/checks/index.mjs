@@ -1,9 +1,10 @@
 // Runs the deterministic checks and prints the results as tables. Exit code 1 if any check fails.
-// Usage: node scripts/checks/index.mjs [--only=contract,hardcoded,contrast,css-vars,content]
+// Usage: node scripts/checks/index.mjs [--only=contract,hardcoded,contrast,css-vars,content,conflict-markers]
 // Needs storybook-static/manifests/components.json (npm run build-storybook) for the contract check.
 
 import { existsSync } from "node:fs";
 import path from "node:path";
+import { checkConflictMarkers, loadConflictMarkersInput } from "./conflict-markers.mjs";
 import { checkContent, loadContentInput } from "./content.mjs";
 import { checkContract, codeComponentsFromManifest } from "./contract.mjs";
 import { checkContrast } from "./contrast.mjs";
@@ -16,7 +17,7 @@ const SB_MANIFEST = process.env.CHECKS_SB_MANIFEST ?? "storybook-static/manifest
 const FIGMA_MANIFEST = process.env.CHECKS_FIGMA_MANIFEST ?? "manifests/figma-manifest.json";
 
 const onlyArg = process.argv.find((a) => a.startsWith("--only="));
-const only = onlyArg ? onlyArg.slice(7).split(",") : ["contract", "hardcoded", "contrast", "css-vars", "content"];
+const only = onlyArg ? onlyArg.slice(7).split(",") : ["contract", "hardcoded", "contrast", "css-vars", "content", "conflict-markers"];
 
 const table = (headers, rows) =>
   [`| ${headers.join(" | ")} |`, `| ${headers.map(() => "---").join(" | ")} |`, ...rows.map((r) => `| ${r.map((c) => String(c ?? "").replace(/\|/g, "\\|")).join(" | ")} |`)].join("\n");
@@ -101,6 +102,15 @@ if (only.includes("content")) {
     console.log(`\n### Warnings: ${r.warnings.length} placeholder(s) left (not a failure; replace before launch)\n`);
     console.log(table(["File:line", "Text"], r.warnings.map((w) => [w.file, w.text])));
   }
+}
+
+if (only.includes("conflict-markers")) {
+  console.log("\n## Conflict markers\n");
+  const r = checkConflictMarkers(loadConflictMarkersInput());
+  results.push(r);
+  console.log(`Scanned ${r.scanned} tracked text files.`);
+  if (r.findings.length) console.log("\n" + table(["File:line", "Marker"], r.findings.map((f) => [`${f.file}:${f.line}`, f.marker])) + "\n\nFinish the merge or rebase by hand: keep the right lines and delete every marker line.");
+  else console.log("No leftover merge conflict markers.");
 }
 
 console.log("\n## Summary\n");
