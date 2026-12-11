@@ -43,17 +43,21 @@ const SCROLL_THRESHOLD = 40;
 // Tailwind classes from tokens/component/site-header.json (docs/tokens.md → Tailwind).
 const FOCUS =
   "outline-site-header-focus-ring-color focus-visible:outline-solid focus-visible:outline-(length:--site-header-focus-ring-width) focus-visible:outline-offset-(--site-header-focus-ring-offset)";
-const PILL = cx(
-  "pointer-events-auto flex items-center p-site-header-padding rounded-site-header-radius",
+// The pill's surface without its padding (the mobile Menu pill pads its two parts itself, so both pills are equally tall).
+const PILL_SURFACE = cx(
+  "pointer-events-auto flex items-center rounded-site-header-radius",
   "bg-site-header-background backdrop-blur-site-header-backdrop-blur border-solid border-(length:--site-header-border-width) border-site-header-border-color",
 );
-const ITEM = cx(
+const PILL = cx(PILL_SURFACE, "p-site-header-padding");
+// An item without side padding: the round Menu button is as wide as it is tall.
+const ITEM_BASE = cx(
   FOCUS,
   "inline-flex items-center whitespace-nowrap cursor-pointer no-underline",
-  "min-h-site-header-item-min-height-touch breakpoint-desktop:min-h-site-header-item-min-height-compact px-site-header-item-padding-x rounded-site-header-radius",
+  "min-h-site-header-item-min-height-touch breakpoint-desktop:min-h-site-header-item-min-height-compact rounded-site-header-radius",
   "font-site-header-font-family text-site-header-font-size font-site-header-font-weight text-site-header-item-text-default hover:text-site-header-item-text-hover",
   "transition-colors duration-(--site-header-transition-duration) ease-site-header-transition-easing",
 );
+const ITEM = cx(ITEM_BASE, "px-site-header-item-padding-x");
 const DIVIDER =
   "self-stretch mx-site-header-divider-gap border-l-solid border-l-(length:--site-header-divider-border-width) border-l-site-header-divider-color";
 // The names: display font, ultramarine. On hover and keyboard focus a lemon highlighter fills the lower 40% of the
@@ -171,6 +175,11 @@ export function SiteHeader({ name, shortName, homeHref = "/", links = [], curren
     document.addEventListener("pointerdown", onPointerDown);
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [panelOpen]);
+  // A link to the page already shown (e.g. Home on the home page) scrolls back to the top, as a full page load
+  // would; Next.js leaves the scroll position alone when the path does not change.
+  const toTopIfHere = (href: string) => {
+    if (href.split("#")[0] === path) window.scrollTo(0, 0);
+  };
   const closeMenu = (returnFocus: boolean) => {
     setMenuOpen(false);
     if (returnFocus) menuButtonRef.current?.focus();
@@ -183,6 +192,7 @@ export function SiteHeader({ name, shortName, homeHref = "/", links = [], curren
         <div ref={nameBoxRef} className="flex items-center min-h-site-header-item-min-height-touch breakpoint-desktop:min-h-site-header-item-min-height-compact my-site-header-padding">
           <Link
             href={homeHref}
+            onClick={() => toTopIfHere(homeHref)}
             inert={folded}
             aria-hidden={folded || undefined}
             className={cx(
@@ -217,7 +227,7 @@ export function SiteHeader({ name, shortName, homeHref = "/", links = [], curren
           }}
         >
           {links.length > 0 ? (
-            <div className={cx(PILL, "p-[0] breakpoint-desktop:hidden")}>
+            <div className={cx(PILL_SURFACE, "breakpoint-desktop:hidden")}>
               <div className="p-site-header-padding">
                 <button
                   ref={menuButtonRef}
@@ -225,7 +235,7 @@ export function SiteHeader({ name, shortName, homeHref = "/", links = [], curren
                   aria-expanded={panelOpen}
                   aria-controls={panelId}
                   aria-label={panelOpen ? "Close menu" : "Menu"}
-                  className={cx(ITEM, "justify-center px-[0] min-w-site-header-item-min-height-touch")}
+                  className={cx(ITEM_BASE, "justify-center min-w-site-header-item-min-height-touch")}
                   onClick={() => (panelOpen ? closeMenu(true) : setMenuOpen(true))}
                 >
                   {panelOpen ? <CloseIcon /> : <MenuIcon />}
@@ -246,7 +256,10 @@ export function SiteHeader({ name, shortName, homeHref = "/", links = [], curren
                           href={link.href}
                           aria-current={current ? "page" : undefined}
                           className={cx(ITEM, current && "bg-site-header-item-background-current")}
-                          onClick={() => closeMenu(false)}
+                          onClick={() => {
+                            toTopIfHere(link.href);
+                            closeMenu(false);
+                          }}
                         >
                           {link.label}
                         </Link>
@@ -275,6 +288,7 @@ export function SiteHeader({ name, shortName, homeHref = "/", links = [], curren
                 <Link
                   ref={shortRef}
                   href={homeHref}
+                  onClick={() => toTopIfHere(homeHref)}
                   aria-label={`${name}, home`}
                   className={cx(NAME, "text-site-header-name-font-size-sm px-site-header-item-padding-x min-h-site-header-item-min-height-compact", "transition-opacity duration-(--site-header-fold-duration) ease-site-header-fold-easing starting:opacity-[0]")}
                 >
