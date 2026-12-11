@@ -71,12 +71,126 @@
           "$value": "{column.5}",
           "$description": "Hero composition columns"
         }
+      },
+      "frame": {
+        "max-width": {
+          "$value": "{size.560}",
+          "$description": "The hero composition is one square frame up to this width (spec v3 §3)"
+        }
+      },
+      "shape": {
+        "$description": "Hero shapes, placed and sized in % of the frame width so the composition scales as one unit (spec v3 §3 table).",
+        "lake": {
+          "$description": "Strong",
+          "left": {
+            "$value": "{percent.26}"
+          },
+          "top": {
+            "$value": "{percent.26}"
+          },
+          "width": {
+            "$value": "{percent.78}"
+          },
+          "rotate": {
+            "$value": "{angle.0}"
+          }
+        },
+        "moon": {
+          "$description": "Medium",
+          "left": {
+            "$value": "{percent.9}"
+          },
+          "top": {
+            "$value": "{percent.52}"
+          },
+          "width": {
+            "$value": "{percent.28}"
+          },
+          "rotate": {
+            "$value": "{angle.24}"
+          }
+        },
+        "sun": {
+          "$description": "Focal: touches the lake edge",
+          "left": {
+            "$value": "{percent.27}"
+          },
+          "top": {
+            "$value": "{percent.20}"
+          },
+          "width": {
+            "$value": "{percent.27}"
+          },
+          "rotate": {
+            "$value": "{angle.12}"
+          }
+        },
+        "pebble": {
+          "$description": "Weak",
+          "left": {
+            "$value": "{percent.80}"
+          },
+          "top": {
+            "$value": "{percent.6}"
+          },
+          "width": {
+            "$value": "{percent.12}"
+          },
+          "rotate": {
+            "$value": "{angle.neg-12}"
+          }
+        },
+        "fragment": {
+          "$description": "Weakest",
+          "left": {
+            "$value": "{percent.8}"
+          },
+          "top": {
+            "$value": "{percent.88}"
+          },
+          "width": {
+            "$value": "{percent.3-8}"
+          },
+          "rotate": {
+            "$value": "{angle.20}"
+          }
+        }
       }
     },
     "floating": {
       "offset": {
         "$value": "{space.4}",
         "$description": "Distance of floating things (header pill) from the viewport edge: 16px (spec v3)"
+      }
+    },
+    "measure": {
+      "lead": {
+        "$value": "{measure.34}",
+        "$description": "Widest a lead paragraph gets (hero supporting line, spec v3 §3: ~34em)"
+      }
+    },
+    "timeline": {
+      "$description": "Work timeline (spec v3 §5): a narrow year column, then the rail, then the content.",
+      "year-width": {
+        "$value": "{size.72}",
+        "$description": "Year label column, labels right-aligned. TEMPORARY."
+      },
+      "rail-width": {
+        "$value": "{size.32}",
+        "$description": "Column the rail line and its markers sit in. TEMPORARY."
+      }
+    },
+    "divider": {
+      "ribbon-height": {
+        "$value": "{size.72}",
+        "$description": "Height of the full-width ribbon band above Contact (spec v3 §9). TEMPORARY."
+      }
+    },
+    "aspect": {
+      "media": {
+        "$type": "number",
+        "$value": "{ratio.16-9}",
+        "$description": "Card and case header media without an image of their own (patterns, shape treatments): 16:9. TEMPORARY."
       }
     }
   },

@@ -54,6 +54,13 @@ const ITEM = cx(
   "font-site-header-font-family text-site-header-font-size font-site-header-font-weight text-site-header-item-text-default hover:text-site-header-item-text-hover",
   "transition-colors duration-(--site-header-transition-duration) ease-site-header-transition-easing",
 );
+// Large links in the Menu panel (spec v3 §2: "large Work / About / Contact links"), in the heading font.
+const PANEL_LINK = cx(
+  FOCUS,
+  "flex items-center cursor-pointer no-underline min-h-site-header-panel-link-min-height px-site-header-item-padding-x rounded-site-header-radius",
+  "font-site-header-panel-link-font-family font-site-header-panel-link-font-weight text-site-header-panel-link-font-size text-site-header-item-text-default hover:text-site-header-item-text-hover",
+  "transition-colors duration-(--site-header-transition-duration) ease-site-header-transition-easing",
+);
 const DIVIDER =
   "self-stretch mx-site-header-divider-gap border-l-solid border-l-(length:--site-header-divider-border-width) border-l-site-header-divider-color";
 // The names: display font, ultramarine. On hover and keyboard focus a lemon highlighter fills the lower 40% of the
@@ -74,7 +81,7 @@ const HIGHLIGHT = cx(
 const FOLD = "transition-all duration-(--site-header-fold-duration) ease-site-header-fold-easing";
 // The Menu panel (below breakpoint.desktop): same translucent surface as the pill, opening above it.
 const PANEL = cx(
-  "flex flex-col p-site-header-padding rounded-site-header-panel-radius",
+  "flex flex-col gap-site-header-padding p-site-header-panel-padding rounded-site-header-panel-radius",
   "bg-site-header-background backdrop-blur-site-header-backdrop-blur border-solid border-(length:--site-header-border-width) border-site-header-border-color",
   "transition-opacity duration-(--site-header-transition-duration) ease-site-header-transition-easing starting:opacity-[0]",
 );
@@ -279,7 +286,7 @@ export function SiteHeader({ name, shortName, homeHref = "/", links = [], curren
                   >
                     <span className={HIGHLIGHT}>{name}</span>
                   </Link>
-                  <ul className="flex flex-col list-none m-[0] p-[0]">
+                  <ul className="flex flex-col list-none m-[0] p-[0] pt-site-header-padding border-t-solid border-t-(length:--site-header-divider-border-width) border-t-site-header-divider-color">
                     {links.map((link) => {
                       const current = isCurrent(link.href, path);
                       return (
@@ -287,7 +294,7 @@ export function SiteHeader({ name, shortName, homeHref = "/", links = [], curren
                           <Link
                             href={link.href}
                             aria-current={current ? "page" : undefined}
-                            className={cx(ITEM, current && "bg-site-header-item-background-current")}
+                            className={cx(PANEL_LINK, current && "bg-site-header-item-background-current")}
                             onClick={() => closeMenu(false)}
                           >
                             {link.label}

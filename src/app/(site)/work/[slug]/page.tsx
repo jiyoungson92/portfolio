@@ -59,7 +59,7 @@ export default function CasePage({ params }: PageProps<"/work/[slug]">) {
         fallback={
           <div className="flex flex-col gap-layout-card-gap pt-layout-section-gap">
             {backLink}
-            <div className={`aspect-video ${slot}`} />
+            <div className={`aspect-layout-aspect-media ${slot}`} />
           </div>
         }
       >
@@ -78,7 +78,7 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
     <div className={sections}>
       <article aria-labelledby="case-title" className="flex flex-col gap-layout-card-gap pt-layout-section-gap">
         {backLink}
-        <div className="aspect-video overflow-hidden rounded-radius-container">
+        <div className="aspect-layout-aspect-media overflow-hidden rounded-radius-container">
           {c.cover.src ? <ContentImageView image={c.cover} /> : <Pattern motif="ribbon" />}
         </div>
         {!c.cover.src && (

@@ -21,6 +21,8 @@ Keystatic **0.6.10** (`@keystatic/core`, `@keystatic/next` 5.0.5), **local mode 
 | Cases | `content/cases/<slug>/index.yaml` + `body.mdoc` (public only) |
 | Side projects | `content/side-projects/<slug>.yaml` |
 | Hero | `content/hero.yaml` |
+| How I work now | `content/how-i-work.yaml` |
+| Contact | `content/contact.yaml` (heading, LinkedIn; the email is not here, see below) |
 | About | `content/about.yaml` |
 | Images | `public/images/cases/<slug>/`, `public/images/side-projects/<slug>/`, `public/images/about/` (in this repository) |
 
@@ -65,7 +67,9 @@ Fields in **bold** are the listing stub: the only fields a protected case may ha
 
 Multiline text: a blank line starts a new paragraph.
 
-Side projects: title, order, year, description, link, card shape (`pebble-check` / `ribbon` / `moon`, spec §6), image/alt. About: introduction, experience (company, role, period, description), skills, outside work, portrait image/alt. Hero: eyebrow, headline. "How I work now" and Contact are not in the content model yet (`gaps.md`).
+Side projects: title, order, year, category, description, link, card shape (`pebble-check` tone-on-tone / `ribbon` lemon stripes / `moon` on viridian, spec §7), image/alt. About: introduction, experience (company, role, period, description), skills, outside work, portrait image/alt. Hero: eyebrow, headline, supporting line. How I work now: text, markers (pebble bullets). Contact: heading, LinkedIn URL.
+
+**Contact email:** not in Keystatic and never plain text in the repository or the HTML. It is stored encoded in `src/lib/contact-email.ts` and the `mailto:` link is built in the browser (`docs/decisions.md` → Contact email built at runtime). To change it, re-encode as that file's comment says.
 
 ## Rules
 

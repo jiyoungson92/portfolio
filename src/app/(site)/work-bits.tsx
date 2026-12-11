@@ -14,7 +14,8 @@ import { cardGridSmall, plainList, textLink } from "./layout-classes";
 // Work lists that follow the reading switch (design/prototype-spec.md §4–5).
 // One timeline with every case; Selected cases are large cards inside it, the others thin rows.
 // Highlights: Selected cards show the case summary, no links. Deep dive: short cards whose titles link to the case pages.
-// The section's look (sand background, rail, year labels) comes in Step 8.3b.
+// Look (Step 8.3b): a sand band (page.tsx), one continuous rail, year labels beside it, a lemon pebble for
+// Selected cases and a small muted dot for the others.
 
 /** Line shown instead of the summary for a protected (NDA) case. */
 const PROTECTED_LINE = "The full story is shared on request.";
@@ -40,17 +41,17 @@ function CaseTitle({ c, level, linked }: { c: CaseSummary; level: HeadingLevel; 
 function CaseMedia({ c, index }: { c: CaseSummary; index: number }) {
   if (c.cover?.src) return <ContentImageView image={c.cover} />;
   return (
-    <div className="aspect-video">
+    <div className="aspect-layout-aspect-media">
       <Pattern motif={index % 2 === 0 ? "ribbon" : "pebble"} foreground={SHAPE_COLORS[index % SHAPE_COLORS.length]} seed={index + 1} />
     </div>
   );
 }
 
-/** Up to 4 numbers: a 2 × 2 grid. */
+/** Up to 4 numbers: a 2 × 2 grid below breakpoint.desktop, one row of 4 from it (spec v3 §5). */
 export function Metrics({ metrics }: { metrics: { value: string; label: string }[] }) {
   if (metrics.length === 0) return null;
   return (
-    <ul className={`${plainList} grid grid-cols-2 gap-space-stack-md`}>
+    <ul className={`${plainList} grid grid-cols-2 breakpoint-desktop:grid-cols-4 gap-space-stack-md`}>
       {metrics.map((m) => (
         <li key={`${m.value}-${m.label}`} className="flex flex-col">
           <Text size="lg">{m.value}</Text>
@@ -96,17 +97,28 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
   );
 }
 
-/** Any other case: a thin row (title + period · category). */
+/** Any other case: a compact row, title left, period · category right (stacked below breakpoint.desktop). */
 function CaseRow({ c, deep }: { c: CaseSummary; deep: boolean }) {
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col breakpoint-desktop:flex-row breakpoint-desktop:items-baseline breakpoint-desktop:justify-between gap-space-stack-xs">
       <CaseTitle c={c} level={4} linked={deep} />
-      <Text tone="secondary" size="sm">
+      <Text tone="secondary" size="sm" className="breakpoint-desktop:text-right">
         {c.period} · {category(c)}
       </Text>
     </div>
   );
 }
+
+// Timeline row cells (spec v3 §5). Cells start at the title's first line: `h-lh` is one line of the item title
+// (the cell carries the title's font size and line height), so year labels and dots center on that line.
+// A Selected row centers its pebble and year on the card instead.
+const TITLE_LINE = "text-heading-size-item leading-heading-line-height-title";
+const YEAR_CELL = `flex-none w-layout-timeline-year-width flex justify-end ${TITLE_LINE}`;
+const RAIL_CELL = `relative flex-none w-layout-timeline-rail-width flex justify-center ${TITLE_LINE}`;
+// One continuous rail: each row draws its own piece edge to edge, and rows have no gap between them.
+const RAIL_LINE = "absolute inset-y-[0] w-(length:--border-width-default) bg-color-border-subtle";
+const YEAR_LABEL =
+  "m-[0] font-heading-font-family-section font-heading-font-weight-section text-font-size-timeline-year leading-heading-line-height-display text-color-text-secondary";
 
 /** Home Work section body: one timeline, newest first, grouped by year ("Now" for current work). */
 export function WorkList({ cases }: { cases: CaseSummary[] }) {
@@ -114,30 +126,45 @@ export function WorkList({ cases }: { cases: CaseSummary[] }) {
   const deep = mode === "deep";
   if (cases.length === 0) return <Text tone="secondary">No cases yet.</Text>;
   let selectedIndex = 0;
-  let row = 0;
   return (
-    <div className="flex flex-col gap-layout-card-gap">
-      {groupByYear(cases).map((group) => (
-        <section key={group.label} aria-label={group.label} className="grid grid-cols-layout-grid-columns gap-layout-card-gap">
-          <Heading level={3} size="section" className="col-span-(--layout-grid-columns) breakpoint-desktop:col-span-(--layout-hero-span-media)">
-            {group.label}
-          </Heading>
-          <ul
-            className={`${plainList} col-span-(--layout-grid-columns) breakpoint-desktop:col-span-(--layout-hero-span-text) flex flex-col gap-layout-card-gap border-l-solid border-l-(length:--border-width-default) border-l-color-border-subtle pl-space-container-padding`}
-          >
-            {group.cases.map((c) => (
-              <li key={c.slug} className="flex items-start gap-space-stack-md">
-                {/* Selected: a lemon pebble (spec §5). The other markers keep the 8.2 stand-in until Step 8.3b. */}
-                <Shape name="pebble" size={16} color={c.featuredOrder !== null ? "color.shape.3" : SHAPE_COLORS[row++ % SHAPE_COLORS.length]} />
-                <div className="flex-1 min-w-[0]">
-                  {c.featuredOrder !== null ? <SelectedCard c={c} index={selectedIndex++} deep={deep} /> : <CaseRow c={c} deep={deep} />}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </div>
+    <ol className={`${plainList} flex flex-col`}>
+      {groupByYear(cases).flatMap((group) =>
+        group.cases.map((c, i) => {
+          const selected = c.featuredOrder !== null;
+          const align = selected ? "items-center" : "items-start";
+          return (
+            <li key={c.slug} className="flex gap-space-stack-md">
+              <div className={`${YEAR_CELL} ${align}`}>
+                {i === 0 ? (
+                  <div className="flex items-center h-lh">
+                    <h3 className={YEAR_LABEL}>{group.label}</h3>
+                  </div>
+                ) : null}
+              </div>
+              <div className={`${RAIL_CELL} ${align}`} aria-hidden="true">
+                <span className={RAIL_LINE} />
+                <span className="relative flex items-center h-lh">
+                  {selected ? (
+                    <Shape name="pebble" color="color.shape.3" className="size-size-marker-lg" />
+                  ) : (
+                    <span className="block size-size-marker rounded-radius-control bg-color-text-secondary" />
+                  )}
+                </span>
+              </div>
+              <div
+                className={
+                  selected
+                    ? "flex-1 min-w-[0] py-space-stack-lg"
+                    : "flex-1 min-w-[0] py-space-stack-md border-b-solid border-b-(length:--border-width-default) border-b-color-border-subtle"
+                }
+              >
+                {selected ? <SelectedCard c={c} index={selectedIndex++} deep={deep} /> : <CaseRow c={c} deep={deep} />}
+              </div>
+            </li>
+          );
+        }),
+      )}
+    </ol>
   );
 }
 

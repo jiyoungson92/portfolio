@@ -128,6 +128,7 @@ export type SideProject = {
   slug: string;
   title: string;
   year: number;
+  category: string;
   description: string;
   link: string | null;
   media: "pebble-check" | "ribbon" | "moon";
@@ -149,6 +150,7 @@ async function getSideProjectsCached(version: string): Promise<SideProject[]> {
       slug,
       title: entry.title,
       year: entry.year,
+      category: entry.category,
       description: entry.description,
       link: entry.link,
       media: entry.media,
@@ -156,7 +158,7 @@ async function getSideProjectsCached(version: string): Promise<SideProject[]> {
     }));
 }
 
-export type Hero = { eyebrow: string; headline: string };
+export type Hero = { eyebrow: string; headline: string; supportingLine: string };
 
 export async function getHero(): Promise<Hero> {
   return getHeroCached(contentVersion());
@@ -167,7 +169,36 @@ async function getHeroCached(version: string): Promise<Hero> {
   cacheLife("max");
   void version; // only part of the cache key (contentVersion)
   const hero = await reader().singletons.hero.readOrThrow();
-  return { eyebrow: hero.eyebrow, headline: hero.headline };
+  return { eyebrow: hero.eyebrow, headline: hero.headline, supportingLine: hero.supportingLine };
+}
+
+export type HowIWork = { body: string; markers: string[] };
+
+export async function getHowIWork(): Promise<HowIWork> {
+  return getHowIWorkCached(contentVersion());
+}
+
+async function getHowIWorkCached(version: string): Promise<HowIWork> {
+  "use cache";
+  cacheLife("max");
+  void version; // only part of the cache key (contentVersion)
+  const how = await reader().singletons.howIWork.readOrThrow();
+  return { body: how.body, markers: [...how.markers] };
+}
+
+/** Contact copy. The email is not here: see src/lib/contact-email.ts. */
+export type Contact = { heading: string; linkedin: string };
+
+export async function getContact(): Promise<Contact> {
+  return getContactCached(contentVersion());
+}
+
+async function getContactCached(version: string): Promise<Contact> {
+  "use cache";
+  cacheLife("max");
+  void version; // only part of the cache key (contentVersion)
+  const contact = await reader().singletons.contact.readOrThrow();
+  return { heading: contact.heading, linkedin: contact.linkedin };
 }
 
 export type About = {

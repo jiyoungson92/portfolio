@@ -11,6 +11,16 @@
   animation: shape-spin var(--shape-spin-duration) var(--shape-spin-easing);
 }
 
+/* Slow, endless turn (hero sun, spec v3 §3). Always paired with a pause button (WCAG 2.2.2). */
+@utility animate-shape-rotate {
+  animation: shape-spin var(--shape-rotate-duration) var(--shape-rotate-easing) infinite;
+}
+
+/* Holds a running animation where it is (pause without jumping back). Tailwind has no play-state utility. */
+@utility animation-paused {
+  animation-play-state: paused;
+}
+
 @keyframes shape-wiggle {
   25% {
     transform: rotate(-4deg);

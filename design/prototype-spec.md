@@ -70,8 +70,10 @@ Results, then the full story (Deep dive). In Highlights, a hint offers "Take the
 - Item height 40px (pill ~48px).
 - **Mobile (below the 768px breakpoint):** the same pill moves to the bottom center, fixed, above the browser
   toolbar (bottom 16px + safe-area inset). The three links collapse into a "Menu" button:
-  Menu | Highlights · Deep dive (~270px). Menu opens a bottom sheet (scrim, focus moves to Close, Escape closes)
-  with the name and large Work / About / Contact links. The name stays at the top and scrolls away (no folding
+  Menu | Highlights · Deep dive (~270px). Menu (an icon button) opens a panel just above the pill in the same
+  translucent look (scrim; Escape, a scrim tap or moving focus out closes it), with the name and large
+  Work / About / Contact links; the icon button turns into × ("Close menu") in place, so the panel has no close
+  button of its own (8.3a review; see decisions.md → Mobile navigation). The name stays at the top and scrolls away (no folding
   into the pill on mobile). Pages get extra bottom padding so the pill never covers the last content.
   Decided after comparing three options (menu + switch, switch only at the bottom, links + one toggle): the
   explicit two-label switch won because the user test found the old controller hard to understand.
@@ -114,7 +116,9 @@ Results, then the full story (Deep dive). In Highlights, a hint offers "Take the
   period and category only. No links to case pages.
 - Deep dive: cards are short (outcome, role, key decision) and titles link to the case pages; case pages show the
   full story.
-- Content model per case: a summary group (outcome, context, up to 4 metrics, award) + the body.
+- Content model per case (built in 8.3a, PR #16): a summary group (outcome, context, up to 4 metrics, award,
+  one-line key decision) + one Markdoc body written in order (challenge, decisions, process, what I learned).
+  Sokos metrics: +24% bookings, +20% revenue, +40% conversion, 4.5/5 CES; +16% rooms sold moves to the body.
   Protected cases show only a public-safe line in Highlights ("The full story is shared on request").
 
 ## 5. Work section
@@ -127,7 +131,10 @@ Results, then the full story (Deep dive). In Highlights, a hint offers "Take the
   media left (one-motif pattern), body right; surface color, no border, no shadow; a lemon pebble (no outline)
   on the rail. No "Selected" tag.
 - **Mobile:** Selected cards stack: image on top (16:10), text below; the 4 metrics become a 2 × 2 grid.
-- **Other items:** thin rows (title + period · category), a small muted dot on the rail.
+- **Other items:** thin rows (title left, period · category right; stacked on mobile), thin `border.subtle`
+  dividers, a small muted dot on the rail.
+- One continuous rail through the whole list (no gaps between year groups); year labels sit in a narrow column
+  beside the rail, not as headings on their own rows. Selected metrics: one row of 4 on desktop.
 
 **All 9 items** (title · period · category)
 | Title | Period | Category | Status |
@@ -203,7 +210,7 @@ Now = Design systems, Accessibility, Design to code with AI.
 
 - Green ribbon divider (full width), then "Let's talk." in the display font (Chelsea Market), ultramarine,
   fluid ~44 → 88px.
-- Line below: email jiyoungson92@gmail.com + LinkedIn (linkedin.com/in/racheljiyoung).
+- Line below: the owner's email (encoded in `src/lib/contact-email.ts`) + LinkedIn (linkedin.com/in/racheljiyoung).
 - The email is public on the site by the owner's choice. To limit scraping, do not write it as plain text in the
   HTML or the repo: build the mailto link at runtime (or keep it in one config value) and record the choice.
 - Site domain: jiyoung.work (GoDaddy), connected in Step 9.

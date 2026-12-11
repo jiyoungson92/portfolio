@@ -1,0 +1,78 @@
+{
+  "percent": {
+    "$type": "dimension",
+    "$description": "Shares of a containing box, for compositions that scale as one unit (hero shapes, spec v3 §3). Key = the percentage, '-' for a decimal point.",
+    "3-8": {
+      "$value": "3.8%"
+    },
+    "6": {
+      "$value": "6%"
+    },
+    "8": {
+      "$value": "8%"
+    },
+    "9": {
+      "$value": "9%"
+    },
+    "12": {
+      "$value": "12%"
+    },
+    "20": {
+      "$value": "20%"
+    },
+    "26": {
+      "$value": "26%"
+    },
+    "27": {
+      "$value": "27%"
+    },
+    "28": {
+      "$value": "28%"
+    },
+    "52": {
+      "$value": "52%"
+    },
+    "78": {
+      "$value": "78%"
+    },
+    "80": {
+      "$value": "80%"
+    },
+    "88": {
+      "$value": "88%"
+    }
+  },
+  "angle": {
+    "$type": "dimension",
+    "$description": "Rotation angles. Key = degrees, 'neg-' for counter-clockwise.",
+    "0": {
+      "$value": "0deg"
+    },
+    "12": {
+      "$value": "12deg"
+    },
+    "20": {
+      "$value": "20deg"
+    },
+    "24": {
+      "$value": "24deg"
+    },
+    "neg-12": {
+      "$value": "-12deg"
+    }
+  },
+  "measure": {
+    "$type": "dimension",
+    "$description": "Line lengths in em, so they follow the text size.",
+    "34": {
+      "$value": "34em"
+    }
+  },
+  "ratio": {
+    "$type": "number",
+    "$description": "Aspect ratios (width / height).",
+    "16-9": {
+      "$value": "16 / 9"
+    }
+  }
+}

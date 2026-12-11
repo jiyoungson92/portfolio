@@ -137,6 +137,32 @@
         "$value": "{color.background.scrim}",
         "$description": "Dims the page behind the open Menu panel; a tap on it closes the panel.",
         "$type": "color"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{space.control.padding-x.md}",
+        "$description": "Below breakpoint.desktop: inner padding of the Menu panel, roomier than the pill (8.3b). TEMPORARY."
+      },
+      "link": {
+        "font-family": {
+          "$type": "fontFamily",
+          "$value": "{font.family.heading}",
+          "$description": "Large Work / About / Contact links in the Menu panel (spec v3 §2), in the heading font."
+        },
+        "font-weight": {
+          "$type": "fontWeight",
+          "$value": "{font.weight.heading}"
+        },
+        "font-size": {
+          "$type": "dimension",
+          "$value": "{font.size.title.lg}",
+          "$description": "24px. TEMPORARY."
+        },
+        "min-height": {
+          "$type": "dimension",
+          "$value": "{size.control.min-height.md}",
+          "$description": "At least the 44px touch target."
+        }
       }
     },
     "focus-ring": {

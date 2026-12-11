@@ -627,6 +627,655 @@
       "code": "SiteHeader: large name + translucent pill (blur, 1px hairline, no shadow) with links | reading switch; name folds into the pill on scroll; mobile pill at the bottom with Menu. ReadingController: two-option switch Highlights / Deep dive (no presets, no 3 × 3 map, no panel).",
       "figma": "Old 8.1 look: header bar that turns into a shadowed pill; reading controller pill with presets and the 3 × 3 map",
       "reason": "Step 8.3a (spec v3 header pill and reading switch): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3a). The contract compares props and variables only, so the visual change is listed here."
+    },
+    {
+      "id": "v3b-primitive-percent-6",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "percent/6"
+      },
+      "code": "Primitive variable percent/6 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-percent-8",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "percent/8"
+      },
+      "code": "Primitive variable percent/8 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-percent-9",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "percent/9"
+      },
+      "code": "Primitive variable percent/9 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-percent-12",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "percent/12"
+      },
+      "code": "Primitive variable percent/12 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-percent-20",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "percent/20"
+      },
+      "code": "Primitive variable percent/20 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-percent-26",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "percent/26"
+      },
+      "code": "Primitive variable percent/26 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-percent-27",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "percent/27"
+      },
+      "code": "Primitive variable percent/27 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-percent-28",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "percent/28"
+      },
+      "code": "Primitive variable percent/28 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-percent-52",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "percent/52"
+      },
+      "code": "Primitive variable percent/52 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-percent-78",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "percent/78"
+      },
+      "code": "Primitive variable percent/78 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-percent-80",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "percent/80"
+      },
+      "code": "Primitive variable percent/80 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-percent-88",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "percent/88"
+      },
+      "code": "Primitive variable percent/88 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-percent-3-8",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "percent/3-8"
+      },
+      "code": "Primitive variable percent/3-8 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-angle-0",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "angle/0"
+      },
+      "code": "Primitive variable angle/0 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-angle-12",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "angle/12"
+      },
+      "code": "Primitive variable angle/12 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-angle-20",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "angle/20"
+      },
+      "code": "Primitive variable angle/20 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-angle-24",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "angle/24"
+      },
+      "code": "Primitive variable angle/24 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-angle-neg-12",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "angle/neg-12"
+      },
+      "code": "Primitive variable angle/neg-12 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-measure-34",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "measure/34"
+      },
+      "code": "Primitive variable measure/34 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-motion-duration-ambient",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "motion/duration/ambient"
+      },
+      "code": "Primitive variable motion/duration/ambient (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-motion-easing-linear",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "motion/easing/linear"
+      },
+      "code": "Primitive variable motion/easing/linear (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-size-72",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "size/72"
+      },
+      "code": "Primitive variable size/72 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-size-560",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "size/560"
+      },
+      "code": "Primitive variable size/560 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-font-size-650",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "font/size/650"
+      },
+      "code": "Primitive variable font/size/650 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-font-size-fluid-40-72",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "font/size/fluid/40-72"
+      },
+      "code": "Primitive variable font/size/fluid/40-72 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-hero-frame-max-width",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/frame/max-width"
+      },
+      "code": "Semantic variable layout/hero/frame/max-width (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-hero-shape-lake-left",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/shape/lake/left"
+      },
+      "code": "Semantic variable layout/hero/shape/lake/left (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-hero-shape-lake-top",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/shape/lake/top"
+      },
+      "code": "Semantic variable layout/hero/shape/lake/top (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-hero-shape-lake-width",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/shape/lake/width"
+      },
+      "code": "Semantic variable layout/hero/shape/lake/width (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-hero-shape-lake-rotate",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/shape/lake/rotate"
+      },
+      "code": "Semantic variable layout/hero/shape/lake/rotate (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-hero-shape-moon-left",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/shape/moon/left"
+      },
+      "code": "Semantic variable layout/hero/shape/moon/left (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-hero-shape-moon-top",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/shape/moon/top"
+      },
+      "code": "Semantic variable layout/hero/shape/moon/top (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-hero-shape-moon-width",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/shape/moon/width"
+      },
+      "code": "Semantic variable layout/hero/shape/moon/width (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-hero-shape-moon-rotate",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/shape/moon/rotate"
+      },
+      "code": "Semantic variable layout/hero/shape/moon/rotate (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-hero-shape-sun-left",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/shape/sun/left"
+      },
+      "code": "Semantic variable layout/hero/shape/sun/left (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-hero-shape-sun-top",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/shape/sun/top"
+      },
+      "code": "Semantic variable layout/hero/shape/sun/top (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-hero-shape-sun-width",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/shape/sun/width"
+      },
+      "code": "Semantic variable layout/hero/shape/sun/width (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-hero-shape-sun-rotate",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/shape/sun/rotate"
+      },
+      "code": "Semantic variable layout/hero/shape/sun/rotate (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-hero-shape-pebble-left",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/shape/pebble/left"
+      },
+      "code": "Semantic variable layout/hero/shape/pebble/left (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-hero-shape-pebble-top",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/shape/pebble/top"
+      },
+      "code": "Semantic variable layout/hero/shape/pebble/top (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-hero-shape-pebble-width",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/shape/pebble/width"
+      },
+      "code": "Semantic variable layout/hero/shape/pebble/width (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-hero-shape-pebble-rotate",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/shape/pebble/rotate"
+      },
+      "code": "Semantic variable layout/hero/shape/pebble/rotate (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-hero-shape-fragment-left",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/shape/fragment/left"
+      },
+      "code": "Semantic variable layout/hero/shape/fragment/left (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-hero-shape-fragment-top",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/shape/fragment/top"
+      },
+      "code": "Semantic variable layout/hero/shape/fragment/top (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-hero-shape-fragment-width",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/shape/fragment/width"
+      },
+      "code": "Semantic variable layout/hero/shape/fragment/width (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-hero-shape-fragment-rotate",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/shape/fragment/rotate"
+      },
+      "code": "Semantic variable layout/hero/shape/fragment/rotate (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-measure-lead",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/measure/lead"
+      },
+      "code": "Semantic variable layout/measure/lead (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-timeline-year-width",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/timeline/year-width"
+      },
+      "code": "Semantic variable layout/timeline/year-width (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-timeline-rail-width",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/timeline/rail-width"
+      },
+      "code": "Semantic variable layout/timeline/rail-width (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-divider-ribbon-height",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/divider/ribbon-height"
+      },
+      "code": "Semantic variable layout/divider/ribbon-height (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-motion-playful-rotate-duration",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "motion/playful/rotate/duration"
+      },
+      "code": "Semantic variable motion/playful/rotate/duration (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-motion-playful-rotate-easing",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "motion/playful/rotate/easing"
+      },
+      "code": "Semantic variable motion/playful/rotate/easing (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-size-marker-lg",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "size/marker-lg"
+      },
+      "code": "Semantic variable size/marker-lg (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-space-stack-xs",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "space/stack/xs"
+      },
+      "code": "Semantic variable space/stack/xs (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-space-stack-lg",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "space/stack/lg"
+      },
+      "code": "Semantic variable space/stack/lg (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-font-size-timeline-year",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "font/size/timeline-year"
+      },
+      "code": "Semantic variable font/size/timeline-year (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-font-size-page",
+      "match": {
+        "type": "variable-value",
+        "collection": "Semantic",
+        "variable": "font/size/page"
+      },
+      "code": "font.size.page = {font.size.fluid.40-72} (40 → 72px, owner)",
+      "figma": "alias font/size/fluid/30-48",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-ratio-16-9",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "ratio/16-9"
+      },
+      "code": "Primitive variable ratio/16-9 = \"16 / 9\" (new in 8.3b; a ratio string, so the contract reads its value as NaN; Figma would need a number such as 1.778 or a string variable)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-aspect-media",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/aspect/media"
+      },
+      "code": "Semantic variable layout/aspect/media (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
     }
   ]
 }

@@ -15,7 +15,9 @@
       "padding": { "$value": "{space.6}", "$description": "Inner padding of containers such as cards" }
     },
     "stack": {
-      "md": { "$value": "{space.3}", "$description": "Gap between vertically stacked items" }
+      "xs": { "$value": "{space.1}", "$description": "Tight gap, e.g. a title and its meta line. TEMPORARY." },
+      "md": { "$value": "{space.3}", "$description": "Gap between vertically stacked items" },
+      "lg": { "$value": "{space.6}", "$description": "Loose gap, e.g. around a large card in a list. TEMPORARY." }
     }
   }
 }
