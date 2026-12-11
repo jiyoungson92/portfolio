@@ -245,6 +245,7 @@
   --layout-hero-ask-left: var(--percent-66);
   --layout-hero-ask-top: var(--percent-65);
   --layout-floating-offset: var(--space-4); /** Distance of floating things (header pill) from the viewport edge: 16px (spec v3) */
+  --layout-floating-menu-max-width: var(--size-320); /** Below breakpoint.desktop: widest the row of links in the floating Menu pill gets while it opens (wider than the links). TEMPORARY. */
   --layout-measure-lead: var(--measure-34); /** Widest a lead paragraph gets (hero supporting line, spec v3 §3: ~34em) */
   --layout-timeline-year-width: var(--size-72); /** Year label column, labels right-aligned. TEMPORARY. */
   --layout-timeline-rail-width: var(--size-32); /** Column the rail line and its markers sit in. TEMPORARY. */
@@ -409,14 +410,6 @@
   --site-header-name-font-size-lg: var(--font-size-display-sm); /** The large name, top left. Size not in the spec. TEMPORARY. */
   --site-header-name-font-size-sm: var(--font-size-display-xs); /** "Jiyoung" inside the pill: 17px (spec v3). */
   --site-header-name-highlight: var(--color-background-highlight); /** Lemon highlighter over the lower part of the name on hover and keyboard focus. */
-  --site-header-panel-radius: var(--radius-container); /** Below breakpoint.desktop: the Menu panel is a container, so it uses the card radius instead of the pill's. TEMPORARY. */
-  --site-header-panel-gap: var(--space-stack-md); /** Below breakpoint.desktop: space between the Menu panel and the pill under it. TEMPORARY. */
-  --site-header-panel-scrim: var(--color-background-scrim); /** Dims the page behind the open Menu panel; a tap on it closes the panel. */
-  --site-header-panel-padding: var(--space-control-padding-x-md); /** Below breakpoint.desktop: inner padding of the Menu panel, roomier than the pill (8.3b). TEMPORARY. */
-  --site-header-panel-link-font-family: var(--font-family-heading); /** Large Work / About / Contact links in the Menu panel (spec v3 §2), in the heading font. */
-  --site-header-panel-link-font-weight: var(--font-weight-heading);
-  --site-header-panel-link-font-size: var(--font-size-title-lg); /** 24px. TEMPORARY. */
-  --site-header-panel-link-min-height: var(--size-control-min-height-md); /** At least the 44px touch target. */
   --site-header-focus-ring-color: var(--color-focus-ring);
   --site-header-focus-ring-width: var(--focus-ring-width);
   --site-header-focus-ring-offset: var(--focus-ring-offset);
@@ -427,6 +420,10 @@
   --site-header-fold-scale: var(--motion-fold-scale);
   --site-header-highlight-transition-duration: var(--motion-highlight-duration);
   --site-header-highlight-transition-easing: var(--motion-highlight-easing);
+  --site-header-menu-duration: var(--motion-movement-duration);
+  --site-header-menu-easing: var(--motion-movement-easing);
+  --site-header-menu-links-max-width: var(--layout-floating-menu-max-width); /** Widest the row of links gets while it opens (wider than the links themselves). TEMPORARY. */
+  --site-header-pills-gap: var(--space-stack-md); /** Below breakpoint.desktop: space between the Menu pill and the reading pill (owner, 8.3b). TEMPORARY. */
   --text-font-family: var(--font-family-body);
   --text-font-weight: var(--font-weight-body);
   --text-line-height: var(--font-line-height-body);

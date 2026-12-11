@@ -68,12 +68,12 @@ Results, then the full story (Deep dive). In Highlights, a hint offers "Take the
 - **Hover on "Jiyoung" (pill):** a lemon highlighter fills the lower ~40% of the text from the left (0.35s);
   also on keyboard focus; removed on mouse out, so it never looks selected.
 - Item height 40px (pill ~48px).
-- **Mobile (below the 768px breakpoint):** the same pill moves to the bottom center, fixed, above the browser
-  toolbar (bottom 16px + safe-area inset). The three links collapse into a "Menu" button:
-  Menu | Highlights · Deep dive (~270px). Menu (an icon button) opens a panel just above the pill in the same
-  translucent look (scrim; Escape, a scrim tap or moving focus out closes it), with the name and large
-  Work / About / Contact links; the icon button turns into × ("Close menu") in place, so the panel has no close
-  button of its own (8.3a review; see decisions.md → Mobile navigation). The name stays at the top and scrolls away (no folding
+- **Mobile (below the 768px breakpoint):** two pills float at the bottom center, fixed, above the browser
+  toolbar (bottom 16px + safe-area inset): a round Menu button and, apart from it, Highlights · Deep dive.
+  Menu (an icon button) widens its pill into a row: × Home Work About Contact, while the reading pill narrows
+  and fades away (owner, 8.3b, after the iOS 26 tab bar). Escape, a tap outside, moving focus out or choosing a
+  link closes the row and the reading pill comes back. Instant under reduced motion (see decisions.md →
+  Mobile navigation). The name stays at the top and scrolls away (no folding
   into the pill on mobile). Pages get extra bottom padding so the pill never covers the last content.
   Decided after comparing three options (menu + switch, switch only at the bottom, links + one toggle): the
   explicit two-label switch won because the user test found the old controller hard to understand.

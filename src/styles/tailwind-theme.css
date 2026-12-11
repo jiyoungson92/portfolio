@@ -4,7 +4,7 @@
  */
 
 /* Tailwind theme: tokens only (docs/tokens.md → Tailwind). Class = utility + token name, e.g. bg-color-background-page. */
-/* No theme namespace in Tailwind, use the variable shorthand: --angle-0, --angle-12, --angle-20, --angle-24, --angle-neg-12, --column-5, --column-7, --column-12, --motion-duration-short, --motion-duration-medium, --motion-duration-medium-long, --motion-duration-long, --motion-duration-ambient, --motion-scale-60, --motion-interaction-duration, --motion-playful-wiggle-duration, --motion-playful-spin-duration, --motion-playful-rotate-duration, --motion-fold-duration, --motion-fold-scale, --motion-highlight-duration, --motion-movement-duration, --border-width-1, --border-width-2, --border-width-1-5, --border-width-default, --border-width-strong, --layout-grid-columns, --layout-hero-span-text, --layout-hero-span-media, --layout-hero-shape-lake-rotate, --layout-hero-shape-moon-rotate, --layout-hero-shape-sun-rotate, --layout-hero-shape-pebble-rotate, --layout-hero-shape-fragment-rotate, --focus-ring-width, --focus-ring-offset, --ask-chat-composer-border-width, --ask-chat-focus-ring-width, --ask-chat-focus-ring-offset, --button-border-width, --button-focus-ring-width, --button-focus-ring-offset, --button-transition-duration, --card-border-width, --dialog-border-width, --reading-controller-focus-ring-width, --reading-controller-focus-ring-offset, --reading-controller-transition-duration, --reading-controller-slide-transition-duration, --shape-wiggle-duration, --shape-spin-duration, --shape-rotate-duration, --site-header-border-width, --site-header-divider-border-width, --site-header-focus-ring-width, --site-header-focus-ring-offset, --site-header-transition-duration, --site-header-fold-duration, --site-header-fold-scale, --site-header-highlight-transition-duration */
+/* No theme namespace in Tailwind, use the variable shorthand: --angle-0, --angle-12, --angle-20, --angle-24, --angle-neg-12, --column-5, --column-7, --column-12, --motion-duration-short, --motion-duration-medium, --motion-duration-medium-long, --motion-duration-long, --motion-duration-ambient, --motion-scale-60, --motion-interaction-duration, --motion-playful-wiggle-duration, --motion-playful-spin-duration, --motion-playful-rotate-duration, --motion-fold-duration, --motion-fold-scale, --motion-highlight-duration, --motion-movement-duration, --border-width-1, --border-width-2, --border-width-1-5, --border-width-default, --border-width-strong, --layout-grid-columns, --layout-hero-span-text, --layout-hero-span-media, --layout-hero-shape-lake-rotate, --layout-hero-shape-moon-rotate, --layout-hero-shape-sun-rotate, --layout-hero-shape-pebble-rotate, --layout-hero-shape-fragment-rotate, --focus-ring-width, --focus-ring-offset, --ask-chat-composer-border-width, --ask-chat-focus-ring-width, --ask-chat-focus-ring-offset, --button-border-width, --button-focus-ring-width, --button-focus-ring-offset, --button-transition-duration, --card-border-width, --dialog-border-width, --reading-controller-focus-ring-width, --reading-controller-focus-ring-offset, --reading-controller-transition-duration, --reading-controller-slide-transition-duration, --shape-wiggle-duration, --shape-spin-duration, --shape-rotate-duration, --site-header-border-width, --site-header-divider-border-width, --site-header-focus-ring-width, --site-header-focus-ring-offset, --site-header-transition-duration, --site-header-fold-duration, --site-header-fold-scale, --site-header-highlight-transition-duration, --site-header-menu-duration */
 @theme inline {
   --*: initial;
   --color-color-warm-50: var(--color-warm-50);
@@ -211,6 +211,7 @@
   --spacing-layout-hero-ask-left: var(--layout-hero-ask-left);
   --spacing-layout-hero-ask-top: var(--layout-hero-ask-top);
   --spacing-layout-floating-offset: var(--layout-floating-offset);
+  --spacing-layout-floating-menu-max-width: var(--layout-floating-menu-max-width);
   --spacing-layout-measure-lead: var(--layout-measure-lead);
   --spacing-layout-timeline-year-width: var(--layout-timeline-year-width);
   --spacing-layout-timeline-rail-width: var(--layout-timeline-rail-width);
@@ -355,18 +356,13 @@
   --text-site-header-name-font-size-lg: var(--site-header-name-font-size-lg);
   --text-site-header-name-font-size-sm: var(--site-header-name-font-size-sm);
   --color-site-header-name-highlight: var(--site-header-name-highlight);
-  --radius-site-header-panel-radius: var(--site-header-panel-radius);
-  --spacing-site-header-panel-gap: var(--site-header-panel-gap);
-  --color-site-header-panel-scrim: var(--site-header-panel-scrim);
-  --spacing-site-header-panel-padding: var(--site-header-panel-padding);
-  --font-site-header-panel-link-font-family: var(--site-header-panel-link-font-family);
-  --font-weight-site-header-panel-link-font-weight: var(--site-header-panel-link-font-weight);
-  --text-site-header-panel-link-font-size: var(--site-header-panel-link-font-size);
-  --spacing-site-header-panel-link-min-height: var(--site-header-panel-link-min-height);
   --color-site-header-focus-ring-color: var(--site-header-focus-ring-color);
   --ease-site-header-transition-easing: var(--site-header-transition-easing);
   --ease-site-header-fold-easing: var(--site-header-fold-easing);
   --ease-site-header-highlight-transition-easing: var(--site-header-highlight-transition-easing);
+  --ease-site-header-menu-easing: var(--site-header-menu-easing);
+  --spacing-site-header-menu-links-max-width: var(--site-header-menu-links-max-width);
+  --spacing-site-header-pills-gap: var(--site-header-pills-gap);
   --font-text-font-family: var(--text-font-family);
   --font-weight-text-font-weight: var(--text-font-weight);
   --leading-text-line-height: var(--text-line-height);

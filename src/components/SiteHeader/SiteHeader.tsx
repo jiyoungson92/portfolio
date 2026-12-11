@@ -20,7 +20,7 @@ export type SiteHeaderProps = Omit<ComponentPropsWithRef<"header">, "children"> 
   shortName: string;
   /** Home page URL for the names. Default: "/". */
   homeHref?: string;
-  /** Navigation links. From breakpoint.desktop they are in the pill; below it the "Menu" button opens them in a panel above the pill. */
+  /** Navigation links. From breakpoint.desktop they are in the pill; below it the "Menu" button widens into a row of them, after a "Home" link. */
   links?: SiteHeaderLink[];
   /**
    * Path of the current page, compared with each link's path to mark it with the sand pill and
@@ -54,13 +54,6 @@ const ITEM = cx(
   "font-site-header-font-family text-site-header-font-size font-site-header-font-weight text-site-header-item-text-default hover:text-site-header-item-text-hover",
   "transition-colors duration-(--site-header-transition-duration) ease-site-header-transition-easing",
 );
-// Large links in the Menu panel (spec v3 §2: "large Work / About / Contact links"), in the heading font.
-const PANEL_LINK = cx(
-  FOCUS,
-  "flex items-center cursor-pointer no-underline min-h-site-header-panel-link-min-height px-site-header-item-padding-x rounded-site-header-radius",
-  "font-site-header-panel-link-font-family font-site-header-panel-link-font-weight text-site-header-panel-link-font-size text-site-header-item-text-default hover:text-site-header-item-text-hover",
-  "transition-colors duration-(--site-header-transition-duration) ease-site-header-transition-easing",
-);
 const DIVIDER =
   "self-stretch mx-site-header-divider-gap border-l-solid border-l-(length:--site-header-divider-border-width) border-l-site-header-divider-color";
 // The names: display font, ultramarine. On hover and keyboard focus a lemon highlighter fills the lower 40% of the
@@ -79,12 +72,10 @@ const HIGHLIGHT = cx(
   "motion-reduce:after:w-full motion-reduce:after:opacity-[0] motion-reduce:group-hover:after:opacity-[100%] motion-reduce:group-focus-visible:after:opacity-[100%]",
 );
 const FOLD = "transition-all duration-(--site-header-fold-duration) ease-site-header-fold-easing";
-// The Menu panel (below breakpoint.desktop): same translucent surface as the pill, opening above it.
-const PANEL = cx(
-  "flex flex-col gap-site-header-padding p-site-header-panel-padding rounded-site-header-panel-radius",
-  "bg-site-header-background backdrop-blur-site-header-backdrop-blur border-solid border-(length:--site-header-border-width) border-site-header-border-color",
-  "transition-opacity duration-(--site-header-transition-duration) ease-site-header-transition-easing starting:opacity-[0]",
-);
+// Below breakpoint.desktop the Menu pill and the reading pill change width together (owner, 8.3b, after the iOS 26
+// tab bar): the Menu pill widens into a row of links while the reading pill narrows and fades away. Instant under
+// reduced motion. The width moves through max-width (0 ↔ menu.links.max-width, wider than the content).
+const MENU_MOTION = "transition-all duration-(--site-header-menu-duration) ease-site-header-menu-easing motion-reduce:transition-none";
 
 /** A link is current when it has no fragment and its path is the current path. */
 const isCurrent = (href: string, path: string) => !href.includes("#") && href === path;
@@ -96,11 +87,12 @@ const isCurrent = (href: string, path: string) => !href.includes("#") && href ==
  * After scrolling past 40px the large name shrinks and fades away and the short name appears at the
  * left end of the pill; only the visible one is focusable. When the large name has no room beside the
  * centered pill (narrow desktop widths), it starts folded. Under reduced motion it only fades.
- * Below `breakpoint.desktop` the same pill is fixed at the bottom center (above the browser toolbar,
- * with the safe-area inset), and the links collapse into a "Menu" button. Menu opens a panel just
- * above the pill, in the same translucent look: the name (display font) and the links. The button
- * (a menu icon) then shows × and is named "Close menu"; Escape, a tap on the scrim and moving focus out also close it, and choosing a
- * link closes it. The name stays at the top and scrolls away without folding.
+ * Below `breakpoint.desktop` two pills float at the bottom center (above the browser toolbar, with the
+ * safe-area inset): a round Menu button and, beside it, the reading switch. Menu widens its pill into a
+ * row of links (Home and the navigation links) while the reading pill narrows and fades away; the
+ * button (a menu icon) then shows × and is named "Close menu". Escape, a tap outside, moving focus out
+ * and choosing a link close it, and the reading pill comes back. Instant under reduced motion.
+ * The name stays at the top and scrolls away without folding.
  * The current page's link gets a sand pill and `aria-current="page"`.
  *
  * Pages need room at the bottom so the mobile pill never covers the last content (`pb-page-safe-bottom`).
@@ -126,7 +118,7 @@ export function SiteHeader({ name, shortName, homeHref = "/", links = [], curren
   const shortRef = useRef<HTMLAnchorElement>(null);
   const [roomy, setRoomy] = useState(true);
   const pillRef = useRef<HTMLDivElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
+  const menuLinksRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const panelId = useId();
 
@@ -167,11 +159,17 @@ export function SiteHeader({ name, shortName, homeHref = "/", links = [], curren
   // large name has no room beside the centered pill (narrow desktop widths).
   const folded = desktop && (!roomy || (scrolled ?? pastThreshold));
 
-  // The Menu panel exists only below breakpoint.desktop.
+  // The Menu row exists only below breakpoint.desktop.
   const panelOpen = menuOpen && !desktop;
-  // On open, focus moves to the first link in the panel (the name).
+  // On open, focus moves to the first link in the row (Home). A tap outside the nav closes the row.
   useEffect(() => {
-    if (panelOpen) panelRef.current?.querySelector<HTMLElement>("a")?.focus();
+    if (!panelOpen) return;
+    menuLinksRef.current?.querySelector<HTMLElement>("a")?.focus();
+    const onPointerDown = (event: PointerEvent) => {
+      if (!navRef.current?.contains(event.target as Node)) setMenuOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [panelOpen]);
   const closeMenu = (returnFocus: boolean) => {
     setMenuOpen(false);
@@ -199,23 +197,13 @@ export function SiteHeader({ name, shortName, homeHref = "/", links = [], curren
         </div>
       </div>
 
-      {/* Scrim behind the open Menu panel: dims the page; a tap closes the panel. */}
-      {panelOpen ? (
-        <div
-          aria-hidden="true"
-          className="fixed inset-[0] bg-site-header-panel-scrim transition-opacity duration-(--site-header-transition-duration) ease-site-header-transition-easing starting:opacity-[0]"
-          onClick={() => closeMenu(true)}
-        />
-      ) : null}
-
       {/* The pill: fixed at the bottom center below breakpoint.desktop, at the top center from it. */}
       <div className="fixed inset-x-[0] bottom-site-header-safe breakpoint-desktop:bottom-auto breakpoint-desktop:top-site-header-offset flex justify-center pointer-events-none">
-        {/* The nav holds the pill and, below breakpoint.desktop, the Menu panel: after the pill in the
-            tab order (Menu → panel links), shown above it (flex-col-reverse). */}
+        {/* Below breakpoint.desktop the nav holds two pills: Menu (it widens into the links) and the reading switch. */}
         <nav
           ref={navRef}
           aria-label="Main"
-          className="pointer-events-auto flex flex-col-reverse items-stretch gap-site-header-panel-gap"
+          className="pointer-events-auto flex items-center"
           onKeyDown={(event) => {
             if (panelOpen && event.key === "Escape") {
               event.preventDefault();
@@ -223,25 +211,77 @@ export function SiteHeader({ name, shortName, homeHref = "/", links = [], curren
             }
           }}
           onBlur={(event) => {
-            // Focus moved to an element outside the pill and the panel (e.g. Tab past the last link): close
-            // without taking focus back. A tap on the scrim moves focus nowhere (no relatedTarget); the scrim closes it.
+            // Focus moved to an element outside the nav (e.g. Tab past the last link): close without taking focus back.
             const next = event.relatedTarget;
             if (panelOpen && next && !event.currentTarget.contains(next)) closeMenu(false);
           }}
         >
-          <div ref={pillRef} className={PILL}>
-            {folded ? (
-              <Link
-                ref={shortRef}
-                href={homeHref}
-                aria-label={`${name}, home`}
-                className={cx(NAME, "text-site-header-name-font-size-sm px-site-header-item-padding-x min-h-site-header-item-min-height-compact", "transition-opacity duration-(--site-header-fold-duration) ease-site-header-fold-easing starting:opacity-[0]")}
+          {links.length > 0 ? (
+            <div className={cx(PILL, "p-[0] breakpoint-desktop:hidden")}>
+              <div className="p-site-header-padding">
+                <button
+                  ref={menuButtonRef}
+                  type="button"
+                  aria-expanded={panelOpen}
+                  aria-controls={panelId}
+                  aria-label={panelOpen ? "Close menu" : "Menu"}
+                  className={cx(ITEM, "justify-center px-[0] min-w-site-header-item-min-height-touch")}
+                  onClick={() => (panelOpen ? closeMenu(true) : setMenuOpen(true))}
+                >
+                  {panelOpen ? <CloseIcon /> : <MenuIcon />}
+                </button>
+              </div>
+              <div
+                ref={menuLinksRef}
+                id={panelId}
+                inert={!panelOpen}
+                className={cx("overflow-hidden", MENU_MOTION, panelOpen ? "max-w-site-header-menu-links-max-width opacity-[100%]" : "max-w-[0] opacity-[0]")}
               >
-                <span className={HIGHLIGHT}>{shortName}</span>
-              </Link>
-            ) : null}
-            {links.length > 0 ? (
-              <>
+                <ul className="flex items-center list-none m-[0] p-site-header-padding">
+                  {[{ href: homeHref, label: "Home" }, ...links].map((link) => {
+                    const current = isCurrent(link.href, path);
+                    return (
+                      <li key={link.href}>
+                        <Link
+                          href={link.href}
+                          aria-current={current ? "page" : undefined}
+                          className={cx(ITEM, current && "bg-site-header-item-background-current")}
+                          onClick={() => closeMenu(false)}
+                        >
+                          {link.label}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </div>
+          ) : null}
+
+          {/* The main pill. Below breakpoint.desktop it holds only the reading switch and gives way to the open Menu. */}
+          <div
+            inert={panelOpen}
+            className={cx(
+              "flex overflow-hidden breakpoint-desktop:overflow-visible breakpoint-desktop:max-w-none breakpoint-desktop:opacity-[100%]",
+              MENU_MOTION,
+              links.length > 0 && "breakpoint-desktop:ml-[0]",
+              panelOpen
+                ? "max-w-[0] opacity-[0] ml-[0]"
+                : cx("max-w-site-header-menu-links-max-width opacity-[100%]", links.length > 0 && "ml-site-header-pills-gap"),
+            )}
+          >
+            <div ref={pillRef} className={cx(PILL, "whitespace-nowrap")}>
+              {folded ? (
+                <Link
+                  ref={shortRef}
+                  href={homeHref}
+                  aria-label={`${name}, home`}
+                  className={cx(NAME, "text-site-header-name-font-size-sm px-site-header-item-padding-x min-h-site-header-item-min-height-compact", "transition-opacity duration-(--site-header-fold-duration) ease-site-header-fold-easing starting:opacity-[0]")}
+                >
+                  <span className={HIGHLIGHT}>{shortName}</span>
+                </Link>
+              ) : null}
+              {links.length > 0 ? (
                 <ul ref={linksRef} className="hidden breakpoint-desktop:flex items-center list-none m-[0] p-[0]">
                   {links.map((link) => {
                     const current = isCurrent(link.href, path);
@@ -254,59 +294,15 @@ export function SiteHeader({ name, shortName, homeHref = "/", links = [], curren
                     );
                   })}
                 </ul>
-                <button
-                  ref={menuButtonRef}
-                  type="button"
-                  aria-expanded={panelOpen}
-                  aria-controls={panelId}
-                  aria-label={panelOpen ? "Close menu" : "Menu"}
-                  className={cx(ITEM, "justify-center breakpoint-desktop:hidden")}
-                  onClick={() => (panelOpen ? closeMenu(true) : setMenuOpen(true))}
-                >
-                  {panelOpen ? <CloseIcon /> : <MenuIcon />}
-                </button>
-              </>
-            ) : null}
-            {children ? (
-              <>
-                {links.length > 0 ? <span aria-hidden="true" className={DIVIDER} /> : null}
-                {children}
-              </>
-            ) : null}
-          </div>
-
-          {links.length > 0 ? (
-            <div ref={panelRef} id={panelId} hidden={!panelOpen} className={cx(PANEL, !panelOpen && "hidden")}>
-              {panelOpen ? (
+              ) : null}
+              {children ? (
                 <>
-                  <Link
-                    href={homeHref}
-                    className={cx(NAME, "text-site-header-name-font-size-lg px-site-header-item-padding-x min-h-site-header-item-min-height-touch")}
-                    onClick={() => closeMenu(false)}
-                  >
-                    <span className={HIGHLIGHT}>{name}</span>
-                  </Link>
-                  <ul className="flex flex-col list-none m-[0] p-[0] pt-site-header-padding border-t-solid border-t-(length:--site-header-divider-border-width) border-t-site-header-divider-color">
-                    {links.map((link) => {
-                      const current = isCurrent(link.href, path);
-                      return (
-                        <li key={link.href} className="flex flex-col">
-                          <Link
-                            href={link.href}
-                            aria-current={current ? "page" : undefined}
-                            className={cx(PANEL_LINK, current && "bg-site-header-item-background-current")}
-                            onClick={() => closeMenu(false)}
-                          >
-                            {link.label}
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
+                  {links.length > 0 ? <span aria-hidden="true" className={cx(DIVIDER, "hidden breakpoint-desktop:block")} /> : null}
+                  {children}
                 </>
               ) : null}
             </div>
-          ) : null}
+          </div>
         </nav>
       </div>
     </header>

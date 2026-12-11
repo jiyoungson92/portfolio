@@ -80,7 +80,7 @@ export const CurrentPage: Story = {
   globals: { viewport: { value: "desktop", isRotated: false } },
   play: async ({ canvas }) => {
     const about = canvas.queryByRole("link", { name: "About" });
-    if (!about) return; // links are in the Menu panel below breakpoint.desktop
+    if (!about) return; // below breakpoint.desktop the links are in the closed Menu row
     await expect(about).toHaveAttribute("aria-current", "page");
     await expect(canvas.getByRole("link", { name: "Work" })).not.toHaveAttribute("aria-current");
   },
@@ -99,24 +99,28 @@ export const Mobile: Story = {
 };
 
 /**
- * The menu icon button opens a panel above the pill (same translucent look) with the name and the links; it then shows × ("Close menu").
- * Focus moves to the name; Escape closes the panel and focus returns to the button.
+ * Below breakpoint.desktop: the round Menu button widens its pill into a row of links (Home, Work, About, Contact)
+ * while the reading pill fades away; the button then shows × ("Close menu"). Focus moves to Home; Escape closes the
+ * row, focus returns to the button and the reading pill comes back.
  */
 export const MobileMenu: Story = {
   args: { scrolled: false, currentPath: "/about" },
   globals: { viewport: { value: "mobile1", isRotated: false } },
   play: async ({ canvas, canvasElement }) => {
-    const menu = canvas.getByRole("button", { name: "Menu" });
-    if (getComputedStyle(menu).display === "none") return; // wider than breakpoint.desktop: no Menu button
+    const menu = canvas.queryByRole("button", { name: "Menu" });
+    if (!menu) return; // wider than breakpoint.desktop: the Menu pill is hidden
     await userEvent.click(menu);
     await expect(menu).toHaveAccessibleName("Close menu");
     await expect(menu).toHaveAttribute("aria-expanded", "true");
-    const panel = within(canvasElement.ownerDocument.getElementById(menu.getAttribute("aria-controls") ?? "") ?? canvasElement);
-    await waitFor(() => expect(panel.getByRole("link", { name: "Jiyoung Son" })).toHaveFocus());
-    await expect(panel.getByRole("link", { name: "About" })).toHaveAttribute("aria-current", "page");
+    const row = within(canvasElement.ownerDocument.getElementById(menu.getAttribute("aria-controls") ?? "") ?? canvasElement);
+    await waitFor(() => expect(row.getByRole("link", { name: "Home" })).toHaveFocus());
+    await expect(row.getByRole("link", { name: "About" })).toHaveAttribute("aria-current", "page");
+    // The reading pill is inert (and fading away) while the row is open.
+    await expect(canvas.getByRole("radiogroup", { name: "Reading mode" }).closest("[inert]")).not.toBeNull();
     await userEvent.keyboard("{Escape}");
     await expect(menu).toHaveFocus();
     await expect(menu).toHaveAccessibleName("Menu");
     await expect(menu).toHaveAttribute("aria-expanded", "false");
+    await expect(canvas.getByRole("radiogroup", { name: "Reading mode" }).closest("[inert]")).toBeNull();
   },
 };

@@ -386,9 +386,9 @@
     {
       "id": "new-component-examples",
       "compared": false,
-      "code": "SiteHeader, ReadingController, Dialog, AskChat: interactive, responsive (bottom sheets and the Menu panel below the breakpoint), icons are inline SVG",
+      "code": "SiteHeader, ReadingController, Dialog, AskChat: interactive, responsive (bottom sheets and the Menu row below the breakpoint), icons are inline SVG",
       "figma": "Static desktop examples; × and → are text glyphs, the reading map rows are three rows with their own background",
-      "reason": "Figma copies show the look at desktop width only (Step 8.1); behavior, the mobile sheets, the Menu panel and SVG icons stay in code."
+      "reason": "Figma copies show the look at desktop width only (Step 8.1); behavior, the mobile sheets, the Menu row and SVG icons stay in code."
     },
     {
       "id": "v3-primitive-color-overlay-10",
@@ -1442,6 +1442,17 @@
       "code": "Semantic variable layout/timeline/sticky-top (new in 8.3b)",
       "figma": "Not created yet",
       "reason": "Step 8.3b (sticky year labels on the Work timeline): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-floating-menu-max-width",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/floating/menu-max-width"
+      },
+      "code": "Semantic variable layout/floating/menu-max-width (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (mobile Menu pill that widens into a row of links): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
     }
   ]
 }
