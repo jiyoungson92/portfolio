@@ -29,12 +29,17 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** At the top of the page: the large name at the top left, the pill at the top center (on mobile, at the bottom). */
+/**
+ * At the top of the page: the large name at the top left, the pill at the top center (on mobile, at the bottom).
+ * On a narrow desktop width with no room for the large name beside the pill, the name starts folded.
+ */
 export const Top: Story = {
   args: { scrolled: false },
-  play: async ({ canvas }) => {
+  play: async ({ canvas, canvasElement }) => {
     await expect(canvas.getByRole("navigation", { name: "Main" })).toBeVisible();
-    await expect(canvas.getByRole("link", { name: "Jiyoung Son" })).toHaveAttribute("href", "/");
+    const folded = canvasElement.querySelector("header")?.hasAttribute("data-folded");
+    const home = canvas.getByRole("link", { name: folded ? "Jiyoung Son, home" : "Jiyoung Son" });
+    await expect(home).toHaveAttribute("href", "/");
     await expect(canvas.getByRole("radiogroup", { name: "Reading mode" })).toBeVisible();
   },
 };

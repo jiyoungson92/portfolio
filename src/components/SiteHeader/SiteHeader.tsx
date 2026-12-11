@@ -29,7 +29,8 @@ export type SiteHeaderProps = Omit<ComponentPropsWithRef<"header">, "children"> 
   currentPath?: string;
   /**
    * Force the scrolled look (large name folded into the pill), e.g. in stories. Default: undefined,
-   * which follows the page scroll (folded after scrolling past SCROLL_THRESHOLD).
+   * which follows the page scroll (folded after scrolling past SCROLL_THRESHOLD). When the large name
+   * has no room beside the centered pill, it is folded whatever this says.
    */
   scrolled?: boolean;
   /** The reading switch (`ReadingController`), shown after the links, behind a divider. */
@@ -55,16 +56,20 @@ const ITEM = cx(
 );
 const DIVIDER =
   "self-stretch mx-site-header-divider-gap border-l-solid border-l-(length:--site-header-divider-border-width) border-l-site-header-divider-color";
-// The names: display font, ultramarine. On hover and keyboard focus a lemon highlighter fills the lower 40% from
-// the left; under reduced motion it fades in instead of sliding.
+// The names: display font, ultramarine. On hover and keyboard focus a lemon highlighter fills the lower 40% of the
+// letters from the left; under reduced motion it fades in instead of sliding. The highlighter sits on an inner span
+// (HIGHLIGHT) so it follows the text, not the link box: inside the pill the link is taller than the text.
 const NAME = cx(
   FOCUS,
-  "relative isolate inline-flex items-center no-underline rounded-site-header-radius",
+  "group inline-flex items-center no-underline rounded-site-header-radius",
   "font-site-header-name-font-family font-site-header-name-font-weight text-site-header-name-color",
+);
+const HIGHLIGHT = cx(
+  "relative isolate",
   "after:absolute after:-z-10 after:left-[0] after:bottom-[0] after:h-2/5 after:w-[0] after:bg-site-header-name-highlight",
   "after:transition-all after:duration-(--site-header-highlight-transition-duration) after:ease-site-header-highlight-transition-easing",
-  "hover:after:w-full focus-visible:after:w-full",
-  "motion-reduce:after:w-full motion-reduce:after:opacity-[0] motion-reduce:hover:after:opacity-[100%] motion-reduce:focus-visible:after:opacity-[100%]",
+  "group-hover:after:w-full group-focus-visible:after:w-full",
+  "motion-reduce:after:w-full motion-reduce:after:opacity-[0] motion-reduce:group-hover:after:opacity-[100%] motion-reduce:group-focus-visible:after:opacity-[100%]",
 );
 const FOLD = "transition-all duration-(--site-header-fold-duration) ease-site-header-fold-easing";
 const SHEET_LINK = cx(
@@ -82,7 +87,8 @@ const isCurrent = (href: string, path: string) => !href.includes("#") && href ==
  * navigation links and the reading switch.
  * From `breakpoint.desktop` the pill floats at the top center and stays there while the page scrolls.
  * After scrolling past 40px the large name shrinks and fades away and the short name appears at the
- * left end of the pill; only the visible one is focusable. Under reduced motion it only fades.
+ * left end of the pill; only the visible one is focusable. When the large name has no room beside the
+ * centered pill (narrow desktop widths), it starts folded. Under reduced motion it only fades.
  * Below `breakpoint.desktop` the same pill is fixed at the bottom center (above the browser toolbar,
  * with the safe-area inset), the links collapse into a "Menu" button that opens a bottom sheet
  * (`Dialog`), and the name stays at the top and scrolls away without folding.
@@ -105,30 +111,53 @@ export function SiteHeader({ name, shortName, homeHref = "/", links = [], curren
   // The link list is shown only from breakpoint.desktop, so its display tells which layout is on
   // without repeating the breakpoint in script.
   const linksRef = useRef<HTMLUListElement>(null);
+  // For the room check: the large name's box (not transformed by the fold), the pill, and the short name in it.
+  const nameBoxRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const shortRef = useRef<HTMLAnchorElement>(null);
+  const [roomy, setRoomy] = useState(true);
 
   useEffect(() => {
     const update = () => {
       setPastThreshold(window.scrollY > SCROLL_THRESHOLD);
       const list = linksRef.current;
       setDesktop(!!list && getComputedStyle(list).display !== "none");
+      // Room check: the large name must end at least the pill offset before the centered pill starts.
+      // The pill's width is measured without the short name, as it is when the name is not folded.
+      const nameBox = nameBoxRef.current;
+      const nav = navRef.current;
+      if (nameBox && nav) {
+        const pillWidth = nav.getBoundingClientRect().width - (shortRef.current?.getBoundingClientRect().width ?? 0);
+        const pillLeft = (document.documentElement.clientWidth - pillWidth) / 2;
+        // The pill wrapper's top is the pill offset from breakpoint.desktop, resolved to px.
+        const gap = nav.parentElement ? parseFloat(getComputedStyle(nav.parentElement).top) || 0 : 0;
+        setRoomy(nameBox.getBoundingClientRect().right + gap <= pillLeft);
+      }
     };
     update();
+    // The name and the pill change width when fonts load or the reading switch changes; the page with the window.
+    const observer = new ResizeObserver(update);
+    observer.observe(document.documentElement);
+    if (nameBoxRef.current) observer.observe(nameBoxRef.current);
+    if (navRef.current) observer.observe(navRef.current);
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     return () => {
+      observer.disconnect();
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
   }, []);
 
-  // The name folds into the pill only from breakpoint.desktop.
-  const folded = desktop && (scrolled ?? pastThreshold);
+  // The name folds into the pill only from breakpoint.desktop: after scrolling, or at once when the
+  // large name has no room beside the centered pill (narrow desktop widths).
+  const folded = desktop && (!roomy || (scrolled ?? pastThreshold));
 
   return (
     <header className={cx("relative z-20", className)} data-folded={folded || undefined} {...rest}>
       {/* The large name: top left on the content edge, not sticky. Same height as the pill, so they line up. */}
       <div className="flex items-center pt-site-header-offset">
-        <div className="flex items-center min-h-site-header-item-min-height-touch breakpoint-desktop:min-h-site-header-item-min-height-compact my-site-header-padding">
+        <div ref={nameBoxRef} className="flex items-center min-h-site-header-item-min-height-touch breakpoint-desktop:min-h-site-header-item-min-height-compact my-site-header-padding">
           <Link
             href={homeHref}
             inert={folded}
@@ -140,21 +169,22 @@ export function SiteHeader({ name, shortName, homeHref = "/", links = [], curren
               folded && "opacity-[0] motion-safe:scale-(--site-header-fold-scale)",
             )}
           >
-            {name}
+            <span className={HIGHLIGHT}>{name}</span>
           </Link>
         </div>
       </div>
 
       {/* The pill: fixed at the bottom center below breakpoint.desktop, at the top center from it. */}
       <div className="fixed inset-x-[0] bottom-site-header-safe breakpoint-desktop:bottom-auto breakpoint-desktop:top-site-header-offset flex justify-center pointer-events-none">
-        <nav aria-label="Main" className={PILL}>
+        <nav ref={navRef} aria-label="Main" className={PILL}>
           {folded ? (
             <Link
+              ref={shortRef}
               href={homeHref}
               aria-label={`${name}, home`}
               className={cx(NAME, "text-site-header-name-font-size-sm px-site-header-item-padding-x min-h-site-header-item-min-height-compact", "transition-opacity duration-(--site-header-fold-duration) ease-site-header-fold-easing starting:opacity-[0]")}
             >
-              {shortName}
+              <span className={HIGHLIGHT}>{shortName}</span>
             </Link>
           ) : null}
           {links.length > 0 ? (
