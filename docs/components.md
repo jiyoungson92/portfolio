@@ -60,11 +60,14 @@ Default size per level: 1 → `page`, 2 → `section`, 3 → `item`, 4–6 → `
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `media` | `ReactNode` | none | Optional image area, edge to edge at the top |
+| `media` | `ReactNode` | none | Optional image area, edge to edge: at the top (stacked), or on the left from `breakpoint.desktop` (horizontal) |
+| `variant` | `"stacked" \| "horizontal"` | `"stacked"` | stacked: media on top, subtle border. horizontal (Selected cases): media left at 40% (`card.horizontal.media-width`) filling the card's height, body right; below `breakpoint.desktop` stacked with the media at 16:10 (`card.horizontal.media.aspect`); no visible border (transparent, so sizes match) and no shadow |
 | `as` | `"div" \| "article" \| "section" \| "li"` | `"div"` | Pick the element that fits the meaning |
 | `children` | `ReactNode` | | Goes in the padded body |
 
 Static container only. A fully clickable card is a deferred decision (`docs/decisions.md`).
+
+Color tokens: no new colors. `horizontal` reuses `card.background` and `card.media.background`; `card.border-color` is not used by it (transparent border, spec v3 §5: no border).
 
 ## Shape
 

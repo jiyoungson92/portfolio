@@ -50,7 +50,7 @@ export function tailwindNamespace({ path, type }) {
       if (has(path, "radius")) return "radius";
       if (has(path, "border-width", "focus-ring") || (path[0] === "focus" && path[1] === "ring")) return null; // border-(length:--…), outline-(length:--…), outline-offset-(--…)
       if (path[0] === "angle" || has(path, "rotate")) return null; // rotate-(--…): Tailwind's rotate utilities take bare numbers only
-      if (path[0] === "percent" || path[0] === "measure") return "spacing"; // primitives behind layout.* (left/top/w/max-w)
+      if (path[0] === "percent" || path[0] === "measure" || has(path, "media-width")) return "spacing"; // primitives behind layout.* (left/top/w/max-w)
       if (path[0] === "space" || path[0] === "size" || path[0] === "layout" || has(path, "padding", "padding-x", "padding-y", "gap", "chips-gap", "min-height", "cell-min-height", "dot-size", "max-width", "offset")) return "spacing";
       break;
   }

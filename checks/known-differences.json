@@ -1376,6 +1376,61 @@
       "code": "variant: primary | secondary | text | text-inverse",
       "figma": "variant: primary | secondary | text",
       "reason": "Step 8.3b (Button text-inverse, hero Ask on the lake): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b). Remove when the Figma Button gets the text-inverse variant."
+    },
+    {
+      "id": "v3b-primitive-percent-40",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "percent/40"
+      },
+      "code": "Primitive variable percent/40 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (Card horizontal for Selected cases): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-primitive-ratio-16-10",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "ratio/16-10"
+      },
+      "code": "Primitive variable ratio/16-10 (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (Card horizontal for Selected cases): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-card-media-width",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/card/media-width"
+      },
+      "code": "Semantic variable layout/card/media-width (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (Card horizontal for Selected cases): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-semantic-layout-aspect-media-feature",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/aspect/media-feature"
+      },
+      "code": "Semantic variable layout/aspect/media-feature (new in 8.3b)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3b (Card horizontal for Selected cases): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3b-card-variant",
+      "match": {
+        "type": "prop-code-only",
+        "component": "Card",
+        "prop": "variant"
+      },
+      "code": "variant: stacked | horizontal",
+      "figma": "No variant property (one stacked card)",
+      "reason": "Step 8.3b (Card horizontal for Selected cases): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b). Remove when the Figma Card gets a variant property with stacked and horizontal."
     }
   ]
 }

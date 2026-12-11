@@ -25,6 +25,7 @@
   --percent-26: 26%;
   --percent-27: 27%;
   --percent-28: 28%;
+  --percent-40: 40%;
   --percent-52: 52%;
   --percent-65: 65%;
   --percent-66: 66%;
@@ -39,6 +40,7 @@
   --angle-neg-12: -12deg;
   --measure-34: 34em;
   --ratio-16-9: 16 / 9;
+  --ratio-16-10: 16 / 10;
   --blur-16: 16px; /** spec v3: header pill backdrop blur. */
   --breakpoint-768: 768px;
   --column-5: 5;
@@ -214,6 +216,7 @@
   --layout-card-gap: var(--space-6); /** Gap between cards in a card grid. TEMPORARY. */
   --layout-card-min-width-lg: var(--size-320); /** Narrowest a large card gets before the grid drops a column. TEMPORARY. */
   --layout-card-min-width-sm: var(--size-240); /** Narrowest a small card gets before the grid drops a column. TEMPORARY. */
+  --layout-card-media-width: var(--percent-40); /** Share of a horizontal card taken by its media, from breakpoint.desktop (owner, 8.3b: 40%). */
   --layout-panel-max-width: var(--size-480); /** Floating panels and dialogs on wide screens (reading controller, Ask). TEMPORARY. */
   --layout-grid-columns: var(--column-12); /** Columns of the page grid (from breakpoint.desktop up) */
   --layout-hero-span-text: var(--column-7); /** Hero text columns */
@@ -247,6 +250,7 @@
   --layout-timeline-rail-width: var(--size-32); /** Column the rail line and its markers sit in. TEMPORARY. */
   --layout-divider-ribbon-height: var(--size-72); /** Height of the full-width ribbon band above Contact (spec v3 §9). TEMPORARY. */
   --layout-aspect-media: var(--ratio-16-9); /** Card and case header media without an image of their own (patterns, shape treatments): 16:9. TEMPORARY. */
+  --layout-aspect-media-feature: var(--ratio-16-10); /** Featured media stacked on top of a card below breakpoint.desktop (spec v3 §5: Selected cards, 16:10). */
   --focus-ring-width: var(--border-width-2); /** Focus ring thickness */
   --focus-ring-offset: var(--border-width-2); /** Gap between element and focus ring */
   --ask-chat-gap: var(--space-container-padding);
@@ -315,6 +319,8 @@
   --card-padding: var(--space-container-padding);
   --card-gap: var(--space-stack-md);
   --card-media-background: var(--color-background-subtle);
+  --card-horizontal-media-width: var(--layout-card-media-width);
+  --card-horizontal-media-aspect: var(--layout-aspect-media-feature);
   --dialog-background: var(--color-background-surface);
   --dialog-scrim: var(--color-background-scrim);
   --dialog-border-color: var(--color-border-strong);

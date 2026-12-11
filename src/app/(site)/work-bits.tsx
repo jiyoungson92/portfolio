@@ -37,9 +37,14 @@ function CaseTitle({ c, level, linked }: { c: CaseSummary; level: HeadingLevel; 
   );
 }
 
-/** Card media: the cover image, or a one-motif pattern until there is one. */
-function CaseMedia({ c, index }: { c: CaseSummary; index: number }) {
+/**
+ * Card media: the cover image, or a one-motif pattern until there is one.
+ * `fill`: no box of its own; it fills the card's media area (Card `horizontal` sets the size).
+ */
+function CaseMedia({ c, index, fill = false }: { c: CaseSummary; index: number; fill?: boolean }) {
   if (c.cover?.src) return <ContentImageView image={c.cover} />;
+  const pattern = <Pattern motif={index % 2 === 0 ? "ribbon" : "pebble"} foreground={SHAPE_COLORS[index % SHAPE_COLORS.length]} seed={index + 1} />;
+  if (fill) return pattern;
   return (
     <div className="aspect-layout-aspect-media">
       <Pattern motif={index % 2 === 0 ? "ribbon" : "pebble"} foreground={SHAPE_COLORS[index % SHAPE_COLORS.length]} seed={index + 1} />
@@ -64,11 +69,11 @@ export function Metrics({ metrics }: { metrics: { value: string; label: string }
   );
 }
 
-/** A Selected case: a large card. */
+/** A Selected case: a large horizontal card (media left, body right; stacked on mobile). */
 function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep: boolean }) {
   const s = c.summary;
   return (
-    <Card as="div" media={<CaseMedia c={c} index={index} />}>
+    <Card as="div" variant="horizontal" media={<CaseMedia c={c} index={index} fill />}>
       <CaseTitle c={c} level={4} linked={deep} />
       <Text tone="secondary" size="sm">
         {c.period} · {category(c)}

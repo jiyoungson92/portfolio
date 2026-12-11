@@ -44,6 +44,10 @@
           "$value": "{size.240}",
           "$description": "Narrowest a small card gets before the grid drops a column. TEMPORARY."
         }
+      },
+      "media-width": {
+        "$value": "{percent.40}",
+        "$description": "Share of a horizontal card taken by its media, from breakpoint.desktop (owner, 8.3b: 40%)."
       }
     },
     "panel": {
@@ -200,6 +204,11 @@
         "$type": "number",
         "$value": "{ratio.16-9}",
         "$description": "Card and case header media without an image of their own (patterns, shape treatments): 16:9. TEMPORARY."
+      },
+      "media-feature": {
+        "$type": "number",
+        "$value": "{ratio.16-10}",
+        "$description": "Featured media stacked on top of a card below breakpoint.desktop (spec v3 §5: Selected cards, 16:10)."
       }
     }
   },

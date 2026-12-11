@@ -54,6 +54,7 @@
   --spacing-percent-26: var(--percent-26);
   --spacing-percent-27: var(--percent-27);
   --spacing-percent-28: var(--percent-28);
+  --spacing-percent-40: var(--percent-40);
   --spacing-percent-52: var(--percent-52);
   --spacing-percent-65: var(--percent-65);
   --spacing-percent-66: var(--percent-66);
@@ -63,6 +64,7 @@
   --spacing-percent-3-8: var(--percent-3-8);
   --spacing-measure-34: var(--measure-34);
   --aspect-ratio-16-9: var(--ratio-16-9);
+  --aspect-ratio-16-10: var(--ratio-16-10);
   --blur-blur-16: var(--blur-16);
   --blur-blur-translucent: var(--blur-translucent);
   --ease-motion-easing-standard: var(--motion-easing-standard);
@@ -188,6 +190,7 @@
   --spacing-layout-card-gap: var(--layout-card-gap);
   --spacing-layout-card-min-width-lg: var(--layout-card-min-width-lg);
   --spacing-layout-card-min-width-sm: var(--layout-card-min-width-sm);
+  --spacing-layout-card-media-width: var(--layout-card-media-width);
   --spacing-layout-panel-max-width: var(--layout-panel-max-width);
   --spacing-layout-hero-frame-max-width: var(--layout-hero-frame-max-width);
   --spacing-layout-hero-shape-lake-left: var(--layout-hero-shape-lake-left);
@@ -213,6 +216,7 @@
   --spacing-layout-timeline-rail-width: var(--layout-timeline-rail-width);
   --spacing-layout-divider-ribbon-height: var(--layout-divider-ribbon-height);
   --aspect-layout-aspect-media: var(--layout-aspect-media);
+  --aspect-layout-aspect-media-feature: var(--layout-aspect-media-feature);
   --spacing-ask-chat-gap: var(--ask-chat-gap);
   --spacing-ask-chat-chips-gap: var(--ask-chat-chips-gap);
   --color-ask-chat-message-question-background: var(--ask-chat-message-question-background);
@@ -271,6 +275,8 @@
   --spacing-card-padding: var(--card-padding);
   --spacing-card-gap: var(--card-gap);
   --color-card-media-background: var(--card-media-background);
+  --spacing-card-horizontal-media-width: var(--card-horizontal-media-width);
+  --aspect-card-horizontal-media-aspect: var(--card-horizontal-media-aspect);
   --color-dialog-background: var(--dialog-background);
   --color-dialog-scrim: var(--dialog-scrim);
   --color-dialog-border-color: var(--dialog-border-color);
