@@ -28,7 +28,7 @@ export type CaseSummary = {
   current: boolean;
   /** Position in Selected work (1 = first), or null when not featured. */
   featuredOrder: number | null;
-  /** NDA case: listed without a link; its content lives in the private repository. */
+  /** NDA case: its page is a public summary only; its content lives in the private repository (Step 9: password). */
   isProtected: boolean;
   /** Public cases only (null for protected). */
   role: string | null;

@@ -62,8 +62,8 @@ Fields in **bold** are the listing stub: the only fields a protected case may ha
 | body | Markdoc (`body.mdoc`: headings, lists, links, images) | | the full story: sections as `##` (The challenge, Key decisions with `###` per decision, Process, What I learned) |
 
 **Reading mode** (the header switch, `design/prototype-spec.md` §4):
-- **Highlights** (default): Selected cards on the home page show the summary (outcome, context, up to 4 numbers, award), with no link to the case page. Other cases show title, period and category. A protected Selected case shows "The full story is shared on request." The case page shows the summary and a "Take the deep dive" hint.
-- **Deep dive**: Selected cards are short (outcome, role, key decision) and titles link to the public case pages. The case page adds the body.
+- **Highlights** (default; the one-pager to skim, owner 8.3b): Selected cards on the home page are full width and show the most: outcome, context, the `visuals` large (the cover pattern when there are none), up to 4 numbers and the award, with no link. Other cases are quiet title-only lines. A protected Selected case shows "The full story is shared on request." The case page shows the summary and a "Take the deep dive" hint.
+- **Deep dive** (case by case): every case links to its page as a whole card or row with an arrow. Selected cards are horizontal and short (cover left; outcome, role, key decision right). The case page adds the body. A protected case links to its public summary page (title, period, disciplines, "Ask for the full story"); unlocking its story with a password per case is Step 9 (`docs/decisions.md` → NDA cases).
 
 **Lists**: the home Work section is one timeline with every case (`groupByYear`): current first, then timeline year (newest first), then featured order, then title (`src/lib/work.ts`). Selected (featured) cases are large cards inside it, the others thin rows. "More work" on a case page: 3 other cases, featured first.
 

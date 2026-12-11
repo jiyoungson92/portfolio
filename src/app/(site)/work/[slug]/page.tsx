@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { Heading } from "@/components/Heading";
 import { Pattern } from "@/components/Pattern";
 import { Text } from "@/components/Text";
-import { getCase, getCaseSummaries, getPublicCaseSlugs, paragraphs } from "@/lib/content";
+import { getCase, getCaseSummaries, paragraphs } from "@/lib/content";
+import type { CaseSummary } from "@/lib/work";
 import { AskTrigger } from "../../ask";
 import { ContentImageView } from "../../content-image";
 import { container, dividedSection, plainList, sections, slot, textLink } from "../../layout-classes";
@@ -13,17 +14,23 @@ import { DeepDiveHint, ModeGate } from "../../reading-bits";
 import { MoreWork } from "../../work-bits";
 
 // Case page (design/prototype-spec.md §1, §4). Public cases from content/cases (docs/content.md).
-// Protected (NDA) cases have no page here; their content lives in a private repository (Step 9).
+// Protected (NDA) cases get a public summary page (owner, 8.3b): title, period and disciplines only, and a way to ask
+// for the full story. Their content lives in a private repository; unlocking it per case with a password is Step 9.
 // Always: back link, media, meta, title, outcome, context, results. Deep dive adds the full story (body);
 // in Highlights a hint offers the deep dive instead.
 
+const PROTECTED_LINE = "The full story is shared on request.";
+
 export async function generateStaticParams() {
-  return (await getPublicCaseSlugs()).map((slug) => ({ slug }));
+  return (await getCaseSummaries()).map((c) => ({ slug: c.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">) {
-  const c = await getCase((await params).slug);
-  return c ? { title: `${c.title} · Jiyoung Son`, description: c.summary.outcome } : {};
+  const { slug } = await params;
+  const c = await getCase(slug);
+  if (c) return { title: `${c.title} · Jiyoung Son`, description: c.summary.outcome };
+  const stub = (await getCaseSummaries()).find((x) => x.slug === slug);
+  return stub ? { title: `${stub.title} · Jiyoung Son`, description: PROTECTED_LINE } : {};
 }
 
 function Paragraphs({ text }: { text: string }) {
@@ -72,7 +79,11 @@ export default function CasePage({ params }: PageProps<"/work/[slug]">) {
 async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"] }) {
   const { slug } = await params;
   const [c, all] = await Promise.all([getCase(slug), getCaseSummaries()]);
-  if (!c) notFound();
+  if (!c) {
+    const stub = all.find((x) => x.slug === slug && x.isProtected);
+    if (!stub) notFound();
+    return <ProtectedCase c={stub} all={all} />;
+  }
 
   return (
     <div className={sections}>
@@ -129,6 +140,38 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
           <Text>Questions about this project?</Text>
           <AskTrigger />
         </div>
+      </article>
+
+      <section aria-labelledby="more-title" className={dividedSection}>
+        <div className="flex flex-col gap-layout-card-gap">
+          <Heading id="more-title" level={2} size="section">
+            More work
+          </Heading>
+          <MoreWork cases={all} currentSlug={c.slug} />
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/** A protected (NDA) case: the listing fields only, and a way to ask for the full story. */
+function ProtectedCase({ c, all }: { c: CaseSummary; all: CaseSummary[] }) {
+  return (
+    <div className={sections}>
+      <article aria-labelledby="case-title" className="flex flex-col gap-layout-card-gap pt-layout-section-gap">
+        {backLink}
+        <div className="aspect-layout-aspect-media overflow-hidden rounded-radius-container">
+          <Pattern motif="ribbon" />
+        </div>
+        <Text tone="secondary">{[c.period, c.disciplines.join(", ")].join(" · ")}</Text>
+        <Heading id="case-title" level={1} size="page">
+          {c.title}
+        </Heading>
+        <Text size="lg">{PROTECTED_LINE}</Text>
+        <Text tone="secondary">This project is under a non-disclosure agreement, so its story is not public.</Text>
+        <Link href="/#contact" className={`self-start ${textLink}`}>
+          Ask for the full story
+        </Link>
       </article>
 
       <section aria-labelledby="more-title" className={dividedSection}>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { Card } from "@/components/Card";
 import { Heading, type HeadingLevel } from "@/components/Heading";
 import { Pattern } from "@/components/Pattern";
@@ -28,7 +29,7 @@ const category = (c: CaseSummary) => c.disciplines.join(", ");
 function CaseTitle({ c, level, linked }: { c: CaseSummary; level: HeadingLevel; linked: boolean }) {
   return (
     <Heading level={level} size="item">
-      {linked && !c.isProtected ? (
+      {linked ? (
         <Link href={`/work/${c.slug}`} className={textLink}>
           {c.title}
         </Link>
@@ -71,41 +72,87 @@ export function Metrics({ metrics }: { metrics: { value: string; label: string }
   );
 }
 
+/** The arrow at the end of a linked card or row; it takes the link hover color with its `group`. */
+function Arrow() {
+  return (
+    <span aria-hidden="true" className={`${TITLE_LINE} flex-none text-color-text-secondary group-hover:text-color-interactive-hover`}>
+      →
+    </span>
+  );
+}
+
+/** A whole card or row as one link to the case page (Deep dive). Protected cases link to their public summary page. */
+function CaseLink({ c, className, children }: { c: CaseSummary; className?: string; children: ReactNode }) {
+  return (
+    <Link href={`/work/${c.slug}`} className={`group block no-underline text-color-text-primary rounded-card-radius ${focusRing} ${className ?? ""}`}>
+      {children}
+    </Link>
+  );
+}
+
 /**
- * A Selected case. Highlights: a horizontal card with a brief cover on the left (stacked on mobile).
- * Deep dive (owner, 8.3b): no cover; the card body takes the full width and shows the case's visuals (up to 2,
- * e.g. screen recordings) before the metrics, then role and key decision.
+ * A Selected case (owner, 8.3b).
+ * Highlights (the one-pager to skim): a full-width card that shows the most on the page: outcome, context, the case
+ * visuals large (up to 2, e.g. screen recordings; the cover pattern stands in when there are none), the metrics and
+ * the award. No link.
+ * Deep dive (case by case): a horizontal card, cover left and a short body right (outcome, role, key decision); the
+ * whole card links to the case page, with an arrow.
  */
 function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep: boolean }) {
   const s = c.summary;
-  const showDeep = deep && s !== null;
+  const meta = (
+    <Text tone="secondary" size="sm">
+      {c.period} · {category(c)}
+    </Text>
+  );
+  if (deep) {
+    return (
+      <CaseLink c={c}>
+        <Card as="div" variant="horizontal" media={<CaseMedia c={c} index={index} fill />}>
+          <div className="flex items-start justify-between gap-space-stack-md">
+            <Heading level={4} size="item" className="group-hover:text-color-interactive-hover">
+              {c.title}
+            </Heading>
+            <Arrow />
+          </div>
+          {meta}
+          {s ? (
+            <>
+              <Text>{s.outcome}</Text>
+              {c.role && <Text tone="secondary">{c.role}</Text>}
+              <Text tone="secondary">Key decision: {s.keyDecision}</Text>
+            </>
+          ) : (
+            <Text tone="secondary">{PROTECTED_LINE}</Text>
+          )}
+        </Card>
+      </CaseLink>
+    );
+  }
   return (
-    <Card as="div" variant="horizontal" media={showDeep ? undefined : <CaseMedia c={c} index={index} fill />}>
-      <CaseTitle c={c} level={4} linked={deep} />
-      <Text tone="secondary" size="sm">
-        {c.period} · {category(c)}
-      </Text>
-      {!s ? (
-        <Text tone="secondary">{PROTECTED_LINE}</Text>
-      ) : deep ? (
-        <>
-          <Text>{s.outcome}</Text>
-          <CaseVisuals visuals={c.visuals} />
-          <Metrics metrics={s.metrics} />
-          {c.role && <Text tone="secondary">{c.role}</Text>}
-          <Text tone="secondary">Key decision: {s.keyDecision}</Text>
-        </>
-      ) : (
+    <Card as="div" variant="horizontal">
+      <CaseTitle c={c} level={4} linked={false} />
+      {meta}
+      {s ? (
         <>
           <Text>{s.outcome}</Text>
           <Text tone="secondary">{s.context}</Text>
-          <Metrics metrics={s.metrics} />
-          {s.award && (
-            <Text tone="secondary" size="sm">
-              {s.award}
-            </Text>
-          )}
         </>
+      ) : (
+        <Text tone="secondary">{PROTECTED_LINE}</Text>
+      )}
+      {c.visuals.length > 0 ? (
+        <CaseVisuals visuals={c.visuals} />
+      ) : (
+        <div className="overflow-hidden rounded-radius-container">
+          <CaseMedia c={c} index={index} />
+        </div>
+      )}
+      {s && <Metrics metrics={s.metrics} />}
+      {s?.award && (
+        <Text tone="secondary" size="sm">
+          {s.award}
+        </Text>
       )}
     </Card>
   );
@@ -114,9 +161,8 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
 /**
  * Any other case (owner, 8.3b: weaker than Selected).
  * Highlights: a quiet line, title only, body size in secondary text.
- * Deep dive: a public case is a low container (card surface and radius); the whole row is the link, with an arrow;
- * hover turns the title and arrow to the link hover color. A protected (NDA) case has no page, so it gets no container
- * and no arrow (a box would look clickable): the same row on the band, with "On request" where the arrow goes.
+ * Deep dive: a low container (card surface and radius) that links as a whole to the case page, with an arrow; hover
+ * turns the title and arrow to the link hover color. Protected cases link to their public summary page.
  */
 function CaseRow({ c, deep }: { c: CaseSummary; deep: boolean }) {
   if (!deep) {
@@ -126,33 +172,20 @@ function CaseRow({ c, deep }: { c: CaseSummary; deep: boolean }) {
       </Text>
     );
   }
-  const body = (
-    <>
-      <div className="flex-1 min-w-[0] flex flex-col breakpoint-desktop:flex-row breakpoint-desktop:items-baseline breakpoint-desktop:justify-between gap-space-stack-xs">
-        <Heading level={4} size="item" className={c.isProtected ? undefined : "group-hover:text-color-interactive-hover"}>
-          {c.title}
-        </Heading>
-        <Text tone="secondary" size="sm" className="breakpoint-desktop:text-right">
-          {c.period} · {category(c)}
-        </Text>
-      </div>
-      {c.isProtected ? (
-        <Text tone="secondary" size="sm" className="flex-none">
-          On request
-        </Text>
-      ) : (
-        <span aria-hidden="true" className={`${TITLE_LINE} flex-none text-color-text-secondary group-hover:text-color-interactive-hover`}>
-          →
-        </span>
-      )}
-    </>
-  );
-  const box = "flex items-start gap-space-stack-md rounded-card-radius px-card-padding py-space-stack-md";
-  if (c.isProtected) return <div className={box}>{body}</div>;
   return (
-    <Link href={`/work/${c.slug}`} className={`group ${box} bg-card-background no-underline text-color-text-primary ${focusRing}`}>
-      {body}
-    </Link>
+    <CaseLink c={c} className="bg-card-background px-card-padding py-space-stack-md">
+      <div className="flex items-start gap-space-stack-md">
+        <div className="flex-1 min-w-[0] flex flex-col breakpoint-desktop:flex-row breakpoint-desktop:items-baseline breakpoint-desktop:justify-between gap-space-stack-xs">
+          <Heading level={4} size="item" className="group-hover:text-color-interactive-hover">
+            {c.title}
+          </Heading>
+          <Text tone="secondary" size="sm" className="breakpoint-desktop:text-right">
+            {c.period} · {category(c)}
+          </Text>
+        </div>
+        <Arrow />
+      </div>
+    </CaseLink>
   );
 }
 

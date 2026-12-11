@@ -97,11 +97,6 @@ async function getCaseSummariesCached(version: string): Promise<CaseSummary[]> {
   return all.map(({ slug, entry }) => summarise(slug, entry));
 }
 
-/** Slugs that get a page: public cases only. */
-export async function getPublicCaseSlugs(): Promise<string[]> {
-  return (await getCaseSummaries()).filter((c) => !c.isProtected).map((c) => c.slug);
-}
-
 /** One public case with its summary and full story, or null (unknown or protected). */
 export async function getCase(slug: string): Promise<CaseDetail | null> {
   return getCaseCached(contentVersion(), slug);
