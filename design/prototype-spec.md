@@ -68,10 +68,12 @@ Results, then the full story (Deep dive). In Highlights, a hint offers "Take the
 - **Hover on "Jiyoung" (pill):** a lemon highlighter fills the lower ~40% of the text from the left (0.35s);
   also on keyboard focus; removed on mouse out, so it never looks selected.
 - Item height 40px (pill ~48px).
-- **Mobile (below the 768px breakpoint):** the same pill moves to the bottom center, fixed, above the browser
-  toolbar (bottom 16px + safe-area inset). The three links collapse into a "Menu" button:
-  Menu | Highlights · Deep dive (~270px). Menu opens a bottom sheet (scrim, focus moves to Close, Escape closes)
-  with the name and large Work / About / Contact links. The name stays at the top and scrolls away (no folding
+- **Mobile (below the 768px breakpoint):** two pills float at the bottom center, fixed, above the browser
+  toolbar (bottom 16px + safe-area inset): a round Menu button and, apart from it, Highlights · Deep dive.
+  Menu (an icon button) widens its pill into a row: × Home Work About Contact, while the reading pill narrows
+  and fades away (owner, 8.3b, after the iOS 26 tab bar). Escape, a tap outside, moving focus out or choosing a
+  link closes the row and the reading pill comes back. Instant under reduced motion (see decisions.md →
+  Mobile navigation). The name stays at the top and scrolls away (no folding
   into the pill on mobile). Pages get extra bottom padding so the pill never covers the last content.
   Decided after comparing three options (menu + switch, switch only at the bottom, links + one toggle): the
   explicit two-label switch won because the user test found the old controller hard to understand.
@@ -110,24 +112,39 @@ Results, then the full story (Deep dive). In Highlights, a hint offers "Take the
 
 - One switch in the header pill: **Highlights** (default) / **Deep dive**, `role="radiogroup"` with two radio buttons.
   State persists across pages.
-- Highlights: home Selected cards show the case summary (outcome, context, 4 numbers, award); other items show title,
-  period and category only. No links to case pages.
-- Deep dive: cards are short (outcome, role, key decision) and titles link to the case pages; case pages show the
-  full story.
-- Content model per case: a summary group (outcome, context, up to 4 metrics, award) + the body.
+- Highlights (owner, 8.3b: a one-pager to skim; it looks detailed and holds a bit more on the page): Selected cards
+  are full width with outcome, context, up to 2 visuals shown large (e.g. screen recordings, each at its own size;
+  2 side by side on desktop, stacked on mobile; the cover pattern when there are none), the 4 numbers and the
+  award. Other cases are not shown. No links to case pages. Videos play muted and looped while on
+  screen, with a Pause/Play video button (WCAG 2.2.2); under reduced motion they start paused.
+- Deep dive (owner, 8.3b: case by case; every case has a page): Selected cards are horizontal (cover left; outcome,
+  role and key decision right) and other cases are low containers; each card or row is one link with an arrow.
+  Protected cases link to a public summary page; their story opens with a password per case (Step 9).
+- Content model per case (built in 8.3a, PR #16): a summary group (outcome, context, up to 4 metrics, award,
+  one-line key decision) + one Markdoc body written in order (challenge, decisions, process, what I learned).
+  Sokos metrics: +24% bookings, +20% revenue, +40% conversion, 4.5/5 CES; +16% rooms sold moves to the body.
   Protected cases show only a public-safe line in Highlights ("The full story is shared on request").
 
 ## 5. Work section
 
-- Title "Work, 2018 to now"; note "3 selected, 9 in total". Full-width sand background (#ECE5D7 / surface sunken),
+- Title "Work, 2018 to now"; under it one intro line per reading mode (owner, 8.3b; editable in Keystatic, Work). Full-width sand background (#ECE5D7 / surface sunken),
   no border above or below.
 - One timeline, newest first, grouped by year ("Now" for current work). Year labels 26px, right-aligned next to
-  the rail, vertically centered on the first dot of the year.
+  the rail, on the line of the first dot of the year (desktop).
 - **Selected** (featured order: Sokos, Finnair onboard, Tender): large horizontal cards inside the timeline,
-  media left (one-motif pattern), body right; surface color, no border, no shadow; a lemon pebble (no outline)
+  full width in Highlights, media left (one-motif pattern) and body right in Deep dive (see §4); surface color, no border, no shadow; a lemon pebble (no outline)
   on the rail. No "Selected" tag.
-- **Mobile:** Selected cards stack: image on top (16:10), text below; the 4 metrics become a 2 × 2 grid.
-- **Other items:** thin rows (title + period · category), a small muted dot on the rail.
+- **Other cases**: not shown in Highlights (owner, 8.3b: the Selected cases alone). Deep dive: a low container (card surface, radius) that is a link as a whole:
+  title, the disciplines under it (no period: the timeline shows the year) and an arrow icon (protected cases link
+  to their public summary page).
+- **Mobile:** no rail and no year column (owner, 8.3b): the year is a small heading above its rows. Selected cards
+  stack: image on top (16:10), text below; the 4 metrics become a 2 × 2 grid.
+- **Scroll (desktop):** each year label is sticky inside its year: it follows the reader until the next year
+  pushes it out (owner, 8.3b, after benshih.design).
+- **Other items:** thin rows (title left, period · category right; stacked on mobile), thin `border.subtle`
+  dividers, a small muted dot on the rail.
+- One continuous rail through the whole list (no gaps between year groups); year labels sit in a narrow column
+  beside the rail, not as headings on their own rows. Selected metrics: one row of 4 on desktop.
 
 **All 9 items** (title · period · category)
 | Title | Period | Category | Status |
@@ -203,7 +220,7 @@ Now = Design systems, Accessibility, Design to code with AI.
 
 - Green ribbon divider (full width), then "Let's talk." in the display font (Chelsea Market), ultramarine,
   fluid ~44 → 88px.
-- Line below: email jiyoungson92@gmail.com + LinkedIn (linkedin.com/in/racheljiyoung).
+- Line below: the owner's email (encoded in `src/lib/contact-email.ts`) + LinkedIn (linkedin.com/in/racheljiyoung).
 - The email is public on the site by the owner's choice. To limit scraping, do not write it as plain text in the
   HTML or the repo: build the mailto link at runtime (or keep it in one config value) and record the choice.
 - Site domain: jiyoung.work (GoDaddy), connected in Step 9.

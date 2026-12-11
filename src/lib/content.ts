@@ -72,6 +72,7 @@ function summarise(slug: string, entry: CaseEntry): CaseSummary {
     role: pub?.role ?? null,
     summary: pub ? summaryGroup(pub.summary) : null,
     cover: pub ? image(pub.cover) : null,
+    visuals: pub ? pub.visuals.map((v) => ({ video: v.video, image: v.image, alt: v.alt })) : [],
   };
 }
 
@@ -94,11 +95,6 @@ async function getCaseSummariesCached(version: string): Promise<CaseSummary[]> {
   void version; // only part of the cache key (contentVersion)
   const all = await reader().collections.cases.all();
   return all.map(({ slug, entry }) => summarise(slug, entry));
-}
-
-/** Slugs that get a page: public cases only. */
-export async function getPublicCaseSlugs(): Promise<string[]> {
-  return (await getCaseSummaries()).filter((c) => !c.isProtected).map((c) => c.slug);
 }
 
 /** One public case with its summary and full story, or null (unknown or protected). */
@@ -128,6 +124,7 @@ export type SideProject = {
   slug: string;
   title: string;
   year: number;
+  category: string;
   description: string;
   link: string | null;
   media: "pebble-check" | "ribbon" | "moon";
@@ -149,6 +146,7 @@ async function getSideProjectsCached(version: string): Promise<SideProject[]> {
       slug,
       title: entry.title,
       year: entry.year,
+      category: entry.category,
       description: entry.description,
       link: entry.link,
       media: entry.media,
@@ -156,7 +154,7 @@ async function getSideProjectsCached(version: string): Promise<SideProject[]> {
     }));
 }
 
-export type Hero = { eyebrow: string; headline: string };
+export type Hero = { eyebrow: string; headline: string; supportingLine: string };
 
 export async function getHero(): Promise<Hero> {
   return getHeroCached(contentVersion());
@@ -167,7 +165,51 @@ async function getHeroCached(version: string): Promise<Hero> {
   cacheLife("max");
   void version; // only part of the cache key (contentVersion)
   const hero = await reader().singletons.hero.readOrThrow();
-  return { eyebrow: hero.eyebrow, headline: hero.headline };
+  return { eyebrow: hero.eyebrow, headline: hero.headline, supportingLine: hero.supportingLine };
+}
+
+export type HowIWork = { body: string; markers: string[] };
+
+export async function getHowIWork(): Promise<HowIWork> {
+  return getHowIWorkCached(contentVersion());
+}
+
+async function getHowIWorkCached(version: string): Promise<HowIWork> {
+  "use cache";
+  cacheLife("max");
+  void version; // only part of the cache key (contentVersion)
+  const how = await reader().singletons.howIWork.readOrThrow();
+  return { body: how.body, markers: [...how.markers] };
+}
+
+/** Home Work section intro, one line per reading mode. */
+export type WorkIntro = { highlights: string; deepDive: string };
+
+export async function getWorkIntro(): Promise<WorkIntro> {
+  return getWorkIntroCached(contentVersion());
+}
+
+async function getWorkIntroCached(version: string): Promise<WorkIntro> {
+  "use cache";
+  cacheLife("max");
+  void version; // only part of the cache key (contentVersion)
+  const work = await reader().singletons.work.readOrThrow();
+  return { highlights: work.introHighlights, deepDive: work.introDeepDive };
+}
+
+/** Contact copy. The email is not here: see src/lib/contact-email.ts. */
+export type Contact = { heading: string; linkedin: string };
+
+export async function getContact(): Promise<Contact> {
+  return getContactCached(contentVersion());
+}
+
+async function getContactCached(version: string): Promise<Contact> {
+  "use cache";
+  cacheLife("max");
+  void version; // only part of the cache key (contentVersion)
+  const contact = await reader().singletons.contact.readOrThrow();
+  return { heading: contact.heading, linkedin: contact.linkedin };
 }
 
 export type About = {

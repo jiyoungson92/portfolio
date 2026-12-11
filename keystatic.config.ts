@@ -73,6 +73,32 @@ export default config({
               client: fields.text({ label: "Client", ...required }),
               website: fields.url({ label: "Website" }),
               cover: imageWithAlt("Cover", "cases", "Card and case header media. A pattern stands in until there is an image."),
+              visuals: fields.array(
+                fields.object({
+                  video: fields.file({
+                    label: "Video (e.g. a screen recording)",
+                    description: "Optional. Plays muted and looped on the Deep dive card, with a pause button. Keep it short and small (MP4).",
+                    directory: "public/videos/cases",
+                    publicPath: "/videos/cases/",
+                  }),
+                  image: fields.image({
+                    label: "Image, or the video's poster",
+                    directory: "public/images/cases",
+                    publicPath: "/images/cases/",
+                  }),
+                  alt: fields.text({
+                    label: "Alt text",
+                    description: "Required. What the visual shows (for a video: what happens in it). Until the file exists, start with [placeholder].",
+                    ...required,
+                  }),
+                }),
+                {
+                  label: "Deep dive visuals",
+                  description: "Up to 2. The home card shows them in Deep dive mode instead of the cover, sized to the card; 2 sit side by side from breakpoint.desktop.",
+                  itemLabel: (props) => props.fields.alt.value || "Visual",
+                  validation: { length: { max: 2 } },
+                },
+              ),
               summary: fields.object(
                 {
                   outcome: fields.text({ label: "One-line outcome", ...required }),
@@ -116,15 +142,16 @@ export default config({
         title: fields.slug({ name: { label: "Title", ...required } }),
         order: fields.integer({ label: "Order", description: "1 = first card.", validation: { isRequired: true, min: 1 } }),
         year: fields.integer({ label: "Year", validation: { isRequired: true } }),
+        category: fields.text({ label: "Category", description: "Shown next to the year, e.g. Strategy or UX/UI.", ...required }),
         description: fields.text({ label: "Description", multiline: true, ...required }),
         link: fields.url({ label: "Link" }),
         media: fields.select({
           label: "Card shape",
-          description: "Shape treatment when there is no image (design/prototype-spec.md §6).",
+          description: "Shape treatment when there is no image (design/prototype-spec.md §7).",
           options: [
-            { label: "Pebble check", value: "pebble-check" },
-            { label: "Ribbon stripes", value: "ribbon" },
-            { label: "Moon", value: "moon" },
+            { label: "Pebble check, tone-on-tone", value: "pebble-check" },
+            { label: "Ribbon stripes, lemon", value: "ribbon" },
+            { label: "Moon on viridian", value: "moon" },
           ],
           defaultValue: "pebble-check",
         }),
@@ -140,6 +167,40 @@ export default config({
       schema: {
         eyebrow: fields.text({ label: "Eyebrow", ...required }),
         headline: fields.text({ label: "Headline (one-sentence introduction)", multiline: true, ...required }),
+        supportingLine: fields.text({ label: "Supporting line", description: "One or two sentences under the headline.", multiline: true, ...required }),
+      },
+    }),
+    work: singleton({
+      label: "Work (home section intro)",
+      path: "content/work",
+      format: { data: "yaml" },
+      schema: {
+        introHighlights: fields.text({ label: "Intro in Highlights", description: "One or two sentences under \"Work, 2018 to now\".", multiline: true, ...required }),
+        introDeepDive: fields.text({ label: "Intro in Deep dive", description: "One or two sentences under \"Work, 2018 to now\".", multiline: true, ...required }),
+      },
+    }),
+    howIWork: singleton({
+      label: "How I work now",
+      path: "content/how-i-work",
+      format: { data: "yaml" },
+      schema: {
+        body: fields.text({ label: "Text", multiline: true, ...required }),
+        markers: fields.array(fields.text({ label: "Marker", ...required }), {
+          label: "Markers",
+          description: "Short lines shown as a list with pebble bullets.",
+          itemLabel: (props) => props.value,
+        }),
+      },
+    }),
+    contact: singleton({
+      label: "Contact",
+      path: "content/contact",
+      format: { data: "yaml" },
+      schema: {
+        heading: fields.text({ label: "Heading", ...required }),
+        linkedin: fields.url({ label: "LinkedIn profile", validation: { isRequired: true } }),
+        // The email address is not edited here: it must not be plain text in the repository or the HTML.
+        // It lives encoded in src/lib/contact-email.ts and the mailto link is built in the browser (docs/decisions.md).
       },
     }),
     about: singleton({

@@ -2,6 +2,12 @@
 
 Resolved items and past check results moved out of `gaps.md` (Step 5). Open questions stay in `gaps.md`; current rules are in the topic docs.
 
+## Resolved items (Step 8.3b home page)
+
+| What | Decision | Status | Why |
+| --- | --- | --- | --- |
+| Selected cards are stacked on desktop too (8.3a) | Card variant `horizontal` (owner ran `/add-component Card horizontal`): media left 40%, body right; stacked with 16:10 media below the breakpoint; no border | Resolved (Step 8.3b) | Spec v3 §5; values in `card.horizontal.*`. |
+
 ## Resolved items (Step 8.2b content structure)
 
 | What | Decision | Status | Why |

@@ -16,6 +16,10 @@
     "spin": {
       "duration": { "$type": "duration", "$value": "{motion.playful.spin.duration}" },
       "easing": { "$type": "cubicBezier", "$value": "{motion.playful.spin.easing}" }
+    },
+    "rotate": {
+      "duration": { "$type": "duration", "$value": "{motion.playful.rotate.duration}" },
+      "easing": { "$type": "cubicBezier", "$value": "{motion.playful.rotate.easing}" }
     }
   }
 }

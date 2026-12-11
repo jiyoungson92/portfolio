@@ -19,6 +19,9 @@
       },
       "highlight": {
         "$value": "{color.lemon.500}"
+      },
+      "accent": {
+        "$value": "{color.ultramarine.500}"
       }
     },
     "text": {
@@ -55,11 +58,22 @@
       },
       "disabled": {
         "$value": "{color.warm.300}"
+      },
+      "inverse": {
+        "default": {
+          "$value": "{color.warm.50}"
+        },
+        "hover": {
+          "$value": "{color.lemon.500}"
+        }
       }
     },
     "focus": {
       "ring": {
         "$value": "{color.ultramarine.500}"
+      },
+      "ring-inverse": {
+        "$value": "{color.warm.50}"
       }
     },
     "accent": {

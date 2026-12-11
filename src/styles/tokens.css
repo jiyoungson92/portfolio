@@ -17,6 +17,30 @@
   --color-overlay-10: rgba(30, 26, 22, 0.1); /** ink at 10% (spec v3: header pill hairline). TEMPORARY. */
   --color-overlay-40: rgba(30, 26, 22, 0.4); /** ink at 40%. TEMPORARY. */
   --color-surface-alpha-72: rgba(251, 247, 240, 0.72); /** surface at 72% (spec v3: header pill, with a backdrop blur). TEMPORARY. */
+  --percent-6: 6%;
+  --percent-8: 8%;
+  --percent-9: 9%;
+  --percent-12: 12%;
+  --percent-20: 20%;
+  --percent-26: 26%;
+  --percent-27: 27%;
+  --percent-28: 28%;
+  --percent-40: 40%;
+  --percent-52: 52%;
+  --percent-65: 65%;
+  --percent-66: 66%;
+  --percent-78: 78%;
+  --percent-80: 80%;
+  --percent-88: 88%;
+  --percent-3-8: 3.8%;
+  --angle-0: 0deg;
+  --angle-12: 12deg;
+  --angle-20: 20deg;
+  --angle-24: 24deg;
+  --angle-neg-12: -12deg;
+  --measure-34: 34em;
+  --ratio-16-9: 16 / 9;
+  --ratio-16-10: 16 / 10;
   --blur-16: 16px; /** spec v3: header pill backdrop blur. */
   --breakpoint-768: 768px;
   --column-5: 5;
@@ -26,8 +50,10 @@
   --motion-duration-medium: 0.35s;
   --motion-duration-medium-long: 0.45s; /** Owner's choice for the reading-controller puck (Step 8.1). */
   --motion-duration-long: 0.56s;
+  --motion-duration-ambient: 40s; /** One slow, continuous loop (spec v3 §3: the hero sun turns once per 40s). */
   --motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
   --motion-easing-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /** Overshooting ease for one springy movement. TEMPORARY. */
+  --motion-easing-linear: cubic-bezier(0, 0, 1, 1); /** Constant speed, for continuous loops. */
   --motion-scale-60: 0.6;
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -39,9 +65,11 @@
   --size-32: 32px;
   --size-40: 40px;
   --size-44: 44px;
+  --size-72: 72px;
   --size-240: 240px;
   --size-320: 320px;
   --size-480: 480px;
+  --size-560: 560px;
   --size-1240: 1240px;
   --border-width-1: 1px;
   --border-width-2: 2px;
@@ -70,10 +98,12 @@
   --font-size-400: 1.125rem;
   --font-size-500: 1.25rem;
   --font-size-600: 1.5rem;
+  --font-size-650: 1.625rem; /** Off the scale: timeline year labels (spec v3 §5). TEMPORARY. */
   --font-size-700: 1.875rem;
   --font-size-800: 2.25rem;
   --font-size-900: 3rem;
   --font-size-fluid-40-80: clamp(2.5rem, 1.5625rem + 4.1667vw, 5rem);
+  --font-size-fluid-40-72: clamp(2.5rem, 1.75rem + 3.3333vw, 4.5rem);
   --font-size-fluid-30-48: clamp(1.875rem, 1.4531rem + 1.875vw, 3rem);
   --font-line-height-tight: 1.1;
   --font-line-height-snug: 1.25;
@@ -93,6 +123,7 @@
   --color-background-scrim: var(--color-overlay-40); /** Dims the page behind a modal dialog */
   --color-background-translucent: var(--color-surface-alpha-72); /** Translucent bar over the page (header pill), always with blur.translucent behind it. TEMPORARY. */
   --color-background-highlight: var(--color-lemon-500); /** Highlighter behind text on hover and focus (header short name). Text on it: accent.default or text.primary. */
+  --color-background-accent: var(--color-ultramarine-500); /** Ultramarine surface that inverse controls sit on, e.g. the hero lake (spec v3 §3). */
   --color-text-primary: var(--color-warm-900); /** Default text */
   --color-text-secondary: var(--color-warm-600); /** Supporting text */
   --color-text-on-interactive: var(--color-warm-50); /** Text on filled interactive backgrounds */
@@ -103,7 +134,10 @@
   --color-interactive-default: var(--color-warm-900); /** Interactive element, resting. Ink: buttons stay ink at rest (docs/tokens.md, color roles). */
   --color-interactive-hover: var(--color-ultramarine-500); /** Interactive element, hovered. Ultramarine. */
   --color-interactive-disabled: var(--color-warm-300); /** Interactive element, disabled */
+  --color-interactive-inverse-default: var(--color-warm-50); /** Interactive text on color.background.accent (surface color). */
+  --color-interactive-inverse-hover: var(--color-lemon-500); /** Hover on color.background.accent (lemon, spec v3 §3). */
   --color-focus-ring: var(--color-ultramarine-500); /** Keyboard focus ring */
+  --color-focus-ring-inverse: var(--color-warm-50); /** Focus ring on color.background.accent, where the ultramarine ring would vanish (owner, 8.3b: surface color). */
   --color-accent-default: var(--color-ultramarine-500); /** Single accent for highlights. At least 4.5:1 on page, surface and subtle. */
   --color-shape-1: var(--color-ultramarine-500);
   --color-shape-2: var(--color-vermilion-500);
@@ -117,6 +151,8 @@
   --motion-playful-wiggle-easing: var(--motion-easing-standard);
   --motion-playful-spin-duration: var(--motion-duration-long); /** One springy turn (sun click) */
   --motion-playful-spin-easing: var(--motion-easing-spring);
+  --motion-playful-rotate-duration: var(--motion-duration-ambient); /** One full turn of a slowly rotating shape (hero sun). Pausable (WCAG 2.2.2). */
+  --motion-playful-rotate-easing: var(--motion-easing-linear);
   --motion-fold-duration: var(--motion-duration-medium); /** Header name folding into the pill on scroll. Under reduced motion only the fade runs. */
   --motion-fold-easing: var(--motion-easing-standard);
   --motion-fold-scale: var(--motion-scale-60); /** How small the large name gets as it folds away. TEMPORARY. */
@@ -132,6 +168,7 @@
   --size-control-min-height-md: var(--size-44); /** Minimum touch target for medium controls */
   --size-icon-md: var(--size-20); /** Small inline icons (close, send, chat). TEMPORARY. */
   --size-marker: var(--size-8); /** Small dot marking a position, e.g. timeline rows. TEMPORARY. */
+  --size-marker-lg: var(--size-20); /** Larger marker for milestones, e.g. the lemon pebble of a Selected case on the timeline. TEMPORARY. */
   --border-width-default: var(--border-width-1); /** Default border */
   --border-width-strong: var(--border-width-1-5); /** Borders of things you can operate (with color.border.strong) */
   --space-control-padding-x-sm: var(--space-3); /** Horizontal padding inside small controls */
@@ -139,7 +176,9 @@
   --space-control-padding-y-sm: var(--space-1); /** Vertical padding inside small controls */
   --space-control-padding-y-md: var(--space-2); /** Vertical padding inside medium controls */
   --space-container-padding: var(--space-6); /** Inner padding of containers such as cards */
+  --space-stack-xs: var(--space-1); /** Tight gap, e.g. a title and its meta line. TEMPORARY. */
   --space-stack-md: var(--space-3); /** Gap between vertically stacked items */
+  --space-stack-lg: var(--space-6); /** Loose gap, e.g. around a large card in a list. TEMPORARY. */
   --font-family-display: var(--font-family-chelsea-market); /** Only the hero sentence: Heading hero */
   --font-family-heading: var(--font-family-bricolage-grotesque); /** Headings (every Heading size except hero) */
   --font-family-body: var(--font-family-inter); /** Running text */
@@ -154,8 +193,9 @@
   --font-size-title-md: var(--font-size-500);
   --font-size-title-sm: var(--font-size-400);
   --font-size-hero: var(--font-size-fluid-40-80); /** Hero sentence (display font), 40 → 80px with the viewport */
-  --font-size-page: var(--font-size-fluid-30-48); /** Page titles (case title), 30 → 48px with the viewport. Same range as section for now: TEMPORARY, adjust in Step 8.3. */
+  --font-size-page: var(--font-size-fluid-40-72); /** Page titles (case title, About), 40 → 72px with the viewport (owner, Step 8.3a). The viewport range is TEMPORARY. */
   --font-size-section: var(--font-size-fluid-30-48); /** Section headings, 30 → 48px with the viewport. TEMPORARY range. */
+  --font-size-timeline-year: var(--font-size-650); /** Year labels beside the Work timeline rail (spec v3 §5: 26px). TEMPORARY. */
   --font-line-height-display: var(--font-line-height-tight);
   --font-line-height-body: var(--font-line-height-normal);
   --font-line-height-title: var(--font-line-height-snug);
@@ -176,11 +216,43 @@
   --layout-card-gap: var(--space-6); /** Gap between cards in a card grid. TEMPORARY. */
   --layout-card-min-width-lg: var(--size-320); /** Narrowest a large card gets before the grid drops a column. TEMPORARY. */
   --layout-card-min-width-sm: var(--size-240); /** Narrowest a small card gets before the grid drops a column. TEMPORARY. */
+  --layout-card-media-width: var(--percent-40); /** Share of a horizontal card taken by its media, from breakpoint.desktop (owner, 8.3b: 40%). */
   --layout-panel-max-width: var(--size-480); /** Floating panels and dialogs on wide screens (reading controller, Ask). TEMPORARY. */
   --layout-grid-columns: var(--column-12); /** Columns of the page grid (from breakpoint.desktop up) */
   --layout-hero-span-text: var(--column-7); /** Hero text columns */
   --layout-hero-span-media: var(--column-5); /** Hero composition columns */
+  --layout-hero-frame-max-width: var(--size-560); /** The hero composition is one square frame up to this width (spec v3 §3) */
+  --layout-hero-shape-lake-left: var(--percent-26);
+  --layout-hero-shape-lake-top: var(--percent-26);
+  --layout-hero-shape-lake-width: var(--percent-78);
+  --layout-hero-shape-lake-rotate: var(--angle-0);
+  --layout-hero-shape-moon-left: var(--percent-9);
+  --layout-hero-shape-moon-top: var(--percent-52);
+  --layout-hero-shape-moon-width: var(--percent-28);
+  --layout-hero-shape-moon-rotate: var(--angle-24);
+  --layout-hero-shape-sun-left: var(--percent-27);
+  --layout-hero-shape-sun-top: var(--percent-20);
+  --layout-hero-shape-sun-width: var(--percent-27);
+  --layout-hero-shape-sun-rotate: var(--angle-12);
+  --layout-hero-shape-pebble-left: var(--percent-80);
+  --layout-hero-shape-pebble-top: var(--percent-6);
+  --layout-hero-shape-pebble-width: var(--percent-12);
+  --layout-hero-shape-pebble-rotate: var(--angle-neg-12);
+  --layout-hero-shape-fragment-left: var(--percent-8);
+  --layout-hero-shape-fragment-top: var(--percent-88);
+  --layout-hero-shape-fragment-width: var(--percent-3-8);
+  --layout-hero-shape-fragment-rotate: var(--angle-20);
+  --layout-hero-ask-left: var(--percent-66);
+  --layout-hero-ask-top: var(--percent-65);
   --layout-floating-offset: var(--space-4); /** Distance of floating things (header pill) from the viewport edge: 16px (spec v3) */
+  --layout-floating-menu-max-width: var(--size-320); /** Below breakpoint.desktop: widest the row of links in the floating Menu pill gets while it opens (wider than the links). TEMPORARY. */
+  --layout-measure-lead: var(--measure-34); /** Widest a lead paragraph gets (hero supporting line, spec v3 §3: ~34em) */
+  --layout-timeline-year-width: var(--size-72); /** Year label column, labels right-aligned. TEMPORARY. */
+  --layout-timeline-rail-width: var(--size-32); /** Column the rail line and its markers sit in. TEMPORARY. */
+  --layout-timeline-sticky-top: var(--space-24); /** From breakpoint.desktop: how far below the viewport top a year label stops while its year scrolls past (clears the header pill: 16px offset + 48px pill + room). TEMPORARY. */
+  --layout-divider-ribbon-height: var(--size-72); /** Height of the full-width ribbon band above Contact (spec v3 §9). TEMPORARY. */
+  --layout-aspect-media: var(--ratio-16-9); /** Card and case header media without an image of their own (patterns, shape treatments): 16:9. TEMPORARY. */
+  --layout-aspect-media-feature: var(--ratio-16-10); /** Featured media stacked on top of a card below breakpoint.desktop (spec v3 §5: Selected cards, 16:10). */
   --focus-ring-width: var(--border-width-2); /** Focus ring thickness */
   --focus-ring-offset: var(--border-width-2); /** Gap between element and focus ring */
   --ask-chat-gap: var(--space-container-padding);
@@ -221,6 +293,9 @@
   --button-text-text-default: var(--color-interactive-default);
   --button-text-text-hover: var(--color-interactive-hover);
   --button-text-text-disabled: var(--color-interactive-disabled);
+  --button-text-inverse-text-default: var(--color-interactive-inverse-default);
+  --button-text-inverse-text-hover: var(--color-interactive-inverse-hover);
+  --button-text-inverse-focus-ring-color: var(--color-focus-ring-inverse);
   --button-min-height-sm: var(--size-control-min-height-sm);
   --button-min-height-md: var(--size-control-min-height-md);
   --button-padding-x-sm: var(--space-control-padding-x-sm);
@@ -246,6 +321,8 @@
   --card-padding: var(--space-container-padding);
   --card-gap: var(--space-stack-md);
   --card-media-background: var(--color-background-subtle);
+  --card-horizontal-media-width: var(--layout-card-media-width);
+  --card-horizontal-media-aspect: var(--layout-aspect-media-feature);
   --dialog-background: var(--color-background-surface);
   --dialog-scrim: var(--color-background-scrim);
   --dialog-border-color: var(--color-border-strong);
@@ -306,6 +383,8 @@
   --shape-wiggle-easing: var(--motion-playful-wiggle-easing);
   --shape-spin-duration: var(--motion-playful-spin-duration);
   --shape-spin-easing: var(--motion-playful-spin-easing);
+  --shape-rotate-duration: var(--motion-playful-rotate-duration);
+  --shape-rotate-easing: var(--motion-playful-rotate-easing);
   --site-header-background: var(--color-background-translucent);
   --site-header-backdrop-blur: var(--blur-translucent);
   --site-header-border-color: var(--color-border-hairline);
@@ -331,9 +410,6 @@
   --site-header-name-font-size-lg: var(--font-size-display-sm); /** The large name, top left. Size not in the spec. TEMPORARY. */
   --site-header-name-font-size-sm: var(--font-size-display-xs); /** "Jiyoung" inside the pill: 17px (spec v3). */
   --site-header-name-highlight: var(--color-background-highlight); /** Lemon highlighter over the lower part of the name on hover and keyboard focus. */
-  --site-header-panel-radius: var(--radius-container); /** Below breakpoint.desktop: the Menu panel is a container, so it uses the card radius instead of the pill's. TEMPORARY. */
-  --site-header-panel-gap: var(--space-stack-md); /** Below breakpoint.desktop: space between the Menu panel and the pill under it. TEMPORARY. */
-  --site-header-panel-scrim: var(--color-background-scrim); /** Dims the page behind the open Menu panel; a tap on it closes the panel. */
   --site-header-focus-ring-color: var(--color-focus-ring);
   --site-header-focus-ring-width: var(--focus-ring-width);
   --site-header-focus-ring-offset: var(--focus-ring-offset);
@@ -344,6 +420,10 @@
   --site-header-fold-scale: var(--motion-fold-scale);
   --site-header-highlight-transition-duration: var(--motion-highlight-duration);
   --site-header-highlight-transition-easing: var(--motion-highlight-easing);
+  --site-header-menu-duration: var(--motion-movement-duration);
+  --site-header-menu-easing: var(--motion-movement-easing);
+  --site-header-menu-links-max-width: var(--layout-floating-menu-max-width); /** Widest the row of links gets while it opens (wider than the links themselves). TEMPORARY. */
+  --site-header-pills-gap: var(--space-stack-md); /** Below breakpoint.desktop: space between the Menu pill and the reading pill (owner, 8.3b). TEMPORARY. */
   --text-font-family: var(--font-family-body);
   --text-font-weight: var(--font-weight-body);
   --text-line-height: var(--font-line-height-body);
@@ -361,6 +441,7 @@
   --color-background-scrim: var(--color-overlay-40);
   --color-background-translucent: var(--color-surface-alpha-72);
   --color-background-highlight: var(--color-lemon-500);
+  --color-background-accent: var(--color-ultramarine-500);
   --color-text-primary: var(--color-warm-900);
   --color-text-secondary: var(--color-warm-600);
   --color-text-on-interactive: var(--color-warm-50);
@@ -371,7 +452,10 @@
   --color-interactive-default: var(--color-warm-900);
   --color-interactive-hover: var(--color-ultramarine-500);
   --color-interactive-disabled: var(--color-warm-300);
+  --color-interactive-inverse-default: var(--color-warm-50);
+  --color-interactive-inverse-hover: var(--color-lemon-500);
   --color-focus-ring: var(--color-ultramarine-500);
+  --color-focus-ring-inverse: var(--color-warm-50);
   --color-accent-default: var(--color-ultramarine-500);
   --color-shape-1: var(--color-ultramarine-500);
   --color-shape-2: var(--color-vermilion-500);

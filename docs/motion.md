@@ -13,6 +13,7 @@
 | `motion.easing.spring` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Primitive, overshooting ease (temporary) |
 | `motion.playful.wiggle.duration` / `easing` | → medium / standard | Decorative shape wiggle on hover (`docs/shapes.md`) |
 | `motion.playful.spin.duration` / `easing` | → long / spring | One springy turn (sun click) |
+| `motion.playful.rotate.duration` / `easing` | → ambient (40s) / linear | Endless slow turn (hero sun, spec v3 §3). Always with a pause button (WCAG 2.2.2); starts paused under reduced motion |
 | `motion.duration.medium-long` | 450ms | Primitive, the owner's value for the reading-controller puck (Step 8.1), now the switch selection |
 | `motion.movement.duration` / `easing` | → medium-long / spring | Moving a thing to a new place: the reading switch's sand pill. Instant under reduced motion. |
 | `motion.fold.duration` / `easing` / `scale` | → medium / standard / 0.6 | The header name folding into the pill on scroll. Reduced motion: fade only (no scale). |
@@ -20,7 +21,7 @@
 
 - Components use their component tokens (e.g. `button.transition.*`), which reference `motion.interaction.*`.
 - Controls only transition color-type properties (Tailwind `transition-colors`: `background-color`, `border-color`, `color`, …). Movement exists only in the decorative `playful` shapes, the reading switch's sliding selection, the header name fold (scale) and the highlighter (width), and it is turned off under reduced motion (`docs/accessibility.md`): there the fold and the highlighter only fade.
-- Opening and closing dialogs (Ask) has no animation (temporary, `gaps.md`). The mobile Menu panel and its scrim fade in (`site-header.transition`, opacity only, so also under reduced motion).
+- Opening and closing dialogs (Ask) has no animation (temporary, `gaps.md`). The mobile Menu pill widens into a row of links while the reading pill narrows and fades away (`site-header.menu.duration` / `easing` → `motion.movement`, owner 8.3b after the iOS 26 tab bar); instant under reduced motion.
 
 ## Reduced motion
 

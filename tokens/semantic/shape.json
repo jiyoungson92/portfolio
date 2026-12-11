@@ -37,6 +37,10 @@
     "marker": {
       "$value": "{size.8}",
       "$description": "Small dot marking a position, e.g. timeline rows. TEMPORARY."
+    },
+    "marker-lg": {
+      "$value": "{size.20}",
+      "$description": "Larger marker for milestones, e.g. the lemon pebble of a Selected case on the timeline. TEMPORARY."
     }
   },
   "border-width": {

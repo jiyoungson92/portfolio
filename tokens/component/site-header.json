@@ -122,23 +122,6 @@
         "$type": "color"
       }
     },
-    "panel": {
-      "radius": {
-        "$value": "{radius.container}",
-        "$description": "Below breakpoint.desktop: the Menu panel is a container, so it uses the card radius instead of the pill's. TEMPORARY.",
-        "$type": "dimension"
-      },
-      "gap": {
-        "$value": "{space.stack.md}",
-        "$description": "Below breakpoint.desktop: space between the Menu panel and the pill under it. TEMPORARY.",
-        "$type": "dimension"
-      },
-      "scrim": {
-        "$value": "{color.background.scrim}",
-        "$description": "Dims the page behind the open Menu panel; a tap on it closes the panel.",
-        "$type": "color"
-      }
-    },
     "focus-ring": {
       "color": {
         "$value": "{color.focus.ring}",
@@ -185,6 +168,31 @@
       "easing": {
         "$value": "{motion.highlight.easing}",
         "$type": "cubicBezier"
+      }
+    },
+    "menu": {
+      "$description": "Below breakpoint.desktop (owner, 8.3b, after the iOS 26 tab bar): the Menu pill widens to show the links in a row while the reading pill narrows and fades away. Instant under reduced motion.",
+      "duration": {
+        "$value": "{motion.movement.duration}",
+        "$type": "duration"
+      },
+      "easing": {
+        "$value": "{motion.movement.easing}",
+        "$type": "cubicBezier"
+      },
+      "links": {
+        "max-width": {
+          "$value": "{layout.floating.menu-max-width}",
+          "$description": "Widest the row of links gets while it opens (wider than the links themselves). TEMPORARY.",
+          "$type": "dimension"
+        }
+      }
+    },
+    "pills": {
+      "gap": {
+        "$value": "{space.stack.md}",
+        "$description": "Below breakpoint.desktop: space between the Menu pill and the reading pill (owner, 8.3b). TEMPORARY.",
+        "$type": "dimension"
       }
     }
   }

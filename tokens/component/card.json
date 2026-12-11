@@ -8,6 +8,13 @@
     "gap": { "$type": "dimension", "$value": "{space.stack.md}" },
     "media": {
       "background": { "$type": "color", "$value": "{color.background.subtle}" }
+    },
+    "horizontal": {
+      "$description": "Variant horizontal (spec v3 §5, Selected cases): media left, body right from breakpoint.desktop; stacked below it. No border, no shadow.",
+      "media-width": { "$type": "dimension", "$value": "{layout.card.media-width}" },
+      "media": {
+        "aspect": { "$type": "number", "$value": "{layout.aspect.media-feature}" }
+      }
     }
   }
 }

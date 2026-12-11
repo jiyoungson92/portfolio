@@ -33,6 +33,17 @@
           "$type": "cubicBezier",
           "$value": "{motion.easing.spring}"
         }
+      },
+      "rotate": {
+        "duration": {
+          "$type": "duration",
+          "$value": "{motion.duration.ambient}",
+          "$description": "One full turn of a slowly rotating shape (hero sun). Pausable (WCAG 2.2.2)."
+        },
+        "easing": {
+          "$type": "cubicBezier",
+          "$value": "{motion.easing.linear}"
+        }
       }
     },
     "fold": {

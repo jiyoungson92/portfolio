@@ -13,7 +13,7 @@ Thresholds (text 4.5:1, large text 3:1, non-text 3:1), the token meaning rules (
 
 ## Focus
 
-- Every interactive element shows a visible focus ring on `:focus-visible`: `outline` in `color.focus.ring`, `focus.ring.width` (2px) thick, `focus.ring.offset` (2px) away from the element.
+- Every interactive element shows a visible focus ring on `:focus-visible`: `outline` in `color.focus.ring`, `focus.ring.width` (2px) thick, `focus.ring.offset` (2px) away from the element. On `color.background.accent` (ultramarine, e.g. the hero lake) the ring is `color.focus.ring-inverse` (surface) instead, since the ultramarine ring would vanish there (Button `text-inverse`, 8.3b).
 - Never remove an outline without an equally visible replacement.
 - Focus does not change the element's colors; only the ring is added (`docs/states.md`).
 

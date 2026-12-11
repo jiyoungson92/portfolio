@@ -27,11 +27,11 @@ export function AskProvider({ children }: { children: ReactNode }) {
   );
 }
 
-/** A text button that opens the Ask dialog. */
-export function AskTrigger({ children = "Ask about me" }: { children?: ReactNode }) {
+/** A text button that opens the Ask dialog. `inverse`: on the hero lake (Button `text-inverse`). */
+export function AskTrigger({ children = "Ask about me", inverse = false }: { children?: ReactNode; inverse?: boolean }) {
   const openAsk = useContext(AskContext);
   return (
-    <Button variant="text" onClick={() => openAsk?.()} className="gap-space-control-padding-y-md">
+    <Button variant={inverse ? "text-inverse" : "text"} onClick={() => openAsk?.()} className="gap-space-control-padding-y-md whitespace-nowrap">
       <ChatIcon />
       {children}
     </Button>

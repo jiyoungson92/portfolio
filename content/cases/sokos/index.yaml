@@ -19,6 +19,13 @@ visibility:
     cover:
       image: null
       alt: "[placeholder] Cover image for the Sokos Hotels booking case"
+    visuals:
+      - video: null
+        image: null
+        alt: "[placeholder] Screen recording: searching for a hotel and booking a room in the new flow"
+      - video: null
+        image: null
+        alt: "[placeholder] Screen recording: the same booking on a phone"
     summary:
       outcome: The renewed sokoshotels.fi became Sokos Hotels' key sales channel, with 24% more bookings.
       context: Sokoshotels.fi has long been the main sales hub for nearly 50 hotels, but its platform was out of date. As the sole UX/UI designer, I worked with the product team from vision to launch and beyond.

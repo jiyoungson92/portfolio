@@ -1,7 +1,7 @@
 import type { ComponentPropsWithRef } from "react";
 import { cx } from "../cx";
 
-export type ButtonVariant = "primary" | "secondary" | "text";
+export type ButtonVariant = "primary" | "secondary" | "text" | "text-inverse";
 export type ButtonSize = "sm" | "md";
 
 export type ButtonProps = ComponentPropsWithRef<"button"> & {
@@ -20,8 +20,16 @@ const BASE =
   "m-[0] inline-flex items-center justify-center border-solid border-(length:--button-border-width) rounded-button-radius " +
   "font-button-font-family font-button-font-weight leading-button-line-height cursor-pointer disabled:cursor-not-allowed " +
   "transition-colors duration-(--button-transition-duration) ease-button-transition-easing " +
-  // The ring color is set at rest (invisible without an outline style), so transition-colors never fades it in.
-  "outline-button-focus-ring-color focus-visible:outline-solid focus-visible:outline-(length:--button-focus-ring-width) focus-visible:outline-offset-(--button-focus-ring-offset)";
+  // The ring color is set at rest per variant (FOCUS_RING; invisible without an outline style), so transition-colors never fades it in.
+  "focus-visible:outline-solid focus-visible:outline-(length:--button-focus-ring-width) focus-visible:outline-offset-(--button-focus-ring-offset)";
+
+// One ring color per variant, so two outline colors never compete: text-inverse sits on ultramarine, where the default ring would vanish.
+const FOCUS_RING: Record<ButtonVariant, string> = {
+  primary: "outline-button-focus-ring-color",
+  secondary: "outline-button-focus-ring-color",
+  text: "outline-button-focus-ring-color",
+  "text-inverse": "outline-button-text-inverse-focus-ring-color",
+};
 
 const SIZE: Record<ButtonSize, string> = {
   md: "min-h-button-min-height-md py-button-padding-y-md px-button-padding-x-md text-button-font-size-md",
@@ -42,18 +50,24 @@ const VARIANT: Record<ButtonVariant, string> = {
   text:
     "bg-transparent border-transparent underline text-button-text-text-default " +
     "enabled:hover:text-button-text-text-hover disabled:text-button-text-text-disabled",
+  // Text on dark surfaces (color.background.accent, e.g. the hero lake): surface label, lemon on hover. No disabled look (owner, 8.3b).
+  "text-inverse":
+    "bg-transparent border-transparent underline text-button-text-inverse-text-default enabled:hover:text-button-text-inverse-text-hover",
 };
 
 /**
  * A native `<button>` that triggers an action on the current page.
- * Variants: **primary** (filled), **secondary** (outlined) and **text** (underlined label, no fill or border).
+ * Variants: **primary** (filled), **secondary** (outlined), **text** (underlined label, no fill or border) and
+ * **text-inverse** (the text button on a dark accent surface: surface label, lemon on hover, surface focus ring).
  * Sizes: **md** (min 44px) and **sm** (min 32px).
  *
  * **Use when** the user performs an action: submit a form, open a dialog, toggle something.
  * Use **text** for a quiet action inside running content, e.g. "Ask about me" at the end of a case.
+ * Use **text-inverse** only on `color.background.accent` (ultramarine), e.g. "Ask about me" on the hero lake.
  *
  * **Don't use when** the click navigates to another page or URL. Use a link (`<a>` / `next/link`) instead.
  * Don't use `sm` for main touch targets on mobile; `md` meets the 44px minimum.
+ * Don't use **text-inverse** on light backgrounds (its label would fail contrast) or for an action that can be disabled (it has no disabled look).
  *
  * `type` defaults to `"button"`, so it never submits a form by accident.
  * The focus ring (`color.focus.ring`) shows on keyboard focus (`:focus-visible`).
@@ -70,7 +84,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={cx(BASE, SIZE[size], VARIANT[variant], className)}
+      className={cx(BASE, FOCUS_RING[variant], SIZE[size], VARIANT[variant], className)}
       {...rest}
     />
   );

@@ -58,7 +58,7 @@ export function loadContentInput({ root = ROOT } = {}) {
 function imagePairs(value, where, out = []) {
   if (Array.isArray(value)) value.forEach((v, i) => imagePairs(v, `${where}[${i}]`, out));
   else if (value && typeof value === "object") {
-    if ("image" in value && ("alt" in value || typeof value.image === "string")) out.push({ where, image: value.image, alt: value.alt });
+    if ("image" in value && ("alt" in value || typeof value.image === "string")) out.push({ where, image: value.image, video: value.video, alt: value.alt });
     for (const [k, v] of Object.entries(value)) imagePairs(v, where ? `${where}.${k}` : k, out);
   }
   return out;
@@ -91,9 +91,9 @@ export function checkContent({ files, cases, publicFiles }) {
       if (f.path.endsWith(".mdoc") && f.text.trim() === "") continue; // Keystatic may keep an empty body file
       failures.push({ file: f.path, problem: "protected case has a content file in this repository (its content belongs in the private repository)" });
     }
-    const imagePrefix = `/images/cases/${c.slug}/`;
+    const prefixes = [`/images/cases/${c.slug}/`, `/videos/cases/${c.slug}/`];
     for (const p of publicFiles) {
-      if (p.startsWith(imagePrefix)) failures.push({ file: `public${p}`, problem: "protected case has an image in this repository" });
+      if (prefixes.some((prefix) => p.startsWith(prefix))) failures.push({ file: `public${p}`, problem: "protected case has an image or video in this repository" });
     }
   }
 
@@ -109,6 +109,7 @@ export function checkContent({ files, cases, publicFiles }) {
     for (const pair of imagePairs(data, "")) {
       if (typeof pair.alt !== "string" || pair.alt.trim() === "") failures.push({ file: f.path, problem: `${pair.where}: image without alt text` });
       if (typeof pair.image === "string" && pair.image && !publicFiles.has(pair.image)) failures.push({ file: f.path, problem: `${pair.where}: image file ${pair.image} not found in public/` });
+      if (typeof pair.video === "string" && pair.video && !publicFiles.has(pair.video)) failures.push({ file: f.path, problem: `${pair.where}: video file ${pair.video} not found in public/` });
     }
   }
   for (const f of files.filter((f) => /\.(mdoc|md)$/.test(f.path))) {

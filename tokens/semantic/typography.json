@@ -59,12 +59,16 @@
         "$description": "Hero sentence (display font), 40 → 80px with the viewport"
       },
       "page": {
-        "$value": "{font.size.fluid.30-48}",
-        "$description": "Page titles (case title), 30 → 48px with the viewport. Same range as section for now: TEMPORARY, adjust in Step 8.3."
+        "$value": "{font.size.fluid.40-72}",
+        "$description": "Page titles (case title, About), 40 → 72px with the viewport (owner, Step 8.3a). The viewport range is TEMPORARY."
       },
       "section": {
         "$value": "{font.size.fluid.30-48}",
         "$description": "Section headings, 30 → 48px with the viewport. TEMPORARY range."
+      },
+      "timeline-year": {
+        "$value": "{font.size.650}",
+        "$description": "Year labels beside the Work timeline rail (spec v3 §5: 26px). TEMPORARY."
       }
     },
     "line-height": {

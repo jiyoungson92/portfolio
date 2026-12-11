@@ -48,6 +48,8 @@ Styling is **Tailwind CSS 4 with only our tokens** (decision: `docs/decisions.md
 | shadow | `--shadow-*` | `shadow.floating` → `shadow-shadow-floating` |
 | blur (`blur.*`, `*.backdrop-blur`) | `--blur-*` | `site-header.backdrop-blur` → `backdrop-blur-site-header-backdrop-blur` |
 | breakpoint | `--breakpoint-*` (**literal value**, media queries can't read `var()`) | `breakpoint.desktop` → variant `breakpoint-desktop:` |
+| aspect ratio (`ratio.*`, `*.aspect.*`) | `--aspect-*` | `layout.aspect.media` → `aspect-layout-aspect-media` |
+| % and em shares (`percent.*`, `measure.*`, the `layout.*` tokens that use them) | `--spacing-*` | `layout.hero.shape.sun.left` → `left-layout-hero-shape-sun-left`; `layout.measure.lead` → `max-w-layout-measure-lead` |
 
 **One breakpoint.** `breakpoint-desktop:` (768px) is the only width where the layout changes (header links, page side padding, hero 7/5 split, bottom sheets → floating panel and modal). Don't add breakpoints for card grids: they drop columns on their own.
 
@@ -60,9 +62,9 @@ Styling is **Tailwind CSS 4 with only our tokens** (decision: `docs/decisions.md
 
 Column spans are numbers without a theme namespace: `col-span-(--layout-hero-span-text)`.
 
-Tailwind has **no theme namespace** for durations, border widths, outline widths and offsets, scale factors, and grid column counts and spans. Those tokens are used with the variable shorthand, and only those (the generated file lists them):
+Tailwind has **no theme namespace** for durations, border widths, outline widths and offsets, scale factors, rotation angles (`angle.*`, `*.rotate`), and grid column counts and spans. Those tokens are used with the variable shorthand, and only those (the generated file lists them):
 
-- `duration-(--button-transition-duration)`, `scale-(--site-header-fold-scale)`, `border-(length:--card-border-width)`, `focus-visible:outline-(length:--button-focus-ring-width)`, `focus-visible:outline-offset-(--button-focus-ring-offset)`
+- `duration-(--button-transition-duration)`, `rotate-(--layout-hero-shape-sun-rotate)`, `scale-(--site-header-fold-scale)`, `border-(length:--card-border-width)`, `focus-visible:outline-(length:--button-focus-ring-width)`, `focus-visible:outline-offset-(--button-focus-ring-offset)`
 
 Rules (enforced by `npm run check`, `docs/checks.md`):
 

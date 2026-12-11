@@ -12,6 +12,9 @@ export type CaseSummaryGroup = {
   keyDecision: string;
 };
 
+/** A Deep dive visual: a video (with the image as its poster), an image, or neither yet (a placeholder). */
+export type CaseVisual = { video: string | null; image: string | null; alt: string };
+
 /** One case as the lists need it (home Work timeline, "More work"). Plain data, safe to send to the client. */
 export type CaseSummary = {
   slug: string;
@@ -25,11 +28,13 @@ export type CaseSummary = {
   current: boolean;
   /** Position in Selected work (1 = first), or null when not featured. */
   featuredOrder: number | null;
-  /** NDA case: listed without a link; its content lives in the private repository. */
+  /** NDA case: its page is a public summary only; its content lives in the private repository (Step 9: password). */
   isProtected: boolean;
   /** Public cases only (null for protected). */
   role: string | null;
   summary: CaseSummaryGroup | null;
+  /** Up to 2 Deep dive visuals (public cases only; empty otherwise). */
+  visuals: CaseVisual[];
   cover: { src: string | null; alt: string } | null;
 };
 

@@ -47,6 +47,19 @@ test("Figma variant value removed → mismatch with a fix suggestion", () => {
   assert.match(row.suggestion, /add sm/);
 });
 
+test("a variant value only in code is a mismatch unless listed as variant-code-only", () => {
+  const f = structuredClone(figma);
+  const size = f.components.find((c) => c.name === "Button").properties.find((p) => p.name === "size");
+  size.variantOptions = ["md"];
+  const listed = { differences: [{ id: "new-sm", match: { type: "variant-code-only", component: "Button", prop: "size", value: "sm" } }] };
+  assert.equal(statusOf(run({ figma: f, known: listed }), "property", "Button.size"), "known");
+  // Another value, or a value Figma has and code doesn't, is not hidden by it.
+  const other = { differences: [{ id: "x", match: { type: "variant-code-only", component: "Button", prop: "size", value: "lg" } }] };
+  assert.equal(statusOf(run({ figma: f, known: other }), "property", "Button.size"), "mismatch");
+  size.variantOptions = ["md", "xl"];
+  assert.equal(statusOf(run({ figma: f, known: listed }), "property", "Button.size"), "mismatch");
+});
+
 test("primitive color changed in Figma → mismatch on the primitive and on the semantic that resolves to it", () => {
   const f = structuredClone(figma);
   findVar(f, "Primitive", "color/gray/900").valuesByMode.value = { color: "#333333", alpha: 1 };

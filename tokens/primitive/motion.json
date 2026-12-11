@@ -15,6 +15,10 @@
       },
       "long": {
         "$value": "560ms"
+      },
+      "ambient": {
+        "$value": "40s",
+        "$description": "One slow, continuous loop (spec v3 §3: the hero sun turns once per 40s)."
       }
     },
     "easing": {
@@ -35,6 +39,15 @@
           1
         ],
         "$description": "Overshooting ease for one springy movement. TEMPORARY."
+      },
+      "linear": {
+        "$value": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "$description": "Constant speed, for continuous loops."
       }
     },
     "scale": {

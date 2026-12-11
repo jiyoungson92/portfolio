@@ -21,6 +21,9 @@ Keystatic **0.6.10** (`@keystatic/core`, `@keystatic/next` 5.0.5), **local mode 
 | Cases | `content/cases/<slug>/index.yaml` + `body.mdoc` (public only) |
 | Side projects | `content/side-projects/<slug>.yaml` |
 | Hero | `content/hero.yaml` |
+| Work section intro (one line per reading mode) | `content/work.yaml` |
+| How I work now | `content/how-i-work.yaml` |
+| Contact | `content/contact.yaml` (heading, LinkedIn; the email is not here, see below) |
 | About | `content/about.yaml` |
 | Images | `public/images/cases/<slug>/`, `public/images/side-projects/<slug>/`, `public/images/about/` (in this repository) |
 
@@ -50,6 +53,7 @@ Fields in **bold** are the listing stub: the only fields a protected case may ha
 | client | text | ✓ | |
 | website | URL | | |
 | cover | image + alt | alt ✓ | card and case header; a pattern stands in without an image |
+| visuals | up to 2 × (video file, image, alt) | alt ✓ | Deep dive home card only, before the metrics. Video (`public/videos/cases/`) plays muted and looped with the image as its poster; image alone is a still; neither = a placeholder showing the alt text. The content check fails a missing video or image file |
 | Summary: outcome | text, one line | ✓ | |
 | Summary: context | multiline text | ✓ | |
 | Summary: metrics | up to 4 × value, label, description | | "Results"; the description shows on the case page only |
@@ -58,14 +62,16 @@ Fields in **bold** are the listing stub: the only fields a protected case may ha
 | body | Markdoc (`body.mdoc`: headings, lists, links, images) | | the full story: sections as `##` (The challenge, Key decisions with `###` per decision, Process, What I learned) |
 
 **Reading mode** (the header switch, `design/prototype-spec.md` §4):
-- **Highlights** (default): Selected cards on the home page show the summary (outcome, context, up to 4 numbers, award), with no link to the case page. Other cases show title, period and category. A protected Selected case shows "The full story is shared on request." The case page shows the summary and a "Take the deep dive" hint.
-- **Deep dive**: Selected cards are short (outcome, role, key decision) and titles link to the public case pages. The case page adds the body.
+- **Highlights** (default; the one-pager to skim, owner 8.3b): Selected cards on the home page are full width and show the most: outcome, context, the `visuals` large (the cover pattern when there are none), up to 4 numbers and the award, with no link. Other cases are not shown. A protected Selected case shows "The full story is shared on request." The case page shows the summary and a "Take the deep dive" hint.
+- **Deep dive** (case by case): every case links to its page as a whole card or row with an arrow. Selected cards are horizontal and short (cover left; outcome, role, key decision right). The case page adds the body. A protected case links to its public summary page (title, period, disciplines, "Ask for the full story"); unlocking its story with a password per case is Step 9 (`docs/decisions.md` → NDA cases).
 
 **Lists**: the home Work section is one timeline with every case (`groupByYear`): current first, then timeline year (newest first), then featured order, then title (`src/lib/work.ts`). Selected (featured) cases are large cards inside it, the others thin rows. "More work" on a case page: 3 other cases, featured first.
 
 Multiline text: a blank line starts a new paragraph.
 
-Side projects: title, order, year, description, link, card shape (`pebble-check` / `ribbon` / `moon`, spec §6), image/alt. About: introduction, experience (company, role, period, description), skills, outside work, portrait image/alt. Hero: eyebrow, headline. "How I work now" and Contact are not in the content model yet (`gaps.md`).
+Side projects: title, order, year, category, description, link, card shape (`pebble-check` tone-on-tone / `ribbon` lemon stripes / `moon` on viridian, spec §7), image/alt. About: introduction, experience (company, role, period, description), skills, outside work, portrait image/alt. Hero: eyebrow, headline, supporting line. How I work now: text, markers (pebble bullets). Contact: heading, LinkedIn URL.
+
+**Contact email:** not in Keystatic and never plain text in the repository or the HTML. It is stored encoded in `src/lib/contact-email.ts` and the `mailto:` link is built in the browser (`docs/decisions.md` → Contact email built at runtime). To change it, re-encode as that file's comment says.
 
 ## Rules
 

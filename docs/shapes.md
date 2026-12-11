@@ -46,6 +46,7 @@ Small surprises, off by default (`playful` prop):
 | --- | --- |
 | Hover: the shape wiggles slightly like paper (each pebble inside a pebble pattern too) | Built. Duration and easing: `shape.wiggle.*` → `motion.playful.wiggle.*` |
 | Click on `sun`: one springy turn | Built. `shape.spin.*` → `motion.playful.spin.*` |
+| Hero `sun`: endless slow turn, pausable | Built (8.3b, page-level). `animate-shape-rotate` + `animation-paused` in `Shape.css`; `shape.rotate.*` → `motion.playful.rotate.*` |
 | Click on `pebble`: cycles through the four shape colors | Built. Starts from `color` and moves through `color.shape.1`–`4` |
 
 Clicks are **mouse and touch only**: the shape stays `aria-hidden`, isn't focusable and adds no Tab stop, because the click is pure delight (`docs/accessibility.md` → Decorative interactions). In a pebble pattern only the hover wiggle applies.
