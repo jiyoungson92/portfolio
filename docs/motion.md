@@ -20,7 +20,7 @@
 
 - Components use their component tokens (e.g. `button.transition.*`), which reference `motion.interaction.*`.
 - Controls only transition color-type properties (Tailwind `transition-colors`: `background-color`, `border-color`, `color`, …). Movement exists only in the decorative `playful` shapes, the reading switch's sliding selection, the header name fold (scale) and the highlighter (width), and it is turned off under reduced motion (`docs/accessibility.md`): there the fold and the highlighter only fade.
-- Opening and closing dialogs (Ask, the mobile Menu sheet) has no animation (temporary, `gaps.md`).
+- Opening and closing dialogs (Ask) has no animation (temporary, `gaps.md`). The mobile Menu panel and its scrim fade in (`site-header.transition`, opacity only, so also under reduced motion).
 
 ## Reduced motion
 

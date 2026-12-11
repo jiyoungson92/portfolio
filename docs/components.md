@@ -96,7 +96,7 @@ Always `aria-hidden`, never focusable.
 | `name` | `string` | **required** | Full name: the large name at the top left, links home |
 | `shortName` | `string` | **required** | Shown in the pill once the large name has folded ("Jiyoung") |
 | `homeHref` | `string` | `"/"` | |
-| `links` | `{ href, label }[]` | `[]` | In the pill from `breakpoint.desktop`; below it behind the "Menu" button (bottom sheet, `Dialog`) |
+| `links` | `{ href, label }[]` | `[]` | In the pill from `breakpoint.desktop`; below it behind the "Menu" button (a panel above the pill) |
 | `currentPath` | `string` | the router's pathname | A link whose path equals it gets the sand pill and `aria-current="page"`. Links with `#` are never current. |
 | `scrolled` | `boolean` | follows scroll | Forces the folded look (stories). Otherwise the name folds after 40px of scroll. |
 | `children` | `ReactNode` | | The reading switch (`ReadingController`), after the links behind a divider |
@@ -107,7 +107,7 @@ Spec v3 (`design/prototype-spec.md` §2):
 - **Pill**: `site-header.background` (surface at 72%) + `backdrop-blur` (16px), 1px hairline (`border.hairline`, ink at 10%), no shadow, 4px inner padding. Items 40px from the breakpoint up, 44px below it (touch targets). Fixed at the top center (16px) from `breakpoint.desktop`; fixed at the bottom center below it, offset by `env(safe-area-inset-bottom)` (`bottom-site-header-safe`, `SiteHeader.css`; needs `viewport-fit=cover`). Pages add room at the bottom with `pb-page-safe-bottom`.
 - **Fold** (from the breakpoint only): past 40px of scroll the large name shrinks (`fold.scale`) and fades; "Jiyoung" fades in at the left of the pill (`aria-label="Jiyoung Son, home"`). When the large name has no room beside the centered pill (narrow desktop widths, about 768 to 940px), it starts folded. The hidden one is `inert` and `aria-hidden`. Reduced motion: fade only.
 - **Highlighter**: hover and keyboard focus on either name fill the lower 40% with lemon (`name.highlight`) from the left in 0.35s; under reduced motion it fades in. Removed on mouse out.
-- **Menu** (below the breakpoint): `aria-haspopup="dialog"`, opens a `Dialog` bottom sheet titled with the name; focus goes to "Close menu", Escape and the scrim close it, focus returns to Menu. Choosing a link closes it.
+- **Menu** (below the breakpoint): a disclosure, not a dialog. The button (`aria-expanded`, `aria-controls`) opens a panel just above the pill, in the pill's look (translucent surface, blur, hairline; `panel.radius` = the card radius, `panel.gap` above the pill) with the name (display font, ultramarine, with the highlighter) and the links (same items as the desktop pill, sand pill on the current one). Open, the button reads "Close", so there is no × button. Focus moves to the name; Escape closes it and focus returns to the button; a tap on the scrim (`panel.scrim`) also returns focus there; Tab past the last link or choosing a link closes it. The panel is in the "Main" nav (after the pill in the tab order, shown above it). Fades in (opacity only).
 
 ### Color token combinations (`site-header.*`)
 
@@ -116,6 +116,7 @@ Spec v3 (`design/prototype-spec.md` §2):
 | `background`, `border-color` | ✓ | One look (the pill no longer changes on scroll) |
 | `item.text.default / hover` | ✓ | Ink → ultramarine |
 | `item.background.current` | ✓ | Sand pill (`background.subtle`) behind the current page |
+| `panel.scrim` | ✓ | Dims the page behind the Menu panel (`background.scrim`, as the dialog scrim) |
 | `item.background.hover` | ✗ | Hover changes only the text color |
 | `divider.color` | ✓ | `border.subtle` between links and switch |
 | `name.color`, `name.highlight` | ✓ | Ultramarine on lemon: 4.96:1 (`checks/contrast-pairs.json` → highlight-name) |

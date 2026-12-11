@@ -290,10 +290,9 @@
   --text-site-header-name-font-size-lg: var(--site-header-name-font-size-lg);
   --text-site-header-name-font-size-sm: var(--site-header-name-font-size-sm);
   --color-site-header-name-highlight: var(--site-header-name-highlight);
-  --font-site-header-sheet-link-font-family: var(--site-header-sheet-link-font-family);
-  --font-weight-site-header-sheet-link-font-weight: var(--site-header-sheet-link-font-weight);
-  --text-site-header-sheet-link-font-size: var(--site-header-sheet-link-font-size);
-  --spacing-site-header-sheet-gap: var(--site-header-sheet-gap);
+  --radius-site-header-panel-radius: var(--site-header-panel-radius);
+  --spacing-site-header-panel-gap: var(--site-header-panel-gap);
+  --color-site-header-panel-scrim: var(--site-header-panel-scrim);
   --color-site-header-focus-ring-color: var(--site-header-focus-ring-color);
   --ease-site-header-transition-easing: var(--site-header-transition-easing);
   --ease-site-header-fold-easing: var(--site-header-fold-easing);

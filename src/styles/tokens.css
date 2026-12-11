@@ -331,10 +331,9 @@
   --site-header-name-font-size-lg: var(--font-size-display-sm); /** The large name, top left. Size not in the spec. TEMPORARY. */
   --site-header-name-font-size-sm: var(--font-size-display-xs); /** "Jiyoung" inside the pill: 17px (spec v3). */
   --site-header-name-highlight: var(--color-background-highlight); /** Lemon highlighter over the lower part of the name on hover and keyboard focus. */
-  --site-header-sheet-link-font-family: var(--font-family-heading);
-  --site-header-sheet-link-font-weight: var(--font-weight-heading);
-  --site-header-sheet-link-font-size: var(--font-size-title-lg); /** Large links in the mobile Menu sheet. TEMPORARY. */
-  --site-header-sheet-gap: var(--space-stack-md);
+  --site-header-panel-radius: var(--radius-container); /** Below breakpoint.desktop: the Menu panel is a container, so it uses the card radius instead of the pill's. TEMPORARY. */
+  --site-header-panel-gap: var(--space-stack-md); /** Below breakpoint.desktop: space between the Menu panel and the pill under it. TEMPORARY. */
+  --site-header-panel-scrim: var(--color-background-scrim); /** Dims the page behind the open Menu panel; a tap on it closes the panel. */
   --site-header-focus-ring-color: var(--color-focus-ring);
   --site-header-focus-ring-width: var(--focus-ring-width);
   --site-header-focus-ring-offset: var(--focus-ring-offset);

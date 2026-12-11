@@ -386,9 +386,9 @@
     {
       "id": "new-component-examples",
       "compared": false,
-      "code": "SiteHeader, ReadingController, Dialog, AskChat: interactive, responsive (bottom sheets below the breakpoint), icons are inline SVG",
+      "code": "SiteHeader, ReadingController, Dialog, AskChat: interactive, responsive (bottom sheets and the Menu panel below the breakpoint), icons are inline SVG",
       "figma": "Static desktop examples; × and → are text glyphs, the reading map rows are three rows with their own background",
-      "reason": "Figma copies show the look at desktop width only (Step 8.1); behavior, the mobile sheets and SVG icons stay in code."
+      "reason": "Figma copies show the look at desktop width only (Step 8.1); behavior, the mobile sheets, the Menu panel and SVG icons stay in code."
     },
     {
       "id": "v3-primitive-color-overlay-10",

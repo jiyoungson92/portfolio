@@ -122,25 +122,21 @@
         "$type": "color"
       }
     },
-    "sheet": {
-      "link": {
-        "font-family": {
-          "$value": "{font.family.heading}",
-          "$type": "fontFamily"
-        },
-        "font-weight": {
-          "$value": "{font.weight.heading}",
-          "$type": "fontWeight"
-        },
-        "font-size": {
-          "$value": "{font.size.title.lg}",
-          "$description": "Large links in the mobile Menu sheet. TEMPORARY.",
-          "$type": "dimension"
-        }
+    "panel": {
+      "radius": {
+        "$value": "{radius.container}",
+        "$description": "Below breakpoint.desktop: the Menu panel is a container, so it uses the card radius instead of the pill's. TEMPORARY.",
+        "$type": "dimension"
       },
       "gap": {
         "$value": "{space.stack.md}",
+        "$description": "Below breakpoint.desktop: space between the Menu panel and the pill under it. TEMPORARY.",
         "$type": "dimension"
+      },
+      "scrim": {
+        "$value": "{color.background.scrim}",
+        "$description": "Dims the page behind the open Menu panel; a tap on it closes the panel.",
+        "$type": "color"
       }
     },
     "focus-ring": {

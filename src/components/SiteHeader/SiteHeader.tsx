@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type ComponentPropsWithRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ComponentPropsWithRef, type ReactNode } from "react";
 import { cx } from "../cx";
-import { Dialog } from "../Dialog";
 
 export type SiteHeaderLink = {
   /** Link target, e.g. "/#work" or "/about". */
@@ -20,7 +19,7 @@ export type SiteHeaderProps = Omit<ComponentPropsWithRef<"header">, "children"> 
   shortName: string;
   /** Home page URL for the names. Default: "/". */
   homeHref?: string;
-  /** Navigation links. From breakpoint.desktop they are in the pill; below it they open from the "Menu" button. */
+  /** Navigation links. From breakpoint.desktop they are in the pill; below it the "Menu" button opens them in a panel above the pill. */
   links?: SiteHeaderLink[];
   /**
    * Path of the current page, compared with each link's path to mark it with the sand pill and
@@ -72,11 +71,11 @@ const HIGHLIGHT = cx(
   "motion-reduce:after:w-full motion-reduce:after:opacity-[0] motion-reduce:group-hover:after:opacity-[100%] motion-reduce:group-focus-visible:after:opacity-[100%]",
 );
 const FOLD = "transition-all duration-(--site-header-fold-duration) ease-site-header-fold-easing";
-const SHEET_LINK = cx(
-  FOCUS,
-  "inline-flex items-center min-h-site-header-item-min-height-touch no-underline rounded-site-header-radius",
-  "font-site-header-sheet-link-font-family font-site-header-sheet-link-font-weight text-site-header-sheet-link-font-size text-site-header-item-text-default hover:text-site-header-item-text-hover",
-  "transition-colors duration-(--site-header-transition-duration) ease-site-header-transition-easing",
+// The Menu panel (below breakpoint.desktop): same translucent surface as the pill, opening above it.
+const PANEL = cx(
+  "flex flex-col p-site-header-padding rounded-site-header-panel-radius",
+  "bg-site-header-background backdrop-blur-site-header-backdrop-blur border-solid border-(length:--site-header-border-width) border-site-header-border-color",
+  "transition-opacity duration-(--site-header-transition-duration) ease-site-header-transition-easing starting:opacity-[0]",
 );
 
 /** A link is current when it has no fragment and its path is the current path. */
@@ -90,8 +89,10 @@ const isCurrent = (href: string, path: string) => !href.includes("#") && href ==
  * left end of the pill; only the visible one is focusable. When the large name has no room beside the
  * centered pill (narrow desktop widths), it starts folded. Under reduced motion it only fades.
  * Below `breakpoint.desktop` the same pill is fixed at the bottom center (above the browser toolbar,
- * with the safe-area inset), the links collapse into a "Menu" button that opens a bottom sheet
- * (`Dialog`), and the name stays at the top and scrolls away without folding.
+ * with the safe-area inset), and the links collapse into a "Menu" button. Menu opens a panel just
+ * above the pill, in the same translucent look: the name (display font) and the links. The button
+ * then reads "Close"; Escape, a tap on the scrim and moving focus out also close it, and choosing a
+ * link closes it. The name stays at the top and scrolls away without folding.
  * The current page's link gets a sand pill and `aria-current="page"`.
  *
  * Pages need room at the bottom so the mobile pill never covers the last content (`pb-page-safe-bottom`).
@@ -116,6 +117,10 @@ export function SiteHeader({ name, shortName, homeHref = "/", links = [], curren
   const navRef = useRef<HTMLElement>(null);
   const shortRef = useRef<HTMLAnchorElement>(null);
   const [roomy, setRoomy] = useState(true);
+  const pillRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const panelId = useId();
 
   useEffect(() => {
     const update = () => {
@@ -125,12 +130,13 @@ export function SiteHeader({ name, shortName, homeHref = "/", links = [], curren
       // Room check: the large name must end at least the pill offset before the centered pill starts.
       // The pill's width is measured without the short name, as it is when the name is not folded.
       const nameBox = nameBoxRef.current;
-      const nav = navRef.current;
-      if (nameBox && nav) {
-        const pillWidth = nav.getBoundingClientRect().width - (shortRef.current?.getBoundingClientRect().width ?? 0);
+      const pill = pillRef.current;
+      if (nameBox && pill) {
+        const pillWidth = pill.getBoundingClientRect().width - (shortRef.current?.getBoundingClientRect().width ?? 0);
         const pillLeft = (document.documentElement.clientWidth - pillWidth) / 2;
         // The pill wrapper's top is the pill offset from breakpoint.desktop, resolved to px.
-        const gap = nav.parentElement ? parseFloat(getComputedStyle(nav.parentElement).top) || 0 : 0;
+        const wrapper = navRef.current?.parentElement;
+        const gap = wrapper ? parseFloat(getComputedStyle(wrapper).top) || 0 : 0;
         setRoomy(nameBox.getBoundingClientRect().right + gap <= pillLeft);
       }
     };
@@ -139,7 +145,7 @@ export function SiteHeader({ name, shortName, homeHref = "/", links = [], curren
     const observer = new ResizeObserver(update);
     observer.observe(document.documentElement);
     if (nameBoxRef.current) observer.observe(nameBoxRef.current);
-    if (navRef.current) observer.observe(navRef.current);
+    if (pillRef.current) observer.observe(pillRef.current);
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     return () => {
@@ -152,6 +158,17 @@ export function SiteHeader({ name, shortName, homeHref = "/", links = [], curren
   // The name folds into the pill only from breakpoint.desktop: after scrolling, or at once when the
   // large name has no room beside the centered pill (narrow desktop widths).
   const folded = desktop && (!roomy || (scrolled ?? pastThreshold));
+
+  // The Menu panel exists only below breakpoint.desktop.
+  const panelOpen = menuOpen && !desktop;
+  // On open, focus moves to the first link in the panel (the name).
+  useEffect(() => {
+    if (panelOpen) panelRef.current?.querySelector<HTMLElement>("a")?.focus();
+  }, [panelOpen]);
+  const closeMenu = (returnFocus: boolean) => {
+    setMenuOpen(false);
+    if (returnFocus) menuButtonRef.current?.focus();
+  };
 
   return (
     <header className={cx("relative z-20", className)} data-folded={folded || undefined} {...rest}>
@@ -174,70 +191,115 @@ export function SiteHeader({ name, shortName, homeHref = "/", links = [], curren
         </div>
       </div>
 
+      {/* Scrim behind the open Menu panel: dims the page; a tap closes the panel. */}
+      {panelOpen ? (
+        <div
+          aria-hidden="true"
+          className="fixed inset-[0] bg-site-header-panel-scrim transition-opacity duration-(--site-header-transition-duration) ease-site-header-transition-easing starting:opacity-[0]"
+          onClick={() => closeMenu(true)}
+        />
+      ) : null}
+
       {/* The pill: fixed at the bottom center below breakpoint.desktop, at the top center from it. */}
       <div className="fixed inset-x-[0] bottom-site-header-safe breakpoint-desktop:bottom-auto breakpoint-desktop:top-site-header-offset flex justify-center pointer-events-none">
-        <nav ref={navRef} aria-label="Main" className={PILL}>
-          {folded ? (
-            <Link
-              ref={shortRef}
-              href={homeHref}
-              aria-label={`${name}, home`}
-              className={cx(NAME, "text-site-header-name-font-size-sm px-site-header-item-padding-x min-h-site-header-item-min-height-compact", "transition-opacity duration-(--site-header-fold-duration) ease-site-header-fold-easing starting:opacity-[0]")}
-            >
-              <span className={HIGHLIGHT}>{shortName}</span>
-            </Link>
-          ) : null}
-          {links.length > 0 ? (
-            <>
-              <ul ref={linksRef} className="hidden breakpoint-desktop:flex items-center list-none m-[0] p-[0]">
-                {links.map((link) => {
-                  const current = isCurrent(link.href, path);
-                  return (
-                    <li key={link.href}>
-                      <Link href={link.href} aria-current={current ? "page" : undefined} className={cx(ITEM, current && "bg-site-header-item-background-current")}>
-                        {link.label}
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-              <button
-                type="button"
-                aria-haspopup="dialog"
-                aria-expanded={menuOpen}
-                className={cx(ITEM, "breakpoint-desktop:hidden")}
-                onClick={() => setMenuOpen(true)}
+        {/* The nav holds the pill and, below breakpoint.desktop, the Menu panel: after the pill in the
+            tab order (Menu → panel links), shown above it (flex-col-reverse). */}
+        <nav
+          ref={navRef}
+          aria-label="Main"
+          className="pointer-events-auto flex flex-col-reverse items-stretch gap-site-header-panel-gap"
+          onKeyDown={(event) => {
+            if (panelOpen && event.key === "Escape") {
+              event.preventDefault();
+              closeMenu(true);
+            }
+          }}
+          onBlur={(event) => {
+            // Focus moved to an element outside the pill and the panel (e.g. Tab past the last link): close
+            // without taking focus back. A tap on the scrim moves focus nowhere (no relatedTarget); the scrim closes it.
+            const next = event.relatedTarget;
+            if (panelOpen && next && !event.currentTarget.contains(next)) closeMenu(false);
+          }}
+        >
+          <div ref={pillRef} className={PILL}>
+            {folded ? (
+              <Link
+                ref={shortRef}
+                href={homeHref}
+                aria-label={`${name}, home`}
+                className={cx(NAME, "text-site-header-name-font-size-sm px-site-header-item-padding-x min-h-site-header-item-min-height-compact", "transition-opacity duration-(--site-header-fold-duration) ease-site-header-fold-easing starting:opacity-[0]")}
               >
-                Menu
-              </button>
-            </>
-          ) : null}
-          {children ? (
-            <>
-              {links.length > 0 ? <span aria-hidden="true" className={DIVIDER} /> : null}
-              {children}
-            </>
+                <span className={HIGHLIGHT}>{shortName}</span>
+              </Link>
+            ) : null}
+            {links.length > 0 ? (
+              <>
+                <ul ref={linksRef} className="hidden breakpoint-desktop:flex items-center list-none m-[0] p-[0]">
+                  {links.map((link) => {
+                    const current = isCurrent(link.href, path);
+                    return (
+                      <li key={link.href}>
+                        <Link href={link.href} aria-current={current ? "page" : undefined} className={cx(ITEM, current && "bg-site-header-item-background-current")}>
+                          {link.label}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <button
+                  ref={menuButtonRef}
+                  type="button"
+                  aria-expanded={panelOpen}
+                  aria-controls={panelId}
+                  className={cx(ITEM, "breakpoint-desktop:hidden")}
+                  onClick={() => (panelOpen ? closeMenu(true) : setMenuOpen(true))}
+                >
+                  {panelOpen ? "Close" : "Menu"}
+                </button>
+              </>
+            ) : null}
+            {children ? (
+              <>
+                {links.length > 0 ? <span aria-hidden="true" className={DIVIDER} /> : null}
+                {children}
+              </>
+            ) : null}
+          </div>
+
+          {links.length > 0 ? (
+            <div ref={panelRef} id={panelId} hidden={!panelOpen} className={cx(PANEL, !panelOpen && "hidden")}>
+              {panelOpen ? (
+                <>
+                  <Link
+                    href={homeHref}
+                    className={cx(NAME, "text-site-header-name-font-size-lg px-site-header-item-padding-x min-h-site-header-item-min-height-touch")}
+                    onClick={() => closeMenu(false)}
+                  >
+                    <span className={HIGHLIGHT}>{name}</span>
+                  </Link>
+                  <ul className="flex flex-col list-none m-[0] p-[0]">
+                    {links.map((link) => {
+                      const current = isCurrent(link.href, path);
+                      return (
+                        <li key={link.href} className="flex flex-col">
+                          <Link
+                            href={link.href}
+                            aria-current={current ? "page" : undefined}
+                            className={cx(ITEM, current && "bg-site-header-item-background-current")}
+                            onClick={() => closeMenu(false)}
+                          >
+                            {link.label}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </>
+              ) : null}
+            </div>
           ) : null}
         </nav>
       </div>
-
-      {links.length > 0 ? (
-        <Dialog open={menuOpen} onClose={() => setMenuOpen(false)} title={name} closeLabel="Close menu">
-          {/* No second "Main" landmark: the dialog, named by its title, already holds only the navigation. */}
-          <ul className="flex flex-col gap-site-header-sheet-gap list-none m-[0] p-[0]">
-              {links.map((link) => {
-                const current = isCurrent(link.href, path);
-                return (
-                  <li key={link.href}>
-                    <Link href={link.href} aria-current={current ? "page" : undefined} className={SHEET_LINK} onClick={() => setMenuOpen(false)}>
-                      {link.label}
-                    </Link>
-                  </li>
-                );
-              })}
-          </ul>
-        </Dialog>
-      ) : null}
     </header>
   );
 }

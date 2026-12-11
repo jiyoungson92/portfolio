@@ -80,7 +80,7 @@ export const CurrentPage: Story = {
   globals: { viewport: { value: "desktop", isRotated: false } },
   play: async ({ canvas }) => {
     const about = canvas.queryByRole("link", { name: "About" });
-    if (!about) return; // links are in the Menu sheet below breakpoint.desktop
+    if (!about) return; // links are in the Menu panel below breakpoint.desktop
     await expect(about).toHaveAttribute("aria-current", "page");
     await expect(canvas.getByRole("link", { name: "Work" })).not.toHaveAttribute("aria-current");
   },
@@ -98,19 +98,25 @@ export const Mobile: Story = {
   globals: { viewport: { value: "mobile1", isRotated: false } },
 };
 
-/** "Menu" opens a bottom sheet: focus moves to Close, Escape closes it and focus returns to Menu. */
+/**
+ * "Menu" opens a panel above the pill (same translucent look) with the name and the links; the button reads "Close".
+ * Focus moves to the name; Escape closes the panel and focus returns to the button.
+ */
 export const MobileMenu: Story = {
-  args: { scrolled: false },
+  args: { scrolled: false, currentPath: "/about" },
   globals: { viewport: { value: "mobile1", isRotated: false } },
   play: async ({ canvas, canvasElement }) => {
     const menu = canvas.getByRole("button", { name: "Menu" });
     if (getComputedStyle(menu).display === "none") return; // wider than breakpoint.desktop: no Menu button
     await userEvent.click(menu);
-    const sheet = within(canvasElement.ownerDocument.body).getByRole("dialog", { name: "Jiyoung Son" });
-    await expect(within(sheet).getByRole("button", { name: "Close menu" })).toHaveFocus();
-    await expect(within(sheet).getByRole("link", { name: "Work" })).toBeVisible();
+    await expect(menu).toHaveAccessibleName("Close");
+    await expect(menu).toHaveAttribute("aria-expanded", "true");
+    const panel = within(canvasElement.ownerDocument.getElementById(menu.getAttribute("aria-controls") ?? "") ?? canvasElement);
+    await waitFor(() => expect(panel.getByRole("link", { name: "Jiyoung Son" })).toHaveFocus());
+    await expect(panel.getByRole("link", { name: "About" })).toHaveAttribute("aria-current", "page");
     await userEvent.keyboard("{Escape}");
     await expect(menu).toHaveFocus();
+    await expect(menu).toHaveAccessibleName("Menu");
     await expect(menu).toHaveAttribute("aria-expanded", "false");
   },
 };
