@@ -59,8 +59,8 @@ scripts/lib/           Shared token helpers (tokens.mjs, tailwind.mjs: token →
 scripts/figma-sync/    Code → Figma sync generator (docs/figma.md)
 scripts/compare/       Before/after Storybook comparison (docs/checks.md)
 src/app/               Root layout.tsx (document, fonts), globals.css (tokens + Tailwind), body.ts (body classes), fonts.ts
-src/app/(site)/        Site pages and their layout: app-shell.tsx (header, reading controller, Ask), layout-classes.ts,
-                       work-bits.tsx / reading-bits.tsx (parts that follow the reading controller), markdoc.tsx, content-image.tsx
+src/app/(site)/        Site pages and their layout: app-shell.tsx (header with the reading switch, Ask), layout-classes.ts,
+                       work-bits.tsx / reading-bits.tsx (parts that follow the reading switch), markdoc.tsx, content-image.tsx
 src/app/keystatic/     Content editor UI; src/app/api/keystatic/ its API (development only)
 src/proxy.ts           Blocks the editor outside development
 src/lib/               content.ts (reads content/ with Keystatic's reader), work.ts (list rules), keystatic-enabled.ts

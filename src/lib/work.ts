@@ -1,13 +1,24 @@
 // Which cases show where (design/prototype-spec.md §4–5). Pure functions with no imports, so the
 // tests in scripts/checks/tests/work.test.mjs can load this file directly with Node.
 
-export type Breadth = "selected" | "recent" | "all";
+/** The summary group of a public case: the Highlights card, and the top of the case page. */
+export type CaseSummaryGroup = {
+  outcome: string;
+  context: string;
+  /** Up to 4. `description` is shown on the case page only. */
+  metrics: { value: string; label: string; description: string }[];
+  award: string | null;
+  /** One line for the Deep dive card. */
+  keyDecision: string;
+};
 
-/** One case as the lists need it (home Work section, "More work"). Plain data, safe to send to the client. */
+/** One case as the lists need it (home Work timeline, "More work"). Plain data, safe to send to the client. */
 export type CaseSummary = {
   slug: string;
   title: string;
-  role: string;
+  /** Display text, e.g. "2023 to 2025". */
+  period: string;
+  /** Shown as the category, e.g. "Research, concept, UX/UI". */
   disciplines: string[];
   timelineYear: number;
   /** Ongoing: grouped under "Now" instead of its year. */
@@ -17,14 +28,13 @@ export type CaseSummary = {
   /** NDA case: listed without a link; its content lives in the private repository. */
   isProtected: boolean;
   /** Public cases only (null for protected). */
-  outcome: string | null;
-  firstDecision: string | null;
+  role: string | null;
+  summary: CaseSummaryGroup | null;
   cover: { src: string | null; alt: string } | null;
 };
 
-/** How many items each breadth shows when a fixed number is needed ("More work"). */
-export const RECENT_COUNT = 6;
-const SELECTED_COUNT = 3;
+/** How many cases "More work" shows on a case page. */
+export const MORE_WORK_COUNT = 3;
 
 const byTitle = (a: CaseSummary, b: CaseSummary) => a.title.localeCompare(b.title);
 
@@ -47,16 +57,9 @@ export function timelineCases(cases: CaseSummary[]): CaseSummary[] {
   );
 }
 
-/** The cases a breadth shows on the home page: Selected = featured, Recent = newest 6, All = everything. */
-export function casesForBreadth(cases: CaseSummary[], breadth: Breadth): CaseSummary[] {
-  if (breadth === "selected") return selectedCases(cases);
-  const timeline = timelineCases(cases);
-  return breadth === "recent" ? timeline.slice(0, RECENT_COUNT) : timeline;
-}
-
 export type YearGroup = { label: string; cases: CaseSummary[] };
 
-/** Timeline groups in display order: "Now" first, then years, newest first. */
+/** Timeline groups in display order: "Now" first, then years, newest first. Every case is in the timeline. */
 export function groupByYear(cases: CaseSummary[]): YearGroup[] {
   const groups: YearGroup[] = [];
   for (const c of timelineCases(cases)) {
@@ -68,13 +71,10 @@ export function groupByYear(cases: CaseSummary[]): YearGroup[] {
   return groups;
 }
 
-/** "More work" on a case page: other cases, as many as the breadth allows (3 / 6 / all). */
-export function moreWork(cases: CaseSummary[], currentSlug: string, breadth: Breadth): CaseSummary[] {
+/** "More work" on a case page: other cases, featured first, topped up from the timeline to MORE_WORK_COUNT. */
+export function moreWork(cases: CaseSummary[], currentSlug: string): CaseSummary[] {
   const others = cases.filter((c) => c.slug !== currentSlug);
-  if (breadth === "all") return timelineCases(others);
-  if (breadth === "recent") return timelineCases(others).slice(0, RECENT_COUNT);
-  // Selected: featured first, topped up from the timeline so the count stays at 3 when possible.
   const featured = selectedCases(others);
   const rest = timelineCases(others).filter((c) => !featured.includes(c));
-  return [...featured, ...rest].slice(0, SELECTED_COUNT);
+  return [...featured, ...rest].slice(0, MORE_WORK_COUNT);
 }

@@ -8,8 +8,9 @@ type PlainTag = { $$mdtype: "Tag"; name: string; attributes: Record<string, unkn
 const isTag = (node: unknown): node is PlainTag => typeof node === "object" && node !== null && (node as PlainTag).$$mdtype === "Tag";
 
 /**
- * Renders a Markdoc tree (src/lib/content.ts) with the site's components. Headings inside a case body
- * start one level below the section heading (`baseLevel`), so the page outline has no skipped levels.
+ * Renders a Markdoc tree (src/lib/content.ts) with the site's components. A Markdoc heading of depth n
+ * becomes level `baseLevel + n - 1`: a case body writes its sections as `##` and renders with baseLevel 1,
+ * so they are h2 under the case title (h1) and the page outline has no skipped levels.
  */
 export function MarkdocContent({ tree, baseLevel }: { tree: RenderableTreeNode; baseLevel: HeadingLevel }) {
   return <div className="flex flex-col gap-space-stack-md">{render(tree, baseLevel)}</div>;
@@ -25,7 +26,7 @@ function render(node: RenderableTreeNode | RenderableTreeNode[], base: HeadingLe
   if (heading) {
     const level = Math.min(6, base + Number(heading[1]) - 1) as HeadingLevel;
     return (
-      <Heading key={key} level={level} size={level <= 3 ? "item" : "small"}>
+      <Heading key={key} level={level} size={level <= 2 ? "section" : level === 3 ? "item" : "small"}>
         {children}
       </Heading>
     );

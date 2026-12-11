@@ -3,7 +3,7 @@
 // (src/lib/keystatic-enabled.ts). Files live in content/ and public/images/ in this repository.
 //
 // NDA content never goes here. A `protected` case is a listing stub only: the fields allowed for it are
-// the ones outside `visibility` (title, role, disciplines, timeline year, current, featured). The content
+// the ones outside `visibility` (title, period, disciplines, timeline year, current, featured). The content
 // check (scripts/checks/content.mjs) fails if a protected case has anything else.
 import { collection, config, fields, singleton } from "@keystatic/core";
 
@@ -39,10 +39,12 @@ export default config({
       format: { data: "yaml" },
       columns: ["title"],
       schema: {
+        // Listing stub: the only fields a protected case may have (design/prototype-spec.md §5).
         title: fields.slug({ name: { label: "Title", ...required } }),
-        role: fields.text({ label: "Role", ...required }),
+        period: fields.text({ label: "Period", description: "Display text, e.g. 2023 to 2025.", ...required }),
         disciplines: fields.array(fields.text({ label: "Discipline", ...required }), {
-          label: "Disciplines",
+          label: "Category",
+          description: "Shown as the category, joined with commas, e.g. Research, concept, UX/UI.",
           itemLabel: (props) => props.value,
           validation: { length: { min: 1 } },
         }),
@@ -67,60 +69,42 @@ export default config({
           {
             protected: fields.empty(),
             public: fields.object({
-              period: fields.text({ label: "Period", description: "Display text, e.g. 2021–2022.", ...required }),
+              role: fields.text({ label: "Role", ...required }),
               client: fields.text({ label: "Client", ...required }),
               website: fields.url({ label: "Website" }),
               cover: imageWithAlt("Cover", "cases", "Card and case header media. A pattern stands in until there is an image."),
-              metrics: fields.array(
-                fields.object({
-                  value: fields.text({ label: "Value", ...required }),
-                  label: fields.text({ label: "Label", ...required }),
-                  description: fields.text({ label: "Description", multiline: true }),
-                }),
-                { label: "Results (metrics)", itemLabel: (props) => `${props.fields.value.value} ${props.fields.label.value}` },
-              ),
-              awards: fields.array(
-                fields.object({
-                  name: fields.text({ label: "Award", ...required }),
-                  year: fields.integer({ label: "Year" }),
-                }),
-                { label: "Awards", itemLabel: (props) => props.fields.name.value },
-              ),
-              brief: fields.object(
+              summary: fields.object(
                 {
                   outcome: fields.text({ label: "One-line outcome", ...required }),
                   context: fields.text({ label: "Short context", multiline: true, ...required }),
-                  contextImage: imageWithAlt("Context image", "cases"),
-                },
-                { label: "Brief (1 min)", description: "Always shown." },
-              ),
-              standard: fields.object(
-                {
-                  challenge: fields.text({ label: "Challenge", multiline: true, ...required }),
-                  challengeImage: imageWithAlt("Challenge image", "cases"),
-                  decisions: fields.array(
+                  metrics: fields.array(
                     fields.object({
-                      title: fields.text({ label: "Decision", ...required }),
-                      body: fields.text({ label: "Description", multiline: true, ...required }),
-                      image: imageWithAlt("Decision image", "cases"),
+                      value: fields.text({ label: "Value", ...required }),
+                      label: fields.text({ label: "Label", ...required }),
+                      description: fields.text({ label: "Description", description: "Case page only.", multiline: true }),
                     }),
                     {
-                      label: "Key decisions",
-                      description: "1 to 5. The first one is shown on cards at Deep reading.",
-                      itemLabel: (props) => props.fields.title.value,
-                      validation: { length: { min: 1, max: 5 } },
+                      label: "Results (metrics)",
+                      description: "Up to 4.",
+                      itemLabel: (props) => `${props.fields.value.value} ${props.fields.label.value}`,
+                      validation: { length: { max: 4 } },
                     },
                   ),
+                  award: fields.text({ label: "Award", description: "One line, e.g. Red Dot Award: Brands & Communication Design 2019." }),
+                  keyDecision: fields.text({ label: "Key decision", description: "One line for the Deep dive card.", ...required }),
                 },
-                { label: "Standard (5 min)", description: "Shown from Standard depth." },
+                { label: "Summary", description: "Highlights: the home card. Deep dive: outcome and key decision on the card; all of it at the top of the case page." },
               ),
             }),
           },
         ),
-        // Deep (15 min): Markdoc, saved as process.mdoc / learnings.mdoc next to index.yaml.
-        // Content fields can't sit inside `visibility`, so they are top-level; they must stay empty for a protected case.
-        process: fields.markdoc({ label: "Deep: process", description: "Shown at Deep depth. Leave empty for a protected case." }),
-        learnings: fields.markdoc({ label: "Deep: what I learned", description: "Shown at Deep depth. Leave empty for a protected case." }),
+        // The full story (Deep dive), saved as body.mdoc next to index.yaml. Content fields can't sit inside
+        // `visibility`, so it is top-level; it must stay empty for a protected case.
+        body: fields.markdoc({
+          label: "Body (the full story)",
+          description: "Sections as ## headings (Challenge, key decisions, Process, What I learned). Leave empty for a protected case.",
+          options: { image: { directory: "public/images/cases", publicPath: "/images/cases/" } },
+        }),
       },
     }),
     sideProjects: collection({

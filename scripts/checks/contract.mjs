@@ -183,6 +183,11 @@ export function checkContract({ codeComponents, tokens, figma, known }) {
       const ref = refPath(t.value);
       const codeShown = ref ? `{${ref}}` : show(codeRaw(t));
       if (!fv) {
+        const k = isKnown("variable-code-only", { collection: colName, variable: fname });
+        if (k) {
+          add("variable", subject, STATUS.KNOWN, { known: k.id });
+          continue;
+        }
         add("variable", subject, STATUS.MISSING, { code: codeShown, figma: "—", suggestion: `Create ${colName} variable "${fname}" = ${ref ? `alias ${figmaName(ref)}` : codeShown} (${RESYNC}).` });
         continue;
       }
@@ -196,7 +201,10 @@ export function checkContract({ codeComponents, tokens, figma, known }) {
         const wantAlias = figmaName(ref);
         const resolvedCode = codeRaw(tokens.resolve(t.name));
         const resolvedFigma = figmaResolve(fname, mode);
-        if (!fval || fval.alias !== wantAlias) {
+        const kv = isKnown("variable-value", { collection: colName, variable: fname });
+        if (kv && (!fval || fval.alias !== wantAlias || !sameValue(resolvedCode, resolvedFigma))) {
+          add("variable", subject, STATUS.KNOWN, { known: kv.id });
+        } else if (!fval || fval.alias !== wantAlias) {
           add("variable", subject, STATUS.MISMATCH, { code: `{${ref}}`, figma: fval?.alias ? `alias ${fval.alias}` : show(figmaRaw(fval)), suggestion: `Set ${colName} "${fname}" (${mode}) to alias ${wantAlias}.` });
         } else if (!sameValue(resolvedCode, resolvedFigma)) {
           add("variable", subject, STATUS.MISMATCH, { code: `${show(resolvedCode)} via {${ref}}`, figma: `${show(resolvedFigma)} via ${wantAlias}`, suggestion: `Fix the primitive behind ${wantAlias} in Figma to ${show(resolvedCode)}.` });
@@ -206,7 +214,10 @@ export function checkContract({ codeComponents, tokens, figma, known }) {
       } else {
         const want = codeRaw(t);
         const have = figmaRaw(fval);
-        if (fval?.alias || !sameValue(want, have)) {
+        const kv = isKnown("variable-value", { collection: colName, variable: fname });
+        if (kv && (fval?.alias || !sameValue(want, have))) {
+          add("variable", subject, STATUS.KNOWN, { known: kv.id });
+        } else if (fval?.alias || !sameValue(want, have)) {
           add("variable", subject, STATUS.MISMATCH, { code: show(want), figma: fval?.alias ? `alias ${fval.alias}` : show(have), suggestion: `Set ${colName} "${fname}" (${mode}) to ${show(want)}.` });
         } else {
           add("variable", subject, STATUS.MATCH, { code: show(want), figma: show(have) });

@@ -17,6 +17,14 @@
       "scrim": {
         "$value": "{color.overlay.40}",
         "$description": "Dims the page behind a modal dialog"
+      },
+      "translucent": {
+        "$value": "{color.surface-alpha.72}",
+        "$description": "Translucent bar over the page (header pill), always with blur.translucent behind it. TEMPORARY."
+      },
+      "highlight": {
+        "$value": "{color.lemon.500}",
+        "$description": "Highlighter behind text on hover and focus (header short name). Text on it: accent.default or text.primary."
       }
     },
     "text": {
@@ -45,6 +53,10 @@
       "subtle": {
         "$value": "{color.warm.300}",
         "$description": "Structure: section dividers, list and metric rules, card borders"
+      },
+      "hairline": {
+        "$value": "{color.overlay.10}",
+        "$description": "1px hairline around the translucent header pill. Decorative: the controls inside carry their own contrast. TEMPORARY."
       }
     },
     "interactive": {

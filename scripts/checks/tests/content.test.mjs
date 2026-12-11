@@ -11,15 +11,16 @@ const FIXTURES = path.join(ROOT, "scripts/checks/tests/fixtures");
 const broken = () => checkContent(loadContentInput({ root: path.join(FIXTURES, "content-broken") }));
 const problems = (r) => r.failures.map((f) => `${f.file}: ${f.problem}`).join("\n");
 
-test("protected case with NDA fields fails (client, content under visibility)", () => {
+test("protected case with NDA fields fails (role, client, content under visibility)", () => {
   const r = broken();
   assert.equal(r.ok, false);
   assert.match(problems(r), /nda\/index\.yaml: protected case has "client"/);
+  assert.match(problems(r), /nda\/index\.yaml: protected case has "role"/);
   assert.match(problems(r), /nda\/index\.yaml: protected case has content under visibility/);
 });
 
 test("protected case with a Markdoc body in this repository fails", () => {
-  assert.match(problems(broken()), /nda\/process\.mdoc: protected case has a content file/);
+  assert.match(problems(broken()), /nda\/body\.mdoc: protected case has a content file/);
 });
 
 test("protected case with an image in public/images fails", () => {
@@ -29,7 +30,7 @@ test("protected case with an image in public/images fails", () => {
 test("image without alt text fails, in YAML and in Markdoc", () => {
   const p = problems(broken());
   assert.match(p, /no-alt\/index\.yaml: visibility\.value\.cover: image without alt text/);
-  assert.match(p, /no-alt\/process\.mdoc:1: Markdoc image without alt text/);
+  assert.match(p, /no-alt\/body\.mdoc:1: Markdoc image without alt text/);
 });
 
 test("image path whose file is missing fails", () => {
@@ -41,12 +42,12 @@ test("correct protected stub passes; placeholders are warnings, not failures", (
   assert.equal(r.ok, true, problems(r));
   assert.deepEqual(
     r.warnings.map((w) => w.file),
-    ["content/cases/open/index.yaml:13", "content/cases/open/index.yaml:16"],
+    ["content/cases/open/index.yaml:14", "content/cases/open/index.yaml:17"],
   );
 });
 
 test("in-memory: a protected case with a non-empty visibility value fails, an empty one passes", () => {
-  const stub = { title: "T", role: "R", disciplines: ["D"], timelineYear: 2024, current: false, featured: { discriminant: false } };
+  const stub = { title: "T", period: "P", disciplines: ["D"], timelineYear: 2024, current: false, featured: { discriminant: false } };
   const run = (value) =>
     checkContent({ files: [], publicFiles: new Set(), cases: [{ slug: "x", dir: "content/cases/x", files: [], data: { ...stub, visibility: { discriminant: "protected", value } } }] });
   assert.equal(run({}).ok, true);

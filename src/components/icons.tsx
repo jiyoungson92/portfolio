@@ -33,6 +33,15 @@ export function CloseIcon(props: IconProps) {
   );
 }
 
+/** Menu (three lines). */
+export function MenuIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M4 6h12M4 10h12M4 14h12" />
+    </Icon>
+  );
+}
+
 /** Send (paper plane arrow). */
 export function SendIcon(props: IconProps) {
   return (

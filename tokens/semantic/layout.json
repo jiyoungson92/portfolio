@@ -21,7 +21,7 @@
       },
       "padding-bottom": {
         "$value": "{space.24}",
-        "$description": "Room under the last content so the floating reading controller never covers it. TEMPORARY."
+        "$description": "Room under the last content. Below breakpoint.desktop the fixed header pill and the safe-area inset are added on top (pb-page-safe-bottom). TEMPORARY."
       }
     },
     "section": {
@@ -75,8 +75,8 @@
     },
     "floating": {
       "offset": {
-        "$value": "{space.3}",
-        "$description": "Distance of floating things (header pill, reading controller) from the viewport edge"
+        "$value": "{space.4}",
+        "$description": "Distance of floating things (header pill) from the viewport edge: 16px (spec v3)"
       }
     }
   },

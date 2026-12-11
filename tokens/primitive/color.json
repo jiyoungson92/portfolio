@@ -58,6 +58,17 @@
       "40": {
         "$value": "#1e1a1666",
         "$description": "ink at 40%. TEMPORARY."
+      },
+      "10": {
+        "$value": "#1e1a161a",
+        "$description": "ink at 10% (spec v3: header pill hairline). TEMPORARY."
+      }
+    },
+    "surface-alpha": {
+      "$description": "surface (warm.50) with transparency, for translucent bars over the page.",
+      "72": {
+        "$value": "#fbf7f0b8",
+        "$description": "surface at 72% (spec v3: header pill, with a backdrop blur). TEMPORARY."
       }
     }
   }

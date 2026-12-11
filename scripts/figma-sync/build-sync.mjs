@@ -167,7 +167,9 @@ const componentData = {
 // ---------- extend: new variants and components, in place (extend.figma.js) ----------
 const readingSrc = await readFile(path.join(ROOT, "src/components/ReadingController/reading.ts"), "utf8");
 const presets = [...readingSrc.matchAll(/\{ id: "([^"]+)", label: "([^"]+)", breadth: "[^"]+", depth: "[^"]+", description: "([^"]+)" \}/g)].map((m) => ({ id: m[1], label: m[2], description: m[3] }));
-if (presets.length !== 4) throw new Error("Could not read the 4 PRESETS from reading.ts");
+// Step 8.3a replaced the presets and the 3 × 3 map with a two-option switch (spec v3), and SiteHeader with the
+// translucent pill. The extend step below still draws the 8.1 versions: rewrite it in the next Figma sync step.
+if (presets.length !== 4) throw new Error("ReadingController and SiteHeader changed in Step 8.3a (spec v3). Update the extend step (figma/extend.figma.js and extendData.reading here) before the next Figma sync.");
 const shadowToken = primitiveShadow("shadow.md");
 function primitiveShadow(name) {
   const t = tk.byName.get(name);

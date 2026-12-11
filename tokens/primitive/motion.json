@@ -36,6 +36,13 @@
         ],
         "$description": "Overshooting ease for one springy movement. TEMPORARY."
       }
+    },
+    "scale": {
+      "$type": "number",
+      "$description": "Scale factors for transforms. TEMPORARY values.",
+      "60": {
+        "$value": 0.6
+      }
     }
   }
 }

@@ -35,11 +35,38 @@
         }
       }
     },
+    "fold": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.medium}",
+        "$description": "Header name folding into the pill on scroll. Under reduced motion only the fade runs."
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.standard}"
+      },
+      "scale": {
+        "$type": "number",
+        "$value": "{motion.scale.60}",
+        "$description": "How small the large name gets as it folds away. TEMPORARY."
+      }
+    },
+    "highlight": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.medium}",
+        "$description": "Lemon highlighter filling from the left (spec v3: 0.35s)"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.standard}"
+      }
+    },
     "movement": {
       "duration": {
         "$type": "duration",
         "$value": "{motion.duration.medium-long}",
-        "$description": "Moving a thing to a new place (reading-controller puck). Off under reduced motion."
+        "$description": "Moving a thing to a new place (reading switch selection). Off under reduced motion."
       },
       "easing": {
         "$type": "cubicBezier",

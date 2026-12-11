@@ -46,6 +46,7 @@ Styling is **Tailwind CSS 4 with only our tokens** (decision: `docs/decisions.md
 | radius | `--radius-*` | `card.radius` → `rounded-card-radius` |
 | easing (cubicBezier) | `--ease-*` | `button.transition.easing` → `ease-button-transition-easing` |
 | shadow | `--shadow-*` | `shadow.floating` → `shadow-shadow-floating` |
+| blur (`blur.*`, `*.backdrop-blur`) | `--blur-*` | `site-header.backdrop-blur` → `backdrop-blur-site-header-backdrop-blur` |
 | breakpoint | `--breakpoint-*` (**literal value**, media queries can't read `var()`) | `breakpoint.desktop` → variant `breakpoint-desktop:` |
 
 **One breakpoint.** `breakpoint-desktop:` (768px) is the only width where the layout changes (header links, page side padding, hero 7/5 split, bottom sheets → floating panel and modal). Don't add breakpoints for card grids: they drop columns on their own.
@@ -59,9 +60,9 @@ Styling is **Tailwind CSS 4 with only our tokens** (decision: `docs/decisions.md
 
 Column spans are numbers without a theme namespace: `col-span-(--layout-hero-span-text)`.
 
-Tailwind has **no theme namespace** for durations, border widths, outline widths and offsets, and grid column counts and spans. Those tokens are used with the variable shorthand, and only those (the generated file lists them):
+Tailwind has **no theme namespace** for durations, border widths, outline widths and offsets, scale factors, and grid column counts and spans. Those tokens are used with the variable shorthand, and only those (the generated file lists them):
 
-- `duration-(--button-transition-duration)`, `border-(length:--card-border-width)`, `focus-visible:outline-(length:--button-focus-ring-width)`, `focus-visible:outline-offset-(--button-focus-ring-offset)`
+- `duration-(--button-transition-duration)`, `scale-(--site-header-fold-scale)`, `border-(length:--card-border-width)`, `focus-visible:outline-(length:--button-focus-ring-width)`, `focus-visible:outline-offset-(--button-focus-ring-offset)`
 
 Rules (enforced by `npm run check`, `docs/checks.md`):
 
@@ -78,7 +79,7 @@ Rules (enforced by `npm run check`, `docs/checks.md`):
 - `src/app/globals.css` imports `tokens.css`, `tailwind-theme.css` (`@theme inline`: utilities use `var(--token)` directly, so dark mode and token changes flow through), and `tailwindcss/utilities.css`, scanning `src/` only.
 - **Preflight (Tailwind's reset) is imported** (`@import "tailwindcss/preflight.css" layer(base)`, Step 8.1): `box-sizing: border-box`, no default margins, headings and lists unstyled, form controls inherit fonts. Components still set `m-[0]` themselves, which is harmless. Base body styles are classes in `src/app/body.ts`, used by `layout.tsx` and `.storybook/preview.tsx`.
 - `hover:` is Tailwind 4's default: it applies only on devices that can hover (`@media (hover: hover)`), so phones get no sticky hover after a tap. Taps still work (sun spin, pebble colors); only hover looks (button hover colors, shape wiggle) are mouse-only.
-- What Tailwind can't express stays in a small CSS file next to its component: keyframes and `@utility` for the Shape motion (`src/components/Shape/Shape.css`, imported by `globals.css`). No CSS Modules.
+- What Tailwind can't express stays in a small CSS file next to its component: keyframes and `@utility` for the Shape motion (`src/components/Shape/Shape.css`), and the safe-area offsets for the header pill (`src/components/SiteHeader/SiteHeader.css`: `bottom-site-header-safe`, `pb-page-safe-bottom`; `env(safe-area-inset-bottom)` can't be a token), both imported by `globals.css`. No CSS Modules.
 
 ## Naming
 
@@ -144,8 +145,8 @@ The conversions are the `size/px-to-rem-scales` and `size/fluid-clamp` transform
 | `color.vermilion.500`, `color.lemon.500`, `color.viridian.500` | vermilion, lemon, viridian | `shape.2`–`4` only |
 
 - **Point colors (ultramarine, vermilion, lemon, viridian) are for shapes and emphasis only. Buttons stay ink at rest and turn ultramarine on hover.**
-- **Lines: faint line = structure, strong line = something you can operate.** Section dividers, list and metric rules, card borders: `border.subtle` with `border-width.default` (1px). Borders of things you can operate (buttons, reading controller, header pill, presets, composer): `border.strong` (ink) with `border-width.strong` (1.5px).
-- Floating surfaces (header pill, reading controller) use `shadow.floating`.
+- **Lines: faint line = structure, strong line = something you can operate.** Section dividers, list and metric rules, card borders: `border.subtle` with `border-width.default` (1px). Borders of things you can operate (buttons, composer): `border.strong` (ink) with `border-width.strong` (1.5px). Exception: the translucent header pill has a 1px hairline (`border.hairline`, ink at 10%; spec v3 §10).
+- `shadow.floating` is for floating surfaces; the header pill has no shadow since spec v3 (translucent surface + `blur.translucent` instead).
 - Text colors must pass the contrast rules; `color.shape.*` is decorative and exempt (`docs/accessibility.md`).
 - More warm grays are allowed only inside the paper → ink range (mix toward `muted` or `ink`, no new hue).
 

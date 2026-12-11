@@ -35,7 +35,7 @@ Every failing row prints a **suggested Figma fix**. Nothing is changed automatic
 
 Token types Figma variables can't hold (shadow) are reported per token as missing unless `known-differences.json` has a `{"type": "token-type", "tokenType": "shadow"}` entry. Colors with transparency are compared with their alpha (`#rrggbbaa`).
 
-**Known differences** (`checks/known-differences.json`): what Figma can't express (e.g. CSS states as a `state` variant, Heading `level`, dark mode on the free plan). Each entry has a `reason`. Entries with `match` are skipped by the contract; entries with `"compared": false` are visual differences the contract doesn't compare. Add an entry only when the owner accepts the difference.
+**Known differences** (`checks/known-differences.json`): what Figma can't express (e.g. CSS states as a `state` variant, Heading `level`, dark mode on the free plan). Each entry has a `reason`. Entries with `match` are skipped by the contract; entries with `"compared": false` are visual differences the contract doesn't compare. Add an entry only when the owner accepts the difference. Match types: `component-code-only`, `prop-code-only`, `prop-figma-only`, `prop-type`, `mode`, `token-type`, `token-tier`, and for code that changed ahead of a Figma sync (Step 8.3a) `variable-code-only` (a variable Figma doesn't have yet) and `variable-value` (a variable whose value or alias differs; it never hides a missing variable). Remove those two kinds when Figma is synced.
 
 ## 2. Hard-coded values (`scripts/checks/hardcoded.mjs`)
 
@@ -73,7 +73,7 @@ Reads `content/` and `public/images/` as files (rules: `docs/content.md` → Rul
 | --- | --- |
 | `[placeholder]` left in any content file | **warning**, listed with file:line; never fails. The summary shows `✓ pass (N warnings)` |
 | Protected (NDA) case with a field outside the listing stub, or anything under `visibility` | **fail** |
-| Protected case with a non-empty `process.mdoc` / `learnings.mdoc`, or any other file in its folder | **fail** |
+| Protected case with a non-empty `body.mdoc`, or any other file in its folder | **fail** |
 | Any file in `public/images/cases/<protected slug>/` | **fail** |
 | Image without alt text (YAML `{ image, alt }` pairs and Markdoc `![](…)`) | **fail** |
 | Image path whose file is missing from `public/` | **fail** |
@@ -115,7 +115,7 @@ Story viewport globals (e.g. `mobile1`) are not applied by the capture; it rende
 
 `npm run test:checks` (`scripts/checks/tests/`, Node's built-in test runner). The contract tests use a frozen, consistent snapshot (`scripts/checks/tests/fixtures/consistent/`), so they test the checker and stay green while code is ahead of Figma; live drift is reported by the check itself. They feed broken inputs and expect failures, e.g. a renamed Button in the Figma manifest, a changed variable value, `#333` in CSS, `padding: 8px`, `p-[13px]` / `bg-[#333]` / `duration-150` in classes (also in a broken copy of `Button.tsx`), primitive classes such as `gap-space-4` / `bg-color-warm-900` in a component or page, a token pair below 4.5:1, a `var()` pointing at an undefined variable (also when it has a fallback, and with the generated CSS broken on purpose), and the CLI exiting 1 on a broken manifest.
 
-`content.test.mjs` uses deliberately wrong fixtures (`fixtures/content-broken/`: a protected case with `client` and metrics, with a `process.mdoc`, with an image; an image without alt in YAML and in Markdoc; a missing image file) and a correct one (`fixtures/content-ok/`: a protected stub, placeholders only warn). `work.test.mjs` checks the list rules in `src/lib/work.ts` (featured order, timeline order and year groups, Recent = 6, "More work" never shows the current case) with a made-up list, since one real case can't prove ordering. `keystatic-enabled.test.mjs` checks the editor flag (on only for `development`).
+`content.test.mjs` uses deliberately wrong fixtures (`fixtures/content-broken/`: a protected case with `role`, `client` and metrics, with a `body.mdoc`, with an image; an image without alt in YAML and in Markdoc; a missing image file) and a correct one (`fixtures/content-ok/`: a protected stub, placeholders only warn). `work.test.mjs` checks the list rules in `src/lib/work.ts` (featured order, timeline order and year groups, "More work" = 3 and never the current case) with a made-up list, since one real case can't prove ordering. `keystatic-enabled.test.mjs` checks the editor flag (on only for `development`).
 
 `tailwind-theme.test.mjs` builds the real `globals.css` and checks that Tailwind's default classes (`bg-red-500`, `p-4`, `rounded`, `font-sans`, …) produce no CSS, that token classes produce `var(--token)`, and that the generated theme is up to date.
 

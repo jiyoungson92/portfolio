@@ -93,13 +93,33 @@ Always `aria-hidden`, never focusable.
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `name` | `string` | **required** | Site name, links home |
+| `name` | `string` | **required** | Full name: the large name at the top left, links home |
+| `shortName` | `string` | **required** | Shown in the pill once the large name has folded ("Jiyoung") |
 | `homeHref` | `string` | `"/"` | |
-| `links` | `{ href, label }[]` | `[]` | Hidden below `breakpoint.desktop` (mobile menu not decided) |
-| `scrolled` | `boolean` | follows scroll | Forces the pill look (stories). Otherwise the pill appears after 40px of scroll. |
+| `links` | `{ href, label }[]` | `[]` | In the pill from `breakpoint.desktop`; below it behind the "Menu" button (a panel above the pill) |
+| `currentPath` | `string` | the router's pathname | A link whose path equals it gets the sand pill and `aria-current="page"`. Links with `#` are never current. |
+| `scrolled` | `boolean` | follows scroll | Forces the folded look (stories). Otherwise the name folds after 40px of scroll. |
+| `children` | `ReactNode` | | The reading switch (`ReadingController`), after the links behind a divider |
 | …rest | native `<header>` props | | `className` (layout only: the app passes the content container) |
 
-Flat at the top (transparent border, so nothing moves), then a floating pill: `site-header.background.scrolled` (surface), `border-color.scrolled` (`border.strong`, 1.5px), `shadow.scrolled` (`shadow.floating`). Links: ink → ultramarine on hover, focus ring.
+Spec v3 (`design/prototype-spec.md` §2):
+- **Large name**: display font, ultramarine (`site-header.name.*`), top left on the content edge, not sticky.
+- **Pill**: `site-header.background` (surface at 72%) + `backdrop-blur` (16px), 1px hairline (`border.hairline`, ink at 10%), no shadow, 4px inner padding. Items 40px from the breakpoint up, 44px below it (touch targets). Fixed at the top center (16px) from `breakpoint.desktop`; fixed at the bottom center below it, offset by `env(safe-area-inset-bottom)` (`bottom-site-header-safe`, `SiteHeader.css`; needs `viewport-fit=cover`). Pages add room at the bottom with `pb-page-safe-bottom`.
+- **Fold** (from the breakpoint only): past 40px of scroll the large name shrinks (`fold.scale`) and fades; "Jiyoung" fades in at the left of the pill (`aria-label="Jiyoung Son, home"`). When the large name has no room beside the centered pill (narrow desktop widths, about 768 to 940px), it starts folded. The hidden one is `inert` and `aria-hidden`. Reduced motion: fade only.
+- **Highlighter**: hover and keyboard focus on either name fill the lower 40% with lemon (`name.highlight`) from the left in 0.35s; under reduced motion it fades in. Removed on mouse out.
+- **Menu** (below the breakpoint): a disclosure, not a dialog. The button (`aria-expanded`, `aria-controls`) opens a panel just above the pill, in the pill's look (translucent surface, blur, hairline; `panel.radius` = the card radius, `panel.gap` above the pill) with the name (display font, ultramarine, with the highlighter) and the links (same items as the desktop pill, sand pill on the current one). The button is an icon: three lines (`MenuIcon`, named "Menu"); open, it shows × (`CloseIcon`, named "Close menu") in the same place, so the panel needs no close button of its own. Focus moves to the name; Escape closes it and focus returns to the button; a tap on the scrim (`panel.scrim`) also returns focus there; Tab past the last link or choosing a link closes it. The panel is in the "Main" nav (after the pill in the tab order, shown above it). Fades in (opacity only).
+
+### Color token combinations (`site-header.*`)
+
+| Token | Created? | Why |
+| --- | --- | --- |
+| `background`, `border-color` | ✓ | One look (the pill no longer changes on scroll) |
+| `item.text.default / hover` | ✓ | Ink → ultramarine |
+| `item.background.current` | ✓ | Sand pill (`background.subtle`) behind the current page |
+| `panel.scrim` | ✓ | Dims the page behind the Menu panel (`background.scrim`, as the dialog scrim) |
+| `item.background.hover` | ✗ | Hover changes only the text color |
+| `divider.color` | ✓ | `border.subtle` between links and switch |
+| `name.color`, `name.highlight` | ✓ | Ultramarine on lemon: 4.96:1 (`checks/contrast-pairs.json` → highlight-name) |
 
 ## ReadingController
 
@@ -107,11 +127,18 @@ Flat at the top (transparent border, so nothing moves), then a floating pill: `s
 | --- | --- | --- | --- |
 | `className` | `string` | | Layout only |
 
-State comes from `ReadingProvider` (`useReading()` → `reading`, `setReading`, `open`, `setOpen`), in the root layout so it persists across navigation. Model and presets: `src/components/ReadingController/reading.ts` (`PRESETS`, `readingSummary`).
+A two-option switch, **Highlights** (default) / **Deep dive** (spec v3 §4), placed in the header pill by `SiteHeader` (no frame of its own). Mode comes from `ReadingProvider` (`useReading()` → `mode`, `setMode`), in the site layout so it persists across navigation. Model: `src/components/ReadingController/reading.ts` (`READING_MODES`, `READING_MODE_LABEL`).
 
-- Collapsed: pill (`aria-expanded="false"`) with a small pebble and "5 min read" / "Everything" / "Custom: Recent, deep". Full width below the breakpoint.
-- Expanded: title, one line, 2 × 2 presets (`aria-pressed`), then the 3 × 3 map: a `radiogroup` of 9 radios ("Recent, deep"), roving tabindex, arrow keys move in 2D, tap or drag picks the nearest cell. The pebble puck moves with `motion.movement.*` (instant under reduced motion). Bottom sheet over a scrim below the breakpoint, modal for the keyboard (Tab and Shift+Tab cycle inside it); tapping the scrim collapses it (like × and Escape) and focus returns to the pill. On desktop the panel is non-modal.
-- Escape or the × collapses it; focus goes to the toggle that replaced the one used.
+- `role="radiogroup"` ("Reading mode") with two `role="radio"` buttons, roving tabindex; arrow keys move and select (and wrap). Both options are the same width; the sand pill (`option.background.selected`) slides between them with `slide-transition` (`motion.movement.*`, none under reduced motion). Unselected text is muted (`text.secondary`), hover ultramarine.
+- Replaced the 8.1 controller (presets, 3 × 3 map, bottom sheet) in Step 8.3a: `docs/decisions.md`.
+
+### Color token combinations (`reading-controller.option.*`)
+
+| Token | Created? | Why |
+| --- | --- | --- |
+| `text.selected / default / hover` | ✓ | Ink / muted / ultramarine |
+| `background.selected` | ✓ | Sand pill, the same as the header's current page |
+| `background.default / hover` | ✗ | Options sit on the pill's own surface; hover changes only the text |
 
 ## Dialog
 
@@ -139,7 +166,7 @@ Enter sends, Shift+Enter adds a line, Enter while an IME is composing never send
 
 ## Shared icons
 
-`src/components/icons.tsx`: `CloseIcon`, `SendIcon`, `ChatIcon`. Inline SVG, `currentColor`, `size.icon.md`, always `aria-hidden`; the control that holds one carries the label. Not a component in Storybook.
+`src/components/icons.tsx`: `CloseIcon`, `MenuIcon`, `SendIcon`, `ChatIcon`. Inline SVG, `currentColor`, `size.icon.md`, always `aria-hidden`; the control that holds one carries the label. Not a component in Storybook.
 
 ## Storybook
 

@@ -39,9 +39,11 @@ export function tailwindNamespace({ path, type }) {
     case "number":
       if (has(path, "line-height")) return "leading";
       if (path[0] === "column" || (path[0] === "layout" && has(path, "grid", "span"))) return null; // col-span-(--…); grid columns: tailwindUtilities
+      if (has(path, "scale")) return null; // scale-(--…): Tailwind's scale utilities take bare numbers only
       break;
     case "dimension":
       if (path[0] === "breakpoint") return "breakpoint"; // variant breakpoint-desktop: (literal value, see LITERAL_NAMESPACES)
+      if (path[0] === "blur" || has(path, "backdrop-blur")) return "blur"; // backdrop-blur-site-header-backdrop-blur
       if (has(path, "letter-spacing")) return "tracking";
       if (has(path, "font-size") || (["font", "heading", "text"].includes(path[0]) && has(path, "size"))) return "text";
       if (has(path, "radius")) return "radius";

@@ -1,5 +1,6 @@
-# Deliberately wrong: a protected case with NDA content (client, metrics) in the public repository.
+# Deliberately wrong: a protected case with NDA content (role, client, metrics) in the public repository.
 title: Secret Project
+period: "2024"
 role: Lead designer
 disciplines:
   - Service design

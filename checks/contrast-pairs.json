@@ -99,6 +99,60 @@
       "exempt": "Decorative dividers only (e.g. Card border); never the only cue for a control's boundary. Re-check if the card becomes a link (docs/decisions.md)."
     },
     {
+      "id": "pill-text",
+      "fg": "color.text.primary",
+      "bg": [
+        "color.background.translucent"
+      ],
+      "kind": "text",
+      "rule": "Header pill links and the selected switch option on the translucent pill. Checked at the pill's own color (surface; the check ignores alpha). Over dark content the 72% surface + blur keeps it close to surface: re-check by eye (gaps.md)."
+    },
+    {
+      "id": "pill-text-secondary",
+      "fg": "color.text.secondary",
+      "bg": [
+        "color.background.translucent"
+      ],
+      "kind": "text",
+      "rule": "Unselected switch option (muted) on the translucent pill. Same caveat as pill-text."
+    },
+    {
+      "id": "pill-text-hover",
+      "fg": "color.interactive.hover",
+      "bg": [
+        "color.background.translucent"
+      ],
+      "kind": "text",
+      "rule": "Hovered link and switch text on the translucent pill. Same caveat as pill-text."
+    },
+    {
+      "id": "highlight-name",
+      "fg": "color.accent.default",
+      "bg": [
+        "color.background.highlight"
+      ],
+      "kind": "text",
+      "rule": "The ultramarine name on the lemon highlighter (hover and keyboard focus) is at least 4.5:1."
+    },
+    {
+      "id": "highlight-text",
+      "fg": "color.text.primary",
+      "bg": [
+        "color.background.highlight"
+      ],
+      "kind": "text",
+      "rule": "Default text on the lemon highlighter is at least 4.5:1."
+    },
+    {
+      "id": "border-hairline",
+      "fg": "color.border.hairline",
+      "bg": [
+        "color.background.page"
+      ],
+      "kind": "non-text",
+      "exempt": "Decorative edge of the translucent header pill (ink at 10%); the controls inside are identified by their text. Never the only cue for a control's boundary."
+    },
+    {
       "id": "text-disabled",
       "fg": "color.text.disabled",
       "bg": [

@@ -18,7 +18,7 @@ Keystatic **0.6.10** (`@keystatic/core`, `@keystatic/next` 5.0.5), **local mode 
 
 | Content | File |
 | --- | --- |
-| Cases | `content/cases/<slug>/index.yaml` + `process.mdoc`, `learnings.mdoc` |
+| Cases | `content/cases/<slug>/index.yaml` + `body.mdoc` (public only) |
 | Side projects | `content/side-projects/<slug>.yaml` |
 | Hero | `content/hero.yaml` |
 | About | `content/about.yaml` |
@@ -35,33 +35,33 @@ You can also edit the YAML / Markdoc files by hand; the content check and the bu
 
 ## Case schema
 
-Fields in **bold** are the listing stub: the only fields a protected case may have.
+Fields in **bold** are the listing stub: the only fields a protected case may have (spec v3 §5: title, period, category, order).
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | **title** (+ slug) | text → slug | ✓ | URL `/work/<slug>` |
-| **role** | text | ✓ | |
-| **disciplines** | list of text | ✓ (1+) | |
-| **timelineYear** | number | ✓ | timeline group |
+| **period** | text | ✓ | display text, e.g. "2023 to 2025", "Dec 2025 to now" (quote a bare year in YAML: `"2021"`) |
+| **disciplines** | list of text | ✓ (1+) | shown as the category, joined with commas |
+| **timelineYear** | number | ✓ | timeline group and order |
 | **current** | checkbox | | shown under "Now" instead of the year |
 | **featured** → order | checkbox → number | | Selected work, in this order (1 = first; pride, not recency) |
 | **visibility** | `public` / `protected` | ✓ | protected = NDA case: listing stub only, everything below must be absent |
-| period | text | ✓ | display text |
+| role | text | ✓ | |
 | client | text | ✓ | |
 | website | URL | | |
 | cover | image + alt | alt ✓ | card and case header; a pattern stands in without an image |
-| metrics | list of value, label, description | | "Results", always shown |
-| awards | list of name, year | | |
-| Brief: outcome | text, one line | ✓ | |
-| Brief: context | multiline text + image/alt | ✓ | |
-| Standard: challenge | multiline text + image/alt | ✓ | |
-| Standard: key decisions | 1–5 × title, description (multiline), image/alt | ✓ | the first one shows on cards at Deep |
-| Deep: process | Markdoc (headings, lists, links, images) | | |
-| Deep: what I learned | Markdoc | | |
+| Summary: outcome | text, one line | ✓ | |
+| Summary: context | multiline text | ✓ | |
+| Summary: metrics | up to 4 × value, label, description | | "Results"; the description shows on the case page only |
+| Summary: award | text, one line | | |
+| Summary: key decision | text, one line | ✓ | the Deep dive card |
+| body | Markdoc (`body.mdoc`: headings, lists, links, images) | | the full story: sections as `##` (The challenge, Key decisions with `###` per decision, Process, What I learned) |
 
-**Reading depth** (1:1 with the reading controller, `design/prototype-spec.md` §4): Brief = outcome, context, results. Standard = Brief + challenge + key decisions. Deep = Standard + process + what I learned. Lists: Selected cards add role (Standard) and the first key decision (Deep); the timeline adds the outcome (Standard), role and first key decision (Deep).
+**Reading mode** (the header switch, `design/prototype-spec.md` §4):
+- **Highlights** (default): Selected cards on the home page show the summary (outcome, context, up to 4 numbers, award), with no link to the case page. Other cases show title, period and category. A protected Selected case shows "The full story is shared on request." The case page shows the summary and a "Take the deep dive" hint.
+- **Deep dive**: Selected cards are short (outcome, role, key decision) and titles link to the public case pages. The case page adds the body.
 
-**Lists**: Selected = featured cases by featured order. Recent = the newest 6, All = every case; both sorted current first, then timeline year (newest first), then featured order, then title (`src/lib/work.ts`).
+**Lists**: the home Work section is one timeline with every case (`groupByYear`): current first, then timeline year (newest first), then featured order, then title (`src/lib/work.ts`). Selected (featured) cases are large cards inside it, the others thin rows. "More work" on a case page: 3 other cases, featured first.
 
 Multiline text: a blank line starts a new paragraph.
 
@@ -73,7 +73,7 @@ Side projects: title, order, year, description, link, card shape (`pebble-check`
 
 - NDA content **never** goes in this repository (public, history included). A protected case here is only a listing stub (fields in bold above); its content lives in a private repository, connected in Step 9 (`docs/nda-content.md`).
 - **The title of a protected case may only be a title that is already on a public site or is fine to be public.** No client names, product code names or anything the NDA covers in the title, role or disciplines. The content check can't judge this, so it is a **human check**: the owner confirms it in every review summary and PR that adds or changes a protected case (`CLAUDE.md` → Review summary format).
-- The content check (`docs/checks.md` → Content) fails if a protected case has any other field, a non-empty `process.mdoc` / `learnings.mdoc`, any other file in its folder, or any file in `public/images/cases/<slug>/`.
+- The content check (`docs/checks.md` → Content) fails if a protected case has any other field, a non-empty `body.mdoc`, any other file in its folder, or any file in `public/images/cases/<slug>/`.
 
 ### Images
 

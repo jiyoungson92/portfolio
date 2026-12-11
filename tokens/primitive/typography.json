@@ -49,6 +49,10 @@
       "300": {
         "$value": "16px"
       },
+      "350": {
+        "$value": "17px",
+        "$description": "Off the scale: the short name in the header pill (spec v3). TEMPORARY."
+      },
       "400": {
         "$value": "18px"
       },

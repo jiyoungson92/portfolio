@@ -4,8 +4,8 @@
 export const container =
   "mx-auto w-full max-w-layout-content-max-width px-layout-page-padding-x-mobile breakpoint-desktop:px-layout-page-padding-x-desktop";
 
-/** Vertical rhythm between page sections. */
-export const sections = "flex flex-col gap-layout-section-gap pb-layout-page-padding-bottom";
+/** Vertical rhythm between page sections. The bottom padding keeps the last content clear of the mobile header pill. */
+export const sections = "flex flex-col gap-layout-section-gap pb-page-safe-bottom";
 
 /** A section divided from the one above by a faint structural line (border.subtle). */
 export const dividedSection = "border-t-solid border-t-(length:--border-width-default) border-t-color-border-subtle pt-layout-section-gap";

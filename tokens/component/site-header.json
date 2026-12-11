@@ -1,27 +1,22 @@
 {
   "site-header": {
-    "$description": "SiteHeader: flat at the top of the page, a floating pill after scrolling (docs/components.md).",
+    "$description": "SiteHeader (spec v3): the large name (top left, not sticky) and one translucent pill with the links and the reading switch. The pill is sticky at the top from breakpoint.desktop, fixed at the bottom below it.",
     "background": {
-      "$type": "color",
-      "scrolled": {
-        "$value": "{color.background.surface}"
-      }
+      "$value": "{color.background.translucent}",
+      "$type": "color"
     },
-    "border-color": {
-      "$type": "color",
-      "scrolled": {
-        "$value": "{color.border.strong}"
-      }
-    },
-    "border-width": {
-      "$value": "{border-width.strong}",
+    "backdrop-blur": {
+      "$value": "{blur.translucent}",
       "$type": "dimension"
     },
-    "shadow": {
-      "$type": "shadow",
-      "scrolled": {
-        "$value": "{shadow.floating}"
-      }
+    "border-color": {
+      "$value": "{color.border.hairline}",
+      "$type": "color"
+    },
+    "border-width": {
+      "$value": "{border-width.default}",
+      "$description": "1px hairline (spec v3 §10: the pill is the exception to 1.5px borders on operable things).",
+      "$type": "dimension"
     },
     "radius": {
       "$value": "{radius.control}",
@@ -31,28 +26,58 @@
       "$value": "{layout.floating.offset}",
       "$type": "dimension"
     },
-    "padding-x": {
-      "$value": "{space.control.padding-x.md}",
+    "padding": {
+      "$value": "{space.control.padding-y.sm}",
+      "$description": "Inner padding of the pill: 4px (spec v3).",
       "$type": "dimension"
     },
-    "gap": {
-      "$value": "{space.container.padding}",
-      "$description": "Between the name and the links, and between links. TEMPORARY.",
-      "$type": "dimension"
-    },
-    "min-height": {
-      "$value": "{size.control.min-height.md}",
-      "$type": "dimension"
-    },
-    "link": {
-      "$type": "color",
+    "item": {
+      "min-height": {
+        "$type": "dimension",
+        "compact": {
+          "$value": "{size.control.min-height.compact}",
+          "$description": "From breakpoint.desktop (pointer screens): 40px (spec v3)."
+        },
+        "touch": {
+          "$value": "{size.control.min-height.md}",
+          "$description": "Below breakpoint.desktop: 44px touch targets (docs/accessibility.md), above the spec's 40px."
+        }
+      },
+      "padding-x": {
+        "$value": "{space.control.padding-x.sm}",
+        "$description": "TEMPORARY.",
+        "$type": "dimension"
+      },
       "text": {
+        "$type": "color",
         "default": {
-          "$value": "{color.interactive.default}"
+          "$value": "{color.text.primary}"
         },
         "hover": {
           "$value": "{color.interactive.hover}"
         }
+      },
+      "background": {
+        "$type": "color",
+        "current": {
+          "$value": "{color.background.subtle}",
+          "$description": "Sand pill behind the current page's link (aria-current)."
+        }
+      }
+    },
+    "divider": {
+      "color": {
+        "$value": "{color.border.subtle}",
+        "$type": "color"
+      },
+      "border-width": {
+        "$value": "{border-width.default}",
+        "$type": "dimension"
+      },
+      "gap": {
+        "$value": "{space.control.padding-y.sm}",
+        "$description": "Space on each side of the divider between the links and the switch. TEMPORARY.",
+        "$type": "dimension"
       }
     },
     "font-family": {
@@ -66,6 +91,53 @@
     "font-size": {
       "$value": "{font.size.body.md}",
       "$type": "dimension"
+    },
+    "name": {
+      "font-family": {
+        "$value": "{font.family.display}",
+        "$type": "fontFamily"
+      },
+      "font-weight": {
+        "$value": "{font.weight.display}",
+        "$type": "fontWeight"
+      },
+      "color": {
+        "$value": "{color.accent.default}",
+        "$type": "color"
+      },
+      "font-size": {
+        "$type": "dimension",
+        "lg": {
+          "$value": "{font.size.display.sm}",
+          "$description": "The large name, top left. Size not in the spec. TEMPORARY."
+        },
+        "sm": {
+          "$value": "{font.size.display.xs}",
+          "$description": "\"Jiyoung\" inside the pill: 17px (spec v3)."
+        }
+      },
+      "highlight": {
+        "$value": "{color.background.highlight}",
+        "$description": "Lemon highlighter over the lower part of the name on hover and keyboard focus.",
+        "$type": "color"
+      }
+    },
+    "panel": {
+      "radius": {
+        "$value": "{radius.container}",
+        "$description": "Below breakpoint.desktop: the Menu panel is a container, so it uses the card radius instead of the pill's. TEMPORARY.",
+        "$type": "dimension"
+      },
+      "gap": {
+        "$value": "{space.stack.md}",
+        "$description": "Below breakpoint.desktop: space between the Menu panel and the pill under it. TEMPORARY.",
+        "$type": "dimension"
+      },
+      "scrim": {
+        "$value": "{color.background.scrim}",
+        "$description": "Dims the page behind the open Menu panel; a tap on it closes the panel.",
+        "$type": "color"
+      }
     },
     "focus-ring": {
       "color": {
@@ -88,6 +160,30 @@
       },
       "easing": {
         "$value": "{motion.interaction.easing}",
+        "$type": "cubicBezier"
+      }
+    },
+    "fold": {
+      "duration": {
+        "$value": "{motion.fold.duration}",
+        "$type": "duration"
+      },
+      "easing": {
+        "$value": "{motion.fold.easing}",
+        "$type": "cubicBezier"
+      },
+      "scale": {
+        "$value": "{motion.fold.scale}",
+        "$type": "number"
+      }
+    },
+    "highlight-transition": {
+      "duration": {
+        "$value": "{motion.highlight.duration}",
+        "$type": "duration"
+      },
+      "easing": {
+        "$value": "{motion.highlight.easing}",
         "$type": "cubicBezier"
       }
     }
