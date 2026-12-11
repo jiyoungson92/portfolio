@@ -13,6 +13,12 @@
       },
       "scrim": {
         "$value": "{color.overlay.40}"
+      },
+      "translucent": {
+        "$value": "{color.surface-alpha.72}"
+      },
+      "highlight": {
+        "$value": "{color.lemon.500}"
       }
     },
     "text": {
@@ -35,6 +41,9 @@
       },
       "subtle": {
         "$value": "{color.warm.300}"
+      },
+      "hairline": {
+        "$value": "{color.overlay.10}"
       }
     },
     "interactive": {

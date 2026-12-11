@@ -4,26 +4,33 @@ import Link from "next/link";
 import { Card } from "@/components/Card";
 import { Heading, type HeadingLevel } from "@/components/Heading";
 import { Pattern } from "@/components/Pattern";
-import { DEPTHS, useReading, type ReadingDepth } from "@/components/ReadingController";
+import { useReading } from "@/components/ReadingController";
 import { Shape, SHAPE_COLORS } from "@/components/Shape";
 import { Text } from "@/components/Text";
-import { casesForBreadth, groupByYear, moreWork, type CaseSummary } from "@/lib/work";
+import { groupByYear, moreWork, type CaseSummary } from "@/lib/work";
 import { ContentImageView } from "./content-image";
-import { cardGridLarge, cardGridSmall, plainList, textLink } from "./layout-classes";
+import { cardGridSmall, plainList, textLink } from "./layout-classes";
 
-// Work lists that follow the reading controller (design/prototype-spec.md §4–5).
-// Horizontal axis: which cases (Selected cards, Recent / All timeline). Vertical axis: how many lines each shows.
+// Work lists that follow the reading switch (design/prototype-spec.md §4–5).
+// One timeline with every case; Selected cases are large cards inside it, the others thin rows.
+// Highlights: Selected cards show the case summary, no links. Deep dive: short cards whose titles link to the case pages.
+// The section's look (sand background, rail, year labels) comes in Step 8.3b.
 
-const atLeast = (depth: ReadingDepth, min: ReadingDepth) => DEPTHS.indexOf(depth) >= DEPTHS.indexOf(min);
+/** Line shown instead of the summary for a protected (NDA) case. */
+const PROTECTED_LINE = "The full story is shared on request.";
 
-/** Case title: a link for public cases (keeps the heading font), plain text for protected ones. */
-function CaseTitle({ c, level }: { c: CaseSummary; level: HeadingLevel }) {
+const category = (c: CaseSummary) => c.disciplines.join(", ");
+
+/** Case title: a link to the case page in Deep dive (public cases only), plain text otherwise. */
+function CaseTitle({ c, level, linked }: { c: CaseSummary; level: HeadingLevel; linked: boolean }) {
   return (
     <Heading level={level} size="item">
-      {c.isProtected ? c.title : (
+      {linked && !c.isProtected ? (
         <Link href={`/work/${c.slug}`} className={textLink}>
           {c.title}
         </Link>
+      ) : (
+        c.title
       )}
     </Heading>
   );
@@ -39,33 +46,75 @@ function CaseMedia({ c, index }: { c: CaseSummary; index: number }) {
   );
 }
 
-function ProtectedNote() {
+/** Up to 4 numbers: a 2 × 2 grid. */
+export function Metrics({ metrics }: { metrics: { value: string; label: string }[] }) {
+  if (metrics.length === 0) return null;
   return (
-    <Text tone="secondary" size="sm">
-      Protected (NDA)
-    </Text>
-  );
-}
-
-/** Selected: large cards in featured order. Standard adds role, Deep adds the first key decision. */
-function SelectedCards({ cases, depth }: { cases: CaseSummary[]; depth: ReadingDepth }) {
-  return (
-    <ul className={`${cardGridLarge} ${plainList}`}>
-      {cases.map((c, i) => (
-        <Card as="li" key={c.slug} media={<CaseMedia c={c} index={i} />}>
-          <CaseTitle c={c} level={3} />
-          {c.isProtected ? <ProtectedNote /> : <Text>{c.outcome}</Text>}
-          {atLeast(depth, "standard") && <Text tone="secondary">{c.role}</Text>}
-          {atLeast(depth, "deep") && c.firstDecision && <Text tone="secondary">Key decision: {c.firstDecision}</Text>}
-        </Card>
+    <ul className={`${plainList} grid grid-cols-2 gap-space-stack-md`}>
+      {metrics.map((m) => (
+        <li key={`${m.value}-${m.label}`} className="flex flex-col">
+          <Text size="lg">{m.value}</Text>
+          <Text tone="secondary" size="sm">
+            {m.label}
+          </Text>
+        </li>
       ))}
     </ul>
   );
 }
 
-/** Recent / All: grouped by year, newest first. Standard adds the outcome, Deep adds role and key decision. */
-function Timeline({ cases, depth }: { cases: CaseSummary[]; depth: ReadingDepth }) {
-  let n = 0;
+/** A Selected case: a large card. */
+function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep: boolean }) {
+  const s = c.summary;
+  return (
+    <Card as="div" media={<CaseMedia c={c} index={index} />}>
+      <CaseTitle c={c} level={4} linked={deep} />
+      <Text tone="secondary" size="sm">
+        {c.period} · {category(c)}
+      </Text>
+      {!s ? (
+        <Text tone="secondary">{PROTECTED_LINE}</Text>
+      ) : deep ? (
+        <>
+          <Text>{s.outcome}</Text>
+          {c.role && <Text tone="secondary">{c.role}</Text>}
+          <Text tone="secondary">Key decision: {s.keyDecision}</Text>
+        </>
+      ) : (
+        <>
+          <Text>{s.outcome}</Text>
+          <Text tone="secondary">{s.context}</Text>
+          <Metrics metrics={s.metrics} />
+          {s.award && (
+            <Text tone="secondary" size="sm">
+              {s.award}
+            </Text>
+          )}
+        </>
+      )}
+    </Card>
+  );
+}
+
+/** Any other case: a thin row (title + period · category). */
+function CaseRow({ c, deep }: { c: CaseSummary; deep: boolean }) {
+  return (
+    <div className="flex flex-col">
+      <CaseTitle c={c} level={4} linked={deep} />
+      <Text tone="secondary" size="sm">
+        {c.period} · {category(c)}
+      </Text>
+    </div>
+  );
+}
+
+/** Home Work section body: one timeline, newest first, grouped by year ("Now" for current work). */
+export function WorkList({ cases }: { cases: CaseSummary[] }) {
+  const { mode } = useReading();
+  const deep = mode === "deep";
+  if (cases.length === 0) return <Text tone="secondary">No cases yet.</Text>;
+  let selectedIndex = 0;
+  let row = 0;
   return (
     <div className="flex flex-col gap-layout-card-gap">
       {groupByYear(cases).map((group) => (
@@ -78,13 +127,10 @@ function Timeline({ cases, depth }: { cases: CaseSummary[]; depth: ReadingDepth 
           >
             {group.cases.map((c) => (
               <li key={c.slug} className="flex items-start gap-space-stack-md">
-                <Shape name="pebble" size={16} color={SHAPE_COLORS[n++ % SHAPE_COLORS.length]} />
-                <div className="flex flex-col gap-space-stack-md">
-                  <CaseTitle c={c} level={4} />
-                  {c.isProtected && <ProtectedNote />}
-                  {atLeast(depth, "standard") && c.outcome && <Text>{c.outcome}</Text>}
-                  {atLeast(depth, "deep") && <Text tone="secondary">{c.role}</Text>}
-                  {atLeast(depth, "deep") && c.firstDecision && <Text tone="secondary">Key decision: {c.firstDecision}</Text>}
+                {/* Selected: a lemon pebble (spec §5). The other markers keep the 8.2 stand-in until Step 8.3b. */}
+                <Shape name="pebble" size={16} color={c.featuredOrder !== null ? "color.shape.3" : SHAPE_COLORS[row++ % SHAPE_COLORS.length]} />
+                <div className="flex-1 min-w-[0]">
+                  {c.featuredOrder !== null ? <SelectedCard c={c} index={selectedIndex++} deep={deep} /> : <CaseRow c={c} deep={deep} />}
                 </div>
               </li>
             ))}
@@ -95,25 +141,16 @@ function Timeline({ cases, depth }: { cases: CaseSummary[]; depth: ReadingDepth 
   );
 }
 
-/** Home Work section body. */
-export function WorkList({ cases }: { cases: CaseSummary[] }) {
-  const { reading } = useReading();
-  const shown = casesForBreadth(cases, reading.breadth);
-  if (shown.length === 0) return <Text tone="secondary">No cases yet.</Text>;
-  return reading.breadth === "selected" ? <SelectedCards cases={shown} depth={reading.depth} /> : <Timeline cases={shown} depth={reading.depth} />;
-}
-
-/** Case page "More work": count follows the controller's horizontal axis (3 / 6 / all). */
+/** Case page "More work": 3 other cases, featured first. Titles link to public case pages. */
 export function MoreWork({ cases, currentSlug }: { cases: CaseSummary[]; currentSlug: string }) {
-  const { reading } = useReading();
-  const shown = moreWork(cases, currentSlug, reading.breadth);
+  const shown = moreWork(cases, currentSlug);
   if (shown.length === 0) return <Text tone="secondary">More cases are on the way.</Text>;
   return (
     <ul className={`${cardGridSmall} ${plainList}`}>
       {shown.map((c, i) => (
         <Card as="li" key={c.slug} media={<CaseMedia c={c} index={i + 1} />}>
-          <CaseTitle c={c} level={3} />
-          {c.isProtected ? <ProtectedNote /> : <Text tone="secondary">{c.outcome}</Text>}
+          <CaseTitle c={c} level={3} linked />
+          <Text tone="secondary">{c.summary ? c.summary.outcome : PROTECTED_LINE}</Text>
         </Card>
       ))}
     </ul>

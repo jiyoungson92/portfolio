@@ -1,175 +1,59 @@
 {
   "reading-controller": {
-    "$description": "ReadingController: collapsed pill, expanded panel (bottom sheet on mobile), presets and the 3×3 map.",
-    "background": {
-      "$value": "{color.background.surface}",
-      "$type": "color"
-    },
-    "border-color": {
-      "$value": "{color.border.strong}",
-      "$type": "color"
-    },
-    "border-width": {
-      "$value": "{border-width.strong}",
-      "$type": "dimension"
-    },
-    "shadow": {
-      "$value": "{shadow.floating}",
-      "$type": "shadow"
-    },
-    "scrim": {
-      "$value": "{color.background.scrim}",
-      "$type": "color",
-      "$description": "Behind the bottom sheet below breakpoint.desktop; tapping it collapses the controller."
-    },
-    "pill": {
+    "$description": "ReadingController (spec v3): a two-option switch, Highlights / Deep dive, inside the header pill. The selected option sits on a sand pill that slides between the two.",
+    "option": {
+      "min-height": {
+        "$type": "dimension",
+        "compact": {
+          "$value": "{size.control.min-height.compact}",
+          "$description": "From breakpoint.desktop (pointer screens): 40px (spec v3)."
+        },
+        "touch": {
+          "$value": "{size.control.min-height.md}",
+          "$description": "Below breakpoint.desktop: 44px touch targets (docs/accessibility.md)."
+        }
+      },
+      "padding-x": {
+        "$value": "{space.control.padding-x.sm}",
+        "$description": "TEMPORARY.",
+        "$type": "dimension"
+      },
       "radius": {
         "$value": "{radius.control}",
         "$type": "dimension"
       },
-      "min-height": {
-        "$value": "{size.control.min-height.md}",
-        "$type": "dimension"
-      },
-      "padding-x": {
-        "$value": "{space.control.padding-x.md}",
-        "$type": "dimension"
-      },
-      "gap": {
-        "$value": "{space.stack.md}",
-        "$type": "dimension"
-      }
-    },
-    "panel": {
-      "radius": {
-        "$value": "{radius.container}",
-        "$type": "dimension"
-      },
-      "padding": {
-        "$value": "{space.container.padding}",
-        "$type": "dimension"
-      },
-      "gap": {
-        "$value": "{space.container.padding}",
-        "$type": "dimension"
-      },
-      "max-width": {
-        "$value": "{layout.panel.max-width}",
-        "$type": "dimension"
-      }
-    },
-    "offset": {
-      "$value": "{layout.floating.offset}",
-      "$type": "dimension"
-    },
-    "text": {
-      "$type": "color",
-      "primary": {
-        "$value": "{color.text.primary}"
-      },
-      "secondary": {
-        "$value": "{color.text.secondary}"
-      }
-    },
-    "preset": {
-      "$type": "color",
-      "background": {
-        "default": {
-          "$value": "{color.background.surface}"
-        },
-        "hover": {
-          "$value": "{color.background.subtle}"
-        },
-        "selected": {
-          "$value": "{color.interactive.default}",
-          "$description": "Selected look is TEMPORARY (selected state not decided, docs/states.md)"
-        }
-      },
       "text": {
-        "default": {
+        "$type": "color",
+        "selected": {
           "$value": "{color.text.primary}"
         },
-        "secondary": {
-          "$value": "{color.text.secondary}"
-        },
-        "selected": {
-          "$value": "{color.text.on-interactive}"
-        }
-      },
-      "border": {
         "default": {
-          "$value": "{color.border.strong}"
+          "$value": "{color.text.secondary}",
+          "$description": "Unselected option: muted (spec v3)."
         },
-        "selected": {
-          "$value": "{color.interactive.default}"
+        "hover": {
+          "$value": "{color.interactive.hover}"
         }
       },
-      "radius": {
-        "$value": "{radius.container}",
-        "$type": "dimension"
-      },
-      "padding": {
-        "$value": "{space.stack.md}",
-        "$type": "dimension"
-      },
-      "gap": {
-        "$value": "{space.stack.md}",
-        "$type": "dimension"
-      },
-      "min-height": {
-        "$value": "{size.control.min-height.md}",
-        "$type": "dimension"
+      "background": {
+        "$type": "color",
+        "selected": {
+          "$value": "{color.background.subtle}",
+          "$description": "Sand pill behind the selected option, the same as the header's current page."
+        }
       }
     },
-    "map": {
-      "$type": "color",
-      "background": {
-        "$value": "{color.background.subtle}"
-      },
-      "cell": {
-        "hover": {
-          "$value": "{color.background.page}"
-        }
-      },
-      "dot": {
-        "$value": "{color.border.strong}"
-      },
-      "radius": {
-        "$value": "{radius.container}",
-        "$type": "dimension"
-      },
-      "cell-min-height": {
-        "$value": "{size.control.min-height.md}",
-        "$type": "dimension"
-      },
-      "gap": {
-        "$value": "{space.control.padding-y.md}",
-        "$description": "Between axis labels and the map",
-        "$type": "dimension"
-      },
-      "font-size": {
-        "$value": "{font.size.body.sm}",
-        "$type": "dimension"
-      },
-      "dot-size": {
-        "$type": "dimension",
-        "$value": "{size.marker}"
-      }
+    "font-family": {
+      "$value": "{font.family.body}",
+      "$type": "fontFamily"
     },
     "font-size": {
-      "$type": "dimension",
-      "md": {
-        "$value": "{font.size.body.md}"
-      },
-      "sm": {
-        "$value": "{font.size.body.sm}"
-      }
+      "$value": "{font.size.body.md}",
+      "$type": "dimension"
     },
     "font-weight": {
-      "$type": "fontWeight",
-      "strong": {
-        "$value": "{font.weight.body-strong}"
-      }
+      "$value": "{font.weight.body-strong}",
+      "$type": "fontWeight"
     },
     "focus-ring": {
       "color": {
@@ -195,7 +79,7 @@
         "$type": "cubicBezier"
       }
     },
-    "puck-transition": {
+    "slide-transition": {
       "duration": {
         "$value": "{motion.movement.duration}",
         "$type": "duration"

@@ -18,6 +18,10 @@
     "size": {
       "$type": "dimension",
       "display": {
+        "xs": {
+          "$value": "{font.size.350}",
+          "$description": "Short name in the header pill (display font). TEMPORARY."
+        },
         "lg": {
           "$value": "{font.size.900}"
         },

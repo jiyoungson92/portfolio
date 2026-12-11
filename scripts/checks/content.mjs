@@ -12,7 +12,7 @@ import { ROOT } from "../lib/tokens.mjs";
 export const PLACEHOLDER = "[placeholder]";
 
 /** Keys a protected case may have: the listing stub (keystatic.config.ts, everything outside `visibility`). */
-export const PROTECTED_KEYS = ["title", "role", "disciplines", "timelineYear", "current", "featured", "visibility"];
+export const PROTECTED_KEYS = ["title", "period", "disciplines", "timelineYear", "current", "featured", "visibility"];
 
 const rel = (root, file) => path.relative(root, file).split(path.sep).join("/");
 

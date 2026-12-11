@@ -1,5 +1,5 @@
 title: Smooth Online Booking Experience
-role: Senior UX/UI designer, full-time consultant
+period: 2023 to 2025
 disciplines:
   - Research
   - concept
@@ -13,55 +13,27 @@ featured:
 visibility:
   discriminant: public
   value:
-    period: 2023 to 2025
+    role: Senior UX/UI designer, full-time consultant
     client: Sokos Hotels
     website: https://sokoshotels.fi/en
     cover:
       image: null
       alt: "[placeholder] Cover image for the Sokos Hotels booking case"
-    metrics:
-      - value: +24%
-        label: bookings
-        description: More bookings through the renewed site
-      - value: +20%
-        label: revenue
-        description: Revenue from the website, compared to 2023 with the old site
-      - value: +16%
-        label: rooms sold
-        description: Rooms sold, compared to 2023 with the old site
-      - value: +40%
-        label: conversion rate
-        description: Conversion rate on the new site
-      - value: 4.5/5
-        label: customer effort score
-        description: Customers found the information they needed to make a reservation
-    awards:
-      - name: Finalist, Grand One 2025, Best User Experience (Paras Käyttökokemus)
-        year: null
-    brief:
+    summary:
       outcome: The renewed sokoshotels.fi became Sokos Hotels' key sales channel, with 24% more bookings.
       context: Sokoshotels.fi has long been the main sales hub for nearly 50 hotels, but its platform was out of date. As the sole UX/UI designer, I worked with the product team from vision to launch and beyond.
-      contextImage:
-        image: null
-        alt: "[placeholder] Context image"
-    standard:
-      challenge: "Sokos Hotels wanted to transform its digital experience for both international and domestic guests. The goal: make finding and booking a stay effortless, and give loyalty members more value throughout their stays."
-      challengeImage:
-        image: null
-        alt: "[placeholder] Challenge image"
-      decisions:
-        - title: Complex flows folded into one booking flow
-          body: Booking multiple rooms, editing reservations and redeeming reward nights now live inside the basic flow, so users do less work. Clearer navigation makes hotel information easy to find.
-          image:
-            image: null
-            alt: "[placeholder] Decision 1 image: the booking flow"
-        - title: Designed for the CMS
-          body: A modular approach handles different content types across nearly 50 hotels, so content creators can manage pages flexibly over time.
-          image:
-            image: null
-            alt: "[placeholder] Decision 2 image: modular CMS pages"
-        - title: A local design system for the hotel team
-          body: Working with the S Group Design System team, I helped create a local library that replaced outdated components and made consistent design easier for the whole product team.
-          image:
-            image: null
-            alt: "[placeholder] Decision 3 image: the local design system library"
+      metrics:
+        - value: +24%
+          label: bookings
+          description: More bookings through the renewed site
+        - value: +20%
+          label: revenue
+          description: Revenue from the website, compared to 2023 with the old site
+        - value: +40%
+          label: conversion rate
+          description: Conversion rate on the new site
+        - value: 4.5/5
+          label: customer effort score
+          description: Customers found the information they needed to make a reservation
+      award: Finalist, Grand One 2025, Best User Experience (Paras Käyttökokemus)
+      keyDecision: Complex flows folded into one booking flow

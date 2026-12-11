@@ -1,63 +1,111 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
+import { ReadingController, ReadingProvider } from "../ReadingController";
 import { SiteHeader } from "./SiteHeader";
 
 const LINKS = [
   { href: "/#work", label: "Work" },
-  { href: "/#about", label: "About" },
+  { href: "/about", label: "About" },
   { href: "/#contact", label: "Contact" },
 ];
 
 const meta = {
   title: "Components/SiteHeader",
   component: SiteHeader,
-  args: { name: "Jiyoung Son", links: LINKS },
+  args: { name: "Jiyoung Son", shortName: "Jiyoung", links: LINKS, currentPath: "/" },
   argTypes: { scrolled: { control: "inline-radio", options: [undefined, false, true] } },
   parameters: { layout: "fullscreen" },
-  decorators: [
-    (Story) => (
+  render: (args) => (
+    <ReadingProvider>
       <div className="px-layout-page-padding-x-desktop">
-        <Story />
+        <SiteHeader {...args}>
+          <ReadingController />
+        </SiteHeader>
       </div>
-    ),
-  ],
+    </ReadingProvider>
+  ),
 } satisfies Meta<typeof SiteHeader>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** At the top of the page: no background or border. */
+/** At the top of the page: the large name at the top left, the pill at the top center (on mobile, at the bottom). */
 export const Top: Story = {
   args: { scrolled: false },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("navigation", { name: "Main" })).toBeVisible();
     await expect(canvas.getByRole("link", { name: "Jiyoung Son" })).toHaveAttribute("href", "/");
+    await expect(canvas.getByRole("radiogroup", { name: "Reading mode" })).toBeVisible();
   },
 };
 
-/** After scrolling: a floating pill (surface, strong border, soft shadow). */
-export const Scrolled: Story = { args: { scrolled: true } };
-
-/** Follows the real page scroll: scroll this story's page down past 40px to see the pill. */
-export const FollowsScroll: Story = {
-  args: { scrolled: undefined },
-  decorators: [
-    (Story) => (
-      <div className="h-size-1240">
-        <Story />
-      </div>
-    ),
-  ],
+/** After scrolling (from breakpoint.desktop): the large name has folded away and "Jiyoung" sits in the pill. */
+export const Scrolled: Story = {
+  args: { scrolled: true },
+  globals: { viewport: { value: "desktop", isRotated: false } },
+  play: async ({ canvasElement }) => {
+    const header = canvasElement.querySelector("header");
+    if (!header?.hasAttribute("data-folded")) return; // narrower than breakpoint.desktop: the name doesn't fold
+    const canvas = within(canvasElement);
+    // Only the visible name is reachable: the large one is inert and hidden from assistive tech.
+    // The short name fades in (fold duration), so wait for it.
+    const short = canvas.getByRole("link", { name: "Jiyoung Son, home" });
+    await waitFor(() => expect(short).toBeVisible());
+    await expect(canvas.queryByRole("link", { name: "Jiyoung Son" })).toBeNull();
+  },
 };
 
-/** Link hover (ultramarine), forced with the pseudo-states addon. */
-export const LinkHover: Story = { args: { scrolled: true }, parameters: { pseudo: { hover: "a" } } };
+/** Follows the real page scroll: scroll this story's page down past 40px to see the name fold. */
+export const FollowsScroll: Story = {
+  args: { scrolled: undefined },
+  render: (args) => (
+    <ReadingProvider>
+      <div className="px-layout-page-padding-x-desktop h-size-1240">
+        <SiteHeader {...args}>
+          <ReadingController />
+        </SiteHeader>
+      </div>
+    </ReadingProvider>
+  ),
+};
 
-/** Keyboard focus ring on a link. */
-export const LinkFocusVisible: Story = { args: { scrolled: true }, parameters: { pseudo: { focusVisible: "a" } } };
+/** The current page's link gets the sand pill and aria-current="page". */
+export const CurrentPage: Story = {
+  args: { currentPath: "/about", scrolled: false },
+  globals: { viewport: { value: "desktop", isRotated: false } },
+  play: async ({ canvas }) => {
+    const about = canvas.queryByRole("link", { name: "About" });
+    if (!about) return; // links are in the Menu sheet below breakpoint.desktop
+    await expect(about).toHaveAttribute("aria-current", "page");
+    await expect(canvas.getByRole("link", { name: "Work" })).not.toHaveAttribute("aria-current");
+  },
+};
 
-/** Below breakpoint.desktop only the name shows (mobile menu not decided). */
+/** Link hover (ultramarine) and the lemon highlighter on the name, forced with the pseudo-states addon. */
+export const Hover: Story = { args: { scrolled: true }, parameters: { pseudo: { hover: "a" } } };
+
+/** Keyboard focus ring (and highlighter on the name). */
+export const FocusVisible: Story = { args: { scrolled: true }, parameters: { pseudo: { focusVisible: "a" } } };
+
+/** Below breakpoint.desktop: the pill is fixed at the bottom center with "Menu" and the reading switch. */
 export const Mobile: Story = {
   args: { scrolled: true },
   globals: { viewport: { value: "mobile1", isRotated: false } },
+};
+
+/** "Menu" opens a bottom sheet: focus moves to Close, Escape closes it and focus returns to Menu. */
+export const MobileMenu: Story = {
+  args: { scrolled: false },
+  globals: { viewport: { value: "mobile1", isRotated: false } },
+  play: async ({ canvas, canvasElement }) => {
+    const menu = canvas.getByRole("button", { name: "Menu" });
+    if (getComputedStyle(menu).display === "none") return; // wider than breakpoint.desktop: no Menu button
+    await userEvent.click(menu);
+    const sheet = within(canvasElement.ownerDocument.body).getByRole("dialog", { name: "Jiyoung Son" });
+    await expect(within(sheet).getByRole("button", { name: "Close menu" })).toHaveFocus();
+    await expect(within(sheet).getByRole("link", { name: "Work" })).toBeVisible();
+    await userEvent.keyboard("{Escape}");
+    await expect(menu).toHaveFocus();
+    await expect(menu).toHaveAttribute("aria-expanded", "false");
+  },
 };

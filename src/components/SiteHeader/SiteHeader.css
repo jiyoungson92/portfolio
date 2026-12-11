@@ -1,0 +1,14 @@
+/* Safe-area offsets for the header pill (tokens/component/site-header.json, layout.page.padding-bottom).
+   env(safe-area-inset-bottom) can't be a token, so these two utilities add it to the token values.
+   It is 0 where there is no inset (desktop browsers), so they can be used at every width.
+   Needs viewport-fit=cover (src/app/layout.tsx → viewport). */
+
+/* Below breakpoint.desktop the pill is fixed at the bottom: offset above the browser toolbar and home indicator. */
+@utility bottom-site-header-safe {
+  bottom: calc(var(--site-header-offset) + env(safe-area-inset-bottom));
+}
+
+/* Room under the last content of a page, so the fixed pill never covers it. */
+@utility pb-page-safe-bottom {
+  padding-bottom: calc(var(--layout-page-padding-bottom) + env(safe-area-inset-bottom));
+}

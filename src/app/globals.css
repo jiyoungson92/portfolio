@@ -15,3 +15,5 @@
 @import "tailwindcss/utilities.css" layer(utilities) source("..");
 /* Shape motion: keyframes + animate-shape-* utilities. */
 @import "../components/Shape/Shape.css";
+/* Header pill: safe-area utilities (bottom-site-header-safe, pb-page-safe-bottom). */
+@import "../components/SiteHeader/SiteHeader.css";

@@ -130,3 +130,27 @@ test("a shadow token is missing unless the known list has its token type; see-th
   findVar(f, "Primitive", "color/scrim").valuesByMode.value.alpha = 1;
   assert.equal(statusOf(run({ tokens: withExtra, figma: f }), "variable", "Primitive/color/scrim"), "mismatch");
 });
+
+test("a code-only variable is missing unless listed as variable-code-only; a changed value only as variable-value", () => {
+  const f = structuredClone(figma);
+  const col = f.variables.collections.find((c) => c.name === "Semantic");
+  col.variables = col.variables.filter((v) => v.name !== "color/text/primary");
+  findVar(f, "Primitive", "color/gray/900").valuesByMode.value = { color: "#333333", alpha: 1 };
+  const strict = run({ figma: f, known: { differences: [] } });
+  assert.equal(statusOf(strict, "variable", "Semantic/color/text/primary"), "missing");
+  assert.equal(statusOf(strict, "variable", "Primitive/color/gray/900"), "mismatch");
+  const listed = run({
+    figma: f,
+    known: {
+      differences: [
+        { id: "new", match: { type: "variable-code-only", collection: "Semantic", variable: "color/text/primary" } },
+        { id: "changed", match: { type: "variable-value", collection: "Primitive", variable: "color/gray/900" } },
+      ],
+    },
+  });
+  assert.equal(statusOf(listed, "variable", "Semantic/color/text/primary"), "known");
+  assert.equal(statusOf(listed, "variable", "Primitive/color/gray/900"), "known");
+  // A variable-value entry never hides a variable that is simply missing.
+  const wrongType = run({ figma: f, known: { differences: [{ id: "x", match: { type: "variable-value", collection: "Semantic", variable: "color/text/primary" } }] } });
+  assert.equal(statusOf(wrongType, "variable", "Semantic/color/text/primary"), "missing");
+});

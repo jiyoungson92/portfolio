@@ -1,0 +1,10 @@
+{
+  "blur": {
+    "$type": "dimension",
+    "$description": "Blur radii for backdrop filters. TEMPORARY values.",
+    "16": {
+      "$value": "16px",
+      "$description": "spec v3: header pill backdrop blur."
+    }
+  }
+}

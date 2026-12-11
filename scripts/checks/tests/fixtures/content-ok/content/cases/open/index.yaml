@@ -1,5 +1,5 @@
 title: Open Case
-role: Designer
+period: "2022"
 disciplines:
   - UI
 timelineYear: 2022
@@ -9,7 +9,8 @@ featured:
 visibility:
   discriminant: public
   value:
-    brief:
+    role: Designer
+    summary:
       outcome: '[placeholder] One-line outcome'
     cover:
       image: null

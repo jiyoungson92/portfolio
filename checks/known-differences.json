@@ -389,6 +389,244 @@
       "code": "SiteHeader, ReadingController, Dialog, AskChat: interactive, responsive (bottom sheets below the breakpoint), icons are inline SVG",
       "figma": "Static desktop examples; × and → are text glyphs, the reading map rows are three rows with their own background",
       "reason": "Figma copies show the look at desktop width only (Step 8.1); behavior, the mobile sheets and SVG icons stay in code."
+    },
+    {
+      "id": "v3-primitive-color-overlay-10",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "color/overlay/10"
+      },
+      "code": "Primitive variable color/overlay/10 (new in 8.3a)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3a (spec v3 header pill and reading switch): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3a)."
+    },
+    {
+      "id": "v3-primitive-color-surface-alpha-72",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "color/surface-alpha/72"
+      },
+      "code": "Primitive variable color/surface-alpha/72 (new in 8.3a)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3a (spec v3 header pill and reading switch): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3a)."
+    },
+    {
+      "id": "v3-primitive-blur-16",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "blur/16"
+      },
+      "code": "Primitive variable blur/16 (new in 8.3a)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3a (spec v3 header pill and reading switch): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3a)."
+    },
+    {
+      "id": "v3-primitive-motion-scale-60",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "motion/scale/60"
+      },
+      "code": "Primitive variable motion/scale/60 (new in 8.3a)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3a (spec v3 header pill and reading switch): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3a)."
+    },
+    {
+      "id": "v3-primitive-size-40",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "size/40"
+      },
+      "code": "Primitive variable size/40 (new in 8.3a)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3a (spec v3 header pill and reading switch): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3a)."
+    },
+    {
+      "id": "v3-primitive-font-size-350",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "font/size/350"
+      },
+      "code": "Primitive variable font/size/350 (new in 8.3a)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3a (spec v3 header pill and reading switch): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3a)."
+    },
+    {
+      "id": "v3-semantic-color-background-translucent",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "color/background/translucent"
+      },
+      "code": "Semantic variable color/background/translucent (new in 8.3a)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3a (spec v3 header pill and reading switch): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3a)."
+    },
+    {
+      "id": "v3-semantic-color-background-highlight",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "color/background/highlight"
+      },
+      "code": "Semantic variable color/background/highlight (new in 8.3a)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3a (spec v3 header pill and reading switch): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3a)."
+    },
+    {
+      "id": "v3-semantic-color-border-hairline",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "color/border/hairline"
+      },
+      "code": "Semantic variable color/border/hairline (new in 8.3a)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3a (spec v3 header pill and reading switch): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3a)."
+    },
+    {
+      "id": "v3-semantic-blur-translucent",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "blur/translucent"
+      },
+      "code": "Semantic variable blur/translucent (new in 8.3a)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3a (spec v3 header pill and reading switch): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3a)."
+    },
+    {
+      "id": "v3-semantic-motion-fold-duration",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "motion/fold/duration"
+      },
+      "code": "Semantic variable motion/fold/duration (new in 8.3a)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3a (spec v3 header pill and reading switch): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3a)."
+    },
+    {
+      "id": "v3-semantic-motion-fold-easing",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "motion/fold/easing"
+      },
+      "code": "Semantic variable motion/fold/easing (new in 8.3a)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3a (spec v3 header pill and reading switch): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3a)."
+    },
+    {
+      "id": "v3-semantic-motion-fold-scale",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "motion/fold/scale"
+      },
+      "code": "Semantic variable motion/fold/scale (new in 8.3a)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3a (spec v3 header pill and reading switch): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3a)."
+    },
+    {
+      "id": "v3-semantic-motion-highlight-duration",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "motion/highlight/duration"
+      },
+      "code": "Semantic variable motion/highlight/duration (new in 8.3a)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3a (spec v3 header pill and reading switch): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3a)."
+    },
+    {
+      "id": "v3-semantic-motion-highlight-easing",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "motion/highlight/easing"
+      },
+      "code": "Semantic variable motion/highlight/easing (new in 8.3a)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3a (spec v3 header pill and reading switch): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3a)."
+    },
+    {
+      "id": "v3-semantic-size-control-min-height-compact",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "size/control/min-height/compact"
+      },
+      "code": "Semantic variable size/control/min-height/compact (new in 8.3a)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3a (spec v3 header pill and reading switch): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3a)."
+    },
+    {
+      "id": "v3-semantic-font-size-display-xs",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "font/size/display/xs"
+      },
+      "code": "Semantic variable font/size/display/xs (new in 8.3a)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3a (spec v3 header pill and reading switch): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3a)."
+    },
+    {
+      "id": "v3-floating-offset",
+      "match": {
+        "type": "variable-value",
+        "collection": "Semantic",
+        "variable": "layout/floating/offset"
+      },
+      "code": "layout.floating.offset = {space.4} (16px, spec v3)",
+      "figma": "alias space/3 (12px)",
+      "reason": "Step 8.3a (spec v3 header pill and reading switch): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3a)."
+    },
+    {
+      "id": "v3-site-header-shortname",
+      "match": {
+        "type": "prop-code-only",
+        "component": "SiteHeader",
+        "prop": "shortName"
+      },
+      "code": "Short name in the pill once the large name has folded (\"Jiyoung\")",
+      "figma": "Not represented yet",
+      "reason": "Step 8.3a (spec v3 header pill and reading switch): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3a)."
+    },
+    {
+      "id": "v3-site-header-currentpath",
+      "match": {
+        "type": "prop-code-only",
+        "component": "SiteHeader",
+        "prop": "currentPath"
+      },
+      "code": "Path that marks the current page's link (sand pill, aria-current)",
+      "figma": "Not represented yet",
+      "reason": "Step 8.3a (spec v3 header pill and reading switch): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3a)."
+    },
+    {
+      "id": "v3-site-header-children",
+      "match": {
+        "type": "prop-code-only",
+        "component": "SiteHeader",
+        "prop": "children"
+      },
+      "code": "Slot for the reading switch (ReadingController) inside the pill",
+      "figma": "Not represented yet",
+      "reason": "Step 8.3a (spec v3 header pill and reading switch): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3a)."
+    },
+    {
+      "id": "v3-header-and-switch-look",
+      "compared": false,
+      "code": "SiteHeader: large name + translucent pill (blur, 1px hairline, no shadow) with links | reading switch; name folds into the pill on scroll; mobile pill at the bottom with Menu. ReadingController: two-option switch Highlights / Deep dive (no presets, no 3 × 3 map, no panel).",
+      "figma": "Old 8.1 look: header bar that turns into a shadowed pill; reading controller pill with presets and the 3 × 3 map",
+      "reason": "Step 8.3a (spec v3 header pill and reading switch): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3a). The contract compares props and variables only, so the visual change is listed here."
     }
   ]
 }

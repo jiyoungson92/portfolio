@@ -18,6 +18,10 @@
           "$value": "{size.32}",
           "$description": "Minimum touch target for small controls"
         },
+        "compact": {
+          "$value": "{size.40}",
+          "$description": "Items in the header pill on pointer screens (spec v3: 40px). Touch screens use md. TEMPORARY."
+        },
         "md": {
           "$value": "{size.44}",
           "$description": "Minimum touch target for medium controls"
@@ -32,7 +36,7 @@
     },
     "marker": {
       "$value": "{size.8}",
-      "$description": "Small dot marking a position, e.g. the reading map cells. TEMPORARY."
+      "$description": "Small dot marking a position, e.g. timeline rows. TEMPORARY."
     }
   },
   "border-width": {
@@ -63,7 +67,7 @@
     "$type": "shadow",
     "floating": {
       "$value": "{shadow.md}",
-      "$description": "Floating surfaces: header pill, reading controller"
+      "$description": "Floating surfaces. Not used by the header pill since spec v3 (no shadow)."
     }
   }
 }

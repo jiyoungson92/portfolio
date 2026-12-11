@@ -7,7 +7,7 @@ import Markdoc, { type Node as MarkdocNode, type RenderableTreeNode } from "@mar
 import { createReader } from "@keystatic/core/reader";
 import { cacheLife } from "next/cache";
 import keystaticConfig from "../../keystatic.config";
-import type { CaseSummary } from "./work";
+import type { CaseSummary, CaseSummaryGroup } from "./work";
 
 const reader = () => createReader(process.cwd(), keystaticConfig);
 
@@ -33,39 +33,44 @@ function contentVersion(): string {
 export type ContentImage = { src: string | null; alt: string };
 
 export type CaseDetail = CaseSummary & {
-  period: string;
+  role: string;
+  summary: CaseSummaryGroup;
   client: string;
   website: string | null;
   cover: ContentImage;
-  metrics: { value: string; label: string; description: string }[];
-  awards: { name: string; year: number | null }[];
-  brief: { outcome: string; context: string; contextImage: ContentImage };
-  standard: {
-    challenge: string;
-    challengeImage: ContentImage;
-    decisions: { title: string; body: string; image: ContentImage }[];
-  };
-  /** Markdoc render trees (plain objects), rendered by src/app/(site)/markdoc.tsx. */
-  deep: { process: RenderableTreeNode; learnings: RenderableTreeNode };
+  /** The full story (Deep dive): a Markdoc render tree (plain objects), rendered by src/app/(site)/markdoc.tsx. */
+  body: RenderableTreeNode;
 };
 
 type CaseEntry = NonNullable<Awaited<ReturnType<ReturnType<typeof reader>["collections"]["cases"]["read"]>>>;
 
 const image = (value: { image: string | null; alt: string }): ContentImage => ({ src: value.image, alt: value.alt });
 
+type PublicCase = Extract<CaseEntry["visibility"], { discriminant: "public" }>["value"];
+
+function summaryGroup(summary: PublicCase["summary"]): CaseSummaryGroup {
+  return {
+    outcome: summary.outcome,
+    context: summary.context,
+    metrics: summary.metrics.map((m) => ({ ...m })),
+    award: summary.award || null,
+    keyDecision: summary.keyDecision,
+  };
+}
+
 function summarise(slug: string, entry: CaseEntry): CaseSummary {
   const pub = entry.visibility.discriminant === "public" ? entry.visibility.value : null;
   return {
     slug,
     title: entry.title,
-    role: entry.role,
+    period: entry.period,
     disciplines: [...entry.disciplines],
     timelineYear: entry.timelineYear,
     current: entry.current,
     featuredOrder: entry.featured.discriminant ? entry.featured.value.order : null,
     isProtected: pub === null,
-    outcome: pub?.brief.outcome ?? null,
-    firstDecision: pub?.standard.decisions[0]?.title ?? null,
+    role: pub?.role ?? null,
+    summary: pub ? summaryGroup(pub.summary) : null,
     cover: pub ? image(pub.cover) : null,
   };
 }
@@ -96,7 +101,7 @@ export async function getPublicCaseSlugs(): Promise<string[]> {
   return (await getCaseSummaries()).filter((c) => !c.isProtected).map((c) => c.slug);
 }
 
-/** One public case with all depths, or null (unknown or protected). */
+/** One public case with its summary and full story, or null (unknown or protected). */
 export async function getCase(slug: string): Promise<CaseDetail | null> {
   return getCaseCached(contentVersion(), slug);
 }
@@ -110,19 +115,12 @@ async function getCaseCached(version: string, slug: string): Promise<CaseDetail 
   const pub = entry.visibility.value;
   return {
     ...summarise(slug, entry),
-    period: pub.period,
+    role: pub.role,
+    summary: summaryGroup(pub.summary),
     client: pub.client,
     website: pub.website,
     cover: image(pub.cover),
-    metrics: pub.metrics.map((m) => ({ ...m })),
-    awards: pub.awards.map((a) => ({ ...a })),
-    brief: { outcome: pub.brief.outcome, context: pub.brief.context, contextImage: image(pub.brief.contextImage) },
-    standard: {
-      challenge: pub.standard.challenge,
-      challengeImage: image(pub.standard.challengeImage),
-      decisions: pub.standard.decisions.map((d) => ({ title: d.title, body: d.body, image: image(d.image) })),
-    },
-    deep: { process: await renderTree(entry.process), learnings: await renderTree(entry.learnings) },
+    body: await renderTree(entry.body),
   };
 }
 

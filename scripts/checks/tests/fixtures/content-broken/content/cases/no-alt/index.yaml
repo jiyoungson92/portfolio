@@ -1,6 +1,6 @@
 # Deliberately wrong: an image without alt text, and an image path whose file doesn't exist.
 title: No Alt
-role: Designer
+period: "2023"
 disciplines:
   - UI
 timelineYear: 2023
@@ -10,6 +10,7 @@ featured:
 visibility:
   discriminant: public
   value:
+    role: Designer
     cover:
       image: /images/cases/no-alt/cover.png
       alt: ''

@@ -1,0 +1,9 @@
+{
+  "blur": {
+    "$type": "dimension",
+    "translucent": {
+      "$value": "{blur.16}",
+      "$description": "Backdrop blur behind translucent bars (color.background.translucent). TEMPORARY."
+    }
+  }
+}

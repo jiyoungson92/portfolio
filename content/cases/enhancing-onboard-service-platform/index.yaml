@@ -1,0 +1,30 @@
+title: Enhancing Onboard Service Platform
+period: 2018 to 2019
+disciplines:
+  - Research
+  - concept
+  - UX/UI design
+timelineYear: 2018
+current: false
+featured:
+  discriminant: true
+  value:
+    order: 2
+visibility:
+  discriminant: public
+  value:
+    role: UX designer, in-house (from design intern)
+    client: Finnair
+    website: https://www.finnair.com/fi-en
+    cover:
+      image: null
+      alt: "[placeholder] Cover image for the Finnair onboard service case"
+    summary:
+      outcome: SkyControl lets cabin crew handle onboard orders and payments from their phones, so they can spend more time with passengers.
+      context: On an A350 long-haul flight, about 280 Economy passengers are served by 4 to 6 of the 7 to 9 cabin crew. Juggling payments, terminals and other tasks left crew only a few minutes per passenger.
+      metrics:
+        - value: +20%
+          label: onboard shopping sales (estimated)
+          description: ""
+      award: "Red Dot Award: Brands & Communication Design 2019"
+      keyDecision: New and past orders in one view

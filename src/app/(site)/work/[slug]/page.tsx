@@ -9,12 +9,13 @@ import { AskTrigger } from "../../ask";
 import { ContentImageView } from "../../content-image";
 import { container, dividedSection, plainList, sections, slot, textLink } from "../../layout-classes";
 import { MarkdocContent } from "../../markdoc";
-import { DepthGate, DepthHint } from "../../reading-bits";
+import { DeepDiveHint, ModeGate } from "../../reading-bits";
 import { MoreWork } from "../../work-bits";
 
 // Case page (design/prototype-spec.md §1, §4). Public cases from content/cases (docs/content.md).
 // Protected (NDA) cases have no page here; their content lives in a private repository (Step 9).
-// Depth: Brief = outcome, context, results. Standard adds challenge and key decisions. Deep adds process and learnings.
+// Always: back link, media, meta, title, outcome, context, results. Deep dive adds the full story (body);
+// in Highlights a hint offers the deep dive instead.
 
 export async function generateStaticParams() {
   return (await getPublicCaseSlugs()).map((slug) => ({ slug }));
@@ -22,7 +23,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">) {
   const c = await getCase((await params).slug);
-  return c ? { title: `${c.title} · Jiyoung Son`, description: c.brief.outcome } : {};
+  return c ? { title: `${c.title} · Jiyoung Son`, description: c.summary.outcome } : {};
 }
 
 function Paragraphs({ text }: { text: string }) {
@@ -89,68 +90,40 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
         <Heading id="case-title" level={1} size="page">
           {c.title}
         </Heading>
-        <Text size="lg">{c.brief.outcome}</Text>
-        <Paragraphs text={c.brief.context} />
-        <ContentImageView image={c.brief.contextImage} />
+        <Text size="lg">{c.summary.outcome}</Text>
+        <Paragraphs text={c.summary.context} />
         {c.website && (
           <a href={c.website} className={`self-start ${textLink}`}>
             Visit the website
           </a>
         )}
 
-        {c.metrics.length > 0 && (
+        {(c.summary.metrics.length > 0 || c.summary.award) && (
           <Part id="results-title" title="Results">
-            <ul className={`${plainList} grid grid-cols-fill-layout-card-min-width-sm gap-layout-card-gap`}>
-              {c.metrics.map((m) => (
-                <li key={`${m.value}-${m.label}`} className="flex flex-col gap-space-stack-md">
-                  <Heading level={3} size="section">
-                    {m.value}
-                  </Heading>
-                  <Text>{m.label}</Text>
-                  {m.description && <Text tone="secondary">{m.description}</Text>}
-                </li>
-              ))}
-            </ul>
-            {c.awards.length > 0 && (
-              <ul className={`${plainList} flex flex-col gap-space-stack-md`}>
-                {c.awards.map((a) => (
-                  <li key={a.name}>
-                    <Text>{a.year ? `${a.name}, ${a.year}` : a.name}</Text>
+            {c.summary.metrics.length > 0 && (
+              <ul className={`${plainList} grid grid-cols-2 breakpoint-desktop:grid-cols-4 gap-layout-card-gap`}>
+                {c.summary.metrics.map((m) => (
+                  <li key={`${m.value}-${m.label}`} className="flex flex-col gap-space-stack-md">
+                    <Heading level={3} size="section">
+                      {m.value}
+                    </Heading>
+                    <Text>{m.label}</Text>
+                    {m.description && <Text tone="secondary">{m.description}</Text>}
                   </li>
                 ))}
               </ul>
             )}
+            {c.summary.award && <Text>{c.summary.award}</Text>}
           </Part>
         )}
 
-        <DepthGate min="standard">
-          <Part id="challenge-title" title="The challenge">
-            <Paragraphs text={c.standard.challenge} />
-            <ContentImageView image={c.standard.challengeImage} />
-          </Part>
-          <Part id="decisions-title" title="Key decisions">
-            <ol className={`${plainList} flex flex-col gap-layout-card-gap`}>
-              {c.standard.decisions.map((d) => (
-                <li key={d.title} className="flex flex-col gap-space-stack-md">
-                  <Heading level={3}>{d.title}</Heading>
-                  <Paragraphs text={d.body} />
-                  <ContentImageView image={d.image} />
-                </li>
-              ))}
-            </ol>
-          </Part>
-        </DepthGate>
+        <ModeGate mode="deep">
+          <div className={dividedSection}>
+            <MarkdocContent tree={c.body} baseLevel={1} />
+          </div>
+        </ModeGate>
 
-        <DepthGate min="deep">
-          <Part id="process-title" title="Process">
-            <MarkdocContent tree={c.deep.process} baseLevel={3} />
-          </Part>
-          <Part id="learnings-title" title="What I learned">
-            <MarkdocContent tree={c.deep.learnings} baseLevel={3} />
-          </Part>
-        </DepthGate>
-
-        <DepthHint />
+        <DeepDiveHint />
 
         <div className="flex flex-wrap items-center gap-space-stack-md">
           <Text>Questions about this project?</Text>
