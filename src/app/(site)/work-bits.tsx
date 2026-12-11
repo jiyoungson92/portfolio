@@ -73,10 +73,14 @@ export function Metrics({ metrics }: { metrics: { value: string; label: string }
   );
 }
 
-/** The arrow at the end of a linked card or row, centered on the title's first line; it takes the link hover color with its `group`. */
-function Arrow() {
+/**
+ * The arrow at the end of a linked card or row; it takes the link hover color with its `group`.
+ * In a card it sits on the title's first line; in a row the row centers it vertically (owner, 8.3b).
+ */
+function Arrow({ onTitleLine = false }: { onTitleLine?: boolean }) {
+  const place = onTitleLine ? `${TITLE_LINE} h-lh` : "";
   return (
-    <span className={`${TITLE_LINE} flex-none flex items-center h-lh text-color-text-secondary group-hover:text-color-interactive-hover`}>
+    <span className={`${place} flex-none flex items-center text-color-text-secondary group-hover:text-color-interactive-hover`}>
       <ArrowRightIcon />
     </span>
   );
@@ -114,7 +118,7 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
             <Heading level={4} size="item" className="group-hover:text-color-interactive-hover">
               {c.title}
             </Heading>
-            <Arrow />
+            <Arrow onTitleLine />
           </div>
           {meta}
           {s ? (
@@ -176,7 +180,7 @@ function CaseRow({ c, deep }: { c: CaseSummary; deep: boolean }) {
   }
   return (
     <CaseLink c={c} className="bg-card-background px-card-padding py-space-stack-md">
-      <div className="flex items-start gap-space-stack-md">
+      <div className="flex items-center gap-space-stack-md">
         <div className="flex-1 min-w-[0] flex flex-col gap-space-stack-xs">
           <Heading level={4} size="item" className="group-hover:text-color-interactive-hover">
             {c.title}
