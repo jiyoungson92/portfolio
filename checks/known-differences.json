@@ -1629,6 +1629,49 @@
       "code": "Semantic variable font/size/band-title (new in 8.3c)",
       "figma": "Not created yet",
       "reason": "Step 8.3c (spec v3 About page, home How I work, 404): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3c)."
+    },
+    {
+      "id": "v3c-tag-component",
+      "match": {
+        "type": "component-code-only",
+        "component": "Tag"
+      },
+      "code": "Tag component (new in 8.3c): quiet label with an optional shape icon",
+      "figma": "Not created yet",
+      "reason": "Step 8.3c (spec v3 About page, home How I work, 404): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3c)."
+    },
+    {
+      "id": "v3c-primitive-size-16",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "size/16"
+      },
+      "code": "Primitive variable size/16 (new in 8.3c)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3c (spec v3 About page, home How I work, 404): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3c)."
+    },
+    {
+      "id": "v3c-semantic-size-icon-sm",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "size/icon/sm"
+      },
+      "code": "Semantic variable size/icon/sm (new in 8.3c)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3c (spec v3 About page, home How I work, 404): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3c)."
+    },
+    {
+      "id": "v3c-semantic-space-inline-sm",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "space/inline/sm"
+      },
+      "code": "Semantic variable space/inline/sm (new in 8.3c)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3c (spec v3 About page, home How I work, 404): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3c)."
     }
   ]
 }

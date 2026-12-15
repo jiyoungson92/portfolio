@@ -2,6 +2,12 @@
 
 Resolved items and past check results moved out of `gaps.md` (Step 5). Open questions stay in `gaps.md`; current rules are in the topic docs.
 
+## Resolved items (Step 8.3c Tag)
+
+| What | Resolution |
+| --- | --- |
+| Home skill tags wait for `Tag` | Owner ran `/add-component Tag new`. The home "How I work" lists the 8 skills as `Tag`s (`as="li"`, shape from `about.whatIDo`). The look's temporary values moved to the gaps row "`Tag` look". |
+
 ## Resolved items (Step 8.3c About page)
 
 | What | Decision | Status | Why |
@@ -173,4 +179,3 @@ Rules: text 4.5:1, large text 3:1, non-text UI (focus ring, control borders) 3:1
 Dark mode is not checked: dark values are a copy of light.
 
 Keyboard check (browser pane, `/dev`): Tab moves focus to the first Button (`:focus-visible` true) and shows a 2px solid `#3b6fd6` ring with a 2px offset. The next Tab skips disabled buttons. Measured heights: md 44px, sm 32px.
-

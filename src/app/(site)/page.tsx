@@ -3,6 +3,7 @@ import { Card } from "@/components/Card";
 import { Heading } from "@/components/Heading";
 import { Pattern } from "@/components/Pattern";
 import { Shape } from "@/components/Shape";
+import { Tag } from "@/components/Tag";
 import { Text } from "@/components/Text";
 import { getAbout, getCaseSummaries, getContact, getHero, getHomeHowIWork, getSideProjects, getWorkIntro, paragraphs, type SideProject } from "@/lib/content";
 import { AskTrigger } from "./ask";
@@ -117,13 +118,12 @@ export default async function Home() {
             <Text size="lg" className="max-w-layout-measure-lead">
               {homeHowIWork.sentence}
             </Text>
-            {/* The 8 skills (About → What I do). TEMPORARY plain labels: they become quiet Tag labels with shape icons
-                once the owner adds the Tag component (/add-component Tag new, gaps.md). */}
-            <ul className={`${plainList} flex flex-wrap gap-space-stack-md`}>
+            {/* The 8 skills (About → What I do) as quiet labels with their shape icons (spec §8). */}
+            <ul aria-label="What I do" className={`${plainList} flex flex-wrap gap-space-inline-sm`}>
               {about.whatIDo.map((s) => (
-                <li key={s.label}>
-                  <Text as="span">{s.label}</Text>
-                </li>
+                <Tag key={s.label} as="li" shape={s.shape}>
+                  {s.label}
+                </Tag>
               ))}
             </ul>
             <Link href="/about" className={`self-start ${textLink}`}>
