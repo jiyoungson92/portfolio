@@ -26,3 +26,13 @@ export const textLink = `text-color-interactive-default hover:text-color-interac
 
 /** Plain list reset for lists of cards or rows. */
 export const plainList = "list-none m-[0] p-[0]";
+
+/**
+ * Two-column section (spec v3 §8, About): heading left (layout.split.span.heading), content right
+ * (layout.split.span.content) from breakpoint.desktop; stacked below it. Use with splitHeading / splitContent.
+ */
+export const split = "grid grid-cols-layout-grid-columns gap-layout-card-gap";
+/** Left column: sticky inside its section from breakpoint.desktop only. */
+export const splitHeading =
+  "col-span-(--layout-grid-columns) breakpoint-desktop:col-span-(--layout-split-span-heading) flex flex-col gap-layout-card-gap self-start breakpoint-desktop:sticky breakpoint-desktop:top-layout-split-sticky-top";
+export const splitContent = "col-span-(--layout-grid-columns) breakpoint-desktop:col-span-(--layout-split-span-content) flex flex-col gap-space-stack-md";

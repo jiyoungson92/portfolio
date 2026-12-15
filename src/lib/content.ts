@@ -168,6 +168,7 @@ async function getHeroCached(version: string): Promise<Hero> {
   return { eyebrow: hero.eyebrow, headline: hero.headline, supportingLine: hero.supportingLine };
 }
 
+/** "How I work now" (About page). */
 export type HowIWork = { body: string; markers: string[] };
 
 export async function getHowIWork(): Promise<HowIWork> {
@@ -212,11 +213,17 @@ async function getContactCached(version: string): Promise<Contact> {
   return { heading: contact.heading, linkedin: contact.linkedin };
 }
 
+export type Skill = { label: string; shape: "pebble" | "leaf" | "sun" | "moon" | "drop" };
+
+export type ExperienceEntry = { role: string; company: string; city: string; dates: string; logo: string | null };
+
 export type About = {
+  title: string;
   intro: string;
-  experience: { company: string; role: string; period: string; description: string }[];
-  skills: string[];
-  outsideWork: string;
+  whatIDo: Skill[];
+  cv: string | null;
+  experience: ExperienceEntry[];
+  outsideWork: { text: string; image: ContentImage }[];
   portrait: ContentImage;
 };
 
@@ -230,12 +237,29 @@ async function getAboutCached(version: string): Promise<About> {
   void version; // only part of the cache key (contentVersion)
   const about = await reader().singletons.about.readOrThrow();
   return {
+    title: about.title,
     intro: about.intro,
+    whatIDo: about.whatIDo.map((s) => ({ ...s })),
+    cv: about.cv,
     experience: about.experience.map((e) => ({ ...e })),
-    skills: [...about.skills],
-    outsideWork: about.outsideWork,
+    outsideWork: about.outsideWork.map((o) => ({ text: o.text, image: image(o.image) })),
     portrait: image(about.portrait),
   };
+}
+
+/** Home "How I work": one sentence; the tags are About's What I do. */
+export type HomeHowIWork = { sentence: string };
+
+export async function getHomeHowIWork(): Promise<HomeHowIWork> {
+  return getHomeHowIWorkCached(contentVersion());
+}
+
+async function getHomeHowIWorkCached(version: string): Promise<HomeHowIWork> {
+  "use cache";
+  cacheLife("max");
+  void version; // only part of the cache key (contentVersion)
+  const home = await reader().singletons.homeHowIWork.readOrThrow();
+  return { sentence: home.sentence };
 }
 
 /** Multiline text → paragraphs (blank line = new paragraph). */

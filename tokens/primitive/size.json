@@ -5,8 +5,14 @@
     "8": {
       "$value": "8px"
     },
+    "16": {
+      "$value": "16px"
+    },
     "20": {
       "$value": "20px"
+    },
+    "28": {
+      "$value": "28px"
     },
     "32": {
       "$value": "32px"
@@ -34,6 +40,29 @@
     },
     "1240": {
       "$value": "1240px"
+    },
+    "fluid": {
+      "$description": "Fluid sizes: $value is the largest size; the build writes clamp(min, …vw, max) between the viewport widths in $extensions (docs/tokens.md → Units). TEMPORARY values.",
+      "120-280": {
+        "$value": "280px",
+        "$extensions": {
+          "portfolio.fluid": {
+            "min": "120px",
+            "from": "360px",
+            "to": "1320px"
+          }
+        }
+      },
+      "300-480": {
+        "$value": "480px",
+        "$extensions": {
+          "portfolio.fluid": {
+            "min": "300px",
+            "from": "360px",
+            "to": "1320px"
+          }
+        }
+      }
     }
   },
   "border-width": {

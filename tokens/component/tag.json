@@ -1,0 +1,49 @@
+{
+  "tag": {
+    "$description": "Tag: a quiet, non-interactive label with an optional shape icon (spec v3 home How I work: 1px subtle border, no fill). One look, no variants or states. The shape icon uses the semantic size.icon.sm directly, like the shared icons.",
+    "border-color": {
+      "$type": "color",
+      "$value": "{color.border.subtle}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.default}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.control.padding-x.sm}"
+    },
+    "padding-y": {
+      "$type": "dimension",
+      "$value": "{space.control.padding-y.sm}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.inline.sm}"
+    },
+    "text-color": {
+      "$type": "color",
+      "$value": "{color.text.primary}"
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{font.family.body}"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font.weight.body}"
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{font.size.body.sm}"
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{font.line-height.control}"
+    }
+  }
+}

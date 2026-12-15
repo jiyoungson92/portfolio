@@ -3,21 +3,51 @@
     "$type": "dimension",
     "control": {
       "padding-x": {
-        "sm": { "$value": "{space.3}", "$description": "Horizontal padding inside small controls" },
-        "md": { "$value": "{space.4}", "$description": "Horizontal padding inside medium controls" }
+        "sm": {
+          "$value": "{space.3}",
+          "$description": "Horizontal padding inside small controls"
+        },
+        "md": {
+          "$value": "{space.4}",
+          "$description": "Horizontal padding inside medium controls"
+        }
       },
       "padding-y": {
-        "sm": { "$value": "{space.1}", "$description": "Vertical padding inside small controls" },
-        "md": { "$value": "{space.2}", "$description": "Vertical padding inside medium controls" }
+        "sm": {
+          "$value": "{space.1}",
+          "$description": "Vertical padding inside small controls"
+        },
+        "md": {
+          "$value": "{space.2}",
+          "$description": "Vertical padding inside medium controls"
+        }
       }
     },
     "container": {
-      "padding": { "$value": "{space.6}", "$description": "Inner padding of containers such as cards" }
+      "padding": {
+        "$value": "{space.6}",
+        "$description": "Inner padding of containers such as cards"
+      }
     },
     "stack": {
-      "xs": { "$value": "{space.1}", "$description": "Tight gap, e.g. a title and its meta line. TEMPORARY." },
-      "md": { "$value": "{space.3}", "$description": "Gap between vertically stacked items" },
-      "lg": { "$value": "{space.6}", "$description": "Loose gap, e.g. around a large card in a list. TEMPORARY." }
+      "xs": {
+        "$value": "{space.1}",
+        "$description": "Tight gap, e.g. a title and its meta line. TEMPORARY."
+      },
+      "md": {
+        "$value": "{space.3}",
+        "$description": "Gap between vertically stacked items"
+      },
+      "lg": {
+        "$value": "{space.6}",
+        "$description": "Loose gap, e.g. around a large card in a list. TEMPORARY."
+      }
+    },
+    "inline": {
+      "sm": {
+        "$value": "{space.2}",
+        "$description": "Gap between an icon and its label on one line, e.g. a Tag. TEMPORARY."
+      }
     }
   }
 }

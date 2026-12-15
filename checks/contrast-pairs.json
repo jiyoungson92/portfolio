@@ -135,6 +135,15 @@
       "rule": "The ultramarine name on the lemon highlighter (hover and keyboard focus) is at least 4.5:1."
     },
     {
+      "id": "text-on-band",
+      "fg": "color.text.on-band",
+      "bg": [
+        "color.background.band"
+      ],
+      "kind": "large-text",
+      "rule": "The large title on the colour band (About) is at least 3:1. Only large text goes on the band."
+    },
+    {
       "id": "highlight-text",
       "fg": "color.text.primary",
       "bg": [

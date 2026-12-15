@@ -170,6 +170,42 @@
         }
       }
     },
+    "band": {
+      "$description": "Full-width colour band at the top of a page, e.g. About (spec v3 §8).",
+      "height": {
+        "$value": "{size.fluid.300-480}",
+        "$description": "Band height: ~300px on a phone, 480px on wide screens (spec: 340 → 480, mobile ~300). TEMPORARY."
+      },
+      "portrait-width": {
+        "$value": "{size.fluid.120-280}",
+        "$description": "Pebble-shaped portrait on the band's right. TEMPORARY."
+      }
+    },
+    "split": {
+      "$description": "Two-column sections from breakpoint.desktop: heading left, content right (spec v3 §8, About).",
+      "span": {
+        "heading": {
+          "$type": "number",
+          "$value": "{column.4}",
+          "$description": "Heading columns"
+        },
+        "content": {
+          "$type": "number",
+          "$value": "{column.8}",
+          "$description": "Content columns"
+        }
+      },
+      "sticky-top": {
+        "$value": "{space.24}",
+        "$description": "How far below the viewport top a sticky left heading stops (clears the header pill, as layout.timeline.sticky-top). TEMPORARY."
+      }
+    },
+    "not-found": {
+      "shape-width": {
+        "$value": "{size.fluid.120-280}",
+        "$description": "The one playful shape on the 404 page. TEMPORARY."
+      }
+    },
     "floating": {
       "offset": {
         "$value": "{space.4}",

@@ -22,6 +22,10 @@
       },
       "accent": {
         "$value": "{color.ultramarine.500}"
+      },
+      "band": {
+        "$value": "{color.viridian.500}",
+        "$description": "Full-width colour band at the top of a page, e.g. About (spec v3 §8: one token, viridian for now). Text on it: text.on-band."
       }
     },
     "text": {
@@ -36,6 +40,10 @@
       },
       "disabled": {
         "$value": "{color.warm.600}"
+      },
+      "on-band": {
+        "$value": "{color.warm.50}",
+        "$description": "Large text on color.background.band (surface color). At least 3:1, so large text only."
       }
     },
     "border": {

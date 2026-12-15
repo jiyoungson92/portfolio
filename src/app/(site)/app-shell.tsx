@@ -6,10 +6,10 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { AskProvider } from "./ask";
 import { container } from "./layout-classes";
 
-// About stays a home section until the /about page is built (design/prototype-spec.md §8, gaps.md).
+// Header links (design/prototype-spec.md §1). Only /about can be the current page: links with # never are.
 const LINKS = [
   { href: "/#work", label: "Work" },
-  { href: "/#about", label: "About" },
+  { href: "/about", label: "About" },
   { href: "/#contact", label: "Contact" },
 ];
 

@@ -1,9 +1,11 @@
+import Link from "next/link";
 import { Card } from "@/components/Card";
 import { Heading } from "@/components/Heading";
 import { Pattern } from "@/components/Pattern";
 import { Shape } from "@/components/Shape";
+import { Tag } from "@/components/Tag";
 import { Text } from "@/components/Text";
-import { getAbout, getCaseSummaries, getContact, getHero, getHowIWork, getSideProjects, getWorkIntro, paragraphs, type SideProject } from "@/lib/content";
+import { getAbout, getCaseSummaries, getContact, getHero, getHomeHowIWork, getSideProjects, getWorkIntro, paragraphs, type SideProject } from "@/lib/content";
 import { AskTrigger } from "./ask";
 import { ContactEmail } from "./contact-email";
 import { ContentImageView } from "./content-image";
@@ -37,12 +39,12 @@ function SideMedia({ project, index }: { project: SideProject; index: number }) 
 }
 
 export default async function Home() {
-  const [hero, cases, workIntro, howIWork, sideProjects, about, contact] = await Promise.all([
+  const [hero, cases, workIntro, sideProjects, homeHowIWork, about, contact] = await Promise.all([
     getHero(),
     getCaseSummaries(),
     getWorkIntro(),
-    getHowIWork(),
     getSideProjects(),
+    getHomeHowIWork(),
     getAbout(),
     getContact(),
   ]);
@@ -79,29 +81,6 @@ export default async function Home() {
           </div>
         </section>
 
-        <section id="how-i-work" aria-labelledby="how-title" className={`${container} grid grid-cols-layout-grid-columns gap-layout-card-gap`}>
-          <Heading id="how-title" level={2} size="section" className="col-span-(--layout-grid-columns)">
-            How I work now
-          </Heading>
-          <div className="col-span-(--layout-grid-columns) breakpoint-desktop:col-span-(--layout-hero-span-text) flex flex-col gap-space-stack-md">
-            {paragraphs(howIWork.body).map((t) => (
-              <Text key={t} size="lg">
-                {t}
-              </Text>
-            ))}
-          </div>
-          <ul className={`${plainList} col-span-(--layout-grid-columns) breakpoint-desktop:col-span-(--layout-hero-span-media) flex flex-col gap-space-stack-md`}>
-            {howIWork.markers.map((m) => (
-              <li key={m} className="flex items-start gap-space-stack-md">
-                <span className="flex items-center h-lh text-text-size-lg leading-text-line-height" aria-hidden="true">
-                  <Shape name="pebble" color="color.shape.3" className="size-size-marker-lg" />
-                </span>
-                <Text size="lg">{m}</Text>
-              </li>
-            ))}
-          </ul>
-        </section>
-
         <section id="side-projects" aria-labelledby="side-title" className={container}>
           <div className="flex flex-col gap-layout-card-gap">
             <Heading id="side-title" level={2} size="section">
@@ -131,40 +110,25 @@ export default async function Home() {
           </div>
         </section>
 
-        <section id="about" aria-labelledby="about-title" className={`${container} ${dividedSection}`}>
+        <section id="how-i-work" aria-labelledby="how-title" className={`${container} ${dividedSection}`}>
           <div className="flex flex-col gap-layout-card-gap">
-            <Heading id="about-title" level={2} size="section">
-              About
+            <Heading id="how-title" level={2} size="section">
+              How I work
             </Heading>
-            {paragraphs(about.intro).map((t) => (
-              <Text key={t} size="lg">
-                {t}
-              </Text>
-            ))}
-            <Heading level={3}>Experience</Heading>
-            <ul className={`${plainList} flex flex-col gap-space-stack-md`}>
-              {about.experience.map((e) => (
-                <li key={`${e.company}-${e.period}`} className="flex flex-col">
-                  <Text>
-                    {e.role}, {e.company}
-                  </Text>
-                  <Text tone="secondary" size="sm">
-                    {e.period}
-                  </Text>
-                  {e.description && <Text tone="secondary">{e.description}</Text>}
-                </li>
+            <Text size="lg" className="max-w-layout-measure-lead">
+              {homeHowIWork.sentence}
+            </Text>
+            {/* The 8 skills (About → What I do) as quiet labels with their shape icons (spec §8). */}
+            <ul aria-label="What I do" className={`${plainList} flex flex-wrap gap-space-inline-sm`}>
+              {about.whatIDo.map((s) => (
+                <Tag key={s.label} as="li" shape={s.shape}>
+                  {s.label}
+                </Tag>
               ))}
             </ul>
-            <Heading level={3}>Skills</Heading>
-            <Text>{about.skills.join(" · ")}</Text>
-            {about.outsideWork && (
-              <>
-                <Heading level={3}>Outside work</Heading>
-                {paragraphs(about.outsideWork).map((t) => (
-                  <Text key={t}>{t}</Text>
-                ))}
-              </>
-            )}
+            <Link href="/about" className={`self-start ${textLink}`}>
+              More about me
+            </Link>
           </div>
         </section>
 

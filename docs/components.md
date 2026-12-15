@@ -69,6 +69,27 @@ Static container only. A fully clickable card is a deferred decision (`docs/deci
 
 Color tokens: no new colors. `horizontal` reuses `card.background` and `card.media.background`; `card.border-color` is not used by it (transparent border, spec v3 §5: no border).
 
+## Tag
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `shape` | `ShapeName` | none | Decorative shape before the label (`size.icon.sm`, `color.shape.1`, `aria-hidden`). Use the small round shapes: pebble, leaf, sun, moon, drop |
+| `as` | `"span" \| "li"` | `"span"` | `li` inside a `<ul>` |
+| `children` | `ReactNode` | | The label |
+| …rest | native props | | `aria-*`, `className` (layout only), `ref` |
+
+A quiet label (spec v3 home "How I work": 1px subtle border, no fill, pill corners). Not interactive: no hover, focus or disabled state, never a filter or link. Used for the skills on the home page (`about.whatIDo`).
+
+### Color token combinations (`tag.*`)
+
+| Token | Created? | Why |
+| --- | --- | --- |
+| `border-color` | ✓ | `border.subtle` (structure, not something you operate: spec §10) |
+| `text-color` | ✓ | `text.primary` |
+| `background` | ✗ | No fill (`bg-transparent`) |
+| `*.hover` / `*.disabled` | ✗ | Not interactive, so no states |
+| icon color | ✗ | The icon is a `Shape`; its color comes from `shape.color.1` |
+
 ## Shape
 
 Decorative cut-paper shape. Rules and roles: `docs/shapes.md`.
