@@ -43,8 +43,10 @@
   --ratio-16-10: 16 / 10;
   --blur-16: 16px; /** spec v3: header pill backdrop blur. */
   --breakpoint-768: 768px;
+  --column-4: 4;
   --column-5: 5;
   --column-7: 7;
+  --column-8: 8;
   --column-12: 12;
   --motion-duration-short: 0.15s;
   --motion-duration-medium: 0.35s;
@@ -62,6 +64,7 @@
   --shadow-md: 0px 8px 24px 0px #1e1a161f; /** Soft lift: ink at 12%. */
   --size-8: 8px;
   --size-20: 20px;
+  --size-28: 28px;
   --size-32: 32px;
   --size-40: 40px;
   --size-44: 44px;
@@ -71,6 +74,8 @@
   --size-480: 480px;
   --size-560: 560px;
   --size-1240: 1240px;
+  --size-fluid-120-280: clamp(7.5rem, 3.75rem + 16.6667vw, 17.5rem);
+  --size-fluid-300-480: clamp(18.75rem, 14.5313rem + 18.75vw, 30rem);
   --border-width-1: 1px;
   --border-width-2: 2px;
   --border-width-1-5: 1.5px;
@@ -105,6 +110,7 @@
   --font-size-fluid-40-80: clamp(2.5rem, 1.5625rem + 4.1667vw, 5rem);
   --font-size-fluid-40-72: clamp(2.5rem, 1.75rem + 3.3333vw, 4.5rem);
   --font-size-fluid-30-48: clamp(1.875rem, 1.4531rem + 1.875vw, 3rem);
+  --font-size-fluid-96-280: clamp(6rem, 1.6875rem + 19.1667vw, 17.5rem);
   --font-line-height-tight: 1.1;
   --font-line-height-snug: 1.25;
   --font-line-height-normal: 1.5;
@@ -124,10 +130,12 @@
   --color-background-translucent: var(--color-surface-alpha-72); /** Translucent bar over the page (header pill), always with blur.translucent behind it. TEMPORARY. */
   --color-background-highlight: var(--color-lemon-500); /** Highlighter behind text on hover and focus (header short name). Text on it: accent.default or text.primary. */
   --color-background-accent: var(--color-ultramarine-500); /** Ultramarine surface that inverse controls sit on, e.g. the hero lake (spec v3 §3). */
+  --color-background-band: var(--color-viridian-500); /** Full-width colour band at the top of a page, e.g. About (spec v3 §8: one token, viridian for now). Text on it: text.on-band. */
   --color-text-primary: var(--color-warm-900); /** Default text */
   --color-text-secondary: var(--color-warm-600); /** Supporting text */
   --color-text-on-interactive: var(--color-warm-50); /** Text on filled interactive backgrounds */
   --color-text-disabled: var(--color-warm-600); /** Labels of disabled controls */
+  --color-text-on-band: var(--color-warm-50); /** Large text on color.background.band (surface color). At least 3:1, so large text only. */
   --color-border-strong: var(--color-warm-900); /** Borders of things you can operate (buttons, controller, header pill): ink. Must be at least 3:1 against backgrounds. */
   --color-border-subtle: var(--color-warm-300); /** Structure: section dividers, list and metric rules, card borders */
   --color-border-hairline: var(--color-overlay-10); /** 1px hairline around the translucent header pill. Decorative: the controls inside carry their own contrast. TEMPORARY. */
@@ -169,6 +177,7 @@
   --size-icon-md: var(--size-20); /** Small inline icons (close, send, chat). TEMPORARY. */
   --size-marker: var(--size-8); /** Small dot marking a position, e.g. timeline rows. TEMPORARY. */
   --size-marker-lg: var(--size-20); /** Larger marker for milestones, e.g. the lemon pebble of a Selected case on the timeline. TEMPORARY. */
+  --size-logo: var(--size-28); /** Company logo next to an Experience entry (spec v3 §8: 28px). */
   --border-width-default: var(--border-width-1); /** Default border */
   --border-width-strong: var(--border-width-1-5); /** Borders of things you can operate (with color.border.strong) */
   --space-control-padding-x-sm: var(--space-3); /** Horizontal padding inside small controls */
@@ -195,6 +204,7 @@
   --font-size-hero: var(--font-size-fluid-40-80); /** Hero sentence (display font), 40 → 80px with the viewport */
   --font-size-page: var(--font-size-fluid-40-72); /** Page titles (case title, About), 40 → 72px with the viewport (owner, Step 8.3a). The viewport range is TEMPORARY. */
   --font-size-section: var(--font-size-fluid-30-48); /** Section headings, 30 → 48px with the viewport. TEMPORARY range. */
+  --font-size-band-title: var(--font-size-fluid-96-280); /** The very large page title on a colour band, e.g. "About" (spec v3 §8: ~110 → 280px; 96px at the small end so it fits a 375px screen). TEMPORARY. */
   --font-size-timeline-year: var(--font-size-650); /** Year labels beside the Work timeline rail (spec v3 §5: 26px). TEMPORARY. */
   --font-line-height-display: var(--font-line-height-tight);
   --font-line-height-body: var(--font-line-height-normal);
@@ -244,6 +254,12 @@
   --layout-hero-shape-fragment-rotate: var(--angle-20);
   --layout-hero-ask-left: var(--percent-66);
   --layout-hero-ask-top: var(--percent-65);
+  --layout-band-height: var(--size-fluid-300-480); /** Band height: ~300px on a phone, 480px on wide screens (spec: 340 → 480, mobile ~300). TEMPORARY. */
+  --layout-band-portrait-width: var(--size-fluid-120-280); /** Pebble-shaped portrait on the band's right. TEMPORARY. */
+  --layout-split-span-heading: var(--column-4); /** Heading columns */
+  --layout-split-span-content: var(--column-8); /** Content columns */
+  --layout-split-sticky-top: var(--space-24); /** How far below the viewport top a sticky left heading stops (clears the header pill, as layout.timeline.sticky-top). TEMPORARY. */
+  --layout-not-found-shape-width: var(--size-fluid-120-280); /** The one playful shape on the 404 page. TEMPORARY. */
   --layout-floating-offset: var(--space-4); /** Distance of floating things (header pill) from the viewport edge: 16px (spec v3) */
   --layout-floating-menu-max-width: var(--size-320); /** Below breakpoint.desktop: widest the row of links in the floating Menu pill gets while it opens (wider than the links). TEMPORARY. */
   --layout-measure-lead: var(--measure-34); /** Widest a lead paragraph gets (hero supporting line, spec v3 §3: ~34em) */
@@ -442,10 +458,12 @@
   --color-background-translucent: var(--color-surface-alpha-72);
   --color-background-highlight: var(--color-lemon-500);
   --color-background-accent: var(--color-ultramarine-500);
+  --color-background-band: var(--color-viridian-500); /** Full-width colour band at the top of a page, e.g. About (spec v3 §8: one token, viridian for now). Text on it: text.on-band. */
   --color-text-primary: var(--color-warm-900);
   --color-text-secondary: var(--color-warm-600);
   --color-text-on-interactive: var(--color-warm-50);
   --color-text-disabled: var(--color-warm-600);
+  --color-text-on-band: var(--color-warm-50); /** Large text on color.background.band (surface color). At least 3:1, so large text only. */
   --color-border-strong: var(--color-warm-900);
   --color-border-subtle: var(--color-warm-300);
   --color-border-hairline: var(--color-overlay-10);

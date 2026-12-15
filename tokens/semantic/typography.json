@@ -66,6 +66,10 @@
         "$value": "{font.size.fluid.30-48}",
         "$description": "Section headings, 30 → 48px with the viewport. TEMPORARY range."
       },
+      "band-title": {
+        "$value": "{font.size.fluid.96-280}",
+        "$description": "The very large page title on a colour band, e.g. \"About\" (spec v3 §8: ~110 → 280px; 96px at the small end so it fits a 375px screen). TEMPORARY."
+      },
       "timeline-year": {
         "$value": "{font.size.650}",
         "$description": "Year labels beside the Work timeline rail (spec v3 §5: 26px). TEMPORARY."

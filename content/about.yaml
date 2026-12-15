@@ -1,12 +1,96 @@
-intro: '[placeholder] Introduction'
+title: Curious by nature, driven by design
+intro: >-
+  Hi, I'm a designer based in Helsinki. In 9+ years of design, from graphic design to UX/UI and product design,
+  I've worked across in-house teams and consultancies, shaping digital products that are not only functional but
+  genuinely meaningful.
+
+
+  For me, design is about making complex things simple and human. I love turning abstract ideas into intuitive
+  experiences that bring clarity, joy and ease to people's everyday lives. I approach each challenge with a
+  user-centred mindset and a product-thinking lens, balancing what users need with what the business values.
+
+
+  People I've worked with often describe me as a "ray of sunlight." I care about clear communication and building
+  trust and openness in a team, because creativity flows best when people feel safe, encouraged and inspired.
+
+
+  Lately my curiosity has led me to code: I built this site myself, on a design system that both people and AI can
+  read. I'm always curious, always learning, and always looking to design with purpose.
+whatIDo:
+  - label: UX/UI design
+    shape: pebble
+  - label: Concept development
+    shape: sun
+  - label: User research
+    shape: drop
+  - label: Service design
+    shape: leaf
+  - label: Strategic design
+    shape: moon
+  - label: Design systems
+    shape: pebble
+  - label: Accessibility
+    shape: leaf
+  - label: Design to code with AI
+    shape: sun
+cv: null
 experience:
-  - company: '[placeholder] Company'
-    role: '[placeholder] Role'
-    period: '[placeholder] Period'
-    description: '[placeholder] Description'
-skills:
-  - '[placeholder] Skill'
-outsideWork: '[placeholder] Outside work'
+  - role: Senior Digital Product Designer
+    company: KONE
+    city: Espoo
+    dates: Dec 2025 – Current
+    logo: null
+  - role: Lead Designer
+    company: Foundation Clinic
+    city: Helsinki
+    dates: Oct – Nov 2025
+    logo: null
+  - role: Senior Designer, Experience Design
+    company: Nordkapp
+    city: Helsinki
+    dates: Jun 2022 – Jul 2025
+    logo: null
+  - role: Product Designer
+    company: Nordkapp
+    city: Helsinki
+    dates: Aug 2021 – Jun 2022
+    logo: null
+  - role: UX Designer
+    company: HERE Technologies
+    city: Tampere
+    dates: Jan – Aug 2021
+    logo: null
+  - role: Designer
+    company: Finnair
+    city: Vantaa
+    dates: Sep 2018 – Dec 2020
+    logo: null
+  - role: Design Trainee
+    company: KONE
+    city: Espoo
+    dates: May – Aug 2018
+    logo: null
+outsideWork:
+  - text: >-
+      I started playing tennis to connect with my dad, who has played for over 40 years. Now it's one of my
+      favourite weekly rituals.
+    image:
+      image: null
+      alt: '[placeholder] Playing tennis'
+  - text: I run about 100 km every month (except during Finnish winters, I'm only human).
+    image:
+      image: null
+      alt: '[placeholder] Running'
+  - text: I recently finished my first home renovation. Making a space feel like "me" is incredibly satisfying.
+    image:
+      image: null
+      alt: '[placeholder] The renovated home'
+  - text: >-
+      I'm (re)learning Finnish, along with AI in design and UX measurement, because staying curious is part of who
+      I am.
+    image:
+      image: null
+      alt: '[placeholder] Learning Finnish'
 portrait:
   image: null
   alt: '[placeholder] Portrait'

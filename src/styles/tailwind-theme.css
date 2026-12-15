@@ -4,7 +4,7 @@
  */
 
 /* Tailwind theme: tokens only (docs/tokens.md → Tailwind). Class = utility + token name, e.g. bg-color-background-page. */
-/* No theme namespace in Tailwind, use the variable shorthand: --angle-0, --angle-12, --angle-20, --angle-24, --angle-neg-12, --column-5, --column-7, --column-12, --motion-duration-short, --motion-duration-medium, --motion-duration-medium-long, --motion-duration-long, --motion-duration-ambient, --motion-scale-60, --motion-interaction-duration, --motion-playful-wiggle-duration, --motion-playful-spin-duration, --motion-playful-rotate-duration, --motion-fold-duration, --motion-fold-scale, --motion-highlight-duration, --motion-movement-duration, --border-width-1, --border-width-2, --border-width-1-5, --border-width-default, --border-width-strong, --layout-grid-columns, --layout-hero-span-text, --layout-hero-span-media, --layout-hero-shape-lake-rotate, --layout-hero-shape-moon-rotate, --layout-hero-shape-sun-rotate, --layout-hero-shape-pebble-rotate, --layout-hero-shape-fragment-rotate, --focus-ring-width, --focus-ring-offset, --ask-chat-composer-border-width, --ask-chat-focus-ring-width, --ask-chat-focus-ring-offset, --button-border-width, --button-focus-ring-width, --button-focus-ring-offset, --button-transition-duration, --card-border-width, --dialog-border-width, --reading-controller-focus-ring-width, --reading-controller-focus-ring-offset, --reading-controller-transition-duration, --reading-controller-slide-transition-duration, --shape-wiggle-duration, --shape-spin-duration, --shape-rotate-duration, --site-header-border-width, --site-header-divider-border-width, --site-header-focus-ring-width, --site-header-focus-ring-offset, --site-header-transition-duration, --site-header-fold-duration, --site-header-fold-scale, --site-header-highlight-transition-duration, --site-header-menu-duration */
+/* No theme namespace in Tailwind, use the variable shorthand: --angle-0, --angle-12, --angle-20, --angle-24, --angle-neg-12, --column-4, --column-5, --column-7, --column-8, --column-12, --motion-duration-short, --motion-duration-medium, --motion-duration-medium-long, --motion-duration-long, --motion-duration-ambient, --motion-scale-60, --motion-interaction-duration, --motion-playful-wiggle-duration, --motion-playful-spin-duration, --motion-playful-rotate-duration, --motion-fold-duration, --motion-fold-scale, --motion-highlight-duration, --motion-movement-duration, --border-width-1, --border-width-2, --border-width-1-5, --border-width-default, --border-width-strong, --layout-grid-columns, --layout-hero-span-text, --layout-hero-span-media, --layout-hero-shape-lake-rotate, --layout-hero-shape-moon-rotate, --layout-hero-shape-sun-rotate, --layout-hero-shape-pebble-rotate, --layout-hero-shape-fragment-rotate, --layout-split-span-heading, --layout-split-span-content, --focus-ring-width, --focus-ring-offset, --ask-chat-composer-border-width, --ask-chat-focus-ring-width, --ask-chat-focus-ring-offset, --button-border-width, --button-focus-ring-width, --button-focus-ring-offset, --button-transition-duration, --card-border-width, --dialog-border-width, --reading-controller-focus-ring-width, --reading-controller-focus-ring-offset, --reading-controller-transition-duration, --reading-controller-slide-transition-duration, --shape-wiggle-duration, --shape-spin-duration, --shape-rotate-duration, --site-header-border-width, --site-header-divider-border-width, --site-header-focus-ring-width, --site-header-focus-ring-offset, --site-header-transition-duration, --site-header-fold-duration, --site-header-fold-scale, --site-header-highlight-transition-duration, --site-header-menu-duration */
 @theme inline {
   --*: initial;
   --color-color-warm-50: var(--color-warm-50);
@@ -27,10 +27,12 @@
   --color-color-background-translucent: var(--color-background-translucent);
   --color-color-background-highlight: var(--color-background-highlight);
   --color-color-background-accent: var(--color-background-accent);
+  --color-color-background-band: var(--color-background-band);
   --color-color-text-primary: var(--color-text-primary);
   --color-color-text-secondary: var(--color-text-secondary);
   --color-color-text-on-interactive: var(--color-text-on-interactive);
   --color-color-text-disabled: var(--color-text-disabled);
+  --color-color-text-on-band: var(--color-text-on-band);
   --color-color-border-strong: var(--color-border-strong);
   --color-color-border-subtle: var(--color-border-subtle);
   --color-color-border-hairline: var(--color-border-hairline);
@@ -87,6 +89,7 @@
   --shadow-shadow-floating: var(--shadow-floating);
   --spacing-size-8: var(--size-8);
   --spacing-size-20: var(--size-20);
+  --spacing-size-28: var(--size-28);
   --spacing-size-32: var(--size-32);
   --spacing-size-40: var(--size-40);
   --spacing-size-44: var(--size-44);
@@ -96,12 +99,15 @@
   --spacing-size-480: var(--size-480);
   --spacing-size-560: var(--size-560);
   --spacing-size-1240: var(--size-1240);
+  --spacing-size-fluid-120-280: var(--size-fluid-120-280);
+  --spacing-size-fluid-300-480: var(--size-fluid-300-480);
   --spacing-size-control-min-height-sm: var(--size-control-min-height-sm);
   --spacing-size-control-min-height-compact: var(--size-control-min-height-compact);
   --spacing-size-control-min-height-md: var(--size-control-min-height-md);
   --spacing-size-icon-md: var(--size-icon-md);
   --spacing-size-marker: var(--size-marker);
   --spacing-size-marker-lg: var(--size-marker-lg);
+  --spacing-size-logo: var(--size-logo);
   --spacing-space-0: var(--space-0);
   --spacing-space-1: var(--space-1);
   --spacing-space-2: var(--space-2);
@@ -144,6 +150,7 @@
   --text-font-size-fluid-40-80: var(--font-size-fluid-40-80);
   --text-font-size-fluid-40-72: var(--font-size-fluid-40-72);
   --text-font-size-fluid-30-48: var(--font-size-fluid-30-48);
+  --text-font-size-fluid-96-280: var(--font-size-fluid-96-280);
   --text-font-size-display-xs: var(--font-size-display-xs);
   --text-font-size-display-lg: var(--font-size-display-lg);
   --text-font-size-display-md: var(--font-size-display-md);
@@ -157,6 +164,7 @@
   --text-font-size-hero: var(--font-size-hero);
   --text-font-size-page: var(--font-size-page);
   --text-font-size-section: var(--font-size-section);
+  --text-font-size-band-title: var(--font-size-band-title);
   --text-font-size-timeline-year: var(--font-size-timeline-year);
   --leading-font-line-height-tight: var(--font-line-height-tight);
   --leading-font-line-height-snug: var(--font-line-height-snug);
@@ -210,6 +218,10 @@
   --spacing-layout-hero-shape-fragment-width: var(--layout-hero-shape-fragment-width);
   --spacing-layout-hero-ask-left: var(--layout-hero-ask-left);
   --spacing-layout-hero-ask-top: var(--layout-hero-ask-top);
+  --spacing-layout-band-height: var(--layout-band-height);
+  --spacing-layout-band-portrait-width: var(--layout-band-portrait-width);
+  --spacing-layout-split-sticky-top: var(--layout-split-sticky-top);
+  --spacing-layout-not-found-shape-width: var(--layout-not-found-shape-width);
   --spacing-layout-floating-offset: var(--layout-floating-offset);
   --spacing-layout-floating-menu-max-width: var(--layout-floating-menu-max-width);
   --spacing-layout-measure-lead: var(--layout-measure-lead);

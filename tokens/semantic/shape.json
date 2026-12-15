@@ -41,6 +41,10 @@
     "marker-lg": {
       "$value": "{size.20}",
       "$description": "Larger marker for milestones, e.g. the lemon pebble of a Selected case on the timeline. TEMPORARY."
+    },
+    "logo": {
+      "$value": "{size.28}",
+      "$description": "Company logo next to an Experience entry (spec v3 §8: 28px)."
     }
   },
   "border-width": {

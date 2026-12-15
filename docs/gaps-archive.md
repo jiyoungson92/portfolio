@@ -2,6 +2,14 @@
 
 Resolved items and past check results moved out of `gaps.md` (Step 5). Open questions stay in `gaps.md`; current rules are in the topic docs.
 
+## Resolved items (Step 8.3c About page)
+
+| What | Decision | Status | Why |
+| --- | --- | --- | --- |
+| 404 page has no header (8.2b) | Unmatched URLs render `src/app/(site)/not-found.tsx` inside the site layout through a catch-all route | Resolved (Step 8.3c) | Spec §11; `docs/decisions.md` → 404 page with the header. |
+| Not in the content model yet: where the About portrait is shown (8.2b) | On the About page's colour band, pebble-shaped, on the right (top right on mobile); the About schema was rebuilt for spec §8 and a home "How I work" singleton added | Resolved (Step 8.3c) | Owner's About redesign (spec §8). |
+| Skill tags: labels or filters (spec §11) | Quiet labels (1px subtle border, no fill, shape icon), no filtering | Resolved (owner, 8.3c) | Spec §8 home "How I work". |
+
 ## Resolved items (Step 8.3b home page)
 
 | What | Decision | Status | Why |

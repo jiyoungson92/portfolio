@@ -28,6 +28,9 @@ function imageWithAlt(label: string, directory: string, description?: string) {
 
 const required = { validation: { length: { min: 1 } } } as const;
 
+/** Shapes a skill tag can show (the whole shapes, not the fragments or the lake). */
+const SKILL_SHAPES = ["pebble", "leaf", "sun", "moon", "drop"] as const;
+
 export default config({
   storage: { kind: "local" },
   ui: { brand: { name: "Portfolio content" } },
@@ -180,7 +183,7 @@ export default config({
       },
     }),
     howIWork: singleton({
-      label: "How I work now",
+      label: "How I work now (About page)",
       path: "content/how-i-work",
       format: { data: "yaml" },
       schema: {
@@ -203,24 +206,57 @@ export default config({
         // It lives encoded in src/lib/contact-email.ts and the mailto link is built in the browser (docs/decisions.md).
       },
     }),
+    homeHowIWork: singleton({
+      label: "How I work (home)",
+      path: "content/home-how-i-work",
+      format: { data: "yaml" },
+      schema: {
+        sentence: fields.text({ label: "Sentence", description: "One sentence above the skill tags. The tags are the About page's \"What I do\" list.", multiline: true, ...required }),
+      },
+    }),
     about: singleton({
       label: "About",
       path: "content/about",
       format: { data: "yaml" },
       schema: {
-        intro: fields.text({ label: "Introduction", multiline: true, ...required }),
+        title: fields.text({ label: "Intro title", description: "Left heading of the first section, e.g. Curious by nature, driven by design.", ...required }),
+        intro: fields.text({ label: "Introduction", description: "Paragraphs separated by a blank line.", multiline: true, ...required }),
+        whatIDo: fields.array(
+          fields.object({
+            label: fields.text({ label: "Skill", ...required }),
+            shape: fields.select({
+              label: "Shape icon",
+              description: "Shown on the home page tags.",
+              options: SKILL_SHAPES.map((value) => ({ label: value, value })),
+              defaultValue: "pebble",
+            }),
+          }),
+          { label: "What I do", description: "Skills: a plain list on About, quiet label tags on the home page.", itemLabel: (props) => props.fields.label.value },
+        ),
+        cv: fields.url({ label: "CV link", description: "\"CV\" and \"View my CV\" are hidden until this is set." }),
         experience: fields.array(
           fields.object({
-            company: fields.text({ label: "Company", ...required }),
             role: fields.text({ label: "Role", ...required }),
-            period: fields.text({ label: "Period", ...required }),
-            description: fields.text({ label: "Description", multiline: true }),
+            company: fields.text({ label: "Company", ...required }),
+            city: fields.text({ label: "City", ...required }),
+            dates: fields.text({ label: "Dates", description: "Display text, e.g. Dec 2025 – Current.", ...required }),
+            logo: fields.image({
+              label: "Company logo",
+              description: "Optional. Shown at 28px; its alt text is the company name. Until it exists, a placeholder with the initial.",
+              directory: "public/images/logos",
+              publicPath: "/images/logos/",
+            }),
           }),
-          { label: "Experience", itemLabel: (props) => `${props.fields.company.value} · ${props.fields.role.value}` },
+          { label: "Experience", description: "Newest first.", itemLabel: (props) => `${props.fields.role.value} · ${props.fields.company.value}` },
         ),
-        skills: fields.array(fields.text({ label: "Skill", ...required }), { label: "Skills", itemLabel: (props) => props.value }),
-        outsideWork: fields.text({ label: "Outside work", multiline: true }),
-        portrait: imageWithAlt("Portrait", "about"),
+        outsideWork: fields.array(
+          fields.object({
+            text: fields.text({ label: "Text", multiline: true, ...required }),
+            image: imageWithAlt("Photo", "about"),
+          }),
+          { label: "Outside of work", description: "4 cards (2 × 2).", itemLabel: (props) => props.fields.text.value.slice(0, 40) },
+        ),
+        portrait: imageWithAlt("Portrait", "about", "Pebble-shaped on the top band."),
       },
     }),
   },

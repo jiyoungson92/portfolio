@@ -28,7 +28,7 @@ Testers found the 3x3 reading controller unfamiliar. v3 simplifies it and change
 - Selected work decided: Sokos, Finnair onboard service, Tender (in that order).
 - Work list has the 9 real titles (two typos fixed). Finnair case drafted.
 - About became its own page (/about). Home keeps a short About block with a "More about me" button.
-- About page: intro, Experience (full width), Skills (two cards with shape tags), Outside of work.
+- About page: see section 8 (redesigned Dec 2026: colour band hero, one two-column grid).
 - How I work now and Contact copy filled in. "Let's talk." uses the display font in ultramarine.
 - Superseded by 8.1/8.2 (already built, keep the code): Heading sizes are hero/page/section/item/small;
   mobile side padding is 16px; one breakpoint at 768px; the controller's horizontal axis reads
@@ -40,10 +40,9 @@ Testers found the 3x3 reading controller unfamiliar. v3 simplifies it and change
 1. Name (top left, not sticky) + header pill (sticky)
 2. Hero: eyebrow + one-sentence intro + supporting line, and the shape composition with "Ask about me"
 3. Work, 2018 to now: one timeline, Selected as large cards inside it (sand background section)
-4. How I work now
-5. Side projects (3 small cards)
-6. About (short) + "More about me" → /about
-7. Contact: green ribbon divider + "Let's talk."
+4. Side projects (3 small cards)
+5. How I work: one sentence + the 8 skills as quiet label tags + "More about me" → /about
+6. Contact: green ribbon divider + "Let's talk."
 
 **Case page** (/work/[slug]): back link, header media, meta, title, one-line outcome, short context,
 Results, then the full story (Deep dive). In Highlights, a hint offers "Take the deep dive".
@@ -163,7 +162,7 @@ Confirmed by the owner (Dec 2026): only Sokos and Finnair onboard are public. Th
 public repo keeps list metadata only (title, period, category, order). Titles checked by the owner (Dec 2026);
 the current-employer case uses a generic title without the product name.
 
-## 6. How I work now
+## 6. How I work now (now on the About page, section 8)
 
 - Text: "At KONE I work across several product teams on design consistency, accessibility and design system
   governance. I also help designers take small UI fixes from Figma to merged code with AI, and I built this
@@ -173,48 +172,53 @@ the current-employer case uses a generic title without the product name.
 
 ## 7. Side projects
 
-3 small cards after How I work now (titles from the old site, one-line descriptions [placeholder]):
+3 small cards after the Work section (titles from the old site, one-line descriptions [placeholder]):
 Laundry machine KPI trees (Strategy, 2025) · Ordering tomorrow's meal for homecare users (UX/UI, 2025) ·
 Music learning at home and on the go (Strategy, 2025). Media: tone-on-tone pebble check, lemon ribbon
 stripes, moon on viridian.
 
-## 8. About
+## 8. About page (/about), redesigned Dec 2026
 
-**Home (short)**: "For me, design is about making complex things simple and human. People I've worked with
-often describe me as a "ray of sunlight": I care about clear communication, trust and openness in a team."
-+ a small leaf shape + "More about me" (Button `text` or secondary) → /about.
+**Top band (hero):** full-width colour band (viridian for now; the band colour is a single token), about
+340 → 480px tall. "About" in the display font (Chelsea Market), very large (~110 → 280px), surface colour,
+sitting on the band's bottom edge at the content's left line. A pebble-shaped portrait placeholder on the right.
+No eyebrow, no other text in the band.
 
-**About page (/about)**, top to bottom:
-1. Eyebrow "Jiyoung, a.k.a. Rachel" + title "Curious by nature, driven by design" (Heading `page`)
-2. Intro: portrait (4:5, [placeholder photo]) left 5/12, four paragraphs right 7/12 (Appendix B)
-3. **Experience, full width** (not a narrow two-column): header row "Experience" + "View my CV" text link on
-   the right. One row per role: period (left, ~200px) | role in heading font + company muted (middle) |
-   city (right, aligned right). Subtle dividers. Mobile: stacked.
-4. **Skills: two cards** side by side (7/5): "Core craft" (surface, subtle border, "9+ years in design")
-   and "Now" (ultramarine background, surface text, "Where design meets code"). Skills are pill tags with a
-   small shape icon each.
-   - Open decision: tags currently look like buttons (strong border). Either soften them to `border.subtle`
-     so they read as labels, or make them real filters that show the cases using that skill. Ask before
-     building.
-5. Outside of work: 4 cards (photo [placeholder] + one line each, Appendix B)
-6. "See my work" button → home #work
+**One grid below the band:** every section uses the same two columns, heading left (4) and content right (8),
+like the "heading left, text right" sections on case pages. Left headings are one size (~34px), sticky while the
+section scrolls (desktop only). Hairline between sections; none between the band and the first section.
 
-**Experience rows**
-| Period | Role | Company | City |
-|---|---|---|---|
-| Dec 2025 to now | Senior Digital Product Designer | KONE | Espoo |
-| Oct to Nov 2025 | Lead Designer | Foundation Clinic | Helsinki |
-| 2022 to 2025 | Senior Designer, Experience Design | Nordkapp | Helsinki |
-| 2021 to 2022 | Product Designer | Nordkapp | Helsinki |
-| 2021 | User Experience Designer | HERE Technologies | Tampere |
-| 2018 to 2020 | Designer (from Design Intern) | Finnair | Helsinki |
-| 2018 | Design Trainee | KONE | Helsinki |
+1. **Intro:** left = "Curious by nature, driven by design" + two small lists below it:
+   **What I do** (the 8 skills as a plain list, no split) and **Contact** (Email · LinkedIn · CV).
+   Right = the 4 intro paragraphs (Appendix B, with the "9+ years of design" sentence).
+2. **How I work now** (moved here from the home page): the KONE paragraph + the three points.
+3. **Experience:** one entry per role, each entry: company logo (28px) + role title (same Heading level as the
+   timeline's other case rows, no new size);
+   then "Company, City"; then dates ("Dec 2025 – Current"), both in the same meta style as the timeline rows'
+   secondary text (13px, muted); hairline between entries. "View my CV" under the
+   left heading. Logos are the owner's image files (public/images/logos/, alt = company name); until then a
+   neutral placeholder with the initial.
+4. **Outside of work:** 4 cards in a 2 × 2 grid.
+- Mobile: each section stacks heading → content; cards in one column; band ~300px with the portrait top right.
+- Skills section and the Card accent variant: dropped (the plain "What I do" list replaces them).
 
-Source: the owner's LinkedIn profile export (Dec 2026). Earlier graphic design roles in Korea (Daon 2017,
-Gonggu Prince 2015) are left out unless the owner wants them.
+**Home page change:** "How I work now" is removed from the home page. The old home "About" block becomes
+**"How I work"** (after Side projects, before Contact): one sentence ("For me, design is about making complex
+things simple and human: user-centred, product-minded, and lately right where design meets code."), the 8 skills
+as quiet label tags with shape icons (1px subtle border, no fill), and "More about me".
 
-**Skills**: Core = UX/UI design, Concept development, User research, Service design, Strategic design.
-Now = Design systems, Accessibility, Design to code with AI.
+**Experience entries**
+| Role | Company, City | Dates |
+|---|---|---|
+| Senior Digital Product Designer | KONE, Espoo | Dec 2025 – Current |
+| Lead Designer | Foundation Clinic, Helsinki | Oct – Nov 2025 |
+| Senior Designer, Experience Design | Nordkapp, Helsinki | Jun 2022 – Jul 2025 |
+| Product Designer | Nordkapp, Helsinki | Aug 2021 – Jun 2022 |
+| UX Designer | HERE Technologies, Tampere | Jan – Aug 2021 |
+| Designer | Finnair, Vantaa | Sep 2018 – Dec 2020 |
+| Design Trainee | KONE, Espoo | May – Aug 2018 |
+
+Source: the owner's LinkedIn export and old site (Dec 2026). Nordkapp stays as two roles to show the promotion.
 
 ## 9. Contact
 
@@ -238,9 +242,10 @@ Now = Design systems, Accessibility, Design to code with AI.
 
 - Vermilion with text inside (if used later) fails 4.5:1 at 15px; use 19px bold or a darker vermilion.
 
-- Skill tags: labels (subtle border) or real filters (see 8.4).
-- 404 page without the header: add the header back, or keep a minimal 404.
-- Keystatic schema for How I work now, Contact, Experience, Skills, Outside of work (decided in 8.3).
+- Skill tags: quiet labels, not filters (decided in 8.3c).
+- 404 page: inside the site layout with the header pill (decided in 8.3c).
+- Keystatic schema for How I work (home), How I work now, Contact, Experience (with logo image), What I do,
+  Outside of work (decided in 8.3).
 - Heading `page` range 40 → 72px and the other temporary layout values: tune with real content.
 
 ---

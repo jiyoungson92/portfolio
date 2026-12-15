@@ -1453,6 +1453,182 @@
       "code": "Semantic variable layout/floating/menu-max-width (new in 8.3b)",
       "figma": "Not created yet",
       "reason": "Step 8.3b (mobile Menu pill that widens into a row of links): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
+    },
+    {
+      "id": "v3c-primitive-column-4",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "column/4"
+      },
+      "code": "Primitive variable column/4 (new in 8.3c)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3c (spec v3 About page, home How I work, 404): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3c)."
+    },
+    {
+      "id": "v3c-primitive-column-8",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "column/8"
+      },
+      "code": "Primitive variable column/8 (new in 8.3c)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3c (spec v3 About page, home How I work, 404): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3c)."
+    },
+    {
+      "id": "v3c-primitive-size-28",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "size/28"
+      },
+      "code": "Primitive variable size/28 (new in 8.3c)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3c (spec v3 About page, home How I work, 404): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3c)."
+    },
+    {
+      "id": "v3c-primitive-size-fluid-120-280",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "size/fluid/120-280"
+      },
+      "code": "Primitive variable size/fluid/120-280 (new in 8.3c)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3c (spec v3 About page, home How I work, 404): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3c)."
+    },
+    {
+      "id": "v3c-primitive-size-fluid-300-480",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "size/fluid/300-480"
+      },
+      "code": "Primitive variable size/fluid/300-480 (new in 8.3c)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3c (spec v3 About page, home How I work, 404): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3c)."
+    },
+    {
+      "id": "v3c-primitive-font-size-fluid-96-280",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "font/size/fluid/96-280"
+      },
+      "code": "Primitive variable font/size/fluid/96-280 (new in 8.3c)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3c (spec v3 About page, home How I work, 404): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3c)."
+    },
+    {
+      "id": "v3c-semantic-color-background-band",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "color/background/band"
+      },
+      "code": "Semantic variable color/background/band (new in 8.3c)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3c (spec v3 About page, home How I work, 404): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3c)."
+    },
+    {
+      "id": "v3c-semantic-color-text-on-band",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "color/text/on-band"
+      },
+      "code": "Semantic variable color/text/on-band (new in 8.3c)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3c (spec v3 About page, home How I work, 404): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3c)."
+    },
+    {
+      "id": "v3c-semantic-layout-band-height",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/band/height"
+      },
+      "code": "Semantic variable layout/band/height (new in 8.3c)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3c (spec v3 About page, home How I work, 404): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3c)."
+    },
+    {
+      "id": "v3c-semantic-layout-band-portrait-width",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/band/portrait-width"
+      },
+      "code": "Semantic variable layout/band/portrait-width (new in 8.3c)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3c (spec v3 About page, home How I work, 404): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3c)."
+    },
+    {
+      "id": "v3c-semantic-layout-split-span-heading",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/split/span/heading"
+      },
+      "code": "Semantic variable layout/split/span/heading (new in 8.3c)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3c (spec v3 About page, home How I work, 404): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3c)."
+    },
+    {
+      "id": "v3c-semantic-layout-split-span-content",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/split/span/content"
+      },
+      "code": "Semantic variable layout/split/span/content (new in 8.3c)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3c (spec v3 About page, home How I work, 404): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3c)."
+    },
+    {
+      "id": "v3c-semantic-layout-split-sticky-top",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/split/sticky-top"
+      },
+      "code": "Semantic variable layout/split/sticky-top (new in 8.3c)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3c (spec v3 About page, home How I work, 404): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3c)."
+    },
+    {
+      "id": "v3c-semantic-layout-not-found-shape-width",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/not-found/shape-width"
+      },
+      "code": "Semantic variable layout/not-found/shape-width (new in 8.3c)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3c (spec v3 About page, home How I work, 404): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3c)."
+    },
+    {
+      "id": "v3c-semantic-size-logo",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "size/logo"
+      },
+      "code": "Semantic variable size/logo (new in 8.3c)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3c (spec v3 About page, home How I work, 404): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3c)."
+    },
+    {
+      "id": "v3c-semantic-font-size-band-title",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "font/size/band-title"
+      },
+      "code": "Semantic variable font/size/band-title (new in 8.3c)",
+      "figma": "Not created yet",
+      "reason": "Step 8.3c (spec v3 About page, home How I work, 404): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3c)."
     }
   ]
 }
