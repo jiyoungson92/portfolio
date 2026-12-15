@@ -186,7 +186,7 @@ export default async function About() {
         <SplitSection id="outside-title" title="Outside of work">
           <ul className={`${plainList} grid grid-cols-1 breakpoint-desktop:grid-cols-2 gap-layout-card-gap`}>
             {about.outsideWork.map((o) => (
-              <Card as="li" key={o.text} media={<ContentImageView image={o.image} className="aspect-layout-aspect-media" />}>
+              <Card as="li" key={o.text} media={<ContentImageView image={o.image} sizes="contentHalf" className="aspect-layout-aspect-media" />}>
                 <Text>{o.text}</Text>
               </Card>
             ))}

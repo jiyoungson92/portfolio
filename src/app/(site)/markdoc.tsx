@@ -2,7 +2,10 @@ import type { ReactNode } from "react";
 import type { RenderableTreeNode } from "@markdoc/markdoc";
 import { Heading, type HeadingLevel } from "@/components/Heading";
 import { Text } from "@/components/Text";
-import { plainList, textLink } from "./layout-classes";
+import type { ContentImage } from "@/lib/work";
+import { ContentImageView } from "./content-image";
+import { dividedSection, plainList, split, splitContent, splitHeading, textLink } from "./layout-classes";
+import { FigureBlock, FigurePairBlock, VideoBlock, isWide } from "./markdoc-media";
 
 type PlainTag = { $$mdtype: "Tag"; name: string; attributes: Record<string, unknown>; children: RenderableTreeNode[] };
 const isTag = (node: unknown): node is PlainTag => typeof node === "object" && node !== null && (node as PlainTag).$$mdtype === "Tag";
@@ -64,11 +67,90 @@ function render(node: RenderableTreeNode | RenderableTreeNode[], base: HeadingLe
       return <Inline key={key}>{children}</Inline>;
     }
     case "img":
-      // eslint-disable-next-line @next/next/no-img-element
-      return <img key={key} src={String(node.attributes.src ?? "")} alt={String(node.attributes.alt ?? "")} className="block w-full h-auto" />;
+      return <ContentImageView key={key} image={node.attributes.media as ContentImage} sizes="content" />;
+    case "figure":
+      return <FigureBlock key={key} attributes={node.attributes} />;
+    case "figure-pair":
+      return <FigurePairBlock key={key} attributes={node.attributes} />;
+    case "video":
+      return <VideoBlock key={key} attributes={node.attributes} />;
     case "hr":
       return <hr key={key} className="w-full border-t-solid border-t-(length:--border-width-default) border-t-color-border-subtle" />;
     default:
       return <span key={key}>{children}</span>;
   }
+}
+
+const MEDIA_TAGS = new Set(["figure", "figure-pair", "video"]);
+const isWideBlock = (node: RenderableTreeNode) => isTag(node) && MEDIA_TAGS.has(node.name) && isWide(node.attributes);
+const plainText = (node: RenderableTreeNode): string =>
+  typeof node === "string" ? node : isTag(node) ? node.children.map(plainText).join("") : "";
+const anchor = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+type Section = { heading: PlainTag | null; items: RenderableTreeNode[] };
+
+/** Top-level nodes grouped at each `##` (h2). Anything before the first `##` is a section without a heading. */
+function sectionsOf(tree: RenderableTreeNode): Section[] {
+  const top = isTag(tree) && tree.name === "article" ? tree.children : [tree];
+  const out: Section[] = [];
+  for (const node of top) {
+    if (isTag(node) && node.name === "h2") out.push({ heading: node, items: [] });
+    else if (out.length === 0) out.push({ heading: null, items: [node] });
+    else out[out.length - 1].items.push(node);
+  }
+  return out;
+}
+
+/** Runs of text-column content, split by wide blocks (which take the full content width on their own). */
+function runsOf(items: RenderableTreeNode[]): { wide: boolean; items: RenderableTreeNode[] }[] {
+  const runs: { wide: boolean; items: RenderableTreeNode[] }[] = [];
+  for (const node of items) {
+    const wide = isWideBlock(node);
+    const last = runs.at(-1);
+    if (!wide && last && !last.wide) last.items.push(node);
+    else runs.push({ wide, items: [node] });
+  }
+  return runs;
+}
+
+/**
+ * A case body as the case page shows it (spec §8 grid, like About): one section per `##`, its heading on the left
+ * (sticky from breakpoint.desktop) and its content on the right, hairlines between sections. A wide media block ends
+ * the heading's column: it takes the full content width, and the content after it continues in the right column.
+ * Headings: `##` → h2, `###` → h3 (the case title is the h1).
+ */
+export function MarkdocSections({ tree }: { tree: RenderableTreeNode }) {
+  return sectionsOf(tree).map((section, i) => {
+    const title = section.heading ? plainText(section.heading) : "";
+    const id = section.heading ? `section-${anchor(title) || i}` : undefined;
+    const runs = runsOf(section.items);
+    // The heading sits in the first text run; a section that starts with a wide block gets an empty one for it.
+    if (section.heading && (runs.length === 0 || runs[0].wide)) runs.unshift({ wide: false, items: [] });
+    return (
+      <section key={i} aria-labelledby={id} className={`flex flex-col gap-layout-card-gap ${dividedSection}`}>
+        {runs.map((run, r) =>
+          run.wide ? (
+            <div key={r}>{render(run.items, 1)}</div>
+          ) : (
+            <div key={r} className={split}>
+              {r === 0 && section.heading ? (
+                <div className={splitHeading}>
+                  <Heading id={id} level={2} size="section">
+                    {section.heading.children.map((child, k) => render(child, 1, k))}
+                  </Heading>
+                </div>
+              ) : (
+                <div aria-hidden="true" className="hidden breakpoint-desktop:block breakpoint-desktop:col-span-(--layout-split-span-heading)" />
+              )}
+              <div className={splitContent}>{render(run.items, 1)}</div>
+            </div>
+          ),
+        )}
+      </section>
+    );
+  });
 }

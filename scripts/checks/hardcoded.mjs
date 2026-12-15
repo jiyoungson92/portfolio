@@ -205,7 +205,7 @@ export function checkHardcoded({ files, allowed, vars }) {
   return { name: "hardcoded", ok: findings.length === 0, findings, scanned: files.length, allowed };
 }
 
-export const EXCLUDED = ["src/styles/tokens.css", "src/styles/tailwind-theme.css"];
+export const EXCLUDED = ["src/styles/tokens.css", "src/styles/tailwind-theme.css", "src/styles/media-sizes.ts"];
 
 /** Reads src/**\/*.{css,ts,tsx} (minus generated files), the allowed list from docs and the token variables. */
 export async function loadHardcodedInput(root = ROOT) {

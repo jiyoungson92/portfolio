@@ -12,8 +12,14 @@ export type CaseSummaryGroup = {
   keyDecision: string;
 };
 
-/** A Deep dive visual: a video (with the image as its poster), an image, or neither yet (a placeholder). */
-export type CaseVisual = { video: string | null; image: string | null; alt: string };
+/**
+ * An image from content/ with its alt text. `src` is null until the file exists (a placeholder shows the alt).
+ * `width`/`height` are the file's own pixel size, read at build time (next/image needs them); null without a file.
+ */
+export type ContentImage = { src: string | null; alt: string; width: number | null; height: number | null };
+
+/** A visual: a video (with the image as its poster), an image, or neither yet (a placeholder). */
+export type CaseVisual = { video: string | null; image: ContentImage };
 
 /** One case as the lists need it (home Work timeline, "More work"). Plain data, safe to send to the client. */
 export type CaseSummary = {
@@ -35,7 +41,7 @@ export type CaseSummary = {
   summary: CaseSummaryGroup | null;
   /** Up to 2 Deep dive visuals (public cases only; empty otherwise). */
   visuals: CaseVisual[];
-  cover: { src: string | null; alt: string } | null;
+  cover: ContentImage | null;
 };
 
 /** How many cases "More work" shows on a case page. */

@@ -6,6 +6,7 @@
 // the ones outside `visibility` (title, period, disciplines, timeline year, current, featured). The content
 // check (scripts/checks/content.mjs) fails if a protected case has anything else.
 import { collection, config, fields, singleton } from "@keystatic/core";
+import { block } from "@keystatic/core/content-components";
 
 /** Image + required alt text. The image is optional so a placeholder can mark where one goes later. */
 function imageWithAlt(label: string, directory: string, description?: string) {
@@ -30,6 +31,67 @@ const required = { validation: { length: { min: 1 } } } as const;
 
 /** Shapes a skill tag can show (the whole shapes, not the fragments or the lake). */
 const SKILL_SHAPES = ["pebble", "leaf", "sun", "moon", "drop"] as const;
+
+/** Where case images and videos go: Keystatic adds a folder per case, public/images/cases/<slug>/ (docs/content.md → Images). */
+const CASE_IMAGES = { directory: "public/images/cases", publicPath: "/images/cases/" } as const;
+const CASE_VIDEOS = { directory: "public/videos/cases", publicPath: "/videos/cases/" } as const;
+
+/** Plain Markdown images in a case body (the media blocks below are preferred: they have captions). */
+export const caseBodyImages = CASE_IMAGES;
+
+const altText = (label: string) =>
+  fields.text({
+    label,
+    description: "Required. Describe what the image shows. Until the file exists, start with [placeholder] and say what goes here.",
+    ...required,
+  });
+const caption = () => fields.text({ label: "Caption", description: "Optional. Shown under the media." });
+const wide = () =>
+  fields.checkbox({
+    label: "Wide",
+    description: "Full content width (12 columns) instead of the text column. The section's heading stops being sticky above it.",
+  });
+
+/**
+ * Media blocks for the case body (Markdoc tags; rendered by src/app/(site)/markdoc.tsx). Formats and size limits:
+ * docs/content.md → Images (the content check warns above them). The file may stay empty: the page then shows a
+ * placeholder with the alt text, and 8.4b only adds files.
+ */
+export const caseBodyComponents = {
+  figure: block({
+    label: "Image",
+    description: "One image with alt text and an optional caption.",
+    schema: {
+      image: fields.image({ label: "Image (JPG or WebP; PNG for screenshots with fine text)", ...CASE_IMAGES }),
+      alt: altText("Alt text"),
+      caption: caption(),
+      wide: wide(),
+    },
+  }),
+  "figure-pair": block({
+    label: "Two images side by side",
+    description: "Side by side from breakpoint.desktop, stacked on mobile. Each image has its own alt text.",
+    schema: {
+      imageA: fields.image({ label: "First image", ...CASE_IMAGES }),
+      altA: altText("First image: alt text"),
+      imageB: fields.image({ label: "Second image", ...CASE_IMAGES }),
+      altB: altText("Second image: alt text"),
+      caption: caption(),
+      wide: wide(),
+    },
+  }),
+  video: block({
+    label: "Video",
+    description: "Muted and looped, plays only while on screen, with a pause button; starts paused under reduced motion.",
+    schema: {
+      video: fields.file({ label: "Video (MP4, H.264, no sound)", ...CASE_VIDEOS }),
+      poster: fields.image({ label: "Poster image (the first frame or a key frame)", ...CASE_IMAGES }),
+      alt: altText("Description (what happens in the video)"),
+      caption: caption(),
+      wide: wide(),
+    },
+  }),
+};
 
 export default config({
   storage: { kind: "local" },
@@ -75,19 +137,17 @@ export default config({
               role: fields.text({ label: "Role", ...required }),
               client: fields.text({ label: "Client", ...required }),
               website: fields.url({ label: "Website" }),
-              cover: imageWithAlt("Cover", "cases", "Card and case header media. A pattern stands in until there is an image."),
+              cover: imageWithAlt("Cover", "cases", "Home card and case page media. A pattern stands in until there is an image."),
               visuals: fields.array(
                 fields.object({
                   video: fields.file({
                     label: "Video (e.g. a screen recording)",
                     description: "Optional. Plays muted and looped on the Deep dive card, with a pause button. Keep it short and small (MP4).",
-                    directory: "public/videos/cases",
-                    publicPath: "/videos/cases/",
+                    ...CASE_VIDEOS,
                   }),
                   image: fields.image({
                     label: "Image, or the video's poster",
-                    directory: "public/images/cases",
-                    publicPath: "/images/cases/",
+                    ...CASE_IMAGES,
                   }),
                   alt: fields.text({
                     label: "Alt text",
@@ -131,8 +191,9 @@ export default config({
         // `visibility`, so it is top-level; it must stay empty for a protected case.
         body: fields.markdoc({
           label: "Body (the full story)",
-          description: "Sections as ## headings (Challenge, key decisions, Process, What I learned). Leave empty for a protected case.",
-          options: { image: { directory: "public/images/cases", publicPath: "/images/cases/" } },
+          description: "Sections as ## headings (Challenge, key decisions, Process, What I learned): each is a row of the case page (heading left, text right). Media: the Image, Two images and Video blocks. Leave empty for a protected case.",
+          options: { image: CASE_IMAGES },
+          components: caseBodyComponents,
         }),
       },
     }),

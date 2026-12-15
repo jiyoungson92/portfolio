@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { test } from "node:test";
-import { checkContent, loadContentInput } from "../content.mjs";
+import { MEDIA_LIMITS, checkContent, loadContentInput, mediaTags } from "../content.mjs";
 import { ROOT } from "../../lib/tokens.mjs";
 
 const FIXTURES = path.join(ROOT, "scripts/checks/tests/fixtures");
@@ -39,6 +39,41 @@ test("image path whose file is missing fails", () => {
 
 test("Deep dive video path whose file is missing fails", () => {
   assert.match(problems(broken()), /visuals\[0\]: video file \/videos\/cases\/no-alt\/recording\.mp4 not found/);
+});
+
+test("case body media tags: missing alt and missing files fail", () => {
+  const p = problems(broken());
+  assert.match(p, /no-alt\/body\.mdoc:3: \{% figure %\} without alt text \(alt\)/);
+  assert.match(p, /no-alt\/body\.mdoc:3: \{% figure %\} image: file \/images\/cases\/no-alt\/missing\.png not found/);
+  assert.match(p, /no-alt\/body\.mdoc:5: \{% figure-pair %\} without alt text \(altB\)/);
+  assert.doesNotMatch(p, /figure-pair %\} without alt text \(altA\)/);
+  assert.match(p, /no-alt\/body\.mdoc:7: \{% video %\} video: file \/videos\/cases\/no-alt\/clip\.mp4 not found/);
+});
+
+test("a video without a poster is a media warning, not a failure", () => {
+  const r = broken();
+  assert.ok(r.mediaWarnings.some((w) => /no-alt\/body\.mdoc:7/.test(w.file) && /without a poster/.test(w.text)));
+});
+
+test("in-memory: media files over the size limits, or a video that isn't MP4, only warn", () => {
+  const publicBytes = new Map([
+    ["/images/cases/x/big.jpg", MEDIA_LIMITS.imageBytes + 1],
+    ["/images/cases/x/ok.webp", MEDIA_LIMITS.imageBytes],
+    ["/videos/cases/x/big.mp4", MEDIA_LIMITS.videoBytes + 1],
+    ["/videos/cases/x/clip.mov", 10],
+  ]);
+  const r = checkContent({ files: [], cases: [], publicFiles: new Set(publicBytes.keys()), publicBytes });
+  assert.equal(r.ok, true);
+  const text = r.mediaWarnings.map((w) => `${w.file}: ${w.text}`).join("\n");
+  assert.match(text, /big\.jpg: image is \d+ KB, over the 500 KB limit/);
+  assert.doesNotMatch(text, /ok\.webp/);
+  assert.match(text, /big\.mp4: video is \d+ KB, over the 5120 KB limit/);
+  assert.match(text, /clip\.mov: video is not MP4/);
+});
+
+test("mediaTags reads quoted, bare and boolean attributes with their line", () => {
+  const tags = mediaTags('Intro\n\n{% figure image="/a.png" alt="An \\"A\\"" wide=true /%}');
+  assert.deepEqual(tags, [{ name: "figure", attributes: { image: "/a.png", alt: 'An "A"', wide: true }, line: 3 }]);
 });
 
 test("correct protected stub passes; placeholders are warnings, not failures", () => {
