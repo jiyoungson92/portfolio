@@ -29,7 +29,7 @@ export const isWide = (a: Record<string, unknown>) => a.wide === true;
 export function FigureBlock({ attributes: a }: { attributes: Record<string, unknown> }) {
   return (
     <Figure caption={captionOf(a)}>
-      <CaseImage image={a.media as ContentImage} sizes={isWide(a) ? "wide" : "content"} />
+      <CaseImage image={a.media as ContentImage} sizes={isWide(a) ? "wide" : "content"} kind="Image" />
     </Figure>
   );
 }
@@ -41,8 +41,8 @@ export function FigurePairBlock({ attributes: a }: { attributes: Record<string, 
   return (
     <Figure caption={captionOf(a)}>
       <div className="grid grid-cols-1 breakpoint-desktop:grid-cols-2 gap-layout-card-gap items-start">
-        <CaseImage image={first} sizes={sizes} />
-        <CaseImage image={second} sizes={sizes} />
+        <CaseImage image={first} sizes={sizes} kind="Image" />
+        <CaseImage image={second} sizes={sizes} kind="Image" />
       </div>
     </Figure>
   );
@@ -52,7 +52,7 @@ export function FigurePairBlock({ attributes: a }: { attributes: Record<string, 
 export function VideoBlock({ attributes: a }: { attributes: Record<string, unknown> }) {
   return (
     <Figure caption={captionOf(a)}>
-      <CaseVisualView visual={a.media as CaseVisual} sizes={isWide(a) ? "wide" : "content"} />
+      <CaseVisualView visual={a.media as CaseVisual} sizes={isWide(a) ? "wide" : "content"} kind="Video" />
     </Figure>
   );
 }

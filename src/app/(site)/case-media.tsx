@@ -16,9 +16,17 @@ import { useReducedMotion } from "./use-reduced-motion";
 
 export const MEDIA_FRAME = "block w-full h-auto rounded-radius-container bg-card-media-background";
 
-export function MediaPlaceholder({ alt }: { alt: string }) {
+export type MediaKind = "Image" | "Video";
+
+/** Where a file goes: the alt text that says what belongs there, and its kind when known (case body blocks). */
+export function MediaPlaceholder({ alt, kind }: { alt: string; kind?: MediaKind }) {
   return (
-    <div className={`${MEDIA_FRAME} aspect-layout-aspect-media-feature flex items-center justify-center p-card-padding`} role="img" aria-label={alt}>
+    <div className={`${MEDIA_FRAME} aspect-layout-aspect-media-feature flex flex-col items-center justify-center gap-space-stack-xs p-card-padding`} role="img" aria-label={alt}>
+      {kind && (
+        <Text as="span" tone="secondary" size="sm" aria-hidden="true">
+          {kind}
+        </Text>
+      )}
       <Text tone="secondary" size="sm" aria-hidden="true">
         {alt}
       </Text>
@@ -27,8 +35,8 @@ export function MediaPlaceholder({ alt }: { alt: string }) {
 }
 
 /** An image at its own aspect ratio, as wide as its column; a placeholder until the file exists. */
-export function CaseImage({ image, sizes }: { image: ContentImage; sizes: MediaSizes }) {
-  if (!image.src || !image.width || !image.height) return <MediaPlaceholder alt={image.alt} />;
+export function CaseImage({ image, sizes, kind }: { image: ContentImage; sizes: MediaSizes; kind?: MediaKind }) {
+  if (!image.src || !image.width || !image.height) return <MediaPlaceholder alt={image.alt} kind={kind} />;
   return <Image className={MEDIA_FRAME} src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={MEDIA_SIZES[sizes]} />;
 }
 
@@ -65,7 +73,7 @@ export function CaseVideo({ src, poster, alt }: { src: string; poster: string | 
 }
 
 /** A visual: the video (image = poster), else the image, else a placeholder. */
-export function CaseVisualView({ visual, sizes }: { visual: CaseVisual; sizes: MediaSizes }) {
+export function CaseVisualView({ visual, sizes, kind }: { visual: CaseVisual; sizes: MediaSizes; kind?: MediaKind }) {
   if (visual.video) return <CaseVideo src={visual.video} poster={visual.image.src} alt={visual.image.alt} />;
-  return <CaseImage image={visual.image} sizes={sizes} />;
+  return <CaseImage image={visual.image} sizes={sizes} kind={kind} />;
 }

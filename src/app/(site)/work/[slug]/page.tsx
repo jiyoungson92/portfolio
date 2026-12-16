@@ -35,9 +35,6 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">) {
   return stub ? { title: `${stub.title} · Jiyoung Son`, description: PROTECTED_LINE } : {};
 }
 
-function Paragraphs({ text }: { text: string }) {
-  return paragraphs(text).map((t) => <Text key={t}>{t}</Text>);
-}
 
 const backLink = (
   <Link href="/#work" className={`self-start ${textLink}`}>
@@ -75,24 +72,10 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
 
   return (
     <div className={sections}>
-      <article aria-labelledby="case-title" className="flex flex-col gap-layout-section-gap">
-        <div className="flex flex-col gap-layout-card-gap pt-layout-section-gap">
-          {backLink}
-          <Text tone="secondary">{[c.client, c.period, c.role, c.disciplines.join(", ")].join(" · ")}</Text>
-          <Heading id="case-title" level={1} size="page">
-            {c.title}
-          </Heading>
-          <Text size="lg">{c.summary.outcome}</Text>
-          <Paragraphs text={c.summary.context} />
-          {c.website && (
-            <a href={c.website} className={`self-start ${textLink}`}>
-              Visit the website
-            </a>
-          )}
-          <Results c={c} />
-        </div>
+      <article aria-labelledby="case-title" className="flex flex-col gap-space-stack-xl pt-layout-section-gap">
+        {backLink}
 
-        {/* The cover at its own aspect ratio; a 16:9 pattern until there is one. */}
+        {/* The cover first (owner, 8.4a), at its own aspect ratio; a 16:9 pattern until there is one. */}
         <div className="overflow-hidden rounded-radius-container">
           {c.cover.src ? (
             <ContentImageView image={c.cover} sizes="wide" />
@@ -103,11 +86,28 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
           )}
         </div>
 
+        {/* Title, then the outcome as the lead and the context under it, kept to a readable line length. */}
+        <div className="flex flex-col gap-space-stack-lg">
+          <Heading id="case-title" level={1} size="page">
+            {c.title}
+          </Heading>
+          <div className="flex flex-col gap-space-stack-md max-w-layout-measure-text">
+            <Text size="lg">{c.summary.outcome}</Text>
+            {paragraphs(c.summary.context).map((t) => (
+              <Text key={t} tone="secondary">
+                {t}
+              </Text>
+            ))}
+          </div>
+        </div>
+
+        <Facts c={c} />
+        <Results c={c} />
         <DeepDiveHint />
       </article>
 
       <ModeGate mode="deep">
-        <div className="flex flex-col">
+        <div className="flex flex-col gap-layout-section-gap">
           <MarkdocSections tree={c.body} />
         </div>
       </ModeGate>
@@ -124,12 +124,45 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
   );
 }
 
+/** The case facts as labelled pairs: 4 columns from breakpoint.desktop, 2 below it. The website link follows. */
+function Facts({ c }: { c: CaseDetail }) {
+  const facts = [
+    ["Client", c.client],
+    ["Period", c.period],
+    ["Role", c.role],
+    ["Category", c.disciplines.join(", ")],
+  ];
+  return (
+    <div className="flex flex-col gap-space-stack-lg">
+      <dl className="m-[0] grid grid-cols-2 breakpoint-desktop:grid-cols-4 gap-layout-card-gap">
+        {facts.map(([label, value]) => (
+          <div key={label} className="flex flex-col gap-space-stack-xs">
+            <dt>
+              <Text as="span" tone="secondary" size="sm">
+                {label}
+              </Text>
+            </dt>
+            <dd className="m-[0]">
+              <Text as="span">{value}</Text>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {c.website && (
+        <a href={c.website} className={`self-start ${textLink}`}>
+          Visit the website
+        </a>
+      )}
+    </div>
+  );
+}
+
 /** The 4 numbers and the award. The "Results" heading is for screen readers only (it keeps the outline whole). */
 function Results({ c }: { c: CaseDetail }) {
   const { metrics, award } = c.summary;
   if (metrics.length === 0 && !award) return null;
   return (
-    <section aria-labelledby="results-title" className="flex flex-col gap-layout-card-gap">
+    <section aria-labelledby="results-title" className="flex flex-col gap-space-stack-lg">
       <h2 id="results-title" className="sr-only">
         Results
       </h2>

@@ -54,7 +54,7 @@ Fields in **bold** are the listing stub: the only fields a protected case may ha
 | role | text | ✓ | |
 | client | text | ✓ | |
 | website | URL | | |
-| cover | image + alt | alt ✓ | home card and the case page (full width under the top block); a pattern stands in without an image |
+| cover | image + alt | alt ✓ | home card and the case page (full width under the back link); a pattern stands in without an image |
 | visuals | up to 2 × (video file, image, alt) | alt ✓ | Highlights home card only, before the metrics. Video (`public/videos/cases/`) plays muted and looped with the image as its poster; image alone is a still; neither = a placeholder showing the alt text. The content check fails a missing video or image file |
 | Summary: outcome | text, one line | ✓ | |
 | Summary: context | multiline text | ✓ | |
@@ -63,7 +63,7 @@ Fields in **bold** are the listing stub: the only fields a protected case may ha
 | Summary: key decision | text, one line | ✓ | the Deep dive card |
 | body | Markdoc (`body.mdoc`: headings, lists, links, media blocks) | | the full story: sections as `##` (The challenge, Key decisions with `###` per decision, Process, What I learned). Each `##` is a row of the case page's 4/8 grid: heading left (sticky from `breakpoint.desktop`), content right |
 
-**Case page** (`src/app/(site)/work/[slug]/page.tsx`, Step 8.4a): a full-width top block (back link; meta "client · period · role · disciplines"; title; one-line outcome; short context; website link; the 4 numbers with their descriptions; award), then the cover. Highlights stops there with the "Take the deep dive" hint. Deep dive adds the body in the same two-column grid as About (`MarkdocSections` in `src/app/(site)/markdoc.tsx`), then Ask and More work.
+**Case page** (`src/app/(site)/work/[slug]/page.tsx`, Step 8.4a, revised after the owner's review): back link, the cover, then the title with the one-line outcome (lead) and the short context under it, kept to a readable line length (`layout.measure.text`, about 640px). Then the facts as labelled pairs (Client, Period, Role, Category; 4 columns, 2 on mobile) with the website link, the 4 numbers with their descriptions, and the award. Groups are 48px apart (`space.stack.xl`). Highlights stops there with the "Take the deep dive" hint. Deep dive adds the body in the same 4/8 grid as About (`MarkdocSections` in `src/app/(site)/markdoc.tsx`), but the left headings don't stick and sections are divided by space instead of hairlines: text keeps to the 640px measure, media uses the whole right column, key decisions (`###`) are 48px apart. Then Ask and More work.
 
 **Media blocks in the body** (Keystatic: the body's insert menu; fields in `keystatic.config.ts` → `caseBodyComponents`):
 
@@ -74,7 +74,7 @@ Fields in **bold** are the listing stub: the only fields a protected case may ha
 | Video (`{% video %}`) | video (MP4), poster image, **description** ✓ (the alt), caption, wide | muted, looped, plays only while on screen, Pause/Play button (WCAG 2.2.2), starts paused under reduced motion; the poster shows until it plays |
 
 - **Wide**: the block takes the full content width (12 columns) instead of the text column (8). The section's sticky heading stops above it; the text after it continues in the right column.
-- Leave the file empty until it exists: the page shows a 16:10 placeholder with the alt text, and the content check lists the `[placeholder]` alt as a warning. Step 8.4b then only adds files in the editor.
+- Leave the file empty until it exists: the page shows a 16:10 placeholder with its kind ("Image" or "Video") and the alt text, and the content check lists the `[placeholder]` alt as a warning. Step 8.4b then only adds files in the editor.
 - Written by hand it looks like `{% figure image="/images/cases/sokos/booking-flow.webp" alt="…" caption="…" /%}`. A plain Markdown image (`![alt](src)`) still works but has no caption; use the Image block.
 
 **Reading mode** (the header switch, `design/prototype-spec.md` §4):

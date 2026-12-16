@@ -41,6 +41,10 @@
       "lg": {
         "$value": "{space.6}",
         "$description": "Loose gap, e.g. around a large card in a list. TEMPORARY."
+      },
+      "xl": {
+        "$value": "{space.12}",
+        "$description": "Gap between groups in a long read, e.g. the case page's top block parts and its key decisions (owner 8.4a: more rest between content). TEMPORARY."
       }
     },
     "inline": {

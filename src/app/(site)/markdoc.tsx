@@ -4,7 +4,7 @@ import { Heading, type HeadingLevel } from "@/components/Heading";
 import { Text } from "@/components/Text";
 import type { ContentImage } from "@/lib/work";
 import { ContentImageView } from "./content-image";
-import { dividedSection, plainList, split, splitContent, splitHeading, textLink } from "./layout-classes";
+import { plainList, split, splitContentSpan, splitHeadingStatic, textLink } from "./layout-classes";
 import { FigureBlock, FigurePairBlock, VideoBlock, isWide } from "./markdoc-media";
 
 type PlainTag = { $$mdtype: "Tag"; name: string; attributes: Record<string, unknown>; children: RenderableTreeNode[] };
@@ -117,11 +117,60 @@ function runsOf(items: RenderableTreeNode[]): { wide: boolean; items: Renderable
   return runs;
 }
 
+type Block = { media: boolean; items: RenderableTreeNode[] };
+
+/** Consecutive text (paragraphs, lists, `###`) forms one block; each media tag is a block of its own. */
+function blocksOf(items: RenderableTreeNode[]): Block[] {
+  const blocks: Block[] = [];
+  for (const node of items) {
+    const media = isTag(node) && MEDIA_TAGS.has(node.name);
+    const last = blocks.at(-1);
+    if (!media && last && !last.media) last.items.push(node);
+    else blocks.push({ media, items: [node] });
+  }
+  return blocks;
+}
+
+/** Items split at each `###` (a key decision): the part before the first one, then one group per `###`. */
+function subsectionsOf(items: RenderableTreeNode[]): RenderableTreeNode[][] {
+  const groups: RenderableTreeNode[][] = [];
+  for (const node of items) {
+    if ((isTag(node) && node.name === "h3") || groups.length === 0) groups.push([node]);
+    else groups[groups.length - 1].push(node);
+  }
+  return groups;
+}
+
+/**
+ * The right column of a section. Rest comes from space, not lines (owner, 8.4a): text keeps to a readable line
+ * length (layout.measure.text, about 640px) while media uses the whole column; 24px between a text block and media
+ * (space.stack.lg), 48px between key decisions (space.stack.xl), 12px between paragraphs (space.stack.md).
+ */
+function SectionContent({ items }: { items: RenderableTreeNode[] }) {
+  return (
+    <div className={`${splitContentSpan} flex flex-col gap-space-stack-xl`}>
+      {subsectionsOf(items).map((group, g) => (
+        <div key={g} className="flex flex-col gap-space-stack-lg">
+          {blocksOf(group).map((block, b) =>
+            block.media ? (
+              render(block.items, 1, b)
+            ) : (
+              <div key={b} className="flex flex-col gap-space-stack-md max-w-layout-measure-text">
+                {render(block.items, 1)}
+              </div>
+            ),
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 /**
  * A case body as the case page shows it (spec §8 grid, like About): one section per `##`, its heading on the left
- * (sticky from breakpoint.desktop) and its content on the right, hairlines between sections. A wide media block ends
- * the heading's column: it takes the full content width, and the content after it continues in the right column.
- * Headings: `##` → h2, `###` → h3 (the case title is the h1).
+ * and its content on the right. On case pages the heading does not stick (owner, 8.4a: the moving titles felt
+ * busy) and sections are divided by space, not hairlines. A wide media block takes the full content width; the
+ * content after it continues in the right column. Headings: `##` → h2, `###` → h3 (the case title is the h1).
  */
 export function MarkdocSections({ tree }: { tree: RenderableTreeNode }) {
   return sectionsOf(tree).map((section, i) => {
@@ -131,14 +180,14 @@ export function MarkdocSections({ tree }: { tree: RenderableTreeNode }) {
     // The heading sits in the first text run; a section that starts with a wide block gets an empty one for it.
     if (section.heading && (runs.length === 0 || runs[0].wide)) runs.unshift({ wide: false, items: [] });
     return (
-      <section key={i} aria-labelledby={id} className={`flex flex-col gap-layout-card-gap ${dividedSection}`}>
+      <section key={i} aria-labelledby={id} className="flex flex-col gap-space-stack-xl">
         {runs.map((run, r) =>
           run.wide ? (
             <div key={r}>{render(run.items, 1)}</div>
           ) : (
             <div key={r} className={split}>
               {r === 0 && section.heading ? (
-                <div className={splitHeading}>
+                <div className={splitHeadingStatic}>
                   <Heading id={id} level={2} size="section">
                     {section.heading.children.map((child, k) => render(child, 1, k))}
                   </Heading>
@@ -146,7 +195,7 @@ export function MarkdocSections({ tree }: { tree: RenderableTreeNode }) {
               ) : (
                 <div aria-hidden="true" className="hidden breakpoint-desktop:block breakpoint-desktop:col-span-(--layout-split-span-heading)" />
               )}
-              <div className={splitContent}>{render(run.items, 1)}</div>
+              <SectionContent items={run.items} />
             </div>
           ),
         )}

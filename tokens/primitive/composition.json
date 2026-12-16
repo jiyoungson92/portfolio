@@ -75,6 +75,9 @@
     "$description": "Line lengths in em, so they follow the text size.",
     "34": {
       "$value": "34em"
+    },
+    "40": {
+      "$value": "40em"
     }
   },
   "ratio": {

@@ -65,6 +65,7 @@
   --spacing-percent-88: var(--percent-88);
   --spacing-percent-3-8: var(--percent-3-8);
   --spacing-measure-34: var(--measure-34);
+  --spacing-measure-40: var(--measure-40);
   --aspect-ratio-16-9: var(--ratio-16-9);
   --aspect-ratio-16-10: var(--ratio-16-10);
   --blur-blur-16: var(--blur-16);
@@ -132,6 +133,7 @@
   --spacing-space-stack-xs: var(--space-stack-xs);
   --spacing-space-stack-md: var(--space-stack-md);
   --spacing-space-stack-lg: var(--space-stack-lg);
+  --spacing-space-stack-xl: var(--space-stack-xl);
   --spacing-space-inline-sm: var(--space-inline-sm);
   --font-font-family-chelsea-market: var(--font-family-chelsea-market);
   --font-font-family-bricolage-grotesque: var(--font-family-bricolage-grotesque);
@@ -228,6 +230,7 @@
   --spacing-layout-floating-offset: var(--layout-floating-offset);
   --spacing-layout-floating-menu-max-width: var(--layout-floating-menu-max-width);
   --spacing-layout-measure-lead: var(--layout-measure-lead);
+  --spacing-layout-measure-text: var(--layout-measure-text);
   --spacing-layout-timeline-year-width: var(--layout-timeline-year-width);
   --spacing-layout-timeline-rail-width: var(--layout-timeline-rail-width);
   --spacing-layout-timeline-sticky-top: var(--layout-timeline-sticky-top);
