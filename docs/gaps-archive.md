@@ -2,6 +2,15 @@
 
 Resolved items and past check results moved out of `gaps.md` (Step 5). Open questions stay in `gaps.md`; current rules are in the topic docs.
 
+## Resolved items (Step 8.4a case page template)
+
+| What | Resolution |
+| --- | --- |
+| Content images use a plain `<img>` (8.2b) | Owner (8.4a): next/image with `sizes`. The build reads each file's size with `image-size` (`src/lib/content.ts`); `sizes` comes from the layout tokens (`src/styles/media-sizes.ts`). Company logos stay a plain `<img>` (gaps row). |
+| About case-page layout (8.3c) | Owner (8.4a): case pages use the same 4/8 grid: each body `##` heading left (sticky from the breakpoint), content right (`MarkdocSections`). |
+| Case images moved into the body (8.3a) | The `[placeholder]` lines became Image blocks (`{% figure %}`) with empty files and `[placeholder]` alt text, so 8.4b only adds files in the editor. |
+| Sokos images still missing (8.2b) | Mapped to the new slots (gaps row "Sokos and Finnair image slots"); the files come in 8.4b. |
+
 ## Resolved items (Step 8.3c Tag)
 
 | What | Resolution |

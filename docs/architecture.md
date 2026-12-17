@@ -13,6 +13,7 @@
 | Storybook | 10.6.8 (`@storybook/nextjs-vite`) | Addons: docs, a11y, mcp, pseudo-states. Vite 8.3.8. See `docs/components.md`. |
 | Figma | Official Figma MCP via plugin `figma@claude-plugins-official` 2.2.211 | Personal account. See `docs/figma.md`. |
 | Keystatic | `@keystatic/core` 0.6.10, `@keystatic/next` 5.0.5, `@markdoc/markdoc` 0.4.0 (the version Keystatic uses) | Content, local mode only; editor at `/keystatic` in development only. `yaml` 2.9.1 (dev) for the content check. See `docs/content.md`. |
+| image-size | `image-size` 2.3.0 | Reads each content image's pixel size at build time (`src/lib/content.ts`) so `next/image` gets width and height; Keystatic doesn't store them (Step 8.4a). |
 | Tailwind CSS | 4.3.5 (`tailwindcss`, `@tailwindcss/postcss`, `postcss` 8.5.33) | Token-only: default theme off, theme generated from tokens, Preflight on (Step 8.1). Setup and rules: `docs/tokens.md` → Tailwind. |
 
 
@@ -65,11 +66,12 @@ src/app/keystatic/     Content editor UI; src/app/api/keystatic/ its API (develo
 src/proxy.ts           Blocks the editor outside development
 src/lib/               content.ts (reads content/ with Keystatic's reader), work.ts (list rules), keystatic-enabled.ts
 keystatic.config.ts    Content schema
-content/               Content files (docs/content.md); images in public/images/
+content/               Content files (docs/content.md); images in public/images/, videos in public/videos/
 src/components/{Name}/ Component (Tailwind classes), stories, index.ts; icons.tsx = shared inline icons
 src/stories/           Storybook-only docs pages (Foundations/Tokens)
 src/styles/tokens.css  GENERATED from tokens/ — never edit
 src/styles/tailwind-theme.css  GENERATED Tailwind theme from tokens/ — never edit
+src/styles/media-sizes.ts  GENERATED next/image `sizes` from the layout tokens — never edit
 postcss.config.mjs     Tailwind PostCSS plugin (Next.js and Storybook)
 tokens/                Design tokens (DTCG JSON): primitive/, semantic/, component/
 manifests/             figma-manifest.json (exported from Figma with figma-plugin/)
@@ -88,7 +90,7 @@ Generated and ignored: `.next/`, `storybook-static/`, `node_modules/`, `.compare
 | `npm run start` | Serve the production build | |
 | `npm run lint` | ESLint | |
 | `npm run typecheck` | Generates Next.js route types (`next typegen`), then `tsc --noEmit` | |
-| `npm run tokens` | `tokens/*.json` → `src/styles/tokens.css` + `src/styles/tailwind-theme.css`, fails on wrong reference direction or a token without a Tailwind mapping | |
+| `npm run tokens` | `tokens/*.json` → `src/styles/tokens.css` + `src/styles/tailwind-theme.css` + `src/styles/media-sizes.ts` (next/image `sizes` from the layout tokens), fails on wrong reference direction or a token without a Tailwind mapping | |
 | `npm run storybook` | Storybook dev, http://localhost:6006 (+ `/mcp`, `/manifests/components.json`) | `npm run tokens` |
 | `npm run build-storybook` | Static Storybook in `storybook-static/` | `npm run tokens` |
 | `npm run check` | Builds Storybook, tests the checks, then runs contract, hard-coded values and contrast (`docs/checks.md`) | `npm run build-storybook` |

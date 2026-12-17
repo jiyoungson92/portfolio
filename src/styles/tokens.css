@@ -39,6 +39,7 @@
   --angle-24: 24deg;
   --angle-neg-12: -12deg;
   --measure-34: 34em;
+  --measure-40: 40em;
   --ratio-16-9: 16 / 9;
   --ratio-16-10: 16 / 10;
   --blur-16: 16px; /** spec v3: header pill backdrop blur. */
@@ -190,6 +191,7 @@
   --space-stack-xs: var(--space-1); /** Tight gap, e.g. a title and its meta line. TEMPORARY. */
   --space-stack-md: var(--space-3); /** Gap between vertically stacked items */
   --space-stack-lg: var(--space-6); /** Loose gap, e.g. around a large card in a list. TEMPORARY. */
+  --space-stack-xl: var(--space-12); /** Gap between groups in a long read, e.g. the case page's top block parts and its key decisions (owner 8.4a: more rest between content). TEMPORARY. */
   --space-inline-sm: var(--space-2); /** Gap between an icon and its label on one line, e.g. a Tag. TEMPORARY. */
   --font-family-display: var(--font-family-chelsea-market); /** Only the hero sentence: Heading hero */
   --font-family-heading: var(--font-family-bricolage-grotesque); /** Headings (every Heading size except hero) */
@@ -266,6 +268,7 @@
   --layout-floating-offset: var(--space-4); /** Distance of floating things (header pill) from the viewport edge: 16px (spec v3) */
   --layout-floating-menu-max-width: var(--size-320); /** Below breakpoint.desktop: widest the row of links in the floating Menu pill gets while it opens (wider than the links). TEMPORARY. */
   --layout-measure-lead: var(--measure-34); /** Widest a lead paragraph gets (hero supporting line, spec v3 §3: ~34em) */
+  --layout-measure-text: var(--measure-40); /** Widest body text gets (case page text, owner 8.4a: about 620–680px; 40em of 16px body text = 640px). Set it on a block in body text size, so the em is 16px. TEMPORARY. */
   --layout-timeline-year-width: var(--size-72); /** Year label column, labels right-aligned. TEMPORARY. */
   --layout-timeline-rail-width: var(--size-32); /** Column the rail line and its markers sit in. TEMPORARY. */
   --layout-timeline-sticky-top: var(--space-24); /** From breakpoint.desktop: how far below the viewport top a year label stops while its year scrolls past (clears the header pill: 16px offset + 48px pill + room). TEMPORARY. */

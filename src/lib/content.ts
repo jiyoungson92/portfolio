@@ -1,13 +1,17 @@
 // Reads the content in content/ through Keystatic's reader (server only; docs/content.md).
 // Cache Components is on, so every file read sits in a `use cache` scope and becomes part of the
 // prerendered page. The returned data is plain (serialisable) so it can be cached and sent to client parts.
-import { readdirSync, statSync } from "node:fs";
+import { existsSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import Markdoc, { type Node as MarkdocNode, type RenderableTreeNode } from "@markdoc/markdoc";
+import { fields } from "@keystatic/core";
 import { createReader } from "@keystatic/core/reader";
+import { imageSizeFromFile } from "image-size/fromFile";
 import { cacheLife } from "next/cache";
-import keystaticConfig from "../../keystatic.config";
-import type { CaseSummary, CaseSummaryGroup } from "./work";
+import keystaticConfig, { caseBodyComponents, caseBodyImages } from "../../keystatic.config";
+import type { CaseSummary, CaseSummaryGroup, CaseVisual, ContentImage } from "./work";
+
+export type { ContentImage } from "./work";
 
 const reader = () => createReader(process.cwd(), keystaticConfig);
 
@@ -30,8 +34,6 @@ function contentVersion(): string {
   return String(newest);
 }
 
-export type ContentImage = { src: string | null; alt: string };
-
 export type CaseDetail = CaseSummary & {
   role: string;
   summary: CaseSummaryGroup;
@@ -44,7 +46,22 @@ export type CaseDetail = CaseSummary & {
 
 type CaseEntry = NonNullable<Awaited<ReturnType<ReturnType<typeof reader>["collections"]["cases"]["read"]>>>;
 
-const image = (value: { image: string | null; alt: string }): ContentImage => ({ src: value.image, alt: value.alt });
+/** Pixel size of a file in public/ (read at build time for next/image), or null when there is no file. */
+async function sizeOf(src: string | null): Promise<{ width: number; height: number } | null> {
+  if (!src) return null;
+  const file = path.join(process.cwd(), "public", src);
+  if (!existsSync(file)) return null; // the content check reports a missing file
+  const { width, height } = await imageSizeFromFile(file);
+  return width && height ? { width, height } : null;
+}
+
+/** An image path + alt → a ContentImage with the file's own size. */
+async function contentImage(src: string | null, alt: string): Promise<ContentImage> {
+  const size = await sizeOf(src);
+  return { src: src || null, alt, width: size?.width ?? null, height: size?.height ?? null };
+}
+
+const image = (value: { image: string | null; alt: string }) => contentImage(value.image, value.alt);
 
 type PublicCase = Extract<CaseEntry["visibility"], { discriminant: "public" }>["value"];
 
@@ -58,7 +75,7 @@ function summaryGroup(summary: PublicCase["summary"]): CaseSummaryGroup {
   };
 }
 
-function summarise(slug: string, entry: CaseEntry): CaseSummary {
+async function summarise(slug: string, entry: CaseEntry): Promise<CaseSummary> {
   const pub = entry.visibility.discriminant === "public" ? entry.visibility.value : null;
   return {
     slug,
@@ -71,17 +88,53 @@ function summarise(slug: string, entry: CaseEntry): CaseSummary {
     isProtected: pub === null,
     role: pub?.role ?? null,
     summary: pub ? summaryGroup(pub.summary) : null,
-    cover: pub ? image(pub.cover) : null,
-    visuals: pub ? pub.visuals.map((v) => ({ video: v.video, image: v.image, alt: v.alt })) : [],
+    cover: pub ? await image(pub.cover) : null,
+    visuals: pub ? await Promise.all(pub.visuals.map(async (v): Promise<CaseVisual> => ({ video: v.video || null, image: await image(v) }))) : [],
   };
+}
+
+/**
+ * The case body's Markdoc config: the media blocks defined in keystatic.config.ts become tags. Each needs a render
+ * name, or the transform drops it silently.
+ */
+const caseBodyConfig = fields.markdoc.createMarkdocConfig({
+  options: { image: caseBodyImages },
+  components: caseBodyComponents,
+  render: { tags: { figure: "figure", "figure-pair": "figure-pair", video: "video" } },
+});
+
+type PlainTag = { $$mdtype: "Tag"; name: string; attributes: Record<string, unknown>; children: RenderableTreeNode[] };
+const isTag = (node: unknown): node is PlainTag => typeof node === "object" && node !== null && (node as PlainTag).$$mdtype === "Tag";
+const text = (value: unknown) => (typeof value === "string" ? value : "");
+const filePath = (value: unknown) => (typeof value === "string" && value ? value : null);
+
+/**
+ * Media tags get their images resolved: every image attribute becomes a ContentImage (with the file's size),
+ * so the renderer (src/app/(site)/markdoc.tsx) can use next/image. Tag names and fields: keystatic.config.ts.
+ */
+async function resolveMedia(node: RenderableTreeNode): Promise<void> {
+  if (Array.isArray(node)) {
+    await Promise.all(node.map(resolveMedia));
+    return;
+  }
+  if (!isTag(node)) return;
+  const a = node.attributes;
+  if (node.name === "figure") a.media = await contentImage(filePath(a.image), text(a.alt));
+  if (node.name === "figure-pair") a.media = await Promise.all([contentImage(filePath(a.imageA), text(a.altA)), contentImage(filePath(a.imageB), text(a.altB))]);
+  if (node.name === "video") a.media = { video: filePath(a.video), image: await contentImage(filePath(a.poster), text(a.alt)) } satisfies CaseVisual;
+  // Plain Markdown images (![alt](src)) keep working; they get a size too.
+  if (node.name === "img") a.media = await contentImage(filePath(a.src), text(a.alt));
+  await Promise.all(node.children.map(resolveMedia));
 }
 
 /** Markdoc → a plain render tree. JSON round trip: Markdoc's Tag instances become plain objects for the cache. */
 async function renderTree(field: () => Promise<{ node: MarkdocNode }>): Promise<RenderableTreeNode> {
   const { node } = await field();
-  const errors = Markdoc.validate(node);
+  const errors = Markdoc.validate(node, caseBodyConfig);
   if (errors.length) throw new Error(`Markdoc: ${errors.map((e) => e.error.message).join("; ")}`);
-  return JSON.parse(JSON.stringify(Markdoc.transform(node)));
+  const tree: RenderableTreeNode = JSON.parse(JSON.stringify(Markdoc.transform(node, caseBodyConfig)));
+  await resolveMedia(tree);
+  return tree;
 }
 
 /** Every case (public and protected) for the lists. */
@@ -94,7 +147,7 @@ async function getCaseSummariesCached(version: string): Promise<CaseSummary[]> {
   cacheLife("max");
   void version; // only part of the cache key (contentVersion)
   const all = await reader().collections.cases.all();
-  return all.map(({ slug, entry }) => summarise(slug, entry));
+  return Promise.all(all.map(({ slug, entry }) => summarise(slug, entry)));
 }
 
 /** One public case with its summary and full story, or null (unknown or protected). */
@@ -110,12 +163,12 @@ async function getCaseCached(version: string, slug: string): Promise<CaseDetail 
   if (!entry || entry.visibility.discriminant !== "public") return null;
   const pub = entry.visibility.value;
   return {
-    ...summarise(slug, entry),
+    ...(await summarise(slug, entry)),
     role: pub.role,
     summary: summaryGroup(pub.summary),
     client: pub.client,
     website: pub.website,
-    cover: image(pub.cover),
+    cover: await image(pub.cover),
     body: await renderTree(entry.body),
   };
 }
@@ -140,9 +193,10 @@ async function getSideProjectsCached(version: string): Promise<SideProject[]> {
   cacheLife("max");
   void version; // only part of the cache key (contentVersion)
   const all = await reader().collections.sideProjects.all();
-  return all
+  return Promise.all(
+    all
     .toSorted((a, b) => a.entry.order - b.entry.order)
-    .map(({ slug, entry }) => ({
+    .map(async ({ slug, entry }) => ({
       slug,
       title: entry.title,
       year: entry.year,
@@ -150,8 +204,9 @@ async function getSideProjectsCached(version: string): Promise<SideProject[]> {
       description: entry.description,
       link: entry.link,
       media: entry.media,
-      image: image(entry.image),
-    }));
+      image: await image(entry.image),
+    })),
+  );
 }
 
 export type Hero = { eyebrow: string; headline: string; supportingLine: string };
@@ -242,8 +297,8 @@ async function getAboutCached(version: string): Promise<About> {
     whatIDo: about.whatIDo.map((s) => ({ ...s })),
     cv: about.cv,
     experience: about.experience.map((e) => ({ ...e })),
-    outsideWork: about.outsideWork.map((o) => ({ text: o.text, image: image(o.image) })),
-    portrait: image(about.portrait),
+    outsideWork: await Promise.all(about.outsideWork.map(async (o) => ({ text: o.text, image: await image(o.image) }))),
+    portrait: await image(about.portrait),
   };
 }
 

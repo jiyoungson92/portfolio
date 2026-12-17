@@ -64,7 +64,7 @@ if (only.includes("hardcoded")) {
   console.log("\n## Hard-coded values\n");
   const r = checkHardcoded(await loadHardcodedInput());
   results.push(r);
-  console.log(`Scanned ${r.scanned} files in src/ (excluding generated tokens.css and tailwind-theme.css). Allowed reset values: ${r.allowed.join(", ")}`);
+  console.log(`Scanned ${r.scanned} files in src/ (excluding generated tokens.css, tailwind-theme.css and media-sizes.ts). Allowed reset values: ${r.allowed.join(", ")}`);
   if (r.findings.length) console.log("\n" + table(["File:line", "Value", "Where"], r.findings.map((f) => [`${f.file}:${f.line}`, f.value, f.context])));
   else console.log("No hard-coded colors or sizes, no arbitrary Tailwind values.");
 }
@@ -95,12 +95,16 @@ if (only.includes("content")) {
   console.log("\n## Content\n");
   const r = checkContent(loadContentInput());
   results.push(r);
-  console.log(`Scanned ${r.scanned} files in content/ (${r.cases} cases) and public/images/.`);
+  console.log(`Scanned ${r.scanned} files in content/ (${r.cases} cases), public/images/ and public/videos/.`);
   if (r.failures.length) console.log("\n### Failing\n\n" + table(["File", "Problem"], r.failures.map((f) => [f.file, f.problem])));
   else console.log("No NDA content in protected cases; every image has alt text.");
-  if (r.warnings.length) {
-    console.log(`\n### Warnings: ${r.warnings.length} placeholder(s) left (not a failure; replace before launch)\n`);
-    console.log(table(["File:line", "Text"], r.warnings.map((w) => [w.file, w.text])));
+  if (r.placeholders.length) {
+    console.log(`\n### Warnings: ${r.placeholders.length} placeholder(s) left (not a failure; replace before launch)\n`);
+    console.log(table(["File:line", "Text"], r.placeholders.map((w) => [w.file, w.text])));
+  }
+  if (r.mediaWarnings.length) {
+    console.log(`\n### Warnings: ${r.mediaWarnings.length} media file(s) over the limits or missing a poster (docs/content.md → Images)\n`);
+    console.log(table(["File", "Problem"], r.mediaWarnings.map((w) => [w.file, w.text])));
   }
 }
 

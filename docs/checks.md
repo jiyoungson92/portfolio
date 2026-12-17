@@ -39,7 +39,7 @@ Token types Figma variables can't hold (shadow) are reported per token as missin
 
 ## 2. Hard-coded values (`scripts/checks/hardcoded.mjs`)
 
-Scans `src/**/*.{css,ts,tsx}` (not the generated `src/styles/tokens.css` and `src/styles/tailwind-theme.css`).
+Scans `src/**/*.{css,ts,tsx}` (not the generated `src/styles/tokens.css`, `src/styles/tailwind-theme.css` and `src/styles/media-sizes.ts`).
 
 **Tailwind classes** (every string in TS/TSX, and `@apply` in CSS; rules in `docs/tokens.md` → Tailwind):
 - arbitrary values and properties: `p-[13px]`, `bg-[#333]`, `hover:text-[22px]`, `[mask-type:alpha]`. Only the reset values may be written as `[…]` (`m-[0]`).
@@ -67,7 +67,7 @@ Every `var(--x)` in the generated CSS (`src/styles/tokens.css`, `src/styles/tail
 
 ## 5. Content (`scripts/checks/content.mjs`)
 
-Reads `content/` and `public/images/` as files (rules: `docs/content.md` → Rules).
+Reads `content/`, `public/images/` and `public/videos/` as files (rules: `docs/content.md` → Rules).
 
 | Finding | Result |
 | --- | --- |
@@ -75,8 +75,9 @@ Reads `content/` and `public/images/` as files (rules: `docs/content.md` → Rul
 | Protected (NDA) case with a field outside the listing stub, or anything under `visibility` | **fail** |
 | Protected case with a non-empty `body.mdoc`, or any other file in its folder | **fail** |
 | Any file in `public/images/cases/<protected slug>/` | **fail** |
-| Image without alt text (YAML `{ image, alt }` pairs and Markdoc `![](…)`) | **fail** |
-| Image path whose file is missing from `public/` | **fail** |
+| Image without alt text (YAML `{ image, alt }` pairs, Markdoc `![](…)`, and the body's media tags: `{% figure %}` alt, `{% figure-pair %}` altA and altB, `{% video %}` alt) | **fail** |
+| Image or video path whose file is missing from `public/` (YAML and the media tags' image, imageA, imageB, video, poster) | **fail** |
+| Image in `public/images/` over 500 KB, video in `public/videos/` over 5 MB or not `.mp4`, video without a poster (`docs/content.md` → Images) | **warning**, listed apart from the placeholders; never fails |
 
 Not checkable by a script: whether a protected case's **title** may be public. That is a human check in every review summary (`docs/content.md` → Protected).
 

@@ -27,6 +27,7 @@ Keystatic **0.6.10** (`@keystatic/core`, `@keystatic/next` 5.0.5), **local mode 
 | Contact | `content/contact.yaml` (heading, LinkedIn; the email is not here, see below) |
 | About | `content/about.yaml` |
 | Images | `public/images/cases/<slug>/`, `public/images/side-projects/<slug>/`, `public/images/about/`, company logos in `public/images/logos/` (in this repository) |
+| Videos | `public/videos/cases/<slug>/` (case visuals and the body's video blocks) |
 
 ### Editing
 
@@ -53,18 +54,32 @@ Fields in **bold** are the listing stub: the only fields a protected case may ha
 | role | text | ✓ | |
 | client | text | ✓ | |
 | website | URL | | |
-| cover | image + alt | alt ✓ | card and case header; a pattern stands in without an image |
-| visuals | up to 2 × (video file, image, alt) | alt ✓ | Deep dive home card only, before the metrics. Video (`public/videos/cases/`) plays muted and looped with the image as its poster; image alone is a still; neither = a placeholder showing the alt text. The content check fails a missing video or image file |
+| cover | image + alt | alt ✓ | home card and the case page (full width under the back link); a pattern stands in without an image |
+| visuals | up to 2 × (video file, image, alt) | alt ✓ | Highlights home card only, before the metrics. Video (`public/videos/cases/`) plays muted and looped with the image as its poster; image alone is a still; neither = a placeholder showing the alt text. The content check fails a missing video or image file |
 | Summary: outcome | text, one line | ✓ | |
 | Summary: context | multiline text | ✓ | |
 | Summary: metrics | up to 4 × value, label, description | | "Results"; the description shows on the case page only |
 | Summary: award | text, one line | | |
 | Summary: key decision | text, one line | ✓ | the Deep dive card |
-| body | Markdoc (`body.mdoc`: headings, lists, links, images) | | the full story: sections as `##` (The challenge, Key decisions with `###` per decision, Process, What I learned) |
+| body | Markdoc (`body.mdoc`: headings, lists, links, media blocks) | | the full story: sections as `##` (The challenge, Key decisions with `###` per decision, Process, What I learned). Each `##` is a row of the case page's 4/8 grid: heading left (sticky from `breakpoint.desktop`), content right |
+
+**Case page** (`src/app/(site)/work/[slug]/page.tsx`, Step 8.4a, revised after the owner's review): back link, the cover, then the title with the one-line outcome (lead) and the short context under it, kept to a readable line length (`layout.measure.text`, about 640px). Then the facts as labelled pairs (Client, Period, Role, Category; 4 columns, 2 on mobile) with the website link, the 4 numbers with their descriptions, and the award. Groups are 48px apart (`space.stack.xl`). Highlights stops there with the "Take the deep dive" hint. Deep dive adds the body in the same 4/8 grid as About (`MarkdocSections` in `src/app/(site)/markdoc.tsx`), but the left headings don't stick and sections are divided by space instead of hairlines: text keeps to the 640px measure, media uses the whole right column, key decisions (`###`) are 48px apart. Then Ask and More work.
+
+**Media blocks in the body** (Keystatic: the body's insert menu; fields in `keystatic.config.ts` → `caseBodyComponents`):
+
+| Block (Markdoc tag) | Fields | Shows |
+| --- | --- | --- |
+| Image (`{% figure %}`) | image, **alt** ✓, caption, wide | one image at its own aspect ratio, caption under it |
+| Two images side by side (`{% figure-pair %}`) | first image + **alt** ✓, second image + **alt** ✓, caption, wide | side by side from `breakpoint.desktop`, stacked on mobile |
+| Video (`{% video %}`) | video (MP4), poster image, **description** ✓ (the alt), caption, wide | muted, looped, plays only while on screen, Pause/Play button (WCAG 2.2.2), starts paused under reduced motion; the poster shows until it plays |
+
+- **Wide**: the block takes the full content width (12 columns) instead of the text column (8). The section's sticky heading stops above it; the text after it continues in the right column.
+- Leave the file empty until it exists: the page shows a 16:10 placeholder with its kind ("Image" or "Video") and the alt text, and the content check lists the `[placeholder]` alt as a warning. Step 8.4b then only adds files in the editor.
+- Written by hand it looks like `{% figure image="/images/cases/sokos/booking-flow.webp" alt="…" caption="…" /%}`. A plain Markdown image (`![alt](src)`) still works but has no caption; use the Image block.
 
 **Reading mode** (the header switch, `design/prototype-spec.md` §4):
 - **Highlights** (default; the one-pager to skim, owner 8.3b): Selected cards on the home page are full width and show the most: outcome, context, the `visuals` large (the cover pattern when there are none), up to 4 numbers and the award, with no link. Other cases are not shown. A protected Selected case shows "The full story is shared on request." The case page shows the summary and a "Take the deep dive" hint.
-- **Deep dive** (case by case): every case links to its page as a whole card or row with an arrow. Selected cards are horizontal and short (cover left; outcome, role, key decision right). The case page adds the body. A protected case links to its public summary page (title, period, disciplines, "Ask for the full story"); unlocking its story with a password per case is Step 9 (`docs/decisions.md` → NDA cases).
+- **Deep dive** (case by case): every case links to its page as a whole card or row with an arrow. Selected cards are horizontal and short (cover left; outcome, role, key decision right). The case page adds the body. A protected case links to its public summary page: period, disciplines and title, the one line "The full story is shared on request.", an "Ask for the full story" link to Contact, and a placeholder slot where the password goes. No body, no images. Unlocking its story with a password per case is Step 9 (`docs/decisions.md` → NDA cases).
 
 **Lists**: the home Work section is one timeline with every case (`groupByYear`): current first, then timeline year (newest first), then featured order, then title (`src/lib/work.ts`). Selected (featured) cases are large cards inside it, the others thin rows. "More work" on a case page: 3 other cases, featured first.
 
@@ -86,6 +101,25 @@ Side projects: title, order, year, category, description, link, card shape (`peb
 
 - Images live in this repository (`public/images/…`). Every image has **alt text** (required in the editor; the content check fails without it). Alt text describes what the image shows; purely decorative images don't go in content.
 - Until an image exists, leave the image empty and write the alt as `[placeholder] <what goes here>`. The page shows that text in a slot, and the content check lists it as a warning, so every missing image is easy to find.
+- Images render with `next/image`. The build reads each file's pixel size (`image-size`, in `src/lib/content.ts`), so the editor needs no width or height. `sizes` comes from the layout tokens: `npm run tokens` writes `src/styles/media-sizes.ts` (generated; wide, content, and a half of each), and each place an image can sit uses one of them.
+- The editor saves a case's files in a folder per case: `public/images/cases/<slug>/` and `public/videos/cases/<slug>/` (Keystatic adds the slug to the field's public path).
+
+**Formats and size limits** (Step 8.4a, TEMPORARY, `gaps.md`; the content check warns above them, it never fails):
+
+| Kind | Format | Size |
+| --- | --- | --- |
+| Image | WebP or JPG; PNG only for screenshots with fine text | longest edge ≤ 2400px, **≤ 500 KB** |
+| Video | **MP4, H.264**, no sound track, `faststart` (plays before it has fully loaded) | ≤ 1920px wide, ≤ 30 s, **≤ 5 MB** |
+| Video poster | WebP or JPG, the first frame or a key frame | as an image |
+
+The check measures file size only (not pixels, length or codec); the preparation script below makes the rest true.
+
+### Preparing media (Step 8.4b)
+
+1. The owner puts the original files outside the repository (e.g. `~/portfolio-media/<slug>/`) with a list of "file → slot" (the slots are the `[placeholder]` alts the content check lists).
+2. Before converting, look at every screen for data that must not be public: customer names, prices, internal URLs, people's faces. Public cases only (Sokos, Finnair onboard); protected originals never enter the repository, not even temporarily.
+3. Convert with a script (`scripts/media/prepare.mjs`, built in 8.4b): images with `sharp` (resize to the limit, WebP about q80, **strip EXIF and location data**); videos with `ffmpeg` (H.264, CRF about 28, no audio, `+faststart`, a poster from a frame). `ffmpeg` is not installed yet. Output: `public/images|videos/cases/<slug>/<slot>.<ext>`, short lowercase names (e.g. `decision-1-booking-flow.webp`).
+4. In the editor, point each slot to its file and replace the `[placeholder]` alt with real alt text. Run `npm run check` (no media warnings) and look at both reading modes at 375 and 1320.
 
 ### Placeholders
 

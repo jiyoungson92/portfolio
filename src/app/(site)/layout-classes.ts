@@ -35,4 +35,9 @@ export const split = "grid grid-cols-layout-grid-columns gap-layout-card-gap";
 /** Left column: sticky inside its section from breakpoint.desktop only. */
 export const splitHeading =
   "col-span-(--layout-grid-columns) breakpoint-desktop:col-span-(--layout-split-span-heading) flex flex-col gap-layout-card-gap self-start breakpoint-desktop:sticky breakpoint-desktop:top-layout-split-sticky-top";
-export const splitContent = "col-span-(--layout-grid-columns) breakpoint-desktop:col-span-(--layout-split-span-content) flex flex-col gap-space-stack-md";
+/** Left column without sticking (case pages, owner 8.4a). */
+export const splitHeadingStatic =
+  "col-span-(--layout-grid-columns) breakpoint-desktop:col-span-(--layout-split-span-heading) flex flex-col gap-layout-card-gap self-start";
+/** Right column's span alone, for content that sets its own gaps. */
+export const splitContentSpan = "col-span-(--layout-grid-columns) breakpoint-desktop:col-span-(--layout-split-span-content)";
+export const splitContent = `${splitContentSpan} flex flex-col gap-space-stack-md`;

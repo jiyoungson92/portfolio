@@ -18,7 +18,7 @@ import { WorkIntroText, WorkList } from "./work-bits";
 
 /** Side project media: the image, or its shape treatment (spec §7). */
 function SideMedia({ project, index }: { project: SideProject; index: number }) {
-  if (project.image.src) return <ContentImageView image={project.image} />;
+  if (project.image.src) return <ContentImageView image={project.image} sizes="wideHalf" />;
   if (project.media === "moon") {
     return (
       <div className="aspect-layout-aspect-media flex items-center justify-center bg-shape-color-4">

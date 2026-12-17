@@ -1672,6 +1672,39 @@
       "code": "Semantic variable space/inline/sm (new in 8.3c)",
       "figma": "Not created yet",
       "reason": "Step 8.3c (spec v3 About page, home How I work, 404): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3c)."
+    },
+    {
+      "id": "v4a-primitive-measure-40",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "measure/40"
+      },
+      "code": "Primitive variable measure/40 (new in 8.4a)",
+      "figma": "Not created yet",
+      "reason": "Step 8.4a (case page template): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.4a)."
+    },
+    {
+      "id": "v4a-semantic-layout-measure-text",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/measure/text"
+      },
+      "code": "Semantic variable layout/measure/text (new in 8.4a)",
+      "figma": "Not created yet",
+      "reason": "Step 8.4a (case page template): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.4a)."
+    },
+    {
+      "id": "v4a-semantic-space-stack-xl",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "space/stack/xl"
+      },
+      "code": "Semantic variable space/stack/xl (new in 8.4a)",
+      "figma": "Not created yet",
+      "reason": "Step 8.4a (case page template): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.4a)."
     }
   ]
 }

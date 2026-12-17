@@ -4,20 +4,22 @@ import { notFound } from "next/navigation";
 import { Heading } from "@/components/Heading";
 import { Pattern } from "@/components/Pattern";
 import { Text } from "@/components/Text";
-import { getCase, getCaseSummaries, paragraphs } from "@/lib/content";
+import { getCase, getCaseSummaries, paragraphs, type CaseDetail } from "@/lib/content";
 import type { CaseSummary } from "@/lib/work";
 import { AskTrigger } from "../../ask";
 import { ContentImageView } from "../../content-image";
 import { container, dividedSection, plainList, sections, slot, textLink } from "../../layout-classes";
-import { MarkdocContent } from "../../markdoc";
+import { MarkdocSections } from "../../markdoc";
 import { DeepDiveHint, ModeGate } from "../../reading-bits";
 import { MoreWork } from "../../work-bits";
 
-// Case page (design/prototype-spec.md §1, §4). Public cases from content/cases (docs/content.md).
-// Protected (NDA) cases get a public summary page (owner, 8.3b): title, period and disciplines only, and a way to ask
-// for the full story. Their content lives in a private repository; unlocking it per case with a password is Step 9.
-// Always: back link, media, meta, title, outcome, context, results. Deep dive adds the full story (body);
-// in Highlights a hint offers the deep dive instead.
+// Case page (design/prototype-spec.md §1, §4, §8 grid). Public cases from content/cases (docs/content.md).
+// Top block (full width): back link, meta (client · period · role · disciplines), title, one-line outcome, short
+// context, the 4 numbers and the award, then the cover. Highlights ends there with the "Take the deep dive" hint;
+// Deep dive adds the full story as the About page's 4/8 grid: each `##` section's heading on the left (sticky from
+// breakpoint.desktop), its content on the right (MarkdocSections).
+// Protected (NDA) cases get a public summary page: the listing fields and one line, nothing else from the case.
+// Their story stays in a private repository; opening it with a password per case is Step 9.
 
 const PROTECTED_LINE = "The full story is shared on request.";
 
@@ -33,23 +35,6 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">) {
   return stub ? { title: `${stub.title} · Jiyoung Son`, description: PROTECTED_LINE } : {};
 }
 
-function Paragraphs({ text }: { text: string }) {
-  return paragraphs(text).map((t) => <Text key={t}>{t}</Text>);
-}
-
-/** A titled part of the case body. */
-function Part({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
-  return (
-    <section aria-labelledby={id} className={dividedSection}>
-      <div className="flex flex-col gap-layout-card-gap">
-        <Heading id={id} level={2} size="section">
-          {title}
-        </Heading>
-        {children}
-      </div>
-    </section>
-  );
-}
 
 const backLink = (
   <Link href="/#work" className={`self-start ${textLink}`}>
@@ -87,101 +72,160 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
 
   return (
     <div className={sections}>
-      <article aria-labelledby="case-title" className="flex flex-col gap-layout-card-gap pt-layout-section-gap">
+      <article aria-labelledby="case-title" className="flex flex-col gap-space-stack-xl pt-layout-section-gap">
         {backLink}
-        <div className="aspect-layout-aspect-media overflow-hidden rounded-radius-container">
-          {c.cover.src ? <ContentImageView image={c.cover} /> : <Pattern motif="ribbon" />}
+
+        {/* The cover first (owner, 8.4a), at its own aspect ratio; a 16:9 pattern until there is one. */}
+        <div className="overflow-hidden rounded-radius-container">
+          {c.cover.src ? (
+            <ContentImageView image={c.cover} sizes="wide" />
+          ) : (
+            <div className="aspect-layout-aspect-media">
+              <Pattern motif="ribbon" />
+            </div>
+          )}
         </div>
-        {!c.cover.src && (
-          <Text tone="secondary" size="sm">
-            {c.cover.alt}
-          </Text>
-        )}
-        <Text tone="secondary">{[c.role, c.client, c.period, c.disciplines.join(", ")].join(" · ")}</Text>
-        <Heading id="case-title" level={1} size="page">
-          {c.title}
-        </Heading>
-        <Text size="lg">{c.summary.outcome}</Text>
-        <Paragraphs text={c.summary.context} />
-        {c.website && (
-          <a href={c.website} className={`self-start ${textLink}`}>
-            Visit the website
-          </a>
-        )}
 
-        {(c.summary.metrics.length > 0 || c.summary.award) && (
-          <Part id="results-title" title="Results">
-            {c.summary.metrics.length > 0 && (
-              <ul className={`${plainList} grid grid-cols-2 breakpoint-desktop:grid-cols-4 gap-layout-card-gap`}>
-                {c.summary.metrics.map((m) => (
-                  <li key={`${m.value}-${m.label}`} className="flex flex-col gap-space-stack-md">
-                    <Heading level={3} size="section">
-                      {m.value}
-                    </Heading>
-                    <Text>{m.label}</Text>
-                    {m.description && <Text tone="secondary">{m.description}</Text>}
-                  </li>
-                ))}
-              </ul>
-            )}
-            {c.summary.award && <Text>{c.summary.award}</Text>}
-          </Part>
-        )}
-
-        <ModeGate mode="deep">
-          <div className={dividedSection}>
-            <MarkdocContent tree={c.body} baseLevel={1} />
+        {/* Title, then the outcome as the lead and the context under it, kept to a readable line length. */}
+        <div className="flex flex-col gap-space-stack-lg">
+          <Heading id="case-title" level={1} size="page">
+            {c.title}
+          </Heading>
+          <div className="flex flex-col gap-space-stack-md max-w-layout-measure-text">
+            <Text size="lg">{c.summary.outcome}</Text>
+            {paragraphs(c.summary.context).map((t) => (
+              <Text key={t} tone="secondary">
+                {t}
+              </Text>
+            ))}
           </div>
-        </ModeGate>
+        </div>
 
+        <Facts c={c} />
+        <Results c={c} />
         <DeepDiveHint />
+      </article>
 
+      <ModeGate mode="deep">
+        <div className="flex flex-col gap-layout-section-gap">
+          <MarkdocSections tree={c.body} />
+        </div>
+      </ModeGate>
+
+      <section aria-label="Ask about this project" className={dividedSection}>
         <div className="flex flex-wrap items-center gap-space-stack-md">
           <Text>Questions about this project?</Text>
           <AskTrigger />
         </div>
-      </article>
-
-      <section aria-labelledby="more-title" className={dividedSection}>
-        <div className="flex flex-col gap-layout-card-gap">
-          <Heading id="more-title" level={2} size="section">
-            More work
-          </Heading>
-          <MoreWork cases={all} currentSlug={c.slug} />
-        </div>
       </section>
+
+      <MoreWorkSection all={all} currentSlug={c.slug} />
     </div>
   );
 }
 
-/** A protected (NDA) case: the listing fields only, and a way to ask for the full story. */
+/** The case facts as labelled pairs: 4 columns from breakpoint.desktop, 2 below it. The website link follows. */
+function Facts({ c }: { c: CaseDetail }) {
+  const facts = [
+    ["Client", c.client],
+    ["Period", c.period],
+    ["Role", c.role],
+    ["Category", c.disciplines.join(", ")],
+  ];
+  return (
+    <div className="flex flex-col gap-space-stack-lg">
+      <dl className="m-[0] grid grid-cols-2 breakpoint-desktop:grid-cols-4 gap-layout-card-gap">
+        {facts.map(([label, value]) => (
+          <div key={label} className="flex flex-col gap-space-stack-xs">
+            <dt>
+              <Text as="span" tone="secondary" size="sm">
+                {label}
+              </Text>
+            </dt>
+            <dd className="m-[0]">
+              <Text as="span">{value}</Text>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {c.website && (
+        <a href={c.website} className={`self-start ${textLink}`}>
+          Visit the website
+        </a>
+      )}
+    </div>
+  );
+}
+
+/** The 4 numbers and the award. The "Results" heading is for screen readers only (it keeps the outline whole). */
+function Results({ c }: { c: CaseDetail }) {
+  const { metrics, award } = c.summary;
+  if (metrics.length === 0 && !award) return null;
+  return (
+    <section aria-labelledby="results-title" className="flex flex-col gap-space-stack-lg">
+      <h2 id="results-title" className="sr-only">
+        Results
+      </h2>
+      {metrics.length > 0 && (
+        <ul className={`${plainList} grid grid-cols-2 breakpoint-desktop:grid-cols-4 gap-layout-card-gap`}>
+          {metrics.map((m) => (
+            <li key={`${m.value}-${m.label}`} className="flex flex-col gap-space-stack-xs">
+              <Heading level={3} size="section">
+                {m.value}
+              </Heading>
+              <Text>{m.label}</Text>
+              {m.description && (
+                <Text tone="secondary" size="sm">
+                  {m.description}
+                </Text>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      {award && <Text>{award}</Text>}
+    </section>
+  );
+}
+
+function MoreWorkSection({ all, currentSlug }: { all: CaseSummary[]; currentSlug: string }) {
+  return (
+    <section aria-labelledby="more-title" className={dividedSection}>
+      <div className="flex flex-col gap-layout-card-gap">
+        <Heading id="more-title" level={2} size="section">
+          More work
+        </Heading>
+        <MoreWork cases={all} currentSlug={currentSlug} />
+      </div>
+    </section>
+  );
+}
+
+/**
+ * A protected (NDA) case: the listing fields (title, period, disciplines) and one line, nothing else (no body, no
+ * images). The slot marks where the per-case password goes in Step 9 (docs/decisions.md → NDA cases).
+ */
 function ProtectedCase({ c, all }: { c: CaseSummary; all: CaseSummary[] }) {
   return (
     <div className={sections}>
       <article aria-labelledby="case-title" className="flex flex-col gap-layout-card-gap pt-layout-section-gap">
         {backLink}
-        <div className="aspect-layout-aspect-media overflow-hidden rounded-radius-container">
-          <Pattern motif="ribbon" />
-        </div>
         <Text tone="secondary">{[c.period, c.disciplines.join(", ")].join(" · ")}</Text>
         <Heading id="case-title" level={1} size="page">
           {c.title}
         </Heading>
         <Text size="lg">{PROTECTED_LINE}</Text>
-        <Text tone="secondary">This project is under a non-disclosure agreement, so its story is not public.</Text>
         <Link href="/#contact" className={`self-start ${textLink}`}>
           Ask for the full story
         </Link>
+        <div className={slot}>
+          <Text tone="secondary" size="sm">
+            [placeholder] Password access to the full story (Step 9)
+          </Text>
+        </div>
       </article>
 
-      <section aria-labelledby="more-title" className={dividedSection}>
-        <div className="flex flex-col gap-layout-card-gap">
-          <Heading id="more-title" level={2} size="section">
-            More work
-          </Heading>
-          <MoreWork cases={all} currentSlug={c.slug} />
-        </div>
-      </section>
+      <MoreWorkSection all={all} currentSlug={c.slug} />
     </div>
   );
 }
