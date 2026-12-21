@@ -1719,13 +1719,13 @@
       "reason": "Step 8.4a review (Text xl for the case outcome, /add-component Text variant): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.4a). Remove when the Figma Text gets size=xl."
     },
     {
-      "id": "v4a-primitive-font-line-height-cozy",
+      "id": "v4a-primitive-font-line-height-140",
       "match": {
         "type": "variable-code-only",
         "collection": "Primitive",
-        "variable": "font/line-height/cozy"
+        "variable": "font/line-height/140"
       },
-      "code": "Primitive variable font/line-height/cozy (new in 8.4a)",
+      "code": "Primitive variable font/line-height/140 (new in 8.4a)",
       "figma": "Not created yet",
       "reason": "Step 8.4a review (Text xl for the case outcome, /add-component Text variant): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.4a)."
     },

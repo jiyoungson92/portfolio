@@ -30,7 +30,8 @@ const TONE: Record<TextTone, string> = { primary: "text-text-color-primary", sec
  *
  * **Use when** showing running text, descriptions, captions or labels next to other content.
  * `tone="secondary"` is for supporting information, not for the main message.
- * `size="xl"` is the lead: one short sentence that sums up a page (e.g. the case outcome), at most one per page.
+ * `size="xl"` is for one key sentence only: the case outcome and the home How I work sentence. Longer intro
+ * paragraphs stay `lg`.
  *
  * **Don't use when** the text starts a section (use `Heading`), is a link (use `<a>` / `next/link`),
  * or is a button label (put it inside `Button`).

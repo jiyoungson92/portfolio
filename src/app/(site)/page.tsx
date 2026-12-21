@@ -115,7 +115,8 @@ export default async function Home() {
             <Heading id="how-title" level={2} size="section">
               How I work
             </Heading>
-            <Text size="lg" className="max-w-layout-measure-lead">
+            {/* Text xl: the "one key sentence" role (owner, 8.4a), like the case outcome. */}
+            <Text size="xl" className="max-w-layout-measure-lead">
               {homeHowIWork.sentence}
             </Text>
             {/* The 8 skills (About → What I do) as quiet labels with their shape icons (spec §8). */}

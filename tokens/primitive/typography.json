@@ -127,9 +127,9 @@
       "snug": {
         "$value": 1.25
       },
-      "cozy": {
+      "140": {
         "$value": 1.4,
-        "$description": "Between snug and normal: the lead text size (Text xl). TEMPORARY."
+        "$description": "Line height 1.4, named by its scale like the font sizes (owner, 8.4a). Used by the lead (Text xl). TEMPORARY."
       },
       "normal": {
         "$value": 1.5

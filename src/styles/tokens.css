@@ -113,9 +113,9 @@
   --font-size-fluid-40-72: clamp(2.5rem, 1.75rem + 3.3333vw, 4.5rem);
   --font-size-fluid-30-48: clamp(1.875rem, 1.4531rem + 1.875vw, 3rem);
   --font-size-fluid-96-280: clamp(6rem, 1.6875rem + 19.1667vw, 17.5rem);
+  --font-line-height-140: 1.4; /** Line height 1.4, named by its scale like the font sizes (owner, 8.4a). Used by the lead (Text xl). TEMPORARY. */
   --font-line-height-tight: 1.1;
   --font-line-height-snug: 1.25;
-  --font-line-height-cozy: 1.4; /** Between snug and normal: the lead text size (Text xl). TEMPORARY. */
   --font-line-height-normal: 1.5;
   --font-line-height-relaxed: 1.7;
   --font-weight-regular: 400;
@@ -215,7 +215,7 @@
   --font-size-timeline-year: var(--font-size-650); /** Year labels beside the Work timeline rail (spec v3 §5: 26px). TEMPORARY. */
   --font-line-height-display: var(--font-line-height-tight);
   --font-line-height-body: var(--font-line-height-normal);
-  --font-line-height-lead: var(--font-line-height-cozy); /** 1.4 for lead text (Text xl): 1.5 looks loose at 24px. TEMPORARY. */
+  --font-line-height-lead: var(--font-line-height-140); /** 1.4 for lead text (Text xl): 1.5 looks loose at 24px. TEMPORARY. */
   --font-line-height-title: var(--font-line-height-snug);
   --font-line-height-control: var(--font-line-height-snug); /** Single-line control labels such as buttons */
   --font-weight-display: var(--font-weight-regular); /** Chelsea Market has only 400; a bolder value would be faked by the browser */

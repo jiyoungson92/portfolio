@@ -18,6 +18,10 @@ Resolved items and past check results moved out of `gaps.md` (Step 5). Open ques
 | Company logos still use a plain `<img>` (8.4a) | Owner: move to next/image when the logo files arrive. |
 | Keystatic per-case folder (8.4a) | Owner: OK (`public/images/cases/<slug>/`). |
 | Case page dividers (8.4a) | Owner: no hairlines above Ask and More work; space or a shape instead (now the green ribbon band, gaps row "Case page top block"). |
+| Case page top block (8.4a) | Owner: story order, header facts Client / Period / Role / Contribution, a small "Visit site ↗" link only for a live service, The impact in Deep dive, section titles and order; one small shape and space ends the story (open row for the shape). |
+| Case content: Contribution and links (8.4a) | Owner: Contribution in the old site's words (Sokos "Product development: product planning, UX/UI design, workshops"; Finnair "User research, concept development, UX & UI design, user validation"). Website link for Sokos only; Finnair has none (SkyControl isn't visible on finnair.com). |
+| Highlights media from the body (8.4a) | Owner: picked from the body with "Show in Highlights". Max one image or video per section kept; the Sokos phone recording had no feature slot, so it is left out (the Sokos card shows 1 visual). |
+| Text `xl` tokens (8.4a) | Owner: the primitive is named by scale (`font.line-height.140`, was `cozy`); `xl` is for one key sentence only: the case outcome and the home How I work sentence; About intros stay `lg`. |
 
 ## Resolved items (Step 8.3c Tag)
 

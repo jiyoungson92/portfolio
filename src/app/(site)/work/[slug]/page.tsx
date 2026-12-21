@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Heading } from "@/components/Heading";
 import { Pattern } from "@/components/Pattern";
+import { Shape } from "@/components/Shape";
 import { Text } from "@/components/Text";
 import { getCase, getCaseSummaries, paragraphs, type CaseDetail } from "@/lib/content";
 import type { CaseSummary } from "@/lib/work";
@@ -123,9 +124,10 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
         </div>
       </ModeGate>
 
-      {/* The story ends with the same green ribbon band as the home page before Contact (owner, 8.4a: no hairlines). */}
-      <div className="h-layout-divider-ribbon-height" aria-hidden="true">
-        <Pattern motif="ribbon" foreground="color.shape.4" seed={7} />
+      {/* The story ends with one small shape and generous space (owner, 8.4a: no hairlines; the ribbon band stays
+          the home page's Contact mark). The lemon pebble is the timeline's Selected case marker. */}
+      <div aria-hidden="true" className="flex py-layout-section-gap">
+        <Shape name="pebble" color="color.shape.3" className="size-size-marker-lg" />
       </div>
 
       <section aria-label="Ask about this project">
