@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import type { RenderableTreeNode } from "@markdoc/markdoc";
 import { Heading, type HeadingLevel } from "@/components/Heading";
 import { Text } from "@/components/Text";
@@ -172,34 +172,50 @@ function SectionContent({ items }: { items: RenderableTreeNode[] }) {
  * busy) and sections are divided by space, not hairlines. A wide media block takes the full content width; the
  * content after it continues in the right column. Headings: `##` → h2, `###` → h3 (the case title is the h1).
  */
-export function MarkdocSections({ tree }: { tree: RenderableTreeNode }) {
-  return sectionsOf(tree).map((section, i) => {
-    const title = section.heading ? plainText(section.heading) : "";
-    const id = section.heading ? `section-${anchor(title) || i}` : undefined;
-    const runs = runsOf(section.items);
-    // The heading sits in the first text run; a section that starts with a wide block gets an empty one for it.
-    if (section.heading && (runs.length === 0 || runs[0].wide)) runs.unshift({ wide: false, items: [] });
-    return (
-      <section key={i} aria-labelledby={id} className="flex flex-col gap-space-stack-xl">
-        {runs.map((run, r) =>
-          run.wide ? (
-            <div key={r}>{render(run.items, 1)}</div>
-          ) : (
-            <div key={r} className={split}>
-              {r === 0 && section.heading ? (
-                <div className={splitHeadingStatic}>
-                  <Heading id={id} level={2} size="section">
-                    {section.heading.children.map((child, k) => render(child, 1, k))}
-                  </Heading>
-                </div>
-              ) : (
-                <div aria-hidden="true" className="hidden breakpoint-desktop:block breakpoint-desktop:col-span-(--layout-split-span-heading)" />
-              )}
-              <SectionContent items={run.items} />
-            </div>
-          ),
-        )}
-      </section>
-    );
+/**
+ * The case body as 4/8 grid rows, one per `##` section. `insert` adds a section of the page's own (e.g. Results)
+ * right after the `##` section whose title matches `insert.after` (case-insensitive), or at the end if none does.
+ */
+export function MarkdocSections({ tree, insert }: { tree: RenderableTreeNode; insert?: { after: string; node: ReactNode } }) {
+  const out: ReactNode[] = [];
+  let inserted = false;
+  sectionsOf(tree).forEach((section, i) => {
+    out.push(<SectionRow key={i} section={section} index={i} />);
+    if (insert && !inserted && section.heading && anchor(plainText(section.heading)) === anchor(insert.after)) {
+      out.push(<Fragment key="insert">{insert.node}</Fragment>);
+      inserted = true;
+    }
   });
+  if (insert && !inserted) out.push(<Fragment key="insert">{insert.node}</Fragment>);
+  return out;
+}
+
+function SectionRow({ section, index: i }: { section: Section; index: number }) {
+  const title = section.heading ? plainText(section.heading) : "";
+  const id = section.heading ? `section-${anchor(title) || i}` : undefined;
+  const runs = runsOf(section.items);
+  // The heading sits in the first text run; a section that starts with a wide block gets an empty one for it.
+  if (section.heading && (runs.length === 0 || runs[0].wide)) runs.unshift({ wide: false, items: [] });
+  return (
+    <section aria-labelledby={id} className="flex flex-col gap-space-stack-xl">
+      {runs.map((run, r) =>
+        run.wide ? (
+          <div key={r}>{render(run.items, 1)}</div>
+        ) : (
+          <div key={r} className={split}>
+            {r === 0 && section.heading ? (
+              <div className={splitHeadingStatic}>
+                <Heading id={id} level={2} size="section">
+                  {section.heading.children.map((child, k) => render(child, 1, k))}
+                </Heading>
+              </div>
+            ) : (
+              <div aria-hidden="true" className="hidden breakpoint-desktop:block breakpoint-desktop:col-span-(--layout-split-span-heading)" />
+            )}
+            <SectionContent items={run.items} />
+          </div>
+        ),
+      )}
+    </section>
+  );
 }

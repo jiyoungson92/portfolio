@@ -8,16 +8,26 @@ import { getCase, getCaseSummaries, paragraphs, type CaseDetail } from "@/lib/co
 import type { CaseSummary } from "@/lib/work";
 import { AskTrigger } from "../../ask";
 import { ContentImageView } from "../../content-image";
-import { container, dividedSection, plainList, sections, slot, textLink } from "../../layout-classes";
+import {
+  container,
+  dividedSection,
+  plainList,
+  sections,
+  slot,
+  split,
+  splitContentSpan,
+  splitHeadingStatic,
+  textLink,
+} from "../../layout-classes";
 import { MarkdocSections } from "../../markdoc";
 import { DeepDiveHint, ModeGate } from "../../reading-bits";
 import { MoreWork } from "../../work-bits";
 
 // Case page (design/prototype-spec.md §1, §4, §8 grid). Public cases from content/cases (docs/content.md).
-// Top block (full width): back link, meta (client · period · role · disciplines), title, one-line outcome, short
-// context, the 4 numbers and the award, then the cover. Highlights ends there with the "Take the deep dive" hint;
-// Deep dive adds the full story as the About page's 4/8 grid: each `##` section's heading on the left (sticky from
-// breakpoint.desktop), its content on the right (MarkdocSections).
+// Top: back link, cover, title, context, facts. Highlights then shows the outcome, the 4 numbers and the award, and
+// ends with the "Take the deep dive" hint. Deep dive instead adds the full story as the About page's 4/8 grid (each
+// `##` section's heading on the left, not sticky; its content on the right; MarkdocSections), with the outcome, numbers
+// and award as a visible "Results" section after Process.
 // Protected (NDA) cases get a public summary page: the listing fields and one line, nothing else from the case.
 // Their story stays in a private repository; opening it with a password per case is Step 9.
 
@@ -101,13 +111,16 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
         </div>
 
         <Facts c={c} />
-        <Results c={c} />
+        {/* Highlights: the outcome and numbers close the top. Deep dive moves them to a Results section after Process. */}
+        <ModeGate mode="highlights">
+          <Results c={c} />
+        </ModeGate>
         <DeepDiveHint />
       </article>
 
       <ModeGate mode="deep">
         <div className="flex flex-col gap-layout-section-gap">
-          <MarkdocSections tree={c.body} />
+          <MarkdocSections tree={c.body} insert={{ after: "Process", node: <ResultsSection c={c} /> }} />
         </div>
       </ModeGate>
 
@@ -156,15 +169,45 @@ function Facts({ c }: { c: CaseDetail }) {
   );
 }
 
-/** The outcome as the lead, then the 4 numbers that back it and the award. The "Results" heading is for screen readers only (it keeps the outline whole). */
+const hasResults = (c: CaseDetail) => Boolean(c.summary.outcome || c.summary.metrics.length > 0 || c.summary.award);
+
+/**
+ * Highlights: the outcome, numbers and award at the end of the top block. The "Results" heading is for screen
+ * readers only (it keeps the outline whole).
+ */
 function Results({ c }: { c: CaseDetail }) {
-  const { outcome, metrics, award } = c.summary;
-  if (!outcome && metrics.length === 0 && !award) return null;
+  if (!hasResults(c)) return null;
   return (
     <section aria-labelledby="results-title" className="flex flex-col gap-space-stack-lg">
       <h2 id="results-title" className="sr-only">
         Results
       </h2>
+      <ResultsContent c={c} />
+    </section>
+  );
+}
+
+/** Deep dive: the same content as a visible "Results" row of the 4/8 grid, placed after Process (owner, 8.4a review). */
+function ResultsSection({ c }: { c: CaseDetail }) {
+  if (!hasResults(c)) return null;
+  return (
+    <section aria-labelledby="section-results" className={split}>
+      <div className={splitHeadingStatic}>
+        <Heading id="section-results" level={2} size="section">
+          Results
+        </Heading>
+      </div>
+      <div className={`${splitContentSpan} flex flex-col gap-space-stack-lg`}>
+        <ResultsContent c={c} />
+      </div>
+    </section>
+  );
+}
+
+function ResultsContent({ c }: { c: CaseDetail }) {
+  const { outcome, metrics, award } = c.summary;
+  return (
+    <>
       {outcome && (
         <Text size="xl" className="max-w-layout-measure-text">
           {outcome}
@@ -188,7 +231,7 @@ function Results({ c }: { c: CaseDetail }) {
         </ul>
       )}
       {award && <Text>{award}</Text>}
-    </section>
+    </>
   );
 }
 
