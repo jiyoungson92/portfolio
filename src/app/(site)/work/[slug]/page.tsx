@@ -27,7 +27,7 @@ import { MoreWork } from "../../work-bits";
 // Top: back link, cover, title, context, facts. Highlights then shows the outcome, the 4 numbers and the award, and
 // ends with the "Take the deep dive" hint. Deep dive instead adds the full story as the About page's 4/8 grid (each
 // `##` section's heading on the left, not sticky; its content on the right; MarkdocSections), with the outcome, numbers
-// and award as a visible "Results" section after Process.
+// and award as a visible "The impact" section after Key decisions.
 // Protected (NDA) cases get a public summary page: the listing fields and one line, nothing else from the case.
 // Their story stays in a private repository; opening it with a password per case is Step 9.
 
@@ -111,16 +111,16 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
         </div>
 
         <Facts c={c} />
-        {/* Highlights: the outcome and numbers close the top. Deep dive moves them to a Results section after Process. */}
+        {/* Highlights: the outcome and numbers close the top. Deep dive moves them to "The impact" after Key decisions. */}
         <ModeGate mode="highlights">
-          <Results c={c} />
+          <Impact c={c} />
         </ModeGate>
         <DeepDiveHint />
       </article>
 
       <ModeGate mode="deep">
         <div className="flex flex-col gap-layout-section-gap">
-          <MarkdocSections tree={c.body} insert={{ after: "Process", node: <ResultsSection c={c} /> }} />
+          <MarkdocSections tree={c.body} insert={{ after: "Key decisions", node: <ImpactSection c={c} /> }} />
         </div>
       </ModeGate>
 
@@ -169,42 +169,42 @@ function Facts({ c }: { c: CaseDetail }) {
   );
 }
 
-const hasResults = (c: CaseDetail) => Boolean(c.summary.outcome || c.summary.metrics.length > 0 || c.summary.award);
+const hasImpact = (c: CaseDetail) => Boolean(c.summary.outcome || c.summary.metrics.length > 0 || c.summary.award);
 
 /**
- * Highlights: the outcome, numbers and award at the end of the top block. The "Results" heading is for screen
+ * Highlights: the outcome, numbers and award at the end of the top block. The "The impact" heading is for screen
  * readers only (it keeps the outline whole).
  */
-function Results({ c }: { c: CaseDetail }) {
-  if (!hasResults(c)) return null;
+function Impact({ c }: { c: CaseDetail }) {
+  if (!hasImpact(c)) return null;
   return (
-    <section aria-labelledby="results-title" className="flex flex-col gap-space-stack-lg">
-      <h2 id="results-title" className="sr-only">
-        Results
+    <section aria-labelledby="impact-title" className="flex flex-col gap-space-stack-lg">
+      <h2 id="impact-title" className="sr-only">
+        The impact
       </h2>
-      <ResultsContent c={c} />
+      <ImpactContent c={c} />
     </section>
   );
 }
 
-/** Deep dive: the same content as a visible "Results" row of the 4/8 grid, placed after Process (owner, 8.4a review). */
-function ResultsSection({ c }: { c: CaseDetail }) {
-  if (!hasResults(c)) return null;
+/** Deep dive: the same content as a visible "The impact" row of the 4/8 grid, right after Key decisions (owner, 8.4a review). */
+function ImpactSection({ c }: { c: CaseDetail }) {
+  if (!hasImpact(c)) return null;
   return (
-    <section aria-labelledby="section-results" className={split}>
+    <section aria-labelledby="section-the-impact" className={split}>
       <div className={splitHeadingStatic}>
-        <Heading id="section-results" level={2} size="section">
-          Results
+        <Heading id="section-the-impact" level={2} size="section">
+          The impact
         </Heading>
       </div>
       <div className={`${splitContentSpan} flex flex-col gap-space-stack-lg`}>
-        <ResultsContent c={c} />
+        <ImpactContent c={c} />
       </div>
     </section>
   );
 }
 
-function ResultsContent({ c }: { c: CaseDetail }) {
+function ImpactContent({ c }: { c: CaseDetail }) {
   const { outcome, metrics, award } = c.summary;
   return (
     <>
