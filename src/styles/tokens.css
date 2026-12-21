@@ -113,7 +113,6 @@
   --font-size-fluid-40-72: clamp(2.5rem, 1.75rem + 3.3333vw, 4.5rem);
   --font-size-fluid-30-48: clamp(1.875rem, 1.4531rem + 1.875vw, 3rem);
   --font-size-fluid-96-280: clamp(6rem, 1.6875rem + 19.1667vw, 17.5rem);
-  --font-line-height-140: 1.4; /** Line height 1.4, named by its scale like the font sizes (owner, 8.4a). Used by the lead (Text xl). TEMPORARY. */
   --font-line-height-tight: 1.1;
   --font-line-height-snug: 1.25;
   --font-line-height-normal: 1.5;
@@ -215,7 +214,7 @@
   --font-size-timeline-year: var(--font-size-650); /** Year labels beside the Work timeline rail (spec v3 §5: 26px). TEMPORARY. */
   --font-line-height-display: var(--font-line-height-tight);
   --font-line-height-body: var(--font-line-height-normal);
-  --font-line-height-lead: var(--font-line-height-140); /** 1.4 for lead text (Text xl): 1.5 looks loose at 24px. TEMPORARY. */
+  --font-line-height-lead: var(--font-line-height-snug); /** Lead text (Text xl, 24px): a slightly tighter line than body text (owner, 8.4a). */
   --font-line-height-title: var(--font-line-height-snug);
   --font-line-height-control: var(--font-line-height-snug); /** Single-line control labels such as buttons */
   --font-weight-display: var(--font-weight-regular); /** Chelsea Market has only 400; a bolder value would be faked by the browser */
@@ -268,6 +267,7 @@
   --layout-split-span-content: var(--column-8); /** Content columns */
   --layout-split-sticky-top: var(--space-24); /** How far below the viewport top a sticky left heading stops (clears the header pill, as layout.timeline.sticky-top). TEMPORARY. */
   --layout-not-found-shape-width: var(--size-fluid-120-280); /** The one playful shape on the 404 page. TEMPORARY. */
+  --layout-case-end-ribbon-width: var(--size-fluid-120-280); /** The one ribbon that ends a case story (owner, 8.4a): keeps its shape, 120 → 280px wide with the viewport. TEMPORARY. */
   --layout-floating-offset: var(--space-4); /** Distance of floating things (header pill) from the viewport edge: 16px (spec v3) */
   --layout-floating-menu-max-width: var(--size-320); /** Below breakpoint.desktop: widest the row of links in the floating Menu pill gets while it opens (wider than the links). TEMPORARY. */
   --layout-measure-lead: var(--measure-34); /** Widest a lead paragraph gets (hero supporting line, spec v3 §3: ~34em) */

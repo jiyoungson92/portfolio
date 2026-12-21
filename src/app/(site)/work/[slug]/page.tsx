@@ -124,10 +124,10 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
         </div>
       </ModeGate>
 
-      {/* The story ends with one small shape and generous space (owner, 8.4a: no hairlines; the ribbon band stays
-          the home page's Contact mark). The lemon pebble is the timeline's Selected case marker. */}
+      {/* The story ends with one ribbon that keeps its shape and grows 120 → 280px with the screen, with generous
+          space (owner, 8.4a: no hairlines; the full-width ribbon band stays the home page's Contact mark). */}
       <div aria-hidden="true" className="flex py-layout-section-gap">
-        <Shape name="pebble" color="color.shape.3" className="size-size-marker-lg" />
+        <Shape name="ribbon" color="color.shape.4" className="w-layout-case-end-ribbon-width h-auto" />
       </div>
 
       <section aria-label="Ask about this project">

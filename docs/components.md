@@ -52,7 +52,7 @@ Default size per level: 1 → `page`, 2 → `section`, 3 → `item`, 4–6 → `
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `size` | `"xl" \| "lg" \| "md" \| "sm"` | `"md"` | 24 / 18 / 16 / 14px. Line height 1.4 for `xl` (`text.line-height.xl` → `font.line-height.lead`), 1.5 for the rest. `xl` is for one key sentence only: the case outcome and the home How I work sentence; longer intros (About) stay `lg` (owner, 8.4a review) |
+| `size` | `"xl" \| "lg" \| "md" \| "sm"` | `"md"` | 24 / 18 / 16 / 14px. Line height 1.25 for `xl` (`text.line-height.xl` → `font.line-height.lead` → `snug`), 1.5 for the rest. `xl` is for one key sentence only: the case outcome and the home How I work sentence; longer intros (About) stay `lg` (owner, 8.4a review) |
 | `tone` | `"primary" \| "secondary"` | `"primary"` | Color role |
 | `as` | `"p" \| "span"` | `"p"` | |
 

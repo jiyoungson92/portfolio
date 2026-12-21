@@ -206,6 +206,12 @@
         "$description": "The one playful shape on the 404 page. TEMPORARY."
       }
     },
+    "case-end": {
+      "ribbon-width": {
+        "$value": "{size.fluid.120-280}",
+        "$description": "The one ribbon that ends a case story (owner, 8.4a): keeps its shape, 120 → 280px wide with the viewport. TEMPORARY."
+      }
+    },
     "floating": {
       "offset": {
         "$value": "{space.4}",

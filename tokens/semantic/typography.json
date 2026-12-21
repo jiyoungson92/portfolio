@@ -88,8 +88,8 @@
         "$value": "{font.line-height.normal}"
       },
       "lead": {
-        "$value": "{font.line-height.140}",
-        "$description": "1.4 for lead text (Text xl): 1.5 looks loose at 24px. TEMPORARY."
+        "$value": "{font.line-height.snug}",
+        "$description": "Lead text (Text xl, 24px): a slightly tighter line than body text (owner, 8.4a)."
       },
       "title": {
         "$value": "{font.line-height.snug}"

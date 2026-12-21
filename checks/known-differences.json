@@ -1719,17 +1719,6 @@
       "reason": "Step 8.4a review (Text xl for the case outcome, /add-component Text variant): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.4a). Remove when the Figma Text gets size=xl."
     },
     {
-      "id": "v4a-primitive-font-line-height-140",
-      "match": {
-        "type": "variable-code-only",
-        "collection": "Primitive",
-        "variable": "font/line-height/140"
-      },
-      "code": "Primitive variable font/line-height/140 (new in 8.4a)",
-      "figma": "Not created yet",
-      "reason": "Step 8.4a review (Text xl for the case outcome, /add-component Text variant): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.4a)."
-    },
-    {
       "id": "v4a-semantic-font-size-body-xl",
       "match": {
         "type": "variable-code-only",
@@ -1750,6 +1739,17 @@
       "code": "Semantic variable font/line-height/lead (new in 8.4a)",
       "figma": "Not created yet",
       "reason": "Step 8.4a review (Text xl for the case outcome, /add-component Text variant): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.4a)."
+    },
+    {
+      "id": "v4a-semantic-layout-case-end-ribbon-width",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/case-end/ribbon-width"
+      },
+      "code": "Semantic variable layout/case-end/ribbon-width (new in 8.4a)",
+      "figma": "Not created yet",
+      "reason": "Step 8.4a review (one fluid ribbon ends a case story): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.4a)."
     }
   ]
 }

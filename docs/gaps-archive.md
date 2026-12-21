@@ -24,6 +24,7 @@ Resolved items and past check results moved out of `gaps.md` (Step 5). Open ques
 | Text `xl` tokens (8.4a) | Owner: the primitive is named by scale (`font.line-height.140`, was `cozy`); `xl` is for one key sentence only: the case outcome and the home How I work sentence; About intros stay `lg`. |
 | Finnair recording placement (8.4a) | Owner: keep it in decision 1 for now; review every case's media once all content is in. |
 | Line-height primitive names (8.4a) | Owner: keep `tight` / `snug` / `normal` / `relaxed` (Tailwind's scale, the order is clear); no Figma sync. Recorded as a rule in `docs/naming.md`: primitive names follow one known scale per kind. `cozy` was a problem because it left the scale. |
+| Text `xl` line height (8.4a) | Owner: `snug` (1.25): a slightly tighter line suits 24px, and no new primitive. `font.line-height.140` (was `cozy`) is deleted; `font.line-height.lead` → `snug`. |
 
 ## Resolved items (Step 8.3c Tag)
 

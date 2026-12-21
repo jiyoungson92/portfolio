@@ -22,7 +22,7 @@ export const Default: Story = {};
 
 export const Secondary: Story = { args: { tone: "secondary" } };
 
-/** `xl`: the lead, one short sentence that sums up a page (24px, line height 1.4). */
+/** `xl`: the lead, one short sentence that sums up a page (24px, line height 1.25). */
 export const Lead: Story = {
   args: { size: "xl", children: "The renewed site became the key sales channel for nearly fifty hotels." },
 };

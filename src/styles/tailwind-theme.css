@@ -172,7 +172,6 @@
   --text-font-size-section: var(--font-size-section);
   --text-font-size-band-title: var(--font-size-band-title);
   --text-font-size-timeline-year: var(--font-size-timeline-year);
-  --leading-font-line-height-140: var(--font-line-height-140);
   --leading-font-line-height-tight: var(--font-line-height-tight);
   --leading-font-line-height-snug: var(--font-line-height-snug);
   --leading-font-line-height-normal: var(--font-line-height-normal);
@@ -230,6 +229,7 @@
   --spacing-layout-band-portrait-width: var(--layout-band-portrait-width);
   --spacing-layout-split-sticky-top: var(--layout-split-sticky-top);
   --spacing-layout-not-found-shape-width: var(--layout-not-found-shape-width);
+  --spacing-layout-case-end-ribbon-width: var(--layout-case-end-ribbon-width);
   --spacing-layout-floating-offset: var(--layout-floating-offset);
   --spacing-layout-floating-menu-max-width: var(--layout-floating-menu-max-width);
   --spacing-layout-measure-lead: var(--layout-measure-lead);
