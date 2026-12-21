@@ -33,6 +33,10 @@
         }
       },
       "body": {
+        "xl": {
+          "$value": "{font.size.600}",
+          "$description": "24px. Lead text, e.g. the case page outcome (owner, 8.4a review)."
+        },
         "lg": {
           "$value": "{font.size.400}"
         },
@@ -82,6 +86,10 @@
       },
       "body": {
         "$value": "{font.line-height.normal}"
+      },
+      "lead": {
+        "$value": "{font.line-height.cozy}",
+        "$description": "1.4 for lead text (Text xl): 1.5 looks loose at 24px. TEMPORARY."
       },
       "title": {
         "$value": "{font.line-height.snug}"

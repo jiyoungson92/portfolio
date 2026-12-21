@@ -92,7 +92,7 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
             {c.title}
           </Heading>
           <div className="flex flex-col gap-space-stack-md max-w-layout-measure-text">
-            <Text size="lg">{c.summary.outcome}</Text>
+            <Text size="xl">{c.summary.outcome}</Text>
             {paragraphs(c.summary.context).map((t) => (
               <Text key={t} tone="secondary">
                 {t}

@@ -127,6 +127,10 @@
       "snug": {
         "$value": 1.25
       },
+      "cozy": {
+        "$value": 1.4,
+        "$description": "Between snug and normal: the lead text size (Text xl). TEMPORARY."
+      },
       "normal": {
         "$value": 1.5
       },

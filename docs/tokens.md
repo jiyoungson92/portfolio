@@ -41,7 +41,7 @@ Styling is **Tailwind CSS 4 with only our tokens** (decision: `docs/decisions.md
 | font size (`font.size.*`, `*.font-size.*`, `heading.size.*`, `text.size.*`) | `--text-*` | `heading.size.item` → `text-heading-size-item` |
 | font family | `--font-*` | `button.font-family` → `font-button-font-family` |
 | font weight | `--font-weight-*` | `button.font-weight` → `font-button-font-weight` |
-| line height (number) | `--leading-*` | `text.line-height` → `leading-text-line-height` |
+| line height (number) | `--leading-*` | `text.line-height.md` → `leading-text-line-height-md` |
 | letter spacing | `--tracking-*` | `heading.letter-spacing.section` → `tracking-heading-letter-spacing-section` |
 | radius | `--radius-*` | `card.radius` → `rounded-card-radius` |
 | easing (cubicBezier) | `--ease-*` | `button.transition.easing` → `ease-button-transition-easing` |

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Text, type TextSize, type TextTone } from "./Text";
 
-const SIZES: TextSize[] = ["lg", "md", "sm"];
+const SIZES: TextSize[] = ["xl", "lg", "md", "sm"];
 const TONES: TextTone[] = ["primary", "secondary"];
 
 const meta = {
@@ -21,6 +21,11 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 export const Secondary: Story = { args: { tone: "secondary" } };
+
+/** `xl`: the lead, one short sentence that sums up a page (24px, line height 1.4). */
+export const Lead: Story = {
+  args: { size: "xl", children: "The renewed site became the key sales channel for nearly fifty hotels." },
+};
 
 /** Every size × tone. */
 export const AllSizesAndTones: Story = {

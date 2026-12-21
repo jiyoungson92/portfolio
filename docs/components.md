@@ -52,7 +52,7 @@ Default size per level: 1 → `page`, 2 → `section`, 3 → `item`, 4–6 → `
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `size` | `"lg" \| "md" \| "sm"` | `"md"` | 18 / 16 / 14px |
+| `size` | `"xl" \| "lg" \| "md" \| "sm"` | `"md"` | 24 / 18 / 16 / 14px. Line height 1.4 for `xl` (`text.line-height.xl` → `font.line-height.lead`), 1.5 for the rest. `xl` is the lead: one short sentence that sums up a page (the case outcome), at most one per page (owner, 8.4a review) |
 | `tone` | `"primary" \| "secondary"` | `"primary"` | Color role |
 | `as` | `"p" \| "span"` | `"p"` | |
 

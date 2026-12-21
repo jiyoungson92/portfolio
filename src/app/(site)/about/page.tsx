@@ -141,7 +141,7 @@ export default async function About() {
           <ul className={`${plainList} flex flex-col gap-space-stack-md`}>
             {howIWork.markers.map((m) => (
               <li key={m} className="flex items-start gap-space-stack-md">
-                <span className="flex items-center h-lh text-text-size-lg leading-text-line-height" aria-hidden="true">
+                <span className="flex items-center h-lh text-text-size-lg leading-text-line-height-lg" aria-hidden="true">
                   <Shape name="pebble" color="color.shape.3" className="size-size-marker-lg" />
                 </span>
                 <Text size="lg">{m}</Text>

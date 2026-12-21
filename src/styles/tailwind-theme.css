@@ -160,6 +160,7 @@
   --text-font-size-display-lg: var(--font-size-display-lg);
   --text-font-size-display-md: var(--font-size-display-md);
   --text-font-size-display-sm: var(--font-size-display-sm);
+  --text-font-size-body-xl: var(--font-size-body-xl);
   --text-font-size-body-lg: var(--font-size-body-lg);
   --text-font-size-body-md: var(--font-size-body-md);
   --text-font-size-body-sm: var(--font-size-body-sm);
@@ -173,10 +174,12 @@
   --text-font-size-timeline-year: var(--font-size-timeline-year);
   --leading-font-line-height-tight: var(--font-line-height-tight);
   --leading-font-line-height-snug: var(--font-line-height-snug);
+  --leading-font-line-height-cozy: var(--font-line-height-cozy);
   --leading-font-line-height-normal: var(--font-line-height-normal);
   --leading-font-line-height-relaxed: var(--font-line-height-relaxed);
   --leading-font-line-height-display: var(--font-line-height-display);
   --leading-font-line-height-body: var(--font-line-height-body);
+  --leading-font-line-height-lead: var(--font-line-height-lead);
   --leading-font-line-height-title: var(--font-line-height-title);
   --leading-font-line-height-control: var(--font-line-height-control);
   --font-weight-font-weight-regular: var(--font-weight-regular);
@@ -393,7 +396,11 @@
   --leading-tag-line-height: var(--tag-line-height);
   --font-text-font-family: var(--text-font-family);
   --font-weight-text-font-weight: var(--text-font-weight);
-  --leading-text-line-height: var(--text-line-height);
+  --leading-text-line-height-xl: var(--text-line-height-xl);
+  --leading-text-line-height-lg: var(--text-line-height-lg);
+  --leading-text-line-height-md: var(--text-line-height-md);
+  --leading-text-line-height-sm: var(--text-line-height-sm);
+  --text-text-size-xl: var(--text-size-xl);
   --text-text-size-lg: var(--text-size-lg);
   --text-text-size-md: var(--text-size-md);
   --text-text-size-sm: var(--text-size-sm);
