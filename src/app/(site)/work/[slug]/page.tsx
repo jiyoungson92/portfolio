@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { Heading } from "@/components/Heading";
 import { Pattern } from "@/components/Pattern";
-import { Shape } from "@/components/Shape";
 import { Text } from "@/components/Text";
 import { getCase, getCaseSummaries, paragraphs, type CaseDetail } from "@/lib/content";
 import type { CaseSummary } from "@/lib/work";
@@ -124,10 +123,12 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
         </div>
       </ModeGate>
 
-      {/* The story ends with one ribbon that keeps its shape and grows 120 → 280px with the screen, with generous
-          space (owner, 8.4a: no hairlines; the full-width ribbon band stays the home page's Contact mark). */}
-      <div aria-hidden="true" className="flex py-layout-section-gap">
-        <Shape name="ribbon" color="color.shape.4" className="w-layout-case-end-ribbon-width h-auto" />
+      {/* The story ends with one ribbon line across the content width, 32px tall, with generous space (owner, 8.4a:
+          no hairlines; the full-width ribbon band stays the home page's Contact mark). */}
+      <div aria-hidden="true" className="py-layout-section-gap">
+        <div className="h-layout-case-end-ribbon-height">
+          <Pattern motif="ribbon-line" foreground="color.shape.4" seed={7} />
+        </div>
       </div>
 
       <section aria-label="Ask about this project">

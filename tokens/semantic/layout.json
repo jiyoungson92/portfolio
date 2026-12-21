@@ -207,9 +207,9 @@
       }
     },
     "case-end": {
-      "ribbon-width": {
-        "$value": "{size.fluid.120-280}",
-        "$description": "The one ribbon that ends a case story (owner, 8.4a): keeps its shape, 120 → 280px wide with the viewport. TEMPORARY."
+      "ribbon-height": {
+        "$value": "{size.32}",
+        "$description": "The one ribbon line (Pattern ribbon-line) that ends a case story, across the content width (owner, 8.4a). TEMPORARY."
       }
     },
     "floating": {

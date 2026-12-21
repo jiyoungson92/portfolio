@@ -109,7 +109,7 @@ Decorative seeded pattern that fills its container. Rules: `docs/shapes.md`.
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `motif` | `"ribbon" \| "pebble"` | **required** | One motif per pattern |
+| `motif` | `"ribbon" \| "pebble" \| "ribbon-line"` | **required** | One motif per pattern. `ribbon-line` (owner, 8.4a): one continuous wavy stripe for a thin band of fixed height; a wider container shows more of the wave, never a stretched one |
 | `foreground` | shape color or `"color.background.page"` | `"color.shape.1"` | Motif color |
 | `background` | shape color or `"color.background.page"` | `"color.background.page"` | Paper by default |
 | `seed` | `number` | `1` | Same seed → same pattern |

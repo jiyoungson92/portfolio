@@ -47,6 +47,34 @@ export function ribbonStripes(seed: number, rows = 7): string[] {
   return bands;
 }
 
+/**
+ * One continuous wavy band (ribbon line), drawn on a long strip: the strip is far wider than any content width, so
+ * a container of the strip's height shows more of the same wave as it gets wider, never a stretched one. Thickness
+ * and wave follow one stripe of `ribbonStripes`, scaled to the strip height.
+ */
+export const RIBBON_LINE_VIEWBOX = { width: 2400, height: 32 } as const;
+
+export function ribbonLine(seed: number): string {
+  const rand = random(seed);
+  const { width, height } = RIBBON_LINE_VIEWBOX;
+  const step = 10;
+  const center = height / 2;
+  const thickness = height * between(rand, 0.32, 0.42);
+  const swell = between(rand, 0.08, 0.2);
+  const amplitude = between(rand, 3, center - (thickness * (1 + swell)) / 2 - 0.5);
+  const wavelength = between(rand, 120, 210);
+  const phase = between(rand, 0, Math.PI * 2);
+  const top: string[] = [];
+  const bottom: string[] = [];
+  for (let x = -step; x <= width + step; x += step) {
+    const wave = amplitude * Math.sin((2 * Math.PI * x) / wavelength + phase);
+    const t = thickness * (1 + swell * Math.sin((2 * Math.PI * x) / (wavelength * 0.7) + phase * 1.7));
+    top.push(`${r1(x)} ${r1(center + wave - t / 2)}`);
+    bottom.unshift(`${r1(x)} ${r1(center + wave + t / 2)}`);
+  }
+  return `M${top.join(" L")} L${bottom.join(" L")} Z`;
+}
+
 export type PebblePiece = { x: number; y: number; scale: number; rotate: number };
 
 /** A pebble in every other cell, with small offsets in size, angle and position (pebble check). */

@@ -1741,15 +1741,15 @@
       "reason": "Step 8.4a review (Text xl for the case outcome, /add-component Text variant): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.4a)."
     },
     {
-      "id": "v4a-semantic-layout-case-end-ribbon-width",
+      "id": "v4a-semantic-layout-case-end-ribbon-height",
       "match": {
         "type": "variable-code-only",
         "collection": "Semantic",
-        "variable": "layout/case-end/ribbon-width"
+        "variable": "layout/case-end/ribbon-height"
       },
-      "code": "Semantic variable layout/case-end/ribbon-width (new in 8.4a)",
+      "code": "Semantic variable layout/case-end/ribbon-height (new in 8.4a)",
       "figma": "Not created yet",
-      "reason": "Step 8.4a review (one fluid ribbon ends a case story): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.4a)."
+      "reason": "Step 8.4a review (one ribbon line ends a case story): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.4a)."
     }
   ]
 }
