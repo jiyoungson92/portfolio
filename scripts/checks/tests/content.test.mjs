@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { test } from "node:test";
-import { MEDIA_LIMITS, checkContent, loadContentInput, mediaTags } from "../content.mjs";
+import { MEDIA_LIMITS, checkContent, loadContentInput, mediaSlots, mediaTags } from "../content.mjs";
 import { ROOT } from "../../lib/tokens.mjs";
 
 const FIXTURES = path.join(ROOT, "scripts/checks/tests/fixtures");
@@ -69,6 +69,29 @@ test("in-memory: media files over the size limits, or a video that isn't MP4, on
   assert.doesNotMatch(text, /ok\.webp/);
   assert.match(text, /big\.mp4: video is \d+ KB, over the 5120 KB limit/);
   assert.match(text, /clip\.mov: video is not MP4/);
+});
+
+test("in-memory: a highlight-visual number the case doesn't have fails; showing one twice only warns", () => {
+  const body = "## Key decisions\n\n### One\n\n{% highlight-visual number=1 /%}\n\n### Two\n\n{% highlight-visual number=1 /%}\n\n### Three\n\n{% highlight-visual number=3 /%}\n";
+  const cases = [{ slug: "x", dir: "content/cases/x", data: { visibility: { discriminant: "public", value: { visuals: [{}, {}] } } }, files: [] }];
+  const r = checkContent({ files: [{ path: "content/cases/x/body.mdoc", text: body }], cases, publicFiles: new Set() });
+  assert.equal(r.ok, false);
+  assert.deepEqual(r.failures.map((f) => f.file), ["content/cases/x/body.mdoc:13"]);
+  assert.match(r.failures[0].problem, /number 3: the case has 2 Highlights visual/);
+  assert.match(r.mediaWarnings.map((w) => `${w.file}: ${w.text}`).join("\n"), /body\.mdoc:9: .*number 1 is shown more than once/);
+});
+
+test("mediaSlots: one image or video per section and per item; every decision and feature has one", () => {
+  const body = [
+    "## The challenge", "", '{% figure alt="a" /%}', "", '{% video alt="b" /%}',
+    "## Key decisions", "### First", "", '{% figure alt="c" /%}', "### Second", "No media.",
+    "## Features", "### One", '{% figure-pair altA="d" altB="e" /%}',
+    "## What I learned", "Text only is fine here.",
+  ].join("\n");
+  assert.deepEqual(mediaSlots(body), [
+    { line: 1, text: 'section "The challenge" has 2 images or videos (one at most)' },
+    { line: 10, text: '"Second" in Key decisions has no image or video (one each)' },
+  ]);
 });
 
 test("mediaTags reads quoted, bare and boolean attributes with their line", () => {

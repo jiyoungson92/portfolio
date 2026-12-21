@@ -38,6 +38,8 @@ export type CaseDetail = CaseSummary & {
   role: string;
   summary: CaseSummaryGroup;
   client: string;
+  /** What the owner did on the project (case page header). */
+  contribution: string[];
   website: string | null;
   cover: ContentImage;
   /** The full story (Deep dive): a Markdoc render tree (plain objects), rendered by src/app/(site)/markdoc.tsx. */
@@ -100,7 +102,7 @@ async function summarise(slug: string, entry: CaseEntry): Promise<CaseSummary> {
 const caseBodyConfig = fields.markdoc.createMarkdocConfig({
   options: { image: caseBodyImages },
   components: caseBodyComponents,
-  render: { tags: { figure: "figure", "figure-pair": "figure-pair", video: "video" } },
+  render: { tags: { figure: "figure", "figure-pair": "figure-pair", video: "video", "highlight-visual": "highlight-visual" } },
 });
 
 type PlainTag = { $$mdtype: "Tag"; name: string; attributes: Record<string, unknown>; children: RenderableTreeNode[] };
@@ -112,9 +114,9 @@ const filePath = (value: unknown) => (typeof value === "string" && value ? value
  * Media tags get their images resolved: every image attribute becomes a ContentImage (with the file's size),
  * so the renderer (src/app/(site)/markdoc.tsx) can use next/image. Tag names and fields: keystatic.config.ts.
  */
-async function resolveMedia(node: RenderableTreeNode): Promise<void> {
+async function resolveMedia(node: RenderableTreeNode, visuals: CaseVisual[]): Promise<void> {
   if (Array.isArray(node)) {
-    await Promise.all(node.map(resolveMedia));
+    await Promise.all(node.map((n) => resolveMedia(n, visuals)));
     return;
   }
   if (!isTag(node)) return;
@@ -122,18 +124,20 @@ async function resolveMedia(node: RenderableTreeNode): Promise<void> {
   if (node.name === "figure") a.media = await contentImage(filePath(a.image), text(a.alt));
   if (node.name === "figure-pair") a.media = await Promise.all([contentImage(filePath(a.imageA), text(a.altA)), contentImage(filePath(a.imageB), text(a.altB))]);
   if (node.name === "video") a.media = { video: filePath(a.video), image: await contentImage(filePath(a.poster), text(a.alt)) } satisfies CaseVisual;
+  // A Highlights visual shown in its body section: the same files as the home card (the content check fails a missing number).
+  if (node.name === "highlight-visual") a.media = visuals[Number(a.number) - 1] ?? null;
   // Plain Markdown images (![alt](src)) keep working; they get a size too.
   if (node.name === "img") a.media = await contentImage(filePath(a.src), text(a.alt));
-  await Promise.all(node.children.map(resolveMedia));
+  await Promise.all(node.children.map((n) => resolveMedia(n, visuals)));
 }
 
 /** Markdoc → a plain render tree. JSON round trip: Markdoc's Tag instances become plain objects for the cache. */
-async function renderTree(field: () => Promise<{ node: MarkdocNode }>): Promise<RenderableTreeNode> {
+async function renderTree(field: () => Promise<{ node: MarkdocNode }>, visuals: CaseVisual[] = []): Promise<RenderableTreeNode> {
   const { node } = await field();
   const errors = Markdoc.validate(node, caseBodyConfig);
   if (errors.length) throw new Error(`Markdoc: ${errors.map((e) => e.error.message).join("; ")}`);
   const tree: RenderableTreeNode = JSON.parse(JSON.stringify(Markdoc.transform(node, caseBodyConfig)));
-  await resolveMedia(tree);
+  await resolveMedia(tree, visuals);
   return tree;
 }
 
@@ -162,14 +166,16 @@ async function getCaseCached(version: string, slug: string): Promise<CaseDetail 
   const entry = await reader().collections.cases.read(slug);
   if (!entry || entry.visibility.discriminant !== "public") return null;
   const pub = entry.visibility.value;
+  const summary = await summarise(slug, entry);
   return {
-    ...(await summarise(slug, entry)),
+    ...summary,
     role: pub.role,
     summary: summaryGroup(pub.summary),
     client: pub.client,
+    contribution: [...pub.contribution],
     website: pub.website,
     cover: await image(pub.cover),
-    body: await renderTree(entry.body),
+    body: await renderTree(entry.body, summary.visuals),
   };
 }
 

@@ -5,7 +5,7 @@ import { Text } from "@/components/Text";
 import type { ContentImage } from "@/lib/work";
 import { ContentImageView } from "./content-image";
 import { plainList, split, splitContentSpan, splitHeadingStatic, textLink } from "./layout-classes";
-import { FigureBlock, FigurePairBlock, VideoBlock, isWide } from "./markdoc-media";
+import { FigureBlock, FigurePairBlock, HighlightVisualBlock, VideoBlock, isWide } from "./markdoc-media";
 
 type PlainTag = { $$mdtype: "Tag"; name: string; attributes: Record<string, unknown>; children: RenderableTreeNode[] };
 const isTag = (node: unknown): node is PlainTag => typeof node === "object" && node !== null && (node as PlainTag).$$mdtype === "Tag";
@@ -74,6 +74,8 @@ function render(node: RenderableTreeNode | RenderableTreeNode[], base: HeadingLe
       return <FigurePairBlock key={key} attributes={node.attributes} />;
     case "video":
       return <VideoBlock key={key} attributes={node.attributes} />;
+    case "highlight-visual":
+      return <HighlightVisualBlock key={key} attributes={node.attributes} />;
     case "hr":
       return <hr key={key} className="w-full border-t-solid border-t-(length:--border-width-default) border-t-color-border-subtle" />;
     default:
@@ -81,7 +83,7 @@ function render(node: RenderableTreeNode | RenderableTreeNode[], base: HeadingLe
   }
 }
 
-const MEDIA_TAGS = new Set(["figure", "figure-pair", "video"]);
+const MEDIA_TAGS = new Set(["figure", "figure-pair", "video", "highlight-visual"]);
 const isWideBlock = (node: RenderableTreeNode) => isTag(node) && MEDIA_TAGS.has(node.name) && isWide(node.attributes);
 const plainText = (node: RenderableTreeNode): string =>
   typeof node === "string" ? node : isTag(node) ? node.children.map(plainText).join("") : "";

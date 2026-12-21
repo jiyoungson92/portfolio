@@ -10,7 +10,6 @@ import { AskTrigger } from "../../ask";
 import { ContentImageView } from "../../content-image";
 import {
   container,
-  dividedSection,
   plainList,
   sections,
   slot,
@@ -124,7 +123,12 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
         </div>
       </ModeGate>
 
-      <section aria-label="Ask about this project" className={dividedSection}>
+      {/* The story ends with the same green ribbon band as the home page before Contact (owner, 8.4a: no hairlines). */}
+      <div className="h-layout-divider-ribbon-height" aria-hidden="true">
+        <Pattern motif="ribbon" foreground="color.shape.4" seed={7} />
+      </div>
+
+      <section aria-label="Ask about this project">
         <div className="flex flex-wrap items-center gap-space-stack-md">
           <Text>Questions about this project?</Text>
           <AskTrigger />
@@ -136,13 +140,17 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
   );
 }
 
-/** The case facts as labelled pairs: 4 columns from breakpoint.desktop, 2 below it. The website link follows. */
+/**
+ * The case header facts as labelled pairs: 4 columns from breakpoint.desktop, 2 below it (owner, 8.4a: Client, Period,
+ * Role, Contribution; the category stays in the timeline and lists). A small "Visit site" link follows while the
+ * service is live (the case has a website).
+ */
 function Facts({ c }: { c: CaseDetail }) {
   const facts = [
     ["Client", c.client],
     ["Period", c.period],
     ["Role", c.role],
-    ["Category", c.disciplines.join(", ")],
+    ["Contribution", c.contribution.join(", ")],
   ];
   return (
     <div className="flex flex-col gap-space-stack-lg">
@@ -161,8 +169,9 @@ function Facts({ c }: { c: CaseDetail }) {
         ))}
       </dl>
       {c.website && (
-        <a href={c.website} className={`self-start ${textLink}`}>
-          Visit the website
+        <a href={c.website} className={`self-start text-text-size-sm leading-text-line-height-sm ${textLink}`}>
+          Visit site{" "}
+          <span aria-hidden="true">↗</span>
         </a>
       )}
     </div>
@@ -237,7 +246,7 @@ function ImpactContent({ c }: { c: CaseDetail }) {
 
 function MoreWorkSection({ all, currentSlug }: { all: CaseSummary[]; currentSlug: string }) {
   return (
-    <section aria-labelledby="more-title" className={dividedSection}>
+    <section aria-labelledby="more-title">
       <div className="flex flex-col gap-layout-card-gap">
         <Heading id="more-title" level={2} size="section">
           More work

@@ -52,10 +52,11 @@ Fields in **bold** are the listing stub: the only fields a protected case may ha
 | **featured** → order | checkbox → number | | Selected work, in this order (1 = first; pride, not recency) |
 | **visibility** | `public` / `protected` | ✓ | protected = NDA case: listing stub only, everything below must be absent |
 | role | text | ✓ | |
-| client | text | ✓ | |
-| website | URL | | |
+| client | text | ✓ | case page header "Client" |
+| contribution | list of text | ✓ (1+) | case page header "Contribution": what the owner did (e.g. product planning, UX/UI design, workshops), joined with commas. The category (disciplines) is not in the case header, only in the timeline and lists (owner, 8.4a) |
+| website | URL | | only while the service is live: a small "Visit site ↗" link under the case header facts (owner, 8.4a) |
 | cover | image + alt | alt ✓ | home card and the case page (full width under the back link); a pattern stands in without an image |
-| visuals | up to 2 × (video file, image, alt) | alt ✓ | Highlights home card only, before the metrics. Video (`public/videos/cases/`) plays muted and looped with the image as its poster; image alone is a still; neither = a placeholder showing the alt text. The content check fails a missing video or image file |
+| visuals | up to 2 × (video file, image, alt) | alt ✓ | Highlights home card, before the metrics; on the case page once, in the body section it belongs to (`{% highlight-visual %}`). Video (`public/videos/cases/`) plays muted and looped with the image as its poster; image alone is a still; neither = a placeholder showing the alt text. The content check fails a missing video or image file |
 | Summary: outcome | text, one line | ✓ | |
 | Summary: context | multiline text | ✓ | |
 | Summary: metrics | up to 4 × value, label, description | | "The impact"; the description shows on the case page only |
@@ -63,7 +64,7 @@ Fields in **bold** are the listing stub: the only fields a protected case may ha
 | Summary: key decision | text, one line | ✓ | the Deep dive card |
 | body | Markdoc (`body.mdoc`: headings, lists, links, media blocks) | | the full story: sections as `##` in this order (owner, 8.4a review): The challenge, How we worked, Key decisions with `###` per decision, What I learned. The page adds "The impact" (outcome, numbers, award) right after Key decisions. A case may add its own section (Finnair: "One platform, three touchpoints"). Each `##` is a row of the case page's 4/8 grid: heading left (not sticky on case pages), content right |
 
-**Case page** (`src/app/(site)/work/[slug]/page.tsx`, Step 8.4a, revised after the owner's review): back link, the cover, then in story order (owner, 8.4a review): the title and the short context (Text `lg`, the situation), the facts as labelled pairs (Client, Period, Role, Category; 4 columns, 2 on mobile) with the website link, then in Highlights the one-line outcome (Text `xl`, what changed) right above the 4 numbers that back it, and the award. Text keeps to a readable line length (`layout.measure.text`, about 640px). Groups are 48px apart (`space.stack.xl`). Highlights stops there with the "Take the deep dive" hint. Deep dive adds the body in the same 4/8 grid as About (`MarkdocSections` in `src/app/(site)/markdoc.tsx`), with the outcome, numbers and award moved out of the top into a visible "The impact" section right after Key decisions (at the end if a body has none; owner, 8.4a review). The left headings don't stick and sections are divided by space instead of hairlines: text keeps to the 640px measure, media uses the whole right column, key decisions (`###`) are 48px apart. Then Ask and More work.
+**Case page** (`src/app/(site)/work/[slug]/page.tsx`, Step 8.4a, revised after the owner's review): back link, the cover, then in story order (owner, 8.4a review): the title and the short context (Text `lg`, the situation), the facts as labelled pairs (Client, Period, Role, Contribution; 4 columns, 2 on mobile) with a small "Visit site ↗" link while the service is live, then in Highlights the one-line outcome (Text `xl`, what changed) right above the 4 numbers that back it, and the award. Text keeps to a readable line length (`layout.measure.text`, about 640px). Groups are 48px apart (`space.stack.xl`). Highlights stops there with the "Take the deep dive" hint. Deep dive adds the body in the same 4/8 grid as About (`MarkdocSections` in `src/app/(site)/markdoc.tsx`), with the outcome, numbers and award moved out of the top into a visible "The impact" section right after Key decisions (at the end if a body has none; owner, 8.4a review). The left headings don't stick and sections are divided by space instead of hairlines: text keeps to the 640px measure, media uses the whole right column, key decisions (`###`) are 48px apart. Then the home page's green ribbon band ends the story, and Ask and More work follow with space only (no hairlines; owner, 8.4a).
 
 **Media blocks in the body** (Keystatic: the body's insert menu; fields in `keystatic.config.ts` → `caseBodyComponents`):
 
@@ -72,6 +73,9 @@ Fields in **bold** are the listing stub: the only fields a protected case may ha
 | Image (`{% figure %}`) | image, **alt** ✓, caption, wide | one image at its own aspect ratio, caption under it |
 | Two images side by side (`{% figure-pair %}`) | first image + **alt** ✓, second image + **alt** ✓, caption, wide | side by side from `breakpoint.desktop`, stacked on mobile |
 | Video (`{% video %}`) | video (MP4), poster image, **description** ✓ (the alt), caption, wide | muted, looped, plays only while on screen, Pause/Play button (WCAG 2.2.2), starts paused under reduced motion; the poster shows until it plays |
+| Highlights visual (`{% highlight-visual %}`) | number (1 or 2), caption, wide | one of the case's `visuals` (its files and alt), shown like a video block; no copy of the file. The content check fails a number the case doesn't have and warns when one shows twice |
+
+**Media slot rule** (owner, 8.4a): at most one image or video per `##` section, one per key decision (`###` under Key decisions) and one per feature (`###` under Features; usually 3). A Highlights visual shows once, in the section it belongs to. The content check warns (never fails) when a body breaks it.
 
 - **Wide**: the block takes the full content width (12 columns) instead of the text column (8). The section's sticky heading stops above it; the text after it continues in the right column.
 - Leave the file empty until it exists: the page shows a 16:10 placeholder with its kind ("Image" or "Video") and the alt text, and the content check lists the `[placeholder]` alt as a warning. Step 8.4b then only adds files in the editor.
@@ -118,7 +122,7 @@ The check measures file size only (not pixels, length or codec); the preparation
 
 1. The owner puts the original files outside the repository (e.g. `~/portfolio-media/<slug>/`) with a list of "file → slot" (the slots are the `[placeholder]` alts the content check lists).
 2. Before converting, look at every screen for data that must not be public: customer names, prices, internal URLs, people's faces. Public cases only (Sokos, Finnair onboard); protected originals never enter the repository, not even temporarily.
-3. Convert with a script (`scripts/media/prepare.mjs`, built in 8.4b): images with `sharp` (resize to the limit, WebP about q80, **strip EXIF and location data**); videos with `ffmpeg` (H.264, CRF about 28, no audio, `+faststart`, a poster from a frame). `ffmpeg` is not installed yet. Output: `public/images|videos/cases/<slug>/<slot>.<ext>`, short lowercase names (e.g. `decision-1-booking-flow.webp`).
+3. Convert with a script (`scripts/media/prepare.mjs`, built in 8.4b): images with `sharp` (resize to the limit, WebP about q80, **strip EXIF and location data**); videos with `ffmpeg` (H.264, CRF about 28, no audio, `+faststart`); every poster is a frame taken from its video (owner, 8.4a). `ffmpeg` is not installed yet. Output: `public/images|videos/cases/<slug>/<slot>.<ext>`, short lowercase names (e.g. `decision-1-booking-flow.webp`).
 4. In the editor, point each slot to its file and replace the `[placeholder]` alt with real alt text. Run `npm run check` (no media warnings) and look at both reading modes at 375 and 1320.
 
 ### Placeholders

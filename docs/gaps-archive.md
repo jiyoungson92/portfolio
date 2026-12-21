@@ -10,6 +10,14 @@ Resolved items and past check results moved out of `gaps.md` (Step 5). Open ques
 | About case-page layout (8.3c) | Owner (8.4a): case pages use the same 4/8 grid: each body `##` heading left (sticky from the breakpoint), content right (`MarkdocSections`). |
 | Case images moved into the body (8.3a) | The `[placeholder]` lines became Image blocks (`{% figure %}`) with empty files and `[placeholder]` alt text, so 8.4b only adds files in the editor. |
 | Sokos images still missing (8.2b) | Mapped to the new slots (gaps row "Sokos and Finnair image slots"); the files come in 8.4b. |
+| Media formats and size limits (8.4a) | Owner: OK as proposed (images WebP/JPG, ≤ 2400px, ≤ 500 KB; video MP4 H.264, no sound, ≤ 30 s, ≤ 5 MB, poster required). In 8.4b the poster is a frame taken from the video. |
+| `sizes` for next/image (8.4a) | Owner: OK. The token build writes `src/styles/media-sizes.ts`. |
+| Protected summary page (8.4a) | Owner: keep the "Ask for the full story" link; the slot wording is OK. |
+| Sokos and Finnair image slots (8.4a) | Owner's rule: one image or video per section, one per key decision, one per feature (e.g. 3 features → 3). Sokos lost its second challenge image and decision 1's extra image and video; both cases now show Highlights visual 1 in decision 1 (`{% highlight-visual %}`, the same files as the home card). The content check warns when a body breaks the rule. Open: where Sokos visual 2 goes (gaps row). |
+| Video block not tested with a real file (8.4a) | Owner: check it with the first real recording in 8.4b. |
+| Company logos still use a plain `<img>` (8.4a) | Owner: move to next/image when the logo files arrive. |
+| Keystatic per-case folder (8.4a) | Owner: OK (`public/images/cases/<slug>/`). |
+| Case page dividers (8.4a) | Owner: no hairlines above Ask and More work; space or a shape instead (now the green ribbon band, gaps row "Case page top block"). |
 
 ## Resolved items (Step 8.3c Tag)
 

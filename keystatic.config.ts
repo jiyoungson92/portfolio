@@ -80,6 +80,15 @@ export const caseBodyComponents = {
       wide: wide(),
     },
   }),
+  "highlight-visual": block({
+    label: "Highlights visual",
+    description: "Shows one of this case's Highlights visuals (the home card media) here, once, in the section it belongs to. No copy of the file.",
+    schema: {
+      number: fields.integer({ label: "Visual number (1 or 2)", validation: { isRequired: true, min: 1, max: 2 } }),
+      caption: caption(),
+      wide: wide(),
+    },
+  }),
   video: block({
     label: "Video",
     description: "Muted and looped, plays only while on screen, with a pause button; starts paused under reduced motion.",
@@ -136,7 +145,16 @@ export default config({
             public: fields.object({
               role: fields.text({ label: "Role", ...required }),
               client: fields.text({ label: "Client", ...required }),
-              website: fields.url({ label: "Website" }),
+              contribution: fields.array(fields.text({ label: "Contribution", ...required }), {
+                label: "Contribution",
+                description: "What you did yourself, e.g. product planning, UX/UI design, workshops. Shown in the case page header, joined with commas.",
+                itemLabel: (props) => props.value,
+                validation: { length: { min: 1 } },
+              }),
+              website: fields.url({
+                label: "Website",
+                description: "Only while the service is live. Shown as a small \"Visit site\" link under the case header.",
+              }),
               cover: imageWithAlt("Cover", "cases", "Home card and case page media. A pattern stands in until there is an image."),
               visuals: fields.array(
                 fields.object({

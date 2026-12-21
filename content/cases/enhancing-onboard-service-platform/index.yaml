@@ -15,6 +15,8 @@ visibility:
   value:
     role: UX designer, in-house (from design intern)
     client: Finnair
+    contribution:
+      - "[placeholder] Contribution, e.g. product planning, UX/UI design, workshops"
     website: https://www.finnair.com/fi-en
     cover:
       image: null

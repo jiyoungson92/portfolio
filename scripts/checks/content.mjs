@@ -23,7 +23,40 @@ export const MEDIA_TAGS = {
   figure: { alt: ["alt"], files: ["image"] },
   "figure-pair": { alt: ["altA", "altB"], files: ["imageA", "imageB"] },
   video: { alt: ["alt"], files: ["video", "poster"] },
+  // Points at one of the case's Highlights visuals (its alt and files live there, in index.yaml).
+  "highlight-visual": { alt: [], files: [] },
 };
+
+/** `##` sections whose `###` items each get exactly one image or video (owner, 8.4a: one per decision, one per feature). */
+export const ONE_MEDIA_PER_ITEM = ["Key decisions", "Features"];
+
+/**
+ * The media slot rule (owner, 8.4a): at most one image or video per section, and per `###` item; in the
+ * ONE_MEDIA_PER_ITEM sections every item has one. Returns { line, text } warnings.
+ */
+export function mediaSlots(text) {
+  const out = [];
+  const lines = text.split("\n");
+  const tags = mediaTags(text);
+  const blocks = []; // { title, level, line, section, media }
+  let section = "";
+  lines.forEach((line, i) => {
+    const h = /^(##|###)\s+(.*)$/.exec(line);
+    if (!h) return;
+    if (h[1] === "##") section = h[2].trim();
+    blocks.push({ title: h[2].trim(), level: h[1].length, line: i + 1, section, media: 0 });
+  });
+  for (const tag of tags) {
+    const block = blocks.filter((b) => b.line < tag.line).at(-1);
+    if (block) block.media += 1;
+  }
+  for (const b of blocks) {
+    const what = b.level === 2 ? `section "${b.title}"` : `"${b.title}" in ${b.section}`;
+    if (b.media > 1) out.push({ line: b.line, text: `${what} has ${b.media} images or videos (one at most)` });
+    if (b.level === 3 && b.media === 0 && ONE_MEDIA_PER_ITEM.includes(b.section)) out.push({ line: b.line, text: `${what} has no image or video (one each)` });
+  }
+  return out;
+}
 
 /** Keys a protected case may have: the listing stub (keystatic.config.ts, everything outside `visibility`). */
 export const PROTECTED_KEYS = ["title", "period", "disciplines", "timelineYear", "current", "featured", "visibility"];
@@ -84,7 +117,7 @@ function imagePairs(value, where, out = []) {
 /** Every media tag in a Markdoc text: name, attributes (strings or true/false) and line. */
 export function mediaTags(text) {
   const out = [];
-  for (const m of text.matchAll(/\{%\s*(figure-pair|figure|video)\b([\s\S]*?)\/?%\}/g)) {
+  for (const m of text.matchAll(/\{%\s*(figure-pair|figure|video|highlight-visual)\b([\s\S]*?)\/?%\}/g)) {
     const attributes = {};
     for (const a of m[2].matchAll(/([A-Za-z]\w*)=("(?:[^"\\]|\\.)*"|[^\s/%]+)/g)) {
       const raw = a[2];
@@ -164,6 +197,18 @@ export function checkContent({ files, cases, publicFiles, publicBytes = new Map(
       }
       if (tag.name === "video" && tag.attributes.video && !tag.attributes.poster) mediaWarnings.push({ file: where, text: "{% video %} without a poster image" });
     }
+    // A Highlights visual in the body must exist in the case's visuals, and shows once.
+    const owner = cases.find((c) => f.path.startsWith(`${c.dir}/`));
+    const visualCount = owner?.data?.visibility?.value?.visuals?.length ?? 0;
+    const seen = new Set();
+    for (const tag of mediaTags(f.text).filter((t) => t.name === "highlight-visual")) {
+      const where = `${f.path}:${tag.line}`;
+      const n = Number(tag.attributes.number);
+      if (!Number.isInteger(n) || n < 1 || n > visualCount) failures.push({ file: where, problem: `{% highlight-visual %} number ${tag.attributes.number ?? "(none)"}: the case has ${visualCount} Highlights visual(s)` });
+      else if (seen.has(n)) mediaWarnings.push({ file: where, text: `{% highlight-visual %} number ${n} is shown more than once` });
+      seen.add(n);
+    }
+    for (const slot of mediaSlots(f.text)) mediaWarnings.push({ file: `${f.path}:${slot.line}`, text: slot.text });
   }
 
   // 4. Media files: size limits and the video format (warnings; docs/content.md → Images).
