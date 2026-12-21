@@ -97,9 +97,9 @@ function CaseLink({ c, className, children }: { c: CaseSummary; className?: stri
 
 /**
  * A Selected case (owner, 8.3b).
- * Highlights (the one-pager to skim): a full-width card that shows the most on the page: outcome, context, the case
- * visuals large (up to 2, e.g. screen recordings; the cover pattern stands in when there are none), the metrics and
- * the award. No link.
+ * Highlights (the one-pager to skim): a full-width card that shows the most on the page, in the case page's story
+ * order: context, the "Show in Highlights" media large (up to 2; the cover pattern when there are none), the outcome
+ * right above the metrics, and the award. No link.
  * Deep dive (case by case): a horizontal card, cover left and a short body right (outcome, role, key decision); the
  * whole card links to the case page, with an arrow.
  */
@@ -138,14 +138,8 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
     <Card as="div" variant="horizontal">
       <CaseTitle c={c} level={4} linked={false} />
       {meta}
-      {s ? (
-        <>
-          <Text>{s.outcome}</Text>
-          <Text tone="secondary">{s.context}</Text>
-        </>
-      ) : (
-        <Text tone="secondary">{PROTECTED_LINE}</Text>
-      )}
+      {/* Story order like the case page (owner, 8.4a): context, the work, then the outcome right above its numbers. */}
+      {s ? <Text>{s.context}</Text> : <Text tone="secondary">{PROTECTED_LINE}</Text>}
       {c.visuals.length > 0 ? (
         <CaseVisuals visuals={c.visuals} />
       ) : (
@@ -153,6 +147,7 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
           <CaseMedia c={c} index={index} />
         </div>
       )}
+      {s && <Text size="lg">{s.outcome}</Text>}
       {s && <Metrics metrics={s.metrics} />}
       {s?.award && (
         <Text tone="secondary" size="sm">
