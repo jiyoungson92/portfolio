@@ -23,8 +23,6 @@ export const MEDIA_TAGS = {
   figure: { alt: ["alt"], files: ["image"] },
   "figure-pair": { alt: ["altA", "altB"], files: ["imageA", "imageB"] },
   video: { alt: ["alt"], files: ["video", "poster"] },
-  // Points at one of the case's Highlights visuals (its alt and files live there, in index.yaml).
-  "highlight-visual": { alt: [], files: [] },
 };
 
 /**
@@ -53,6 +51,9 @@ export function mediaSlots(text) {
   }
   return out;
 }
+
+/** How many body blocks a case may mark "Show in Highlights" (the home card shows up to 2). */
+export const MAX_HIGHLIGHTS = 2;
 
 /** Keys a protected case may have: the listing stub (keystatic.config.ts, everything outside `visibility`). */
 export const PROTECTED_KEYS = ["title", "period", "disciplines", "timelineYear", "current", "featured", "visibility"];
@@ -113,7 +114,7 @@ function imagePairs(value, where, out = []) {
 /** Every media tag in a Markdoc text: name, attributes (strings or true/false) and line. */
 export function mediaTags(text) {
   const out = [];
-  for (const m of text.matchAll(/\{%\s*(figure-pair|figure|video|highlight-visual)\b([\s\S]*?)\/?%\}/g)) {
+  for (const m of text.matchAll(/\{%\s*(figure-pair|figure|video)\b([\s\S]*?)\/?%\}/g)) {
     const attributes = {};
     for (const a of m[2].matchAll(/([A-Za-z]\w*)=("(?:[^"\\]|\\.)*"|[^\s/%]+)/g)) {
       const raw = a[2];
@@ -193,17 +194,12 @@ export function checkContent({ files, cases, publicFiles, publicBytes = new Map(
       }
       if (tag.name === "video" && tag.attributes.video && !tag.attributes.poster) mediaWarnings.push({ file: where, text: "{% video %} without a poster image" });
     }
-    // A Highlights visual in the body must exist in the case's visuals, and shows once.
-    const owner = cases.find((c) => f.path.startsWith(`${c.dir}/`));
-    const visualCount = owner?.data?.visibility?.value?.visuals?.length ?? 0;
-    const seen = new Set();
-    for (const tag of mediaTags(f.text).filter((t) => t.name === "highlight-visual")) {
-      const where = `${f.path}:${tag.line}`;
-      const n = Number(tag.attributes.number);
-      if (!Number.isInteger(n) || n < 1 || n > visualCount) failures.push({ file: where, problem: `{% highlight-visual %} number ${tag.attributes.number ?? "(none)"}: the case has ${visualCount} Highlights visual(s)` });
-      else if (seen.has(n)) mediaWarnings.push({ file: where, text: `{% highlight-visual %} number ${n} is shown more than once` });
-      seen.add(n);
-    }
+    // The home card shows up to 2 body blocks marked "Show in Highlights" (keystatic.config.ts → highlight).
+    const highlighted = mediaTags(f.text).filter((t) => t.attributes.highlight === true);
+    if (highlighted.length > MAX_HIGHLIGHTS)
+      failures.push({ file: `${f.path}:${highlighted[MAX_HIGHLIGHTS].line}`, problem: `${highlighted.length} blocks are marked "Show in Highlights" (${MAX_HIGHLIGHTS} at most)` });
+    for (const tag of highlighted.filter((t) => t.name === "figure-pair"))
+      mediaWarnings.push({ file: `${f.path}:${tag.line}`, text: '{% figure-pair %} is marked "Show in Highlights", but only images and videos are shown there' });
     for (const slot of mediaSlots(f.text)) mediaWarnings.push({ file: `${f.path}:${slot.line}`, text: slot.text });
   }
 

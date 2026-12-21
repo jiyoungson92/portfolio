@@ -3,7 +3,7 @@ import type { CaseVisual, ContentImage } from "@/lib/work";
 import type { MediaSizes } from "@/styles/media-sizes";
 import { CaseImage, CaseVisualView } from "./case-media";
 
-// Media blocks of a case body (Markdoc tags figure, figure-pair, video and highlight-visual; fields in keystatic.config.ts →
+// Media blocks of a case body (Markdoc tags figure, figure-pair and video; fields in keystatic.config.ts →
 // caseBodyComponents). src/lib/content.ts resolves each tag's files into `media` (with the image size) before render.
 // A block sits in the text column of its section, or across the full content width when `wide`.
 
@@ -57,13 +57,3 @@ export function VideoBlock({ attributes: a }: { attributes: Record<string, unkno
   );
 }
 
-/** One of the case's Highlights visuals, shown once in the body section it belongs to (tag `highlight-visual`). */
-export function HighlightVisualBlock({ attributes: a }: { attributes: Record<string, unknown> }) {
-  const visual = a.media as CaseVisual | null;
-  if (!visual) return null; // a missing number fails the content check
-  return (
-    <Figure caption={captionOf(a)}>
-      <CaseVisualView visual={visual} sizes={isWide(a) ? "wide" : "content"} kind="Video" />
-    </Figure>
-  );
-}

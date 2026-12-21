@@ -91,7 +91,7 @@ async function summarise(slug: string, entry: CaseEntry): Promise<CaseSummary> {
     role: pub?.role ?? null,
     summary: pub ? summaryGroup(pub.summary) : null,
     cover: pub ? await image(pub.cover) : null,
-    visuals: pub ? await Promise.all(pub.visuals.map(async (v): Promise<CaseVisual> => ({ video: v.video || null, image: await image(v) }))) : [],
+    visuals: pub ? highlightsOf(await renderTree(entry.body)) : [],
   };
 }
 
@@ -102,7 +102,7 @@ async function summarise(slug: string, entry: CaseEntry): Promise<CaseSummary> {
 const caseBodyConfig = fields.markdoc.createMarkdocConfig({
   options: { image: caseBodyImages },
   components: caseBodyComponents,
-  render: { tags: { figure: "figure", "figure-pair": "figure-pair", video: "video", "highlight-visual": "highlight-visual" } },
+  render: { tags: { figure: "figure", "figure-pair": "figure-pair", video: "video" } },
 });
 
 type PlainTag = { $$mdtype: "Tag"; name: string; attributes: Record<string, unknown>; children: RenderableTreeNode[] };
@@ -114,9 +114,9 @@ const filePath = (value: unknown) => (typeof value === "string" && value ? value
  * Media tags get their images resolved: every image attribute becomes a ContentImage (with the file's size),
  * so the renderer (src/app/(site)/markdoc.tsx) can use next/image. Tag names and fields: keystatic.config.ts.
  */
-async function resolveMedia(node: RenderableTreeNode, visuals: CaseVisual[]): Promise<void> {
+async function resolveMedia(node: RenderableTreeNode): Promise<void> {
   if (Array.isArray(node)) {
-    await Promise.all(node.map((n) => resolveMedia(n, visuals)));
+    await Promise.all(node.map(resolveMedia));
     return;
   }
   if (!isTag(node)) return;
@@ -124,20 +124,37 @@ async function resolveMedia(node: RenderableTreeNode, visuals: CaseVisual[]): Pr
   if (node.name === "figure") a.media = await contentImage(filePath(a.image), text(a.alt));
   if (node.name === "figure-pair") a.media = await Promise.all([contentImage(filePath(a.imageA), text(a.altA)), contentImage(filePath(a.imageB), text(a.altB))]);
   if (node.name === "video") a.media = { video: filePath(a.video), image: await contentImage(filePath(a.poster), text(a.alt)) } satisfies CaseVisual;
-  // A Highlights visual shown in its body section: the same files as the home card (the content check fails a missing number).
-  if (node.name === "highlight-visual") a.media = visuals[Number(a.number) - 1] ?? null;
   // Plain Markdown images (![alt](src)) keep working; they get a size too.
   if (node.name === "img") a.media = await contentImage(filePath(a.src), text(a.alt));
-  await Promise.all(node.children.map((n) => resolveMedia(n, visuals)));
+  await Promise.all(node.children.map(resolveMedia));
+}
+
+/**
+ * The home card's Highlights media: the body's image and video blocks marked "Show in Highlights", in body order,
+ * up to 2 (owner, 8.4a: picked from the case page's own content; the content check fails more than 2).
+ */
+function highlightsOf(tree: RenderableTreeNode): CaseVisual[] {
+  const out: CaseVisual[] = [];
+  const walk = (node: RenderableTreeNode) => {
+    if (Array.isArray(node)) return node.forEach(walk);
+    if (!isTag(node)) return;
+    if (node.attributes.highlight === true) {
+      if (node.name === "figure") out.push({ video: null, image: node.attributes.media as ContentImage });
+      if (node.name === "video") out.push(node.attributes.media as CaseVisual);
+    }
+    node.children.forEach(walk);
+  };
+  walk(tree);
+  return out.slice(0, 2);
 }
 
 /** Markdoc → a plain render tree. JSON round trip: Markdoc's Tag instances become plain objects for the cache. */
-async function renderTree(field: () => Promise<{ node: MarkdocNode }>, visuals: CaseVisual[] = []): Promise<RenderableTreeNode> {
-  const { node } = await field();
+async function renderTree(field: { node: MarkdocNode } | (() => Promise<{ node: MarkdocNode }>)): Promise<RenderableTreeNode> {
+  const { node } = typeof field === "function" ? await field() : field;
   const errors = Markdoc.validate(node, caseBodyConfig);
   if (errors.length) throw new Error(`Markdoc: ${errors.map((e) => e.error.message).join("; ")}`);
   const tree: RenderableTreeNode = JSON.parse(JSON.stringify(Markdoc.transform(node, caseBodyConfig)));
-  await resolveMedia(tree, visuals);
+  await resolveMedia(tree);
   return tree;
 }
 
@@ -175,7 +192,7 @@ async function getCaseCached(version: string, slug: string): Promise<CaseDetail 
     contribution: [...pub.contribution],
     website: pub.website,
     cover: await image(pub.cover),
-    body: await renderTree(entry.body, summary.visuals),
+    body: await renderTree(entry.body),
   };
 }
 

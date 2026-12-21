@@ -37,7 +37,7 @@ test("image path whose file is missing fails", () => {
   assert.match(problems(broken()), /cover: image file \/images\/cases\/no-alt\/cover\.png not found/);
 });
 
-test("Deep dive video path whose file is missing fails", () => {
+test("a YAML video path whose file is missing fails (the YAML { image, video, alt } rule)", () => {
   assert.match(problems(broken()), /visuals\[0\]: video file \/videos\/cases\/no-alt\/recording\.mp4 not found/);
 });
 
@@ -73,14 +73,17 @@ test("in-memory: media files over the size limits, or a video that isn't MP4, on
   assert.match(text, /loop\.gif: GIF: convert it to an MP4 video block/);
 });
 
-test("in-memory: a highlight-visual number the case doesn't have fails; showing one twice only warns", () => {
-  const body = "## Key decisions\n\n### One\n\n{% highlight-visual number=1 /%}\n\n### Two\n\n{% highlight-visual number=1 /%}\n\n### Three\n\n{% highlight-visual number=3 /%}\n";
-  const cases = [{ slug: "x", dir: "content/cases/x", data: { visibility: { discriminant: "public", value: { visuals: [{}, {}] } } }, files: [] }];
-  const r = checkContent({ files: [{ path: "content/cases/x/body.mdoc", text: body }], cases, publicFiles: new Set() });
+test("in-memory: more than 2 blocks marked Show in Highlights fail; a marked pair only warns", () => {
+  const body = [
+    '{% figure alt="a" highlight=true /%}',
+    '{% video alt="b" highlight=true /%}',
+    '{% figure-pair altA="c" altB="d" highlight=true /%}',
+    '{% figure alt="e" highlight=false /%}',
+  ].join("\n\n");
+  const r = checkContent({ files: [{ path: "content/cases/x/body.mdoc", text: body }], cases: [], publicFiles: new Set() });
   assert.equal(r.ok, false);
-  assert.deepEqual(r.failures.map((f) => f.file), ["content/cases/x/body.mdoc:13"]);
-  assert.match(r.failures[0].problem, /number 3: the case has 2 Highlights visual/);
-  assert.match(r.mediaWarnings.map((w) => `${w.file}: ${w.text}`).join("\n"), /body\.mdoc:9: .*number 1 is shown more than once/);
+  assert.deepEqual(r.failures, [{ file: "content/cases/x/body.mdoc:5", problem: '3 blocks are marked "Show in Highlights" (2 at most)' }]);
+  assert.match(r.mediaWarnings.map((w) => `${w.file}: ${w.text}`).join("\n"), /body\.mdoc:5: \{% figure-pair %\} is marked "Show in Highlights"/);
 });
 
 test("mediaSlots: at most one image or video per section and per item; none is fine", () => {

@@ -46,6 +46,11 @@ const altText = (label: string) =>
     ...required,
   });
 const caption = () => fields.text({ label: "Caption", description: "Optional. Shown under the media." });
+const highlight = () =>
+  fields.checkbox({
+    label: "Show in Highlights",
+    description: "Also show this on the home card in Highlights mode (up to 2 per case, in body order). Without one, the card shows the cover.",
+  });
 const wide = () =>
   fields.checkbox({
     label: "Wide",
@@ -66,6 +71,7 @@ export const caseBodyComponents = {
       alt: altText("Alt text"),
       caption: caption(),
       wide: wide(),
+      highlight: highlight(),
     },
   }),
   "figure-pair": block({
@@ -80,15 +86,6 @@ export const caseBodyComponents = {
       wide: wide(),
     },
   }),
-  "highlight-visual": block({
-    label: "Highlights visual",
-    description: "Shows one of this case's Highlights visuals (the home card media) here, once, in the section it belongs to. No copy of the file.",
-    schema: {
-      number: fields.integer({ label: "Visual number (1 or 2)", validation: { isRequired: true, min: 1, max: 2 } }),
-      caption: caption(),
-      wide: wide(),
-    },
-  }),
   video: block({
     label: "Video",
     description: "Muted and looped, plays only while on screen, with a pause button; starts paused under reduced motion.",
@@ -98,6 +95,7 @@ export const caseBodyComponents = {
       alt: altText("Description (what happens in the video)"),
       caption: caption(),
       wide: wide(),
+      highlight: highlight(),
     },
   }),
 };
@@ -156,30 +154,6 @@ export default config({
                 description: "Only while the service is live. Shown as a small \"Visit site\" link under the case header.",
               }),
               cover: imageWithAlt("Cover", "cases", "Home card and case page media. A pattern stands in until there is an image."),
-              visuals: fields.array(
-                fields.object({
-                  video: fields.file({
-                    label: "Video (e.g. a screen recording)",
-                    description: "Optional. Plays muted and looped on the Deep dive card, with a pause button. Keep it short and small (MP4).",
-                    ...CASE_VIDEOS,
-                  }),
-                  image: fields.image({
-                    label: "Image, or the video's poster",
-                    ...CASE_IMAGES,
-                  }),
-                  alt: fields.text({
-                    label: "Alt text",
-                    description: "Required. What the visual shows (for a video: what happens in it). Until the file exists, start with [placeholder].",
-                    ...required,
-                  }),
-                }),
-                {
-                  label: "Deep dive visuals",
-                  description: "Up to 2. The home card shows them in Deep dive mode instead of the cover, sized to the card; 2 sit side by side from breakpoint.desktop.",
-                  itemLabel: (props) => props.fields.alt.value || "Visual",
-                  validation: { length: { max: 2 } },
-                },
-              ),
               summary: fields.object(
                 {
                   outcome: fields.text({ label: "One-line outcome", ...required }),

@@ -27,7 +27,7 @@ Keystatic **0.6.10** (`@keystatic/core`, `@keystatic/next` 5.0.5), **local mode 
 | Contact | `content/contact.yaml` (heading, LinkedIn; the email is not here, see below) |
 | About | `content/about.yaml` |
 | Images | `public/images/cases/<slug>/`, `public/images/side-projects/<slug>/`, `public/images/about/`, company logos in `public/images/logos/` (in this repository) |
-| Videos | `public/videos/cases/<slug>/` (case visuals and the body's video blocks) |
+| Videos | `public/videos/cases/<slug>/` (the body's video blocks) |
 
 ### Editing
 
@@ -56,7 +56,6 @@ Fields in **bold** are the listing stub: the only fields a protected case may ha
 | contribution | list of text | ✓ (1+) | case page header "Contribution": what the owner did (e.g. product planning, UX/UI design, workshops), joined with commas. The category (disciplines) is not in the case header, only in the timeline and lists (owner, 8.4a) |
 | website | URL | | only while the service is live: a small "Visit site ↗" link under the case header facts (owner, 8.4a) |
 | cover | image + alt | alt ✓ | home card and the case page (full width under the back link); a pattern stands in without an image |
-| visuals | up to 2 × (video file, image, alt) | alt ✓ | Highlights home card, before the metrics; on the case page once, in the body section it belongs to (`{% highlight-visual %}`). Video (`public/videos/cases/`) plays muted and looped with the image as its poster; image alone is a still; neither = a placeholder showing the alt text. The content check fails a missing video or image file |
 | Summary: outcome | text, one line | ✓ | |
 | Summary: context | multiline text | ✓ | |
 | Summary: metrics | up to 4 × value, label, description | | "The impact"; the description shows on the case page only |
@@ -70,19 +69,20 @@ Fields in **bold** are the listing stub: the only fields a protected case may ha
 
 | Block (Markdoc tag) | Fields | Shows |
 | --- | --- | --- |
-| Image (`{% figure %}`) | image, **alt** ✓, caption, wide | one image at its own aspect ratio, caption under it |
+| Image (`{% figure %}`) | image, **alt** ✓, caption, wide, Show in Highlights | one image at its own aspect ratio, caption under it |
 | Two images side by side (`{% figure-pair %}`) | first image + **alt** ✓, second image + **alt** ✓, caption, wide | side by side from `breakpoint.desktop`, stacked on mobile |
-| Video (`{% video %}`) | video (MP4), poster image, **description** ✓ (the alt), caption, wide | muted, looped, plays only while on screen, Pause/Play button (WCAG 2.2.2), starts paused under reduced motion; the poster shows until it plays |
-| Highlights visual (`{% highlight-visual %}`) | number (1 or 2), caption, wide | one of the case's `visuals` (its files and alt), shown like a video block; no copy of the file. The content check fails a number the case doesn't have and warns when one shows twice |
+| Video (`{% video %}`) | video (MP4), poster image, **description** ✓ (the alt), caption, wide, Show in Highlights | muted, looped, plays only while on screen, Pause/Play button (WCAG 2.2.2), starts paused under reduced motion; the poster shows until it plays |
 
-**Media slot rule** (owner, 8.4a): every body image or video is optional; only the cover is expected. At most one per `##` section and one per `###` item (a key decision, or a feature under Features, usually 3). A key decision may get an image, a video or a GIF, case by case; a GIF is converted to a video block (see Preparing media). What I learned has an optional slot for a photo from the award. A Highlights visual shows once, in the section it belongs to. The content check warns (never fails) when a section or item has more than one.
+**Show in Highlights** (owner, 8.4a): the home card's Highlights media is picked from the body, not kept in a separate field. Tick "Show in Highlights" on up to 2 Image or Video blocks; the card shows them in body order, large, before the metrics (a video plays muted with a pause button, an image is a still, an empty file shows the placeholder). Without any, the card shows the cover. The content check fails more than 2 and warns on a ticked Two-images block (not shown on the card).
+
+**Media slot rule** (owner, 8.4a): every body image or video is optional; only the cover is expected. At most one per `##` section and one per `###` item (a key decision, or a feature under Features, usually 3). A key decision may get an image, a video or a GIF, case by case; a GIF is converted to a video block (see Preparing media). What I learned has an optional slot for a photo from the award. The content check warns (never fails) when a section or item has more than one.
 
 - **Wide**: the block takes the full content width (12 columns) instead of the text column (8). The section's sticky heading stops above it; the text after it continues in the right column.
 - Leave the file empty until it exists: the page shows a 16:10 placeholder with its kind ("Image" or "Video") and the alt text, and the content check lists the `[placeholder]` alt as a warning. Step 8.4b then only adds files in the editor.
 - Written by hand it looks like `{% figure image="/images/cases/sokos/booking-flow.webp" alt="…" caption="…" /%}`. A plain Markdown image (`![alt](src)`) still works but has no caption; use the Image block.
 
 **Reading mode** (the header switch, `design/prototype-spec.md` §4):
-- **Highlights** (default; the one-pager to skim, owner 8.3b): Selected cards on the home page are full width and show the most: outcome, context, the `visuals` large (the cover pattern when there are none), up to 4 numbers and the award, with no link. Other cases are not shown. A protected Selected case shows "The full story is shared on request." The case page shows the summary and a "Take the deep dive" hint.
+- **Highlights** (default; the one-pager to skim, owner 8.3b): Selected cards on the home page are full width and show the most: outcome, context, the body's "Show in Highlights" media large (the cover when there are none), up to 4 numbers and the award, with no link. Other cases are not shown. A protected Selected case shows "The full story is shared on request." The case page shows the summary and a "Take the deep dive" hint.
 - **Deep dive** (case by case): every case links to its page as a whole card or row with an arrow. Selected cards are horizontal and short (cover left; outcome, role, key decision right). The case page adds the body. A protected case links to its public summary page: period, disciplines and title, the one line "The full story is shared on request.", an "Ask for the full story" link to Contact, and a placeholder slot where the password goes. No body, no images. Unlocking its story with a password per case is Step 9 (`docs/decisions.md` → NDA cases).
 
 **Lists**: the home Work section is one timeline with every case (`groupByYear`): current first, then timeline year (newest first), then featured order, then title (`src/lib/work.ts`). Selected (featured) cases are large cards inside it, the others thin rows. "More work" on a case page: 3 other cases, featured first.
