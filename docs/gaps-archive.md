@@ -22,6 +22,8 @@ Resolved items and past check results moved out of `gaps.md` (Step 5). Open ques
 | Case content: Contribution and links (8.4a) | Owner: Contribution in the old site's words (Sokos "Product development: product planning, UX/UI design, workshops"; Finnair "User research, concept development, UX & UI design, user validation"). Website link for Sokos only; Finnair has none (SkyControl isn't visible on finnair.com). |
 | Highlights media from the body (8.4a) | Owner: picked from the body with "Show in Highlights". Max one image or video per section kept; the Sokos phone recording had no feature slot, so it is left out (the Sokos card shows 1 visual). |
 | Text `xl` tokens (8.4a) | Owner: the primitive is named by scale (`font.line-height.140`, was `cozy`); `xl` is for one key sentence only: the case outcome and the home How I work sentence; About intros stay `lg`. |
+| Finnair recording placement (8.4a) | Owner: keep it in decision 1 for now; review every case's media once all content is in. |
+| Line-height primitive names (8.4a) | Owner: keep `tight` / `snug` / `normal` / `relaxed` (Tailwind's scale, the order is clear); no Figma sync. Recorded as a rule in `docs/naming.md`: primitive names follow one known scale per kind. `cozy` was a problem because it left the scale. |
 
 ## Resolved items (Step 8.3c Tag)
 
