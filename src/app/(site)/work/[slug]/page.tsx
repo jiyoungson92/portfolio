@@ -86,15 +86,14 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
           )}
         </div>
 
-        {/* Title, then the outcome as the lead and the context under it, kept to a readable line length. */}
+        {/* Story order (owner, 8.4a review): title and context (the situation), facts, then the outcome with its numbers. */}
         <div className="flex flex-col gap-space-stack-lg">
           <Heading id="case-title" level={1} size="page">
             {c.title}
           </Heading>
           <div className="flex flex-col gap-space-stack-md max-w-layout-measure-text">
-            <Text size="xl">{c.summary.outcome}</Text>
             {paragraphs(c.summary.context).map((t) => (
-              <Text key={t} tone="secondary">
+              <Text key={t} size="lg">
                 {t}
               </Text>
             ))}
@@ -157,15 +156,20 @@ function Facts({ c }: { c: CaseDetail }) {
   );
 }
 
-/** The 4 numbers and the award. The "Results" heading is for screen readers only (it keeps the outline whole). */
+/** The outcome as the lead, then the 4 numbers that back it and the award. The "Results" heading is for screen readers only (it keeps the outline whole). */
 function Results({ c }: { c: CaseDetail }) {
-  const { metrics, award } = c.summary;
-  if (metrics.length === 0 && !award) return null;
+  const { outcome, metrics, award } = c.summary;
+  if (!outcome && metrics.length === 0 && !award) return null;
   return (
     <section aria-labelledby="results-title" className="flex flex-col gap-space-stack-lg">
       <h2 id="results-title" className="sr-only">
         Results
       </h2>
+      {outcome && (
+        <Text size="xl" className="max-w-layout-measure-text">
+          {outcome}
+        </Text>
+      )}
       {metrics.length > 0 && (
         <ul className={`${plainList} grid grid-cols-2 breakpoint-desktop:grid-cols-4 gap-layout-card-gap`}>
           {metrics.map((m) => (
