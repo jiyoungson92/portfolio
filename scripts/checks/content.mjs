@@ -27,12 +27,9 @@ export const MEDIA_TAGS = {
   "highlight-visual": { alt: [], files: [] },
 };
 
-/** `##` sections whose `###` items each get exactly one image or video (owner, 8.4a: one per decision, one per feature). */
-export const ONE_MEDIA_PER_ITEM = ["Key decisions", "Features"];
-
 /**
- * The media slot rule (owner, 8.4a): at most one image or video per section, and per `###` item; in the
- * ONE_MEDIA_PER_ITEM sections every item has one. Returns { line, text } warnings.
+ * The media slot rule (owner, 8.4a): at most one image or video per section, and per `###` item (a key decision or a
+ * feature). Body media is optional: a section or item without one is fine. Returns { line, text } warnings.
  */
 export function mediaSlots(text) {
   const out = [];
@@ -53,7 +50,6 @@ export function mediaSlots(text) {
   for (const b of blocks) {
     const what = b.level === 2 ? `section "${b.title}"` : `"${b.title}" in ${b.section}`;
     if (b.media > 1) out.push({ line: b.line, text: `${what} has ${b.media} images or videos (one at most)` });
-    if (b.level === 3 && b.media === 0 && ONE_MEDIA_PER_ITEM.includes(b.section)) out.push({ line: b.line, text: `${what} has no image or video (one each)` });
   }
   return out;
 }
@@ -213,7 +209,9 @@ export function checkContent({ files, cases, publicFiles, publicBytes = new Map(
 
   // 4. Media files: size limits and the video format (warnings; docs/content.md → Images).
   for (const [p, bytes] of publicBytes) {
-    if (p.startsWith("/images/") && IMAGE_FILE.test(p) && bytes > MEDIA_LIMITS.imageBytes)
+    // A GIF loops with no way to pause it (WCAG 2.2.2) and is much larger than the same clip as MP4.
+    if (/\.gif$/i.test(p)) mediaWarnings.push({ file: `public${p}`, text: "GIF: convert it to an MP4 video block (muted loop with a pause button, much smaller)" });
+    else if (p.startsWith("/images/") && IMAGE_FILE.test(p) && bytes > MEDIA_LIMITS.imageBytes)
       mediaWarnings.push({ file: `public${p}`, text: `image is ${kb(bytes)}, over the ${kb(MEDIA_LIMITS.imageBytes)} limit: resize or compress it` });
     if (p.startsWith("/videos/")) {
       if (!/\.mp4$/i.test(p)) mediaWarnings.push({ file: `public${p}`, text: "video is not MP4 (use MP4, H.264, no sound)" });

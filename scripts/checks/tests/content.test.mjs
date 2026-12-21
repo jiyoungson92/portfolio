@@ -61,6 +61,7 @@ test("in-memory: media files over the size limits, or a video that isn't MP4, on
     ["/images/cases/x/ok.webp", MEDIA_LIMITS.imageBytes],
     ["/videos/cases/x/big.mp4", MEDIA_LIMITS.videoBytes + 1],
     ["/videos/cases/x/clip.mov", 10],
+    ["/images/cases/x/loop.gif", 10],
   ]);
   const r = checkContent({ files: [], cases: [], publicFiles: new Set(publicBytes.keys()), publicBytes });
   assert.equal(r.ok, true);
@@ -69,6 +70,7 @@ test("in-memory: media files over the size limits, or a video that isn't MP4, on
   assert.doesNotMatch(text, /ok\.webp/);
   assert.match(text, /big\.mp4: video is \d+ KB, over the 5120 KB limit/);
   assert.match(text, /clip\.mov: video is not MP4/);
+  assert.match(text, /loop\.gif: GIF: convert it to an MP4 video block/);
 });
 
 test("in-memory: a highlight-visual number the case doesn't have fails; showing one twice only warns", () => {
@@ -81,17 +83,14 @@ test("in-memory: a highlight-visual number the case doesn't have fails; showing 
   assert.match(r.mediaWarnings.map((w) => `${w.file}: ${w.text}`).join("\n"), /body\.mdoc:9: .*number 1 is shown more than once/);
 });
 
-test("mediaSlots: one image or video per section and per item; every decision and feature has one", () => {
+test("mediaSlots: at most one image or video per section and per item; none is fine", () => {
   const body = [
     "## The challenge", "", '{% figure alt="a" /%}', "", '{% video alt="b" /%}',
     "## Key decisions", "### First", "", '{% figure alt="c" /%}', "### Second", "No media.",
     "## Features", "### One", '{% figure-pair altA="d" altB="e" /%}',
     "## What I learned", "Text only is fine here.",
   ].join("\n");
-  assert.deepEqual(mediaSlots(body), [
-    { line: 1, text: 'section "The challenge" has 2 images or videos (one at most)' },
-    { line: 10, text: '"Second" in Key decisions has no image or video (one each)' },
-  ]);
+  assert.deepEqual(mediaSlots(body), [{ line: 1, text: 'section "The challenge" has 2 images or videos (one at most)' }]);
 });
 
 test("mediaTags reads quoted, bare and boolean attributes with their line", () => {

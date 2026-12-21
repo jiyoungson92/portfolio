@@ -75,7 +75,7 @@ Fields in **bold** are the listing stub: the only fields a protected case may ha
 | Video (`{% video %}`) | video (MP4), poster image, **description** ✓ (the alt), caption, wide | muted, looped, plays only while on screen, Pause/Play button (WCAG 2.2.2), starts paused under reduced motion; the poster shows until it plays |
 | Highlights visual (`{% highlight-visual %}`) | number (1 or 2), caption, wide | one of the case's `visuals` (its files and alt), shown like a video block; no copy of the file. The content check fails a number the case doesn't have and warns when one shows twice |
 
-**Media slot rule** (owner, 8.4a): at most one image or video per `##` section, one per key decision (`###` under Key decisions) and one per feature (`###` under Features; usually 3). A Highlights visual shows once, in the section it belongs to. The content check warns (never fails) when a body breaks it.
+**Media slot rule** (owner, 8.4a): every body image or video is optional; only the cover is expected. At most one per `##` section and one per `###` item (a key decision, or a feature under Features, usually 3). A key decision may get an image, a video or a GIF, case by case; a GIF is converted to a video block (see Preparing media). What I learned has an optional slot for a photo from the award. A Highlights visual shows once, in the section it belongs to. The content check warns (never fails) when a section or item has more than one.
 
 - **Wide**: the block takes the full content width (12 columns) instead of the text column (8). The section's sticky heading stops above it; the text after it continues in the right column.
 - Leave the file empty until it exists: the page shows a 16:10 placeholder with its kind ("Image" or "Video") and the alt text, and the content check lists the `[placeholder]` alt as a warning. Step 8.4b then only adds files in the editor.
@@ -114,7 +114,8 @@ Side projects: title, order, year, category, description, link, card shape (`peb
 | --- | --- | --- |
 | Image | WebP or JPG; PNG only for screenshots with fine text | longest edge ≤ 2400px, **≤ 500 KB** |
 | Video | **MP4, H.264**, no sound track, `faststart` (plays before it has fully loaded) | ≤ 1920px wide, ≤ 30 s, **≤ 5 MB** |
-| Video poster | WebP or JPG, the first frame or a key frame | as an image |
+| Video poster | WebP or JPG, a frame taken from the video | as an image |
+| GIF (from the owner) | converted to an MP4 video block in 8.4b, never published as `.gif` | as a video (the owner's GIF up to 5 MB) |
 
 The check measures file size only (not pixels, length or codec); the preparation script below makes the rest true.
 
@@ -122,7 +123,7 @@ The check measures file size only (not pixels, length or codec); the preparation
 
 1. The owner puts the original files outside the repository (e.g. `~/portfolio-media/<slug>/`) with a list of "file → slot" (the slots are the `[placeholder]` alts the content check lists).
 2. Before converting, look at every screen for data that must not be public: customer names, prices, internal URLs, people's faces. Public cases only (Sokos, Finnair onboard); protected originals never enter the repository, not even temporarily.
-3. Convert with a script (`scripts/media/prepare.mjs`, built in 8.4b): images with `sharp` (resize to the limit, WebP about q80, **strip EXIF and location data**); videos with `ffmpeg` (H.264, CRF about 28, no audio, `+faststart`); every poster is a frame taken from its video (owner, 8.4a). `ffmpeg` is not installed yet. Output: `public/images|videos/cases/<slug>/<slot>.<ext>`, short lowercase names (e.g. `decision-1-booking-flow.webp`).
+3. Convert with a script (`scripts/media/prepare.mjs`, built in 8.4b): images with `sharp` (resize to the limit, WebP about q80, **strip EXIF and location data**); videos with `ffmpeg` (H.264, CRF about 28, no audio, `+faststart`); every poster is a frame taken from its video (owner, 8.4a). A GIF (up to 5 MB from the owner) becomes an MP4 video block the same way: a GIF can't be paused (WCAG 2.2.2) and is several times larger than the same clip as MP4; the content check warns on any `.gif` in `public/`. `ffmpeg` is not installed yet. Output: `public/images|videos/cases/<slug>/<slot>.<ext>`, short lowercase names (e.g. `decision-1-booking-flow.webp`).
 4. In the editor, point each slot to its file and replace the `[placeholder]` alt with real alt text. Run `npm run check` (no media warnings) and look at both reading modes at 375 and 1320.
 
 ### Placeholders

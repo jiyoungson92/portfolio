@@ -79,7 +79,7 @@ Reads `content/`, `public/images/` and `public/videos/` as files (rules: `docs/c
 | Image or video path whose file is missing from `public/` (YAML and the media tags' image, imageA, imageB, video, poster) | **fail** |
 | Image in `public/images/` over 500 KB, video in `public/videos/` over 5 MB or not `.mp4`, video without a poster (`docs/content.md` → Images) | **warning**, listed apart from the placeholders; never fails |
 | `{% highlight-visual %}` with a number the case's `visuals` don't have | **fail** |
-| Media slot rule broken: more than one image or video in a section or a `###` item, a key decision or feature without one, a Highlights visual shown twice (`docs/content.md` → Media slot rule) | **warning** (media), never fails |
+| Media slot rule broken: more than one image or video in a section or a `###` item, a Highlights visual shown twice (`docs/content.md` → Media slot rule); a `.gif` in `public/` (convert it to MP4) | **warning** (media), never fails |
 
 Not checkable by a script: whether a protected case's **title** may be public. That is a human check in every review summary (`docs/content.md` → Protected).
 
