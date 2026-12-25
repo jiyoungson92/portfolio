@@ -3,12 +3,12 @@ import { cx } from "../cx";
 import type { PatternColor } from "../Shape/colors";
 import { SHAPES } from "../Shape/shapes";
 import { PATTERN_FILL_CLASS, PLAYFUL_CLASS } from "../Shape/styles";
-import { PATTERN_VIEWBOX, pebbleCheck, ribbonStripes } from "./generate";
+import { PATTERN_VIEWBOX, RIBBON_LINE_VIEWBOX, pebbleCheck, ribbonLine, ribbonStripes } from "./generate";
 
-export type PatternMotif = "ribbon" | "pebble";
+export type PatternMotif = "ribbon" | "pebble" | "ribbon-line";
 
 export type PatternProps = Omit<SVGAttributes<SVGSVGElement>, "color" | "children"> & {
-  /** The one motif: ribbon (wavy stripes) or pebble (loose check). Never mixed. */
+  /** The one motif: ribbon (wavy stripes), pebble (loose check) or ribbon-line (one wavy stripe, for a thin band). Never mixed. */
   motif: PatternMotif;
   /** Motif color. Default: "color.shape.1". */
   foreground?: PatternColor;
@@ -24,6 +24,8 @@ export type PatternProps = Omit<SVGAttributes<SVGSVGElement>, "color" | "childre
  * A decorative, seeded surface pattern from the shape language (`docs/shapes.md`): wavy ribbon
  * stripes or a loose pebble check. One motif per pattern, colors from tokens, the same shape on
  * every render for the same `seed`. It fills its container and is hidden from assistive technology.
+ * `ribbon-line` is one continuous wavy stripe for a thin band of a fixed height: a wider container shows more of the
+ * wave (it is cropped from a long strip, never stretched), e.g. the end of a case story.
  *
  * **Use when** a surface needs texture: a section background, a card media placeholder, a band
  * between sections. Variants: shape color on paper, paper on a shape color, or tone-on-tone.
@@ -43,12 +45,13 @@ export function Pattern({
   style,
   ...rest
 }: PatternProps) {
-  const { width, height } = PATTERN_VIEWBOX;
+  const line = motif === "ribbon-line";
+  const { width, height } = line ? RIBBON_LINE_VIEWBOX : PATTERN_VIEWBOX;
   const pebbleHalf = Number(SHAPES.pebble.viewBox.split(" ")[2]) / 2; // center each pebble on its point
   return (
     <svg
       viewBox={`0 0 ${width} ${height}`}
-      preserveAspectRatio="xMidYMid slice"
+      preserveAspectRatio={line ? "xMinYMid slice" : "xMidYMid slice"}
       width="100%"
       height="100%"
       aria-hidden="true"
@@ -59,7 +62,9 @@ export function Pattern({
     >
       <rect className={PATTERN_FILL_CLASS[background]} width={width} height={height} />
       <g className={PATTERN_FILL_CLASS[foreground]}>
-        {motif === "ribbon"
+        {line ? (
+          <path d={ribbonLine(seed)} />
+        ) : motif === "ribbon"
           ? ribbonStripes(seed).map((d, i) => <path key={i} d={d} />)
           : pebbleCheck(seed).map((p, i) => (
               <g key={i} transform={`translate(${p.x} ${p.y}) rotate(${p.rotate}) scale(${p.scale})`}>

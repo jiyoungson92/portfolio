@@ -13,6 +13,20 @@
 | Semantic | `{category}.{role}.{variant}` | `color.background.surface`, `space.control.padding-x.md`, `radius.container` |
 | Component | `{component}.{…}` (see below) | `button.primary.background.hover`, `card.padding` |
 
+**Primitive names follow one known scale per kind** (owner, 8.4a). Pick the next name from that kind's scale; never a mood or role word (`cozy` was renamed for this reason). If a value falls between two names of a word scale, ask before adding a name.
+
+| Kind | Scale | Examples |
+| --- | --- | --- |
+| Color | hue + lightness steps 50–900 (Tailwind-style); see-through colors by opacity % | `color.warm.900`, `color.overlay.40` |
+| Space | Tailwind spacing steps (step × 4px) | `space.4` (16px), `space.18` (72px) |
+| Font size | hundreds, small to large (in-between steps like 350, 650) | `font.size.300` (16px), `font.size.600` (24px) |
+| Line height | Tailwind leading words, tight to loose: tight, snug, normal, relaxed | `font.line-height.normal` |
+| Letter spacing | words, tightest to normal: tighter, tight, snug, normal | `font.letter-spacing.tight` |
+| Font weight | CSS weight names | `font.weight.semibold` |
+| Radius | t-shirt sizes, plus `pill` | `radius.md` |
+| Motion duration | words, short to long | `motion.duration.medium` |
+| Sizes and plain measures (size, border width, blur, measure, percent, angle, ratio, column, breakpoint) | the value itself | `size.44`, `measure.40`, `ratio.16-10` |
+
 ## Tailwind classes
 
 - **Class = Tailwind utility + the full token name** (dots → dashes): `color.text.primary` → `text-color-text-primary`, `button.padding-x.md` → `px-button-padding-x-md`. The mapping is in `docs/tokens.md` → Tailwind.

@@ -18,7 +18,7 @@ import { WorkIntroText, WorkList } from "./work-bits";
 
 /** Side project media: the image, or its shape treatment (spec §7). */
 function SideMedia({ project, index }: { project: SideProject; index: number }) {
-  if (project.image.src) return <ContentImageView image={project.image} />;
+  if (project.image.src) return <ContentImageView image={project.image} sizes="wideHalf" />;
   if (project.media === "moon") {
     return (
       <div className="aspect-layout-aspect-media flex items-center justify-center bg-shape-color-4">
@@ -115,7 +115,8 @@ export default async function Home() {
             <Heading id="how-title" level={2} size="section">
               How I work
             </Heading>
-            <Text size="lg" className="max-w-layout-measure-lead">
+            {/* Text xl: the "one key sentence" role (owner, 8.4a), like the case outcome. */}
+            <Text size="xl" className="max-w-layout-measure-lead">
               {homeHowIWork.sentence}
             </Text>
             {/* The 8 skills (About → What I do) as quiet labels with their shape icons (spec §8). */}

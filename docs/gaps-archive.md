@@ -2,6 +2,30 @@
 
 Resolved items and past check results moved out of `gaps.md` (Step 5). Open questions stay in `gaps.md`; current rules are in the topic docs.
 
+## Resolved items (Step 8.4a case page template)
+
+| What | Resolution |
+| --- | --- |
+| Content images use a plain `<img>` (8.2b) | Owner (8.4a): next/image with `sizes`. The build reads each file's size with `image-size` (`src/lib/content.ts`); `sizes` comes from the layout tokens (`src/styles/media-sizes.ts`). Company logos stay a plain `<img>` (gaps row). |
+| About case-page layout (8.3c) | Owner (8.4a): case pages use the same 4/8 grid: each body `##` heading left (sticky from the breakpoint), content right (`MarkdocSections`). |
+| Case images moved into the body (8.3a) | The `[placeholder]` lines became Image blocks (`{% figure %}`) with empty files and `[placeholder]` alt text, so 8.4b only adds files in the editor. |
+| Sokos images still missing (8.2b) | Mapped to the new slots (gaps row "Sokos and Finnair image slots"); the files come in 8.4b. |
+| Media formats and size limits (8.4a) | Owner: OK as proposed (images WebP/JPG, ≤ 2400px, ≤ 500 KB; video MP4 H.264, no sound, ≤ 30 s, ≤ 5 MB, poster required). In 8.4b the poster is a frame taken from the video. |
+| `sizes` for next/image (8.4a) | Owner: OK. The token build writes `src/styles/media-sizes.ts`. |
+| Protected summary page (8.4a) | Owner: keep the "Ask for the full story" link; the slot wording is OK. |
+| Sokos and Finnair image slots (8.4a) | Owner's rule: at most one image or video per section, per key decision and per feature (e.g. 3 features → up to 3); all optional except the cover; an optional award photo slot in What I learned; a decision may use an image, video or GIF (converted to MP4). Sokos lost its second challenge image and decision 1's extra image and video; decision 1 in both cases holds the screen recording that the home card shows ("Show in Highlights"). The content check warns when a body breaks the rule. Open: the Sokos phone recording (gaps row). |
+| Video block not tested with a real file (8.4a) | Owner: check it with the first real recording in 8.4b. |
+| Company logos still use a plain `<img>` (8.4a) | Owner: move to next/image when the logo files arrive. |
+| Keystatic per-case folder (8.4a) | Owner: OK (`public/images/cases/<slug>/`). |
+| Case page dividers (8.4a) | Owner: no hairlines above Ask and More work; space or a shape instead (now the green ribbon band, gaps row "Case page top block"). |
+| Case page top block (8.4a) | Owner: story order, header facts Client / Period / Role / Contribution, a small "Visit site ↗" link only for a live service, The impact in Deep dive, section titles and order; one small shape and space ends the story (open row for the shape). |
+| Case content: Contribution and links (8.4a) | Owner: Contribution in the old site's words (Sokos "Product development: product planning, UX/UI design, workshops"; Finnair "User research, concept development, UX & UI design, user validation"). Website link for Sokos only; Finnair has none (SkyControl isn't visible on finnair.com). |
+| Highlights media from the body (8.4a) | Owner: picked from the body with "Show in Highlights". Max one image or video per section kept; the Sokos phone recording had no feature slot, so it is left out (the Sokos card shows 1 visual). |
+| Text `xl` tokens (8.4a) | Owner: the primitive is named by scale (`font.line-height.140`, was `cozy`); `xl` is for one key sentence only: the case outcome and the home How I work sentence; About intros stay `lg`. |
+| Finnair recording placement (8.4a) | Owner: keep it in decision 1 for now; review every case's media once all content is in. |
+| Line-height primitive names (8.4a) | Owner: keep `tight` / `snug` / `normal` / `relaxed` (Tailwind's scale, the order is clear); no Figma sync. Recorded as a rule in `docs/naming.md`: primitive names follow one known scale per kind. `cozy` was a problem because it left the scale. |
+| Text `xl` line height (8.4a) | Owner: `snug` (1.25): a slightly tighter line suits 24px, and no new primitive. `font.line-height.140` (was `cozy`) is deleted; `font.line-height.lead` → `snug`. |
+
 ## Resolved items (Step 8.3c Tag)
 
 | What | Resolution |

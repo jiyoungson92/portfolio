@@ -1,0 +1,79 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { Button } from "@/components/Button";
+import { Text } from "@/components/Text";
+import type { CaseVisual, ContentImage } from "@/lib/work";
+import { MEDIA_SIZES, type MediaSizes } from "@/styles/media-sizes";
+import { useReducedMotion } from "./use-reduced-motion";
+
+// Case media shared by the home cards (case-visuals.tsx) and the case body blocks (markdoc-media.tsx).
+// Images: next/image with the file's own size (read at build time, src/lib/content.ts) and `sizes` from the layout
+// tokens (src/styles/media-sizes.ts, generated). Videos play muted and looped only while on screen, with a
+// Pause/Play button (WCAG 2.2.2); under prefers-reduced-motion they start paused. Without a file yet, a 16:10
+// placeholder shows the alt text (docs/content.md → Images).
+
+export const MEDIA_FRAME = "block w-full h-auto rounded-radius-container bg-card-media-background";
+
+export type MediaKind = "Image" | "Video";
+
+/** Where a file goes: the alt text that says what belongs there, and its kind when known (case body blocks). */
+export function MediaPlaceholder({ alt, kind }: { alt: string; kind?: MediaKind }) {
+  return (
+    <div className={`${MEDIA_FRAME} aspect-layout-aspect-media-feature flex flex-col items-center justify-center gap-space-stack-xs p-card-padding`} role="img" aria-label={alt}>
+      {kind && (
+        <Text as="span" tone="secondary" size="sm" aria-hidden="true">
+          {kind}
+        </Text>
+      )}
+      <Text tone="secondary" size="sm" aria-hidden="true">
+        {alt}
+      </Text>
+    </div>
+  );
+}
+
+/** An image at its own aspect ratio, as wide as its column; a placeholder until the file exists. */
+export function CaseImage({ image, sizes, kind }: { image: ContentImage; sizes: MediaSizes; kind?: MediaKind }) {
+  if (!image.src || !image.width || !image.height) return <MediaPlaceholder alt={image.alt} kind={kind} />;
+  return <Image className={MEDIA_FRAME} src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={MEDIA_SIZES[sizes]} />;
+}
+
+export function CaseVideo({ src, poster, alt }: { src: string; poster: string | null; alt: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const reduced = useReducedMotion();
+  const [choice, setChoice] = useState<boolean | null>(null); // null: no choice yet
+  const [onScreen, setOnScreen] = useState(false);
+  const playing = choice ?? !reduced;
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (playing && onScreen) el.play().catch(() => {});
+    else el.pause();
+  }, [playing, onScreen]);
+
+  return (
+    <div className="flex flex-col items-start gap-space-stack-xs">
+      <video ref={ref} className={MEDIA_FRAME} src={src} poster={poster ?? undefined} aria-label={alt} muted loop playsInline preload="metadata" />
+      <Button variant="text" size="sm" onClick={() => setChoice(!playing)}>
+        {playing ? "Pause video" : "Play video"}
+      </Button>
+    </div>
+  );
+}
+
+/** A visual: the video (image = poster), else the image, else a placeholder. */
+export function CaseVisualView({ visual, sizes, kind }: { visual: CaseVisual; sizes: MediaSizes; kind?: MediaKind }) {
+  if (visual.video) return <CaseVideo src={visual.video} poster={visual.image.src} alt={visual.image.alt} />;
+  return <CaseImage image={visual.image} sizes={sizes} kind={kind} />;
+}

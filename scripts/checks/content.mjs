@@ -1,7 +1,10 @@
 // Content check (docs/checks.md → Content). Reads content/ and public/images/ as files, without Keystatic.
 // - warning (never fails): "[placeholder]" left in content, listed with file and line
 // - fail: a protected (NDA) case with anything beyond the listing stub, a non-empty Markdoc body, or images
-// - fail: an image without alt text, or an image path whose file is missing
+// - fail: an image without alt text, or an image path whose file is missing (YAML, Markdown images and the case
+//   body's media tags {% figure %}, {% figure-pair %}, {% video %})
+// - warning (never fails), listed apart from placeholders: a media file over its size limit, a video that isn't MP4,
+//   a video without a poster (limits: MEDIA_LIMITS below, docs/content.md → Images)
 // The protected rule is the public repository's NDA guard (docs/decisions.md → Repository visibility).
 
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -10,6 +13,47 @@ import { parse } from "yaml";
 import { ROOT } from "../lib/tokens.mjs";
 
 export const PLACEHOLDER = "[placeholder]";
+
+/** File size limits for files in public/images and public/videos (docs/content.md → Images; TEMPORARY, gaps.md). */
+export const MEDIA_LIMITS = { imageBytes: 500 * 1024, videoBytes: 5 * 1024 * 1024 };
+const IMAGE_FILE = /\.(jpe?g|png|webp|avif|gif)$/i;
+
+/** Case body media tags: their alt attributes (required) and file attributes (must exist). keystatic.config.ts → caseBodyComponents. */
+export const MEDIA_TAGS = {
+  figure: { alt: ["alt"], files: ["image"] },
+  "figure-pair": { alt: ["altA", "altB"], files: ["imageA", "imageB"] },
+  video: { alt: ["alt"], files: ["video", "poster"] },
+};
+
+/**
+ * The media slot rule (owner, 8.4a): at most one image or video per section, and per `###` item (a key decision or a
+ * feature). Body media is optional: a section or item without one is fine. Returns { line, text } warnings.
+ */
+export function mediaSlots(text) {
+  const out = [];
+  const lines = text.split("\n");
+  const tags = mediaTags(text);
+  const blocks = []; // { title, level, line, section, media }
+  let section = "";
+  lines.forEach((line, i) => {
+    const h = /^(##|###)\s+(.*)$/.exec(line);
+    if (!h) return;
+    if (h[1] === "##") section = h[2].trim();
+    blocks.push({ title: h[2].trim(), level: h[1].length, line: i + 1, section, media: 0 });
+  });
+  for (const tag of tags) {
+    const block = blocks.filter((b) => b.line < tag.line).at(-1);
+    if (block) block.media += 1;
+  }
+  for (const b of blocks) {
+    const what = b.level === 2 ? `section "${b.title}"` : `"${b.title}" in ${b.section}`;
+    if (b.media > 1) out.push({ line: b.line, text: `${what} has ${b.media} images or videos (one at most)` });
+  }
+  return out;
+}
+
+/** How many body blocks a case may mark "Show in Highlights" (the home card shows up to 2). */
+export const MAX_HIGHLIGHTS = 2;
 
 /** Keys a protected case may have: the listing stub (keystatic.config.ts, everything outside `visibility`). */
 export const PROTECTED_KEYS = ["title", "period", "disciplines", "timelineYear", "current", "featured", "visibility"];
@@ -26,7 +70,7 @@ function walk(dir) {
 
 /**
  * Reads everything the check needs. `root` is overridable so the tests can point at a broken fixture.
- * @returns {{ files: {path: string, text: string}[], cases: {slug: string, dir: string, data: any, files: string[]}[], publicFiles: Set<string> }}
+ * @returns {{ files: {path: string, text: string}[], cases: {slug: string, dir: string, data: any, files: string[]}[], publicFiles: Set<string>, publicBytes: Map<string, number> }}
  */
 export function loadContentInput({ root = ROOT } = {}) {
   const contentDir = path.join(root, "content");
@@ -50,8 +94,11 @@ export function loadContentInput({ root = ROOT } = {}) {
         })
     : [];
 
-  const publicFiles = new Set(walk(path.join(root, "public")).map((f) => "/" + path.relative(path.join(root, "public"), f).split(path.sep).join("/")));
-  return { files, cases, publicFiles };
+  const publicDir = path.join(root, "public");
+  const publicPaths = walk(publicDir).map((f) => ["/" + path.relative(publicDir, f).split(path.sep).join("/"), statSync(f).size]);
+  const publicFiles = new Set(publicPaths.map(([p]) => p));
+  const publicBytes = new Map(publicPaths);
+  return { files, cases, publicFiles, publicBytes };
 }
 
 /** Every { image, alt } pair in parsed YAML, with a readable location. */
@@ -64,9 +111,26 @@ function imagePairs(value, where, out = []) {
   return out;
 }
 
+/** Every media tag in a Markdoc text: name, attributes (strings or true/false) and line. */
+export function mediaTags(text) {
+  const out = [];
+  for (const m of text.matchAll(/\{%\s*(figure-pair|figure|video)\b([\s\S]*?)\/?%\}/g)) {
+    const attributes = {};
+    for (const a of m[2].matchAll(/([A-Za-z]\w*)=("(?:[^"\\]|\\.)*"|[^\s/%]+)/g)) {
+      const raw = a[2];
+      attributes[a[1]] = raw.startsWith('"') ? JSON.parse(raw) : raw === "true" ? true : raw === "false" ? false : raw;
+    }
+    out.push({ name: m[1], attributes, line: text.slice(0, m.index).split("\n").length });
+  }
+  return out;
+}
+
+const kb = (bytes) => `${Math.round(bytes / 1024)} KB`;
+
 /** @param {ReturnType<typeof loadContentInput>} input */
-export function checkContent({ files, cases, publicFiles }) {
+export function checkContent({ files, cases, publicFiles, publicBytes = new Map() }) {
   const warnings = [];
+  const mediaWarnings = [];
   const failures = [];
 
   // 1. Placeholders: warn, with line numbers.
@@ -110,13 +174,46 @@ export function checkContent({ files, cases, publicFiles }) {
       if (typeof pair.alt !== "string" || pair.alt.trim() === "") failures.push({ file: f.path, problem: `${pair.where}: image without alt text` });
       if (typeof pair.image === "string" && pair.image && !publicFiles.has(pair.image)) failures.push({ file: f.path, problem: `${pair.where}: image file ${pair.image} not found in public/` });
       if (typeof pair.video === "string" && pair.video && !publicFiles.has(pair.video)) failures.push({ file: f.path, problem: `${pair.where}: video file ${pair.video} not found in public/` });
+      if (typeof pair.video === "string" && pair.video && !pair.image) mediaWarnings.push({ file: f.path, text: `${pair.where}: video without a poster image` });
     }
   }
   for (const f of files.filter((f) => /\.(mdoc|md)$/.test(f.path))) {
     f.text.split("\n").forEach((line, i) => {
       if (/!\[\s*\]\(/.test(line)) failures.push({ file: `${f.path}:${i + 1}`, problem: "Markdoc image without alt text" });
     });
+    for (const tag of mediaTags(f.text)) {
+      const where = `${f.path}:${tag.line}`;
+      const rule = MEDIA_TAGS[tag.name];
+      for (const key of rule.alt) {
+        const alt = tag.attributes[key];
+        if (typeof alt !== "string" || alt.trim() === "") failures.push({ file: where, problem: `{% ${tag.name} %} without alt text (${key})` });
+      }
+      for (const key of rule.files) {
+        const file = tag.attributes[key];
+        if (typeof file === "string" && file && !publicFiles.has(file)) failures.push({ file: where, problem: `{% ${tag.name} %} ${key}: file ${file} not found in public/` });
+      }
+      if (tag.name === "video" && tag.attributes.video && !tag.attributes.poster) mediaWarnings.push({ file: where, text: "{% video %} without a poster image" });
+    }
+    // The home card shows up to 2 body blocks marked "Show in Highlights" (keystatic.config.ts → highlight).
+    const highlighted = mediaTags(f.text).filter((t) => t.attributes.highlight === true);
+    if (highlighted.length > MAX_HIGHLIGHTS)
+      failures.push({ file: `${f.path}:${highlighted[MAX_HIGHLIGHTS].line}`, problem: `${highlighted.length} blocks are marked "Show in Highlights" (${MAX_HIGHLIGHTS} at most)` });
+    for (const tag of highlighted.filter((t) => t.name === "figure-pair"))
+      mediaWarnings.push({ file: `${f.path}:${tag.line}`, text: '{% figure-pair %} is marked "Show in Highlights", but only images and videos are shown there' });
+    for (const slot of mediaSlots(f.text)) mediaWarnings.push({ file: `${f.path}:${slot.line}`, text: slot.text });
   }
 
-  return { name: "content", ok: failures.length === 0, warnings, failures, scanned: files.length, cases: cases.length };
+  // 4. Media files: size limits and the video format (warnings; docs/content.md → Images).
+  for (const [p, bytes] of publicBytes) {
+    // A GIF loops with no way to pause it (WCAG 2.2.2) and is much larger than the same clip as MP4.
+    if (/\.gif$/i.test(p)) mediaWarnings.push({ file: `public${p}`, text: "GIF: convert it to an MP4 video block (muted loop with a pause button, much smaller)" });
+    else if (p.startsWith("/images/") && IMAGE_FILE.test(p) && bytes > MEDIA_LIMITS.imageBytes)
+      mediaWarnings.push({ file: `public${p}`, text: `image is ${kb(bytes)}, over the ${kb(MEDIA_LIMITS.imageBytes)} limit: resize or compress it` });
+    if (p.startsWith("/videos/")) {
+      if (!/\.mp4$/i.test(p)) mediaWarnings.push({ file: `public${p}`, text: "video is not MP4 (use MP4, H.264, no sound)" });
+      if (bytes > MEDIA_LIMITS.videoBytes) mediaWarnings.push({ file: `public${p}`, text: `video is ${kb(bytes)}, over the ${kb(MEDIA_LIMITS.videoBytes)} limit: shorten or compress it` });
+    }
+  }
+
+  return { name: "content", ok: failures.length === 0, warnings: [...warnings, ...mediaWarnings], placeholders: warnings, mediaWarnings, failures, scanned: files.length, cases: cases.length };
 }

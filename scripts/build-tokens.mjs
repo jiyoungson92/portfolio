@@ -218,3 +218,48 @@ const themeCss = [
 ].join("\n");
 await writeFile(TAILWIND_OUTPUT, themeCss);
 console.log(`✓ Wrote ${TAILWIND_OUTPUT} (${themed.length} theme variables, ${literal.length} breakpoints, ${utilities.length} layout utilities, ${varOnly.length} variable-shorthand only)`);
+
+// ---------------------------------------------------------------------------
+// Image `sizes` (next/image): the browser picks an image file before CSS runs, so `sizes` must be literal
+// text, not var(). These strings are computed from the layout tokens, so a layout token change updates them.
+// One entry per place an image can sit (docs/content.md → Images).
+// ---------------------------------------------------------------------------
+const pxValue = (cssVar) => {
+  const value = String(valueOf.get(cssVar));
+  const m = /^(-?\d*\.?\d+)(px|rem)?$/.exec(value);
+  if (!m) throw new Error(`Image sizes: ${cssVar} is "${value}", expected px, rem or a number`);
+  return m[2] === "rem" ? Number(m[1]) * ROOT_FONT_SIZE_PX : Number(m[1]);
+};
+const bp = pxValue("--breakpoint-desktop");
+const maxWidth = pxValue("--layout-content-max-width");
+const padDesktop = pxValue("--layout-page-padding-x-desktop");
+const padMobile = pxValue("--layout-page-padding-x-mobile");
+const columns = pxValue("--layout-grid-columns");
+const contentSpan = pxValue("--layout-split-span-content");
+const gap = pxValue("--layout-card-gap");
+const widest = maxWidth + 2 * padDesktop; // viewport width from which the content stops growing
+const r = (n) => round(n); // ratios in calc()
+// Width of `span` grid columns when the content is `w` wide (12 columns with gaps between them).
+const spanAt = (w, span) => ((w - (columns - 1) * gap) / columns) * span + (span - 1) * gap;
+const spanCalc = (span) =>
+  `calc((100vw - ${2 * padDesktop}px - ${(columns - 1) * gap}px) * ${r(span / columns)} + ${(span - 1) * gap}px)`;
+const mobile = `calc(100vw - ${2 * padMobile}px)`;
+const half = (expr) => `calc((${expr} - ${gap}px) / 2)`;
+const mediaSizes = {
+  wide: `(min-width: ${widest}px) ${maxWidth}px, (min-width: ${bp}px) calc(100vw - ${2 * padDesktop}px), ${mobile}`,
+  content: `(min-width: ${widest}px) ${Math.ceil(spanAt(maxWidth, contentSpan))}px, (min-width: ${bp}px) ${spanCalc(contentSpan)}, ${mobile}`,
+  contentHalf: `(min-width: ${widest}px) ${Math.ceil((spanAt(maxWidth, contentSpan) - gap) / 2)}px, (min-width: ${bp}px) ${half(spanCalc(contentSpan))}, ${mobile}`,
+  wideHalf: `(min-width: ${widest}px) ${Math.ceil((maxWidth - gap) / 2)}px, (min-width: ${bp}px) ${half(`100vw - ${2 * padDesktop}px`)}, ${mobile}`,
+};
+const MEDIA_SIZES_OUTPUT = "src/styles/media-sizes.ts";
+const mediaSizesTs = [
+  "// Auto-generated, do not edit. Source: tokens/*.json (layout) · Build: npm run tokens (scripts/build-tokens.mjs).",
+  "// next/image `sizes` per place an image can sit: wide = full content width, content = the 8-column side of a",
+  "// split section, *Half = one of two side by side. Below breakpoint.desktop everything is full width.",
+  `export const MEDIA_SIZES = ${JSON.stringify(mediaSizes, null, 2)} as const;`,
+  "",
+  "export type MediaSizes = keyof typeof MEDIA_SIZES;",
+  "",
+].join("\n");
+await writeFile(MEDIA_SIZES_OUTPUT, mediaSizesTs);
+console.log(`✓ Wrote ${MEDIA_SIZES_OUTPUT} (${Object.keys(mediaSizes).length} image sizes)`);

@@ -1672,6 +1672,84 @@
       "code": "Semantic variable space/inline/sm (new in 8.3c)",
       "figma": "Not created yet",
       "reason": "Step 8.3c (spec v3 About page, home How I work, 404): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3c)."
+    },
+    {
+      "id": "v4a-primitive-measure-40",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "measure/40"
+      },
+      "code": "Primitive variable measure/40 (new in 8.4a)",
+      "figma": "Not created yet",
+      "reason": "Step 8.4a (case page template): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.4a)."
+    },
+    {
+      "id": "v4a-semantic-layout-measure-text",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/measure/text"
+      },
+      "code": "Semantic variable layout/measure/text (new in 8.4a)",
+      "figma": "Not created yet",
+      "reason": "Step 8.4a (case page template): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.4a)."
+    },
+    {
+      "id": "v4a-semantic-space-stack-xl",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "space/stack/xl"
+      },
+      "code": "Semantic variable space/stack/xl (new in 8.4a)",
+      "figma": "Not created yet",
+      "reason": "Step 8.4a (case page template): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.4a)."
+    },
+    {
+      "id": "v4a-text-size-xl",
+      "match": {
+        "type": "variant-code-only",
+        "component": "Text",
+        "prop": "size",
+        "value": "xl"
+      },
+      "code": "size: xl | lg | md | sm",
+      "figma": "size: lg | md | sm",
+      "reason": "Step 8.4a review (Text xl for the case outcome, /add-component Text variant): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.4a). Remove when the Figma Text gets size=xl."
+    },
+    {
+      "id": "v4a-semantic-font-size-body-xl",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "font/size/body/xl"
+      },
+      "code": "Semantic variable font/size/body/xl (new in 8.4a)",
+      "figma": "Not created yet",
+      "reason": "Step 8.4a review (Text xl for the case outcome, /add-component Text variant): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.4a)."
+    },
+    {
+      "id": "v4a-semantic-font-line-height-lead",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "font/line-height/lead"
+      },
+      "code": "Semantic variable font/line-height/lead (new in 8.4a)",
+      "figma": "Not created yet",
+      "reason": "Step 8.4a review (Text xl for the case outcome, /add-component Text variant): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.4a)."
+    },
+    {
+      "id": "v4a-semantic-layout-case-end-ribbon-height",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/case-end/ribbon-height"
+      },
+      "code": "Semantic variable layout/case-end/ribbon-height (new in 8.4a)",
+      "figma": "Not created yet",
+      "reason": "Step 8.4a review (one ribbon line ends a case story): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.4a)."
     }
   ]
 }

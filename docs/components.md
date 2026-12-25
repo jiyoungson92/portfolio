@@ -52,7 +52,7 @@ Default size per level: 1 → `page`, 2 → `section`, 3 → `item`, 4–6 → `
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `size` | `"lg" \| "md" \| "sm"` | `"md"` | 18 / 16 / 14px |
+| `size` | `"xl" \| "lg" \| "md" \| "sm"` | `"md"` | 24 / 18 / 16 / 14px. Line height 1.25 for `xl` (`text.line-height.xl` → `font.line-height.lead` → `snug`), 1.5 for the rest. `xl` is for one key sentence only: the case outcome and the home How I work sentence; longer intros (About) stay `lg` (owner, 8.4a review) |
 | `tone` | `"primary" \| "secondary"` | `"primary"` | Color role |
 | `as` | `"p" \| "span"` | `"p"` | |
 
@@ -109,7 +109,7 @@ Decorative seeded pattern that fills its container. Rules: `docs/shapes.md`.
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `motif` | `"ribbon" \| "pebble"` | **required** | One motif per pattern |
+| `motif` | `"ribbon" \| "pebble" \| "ribbon-line"` | **required** | One motif per pattern. `ribbon-line` (owner, 8.4a): one continuous wavy stripe for a thin band of fixed height; a wider container shows more of the wave, never a stretched one |
 | `foreground` | shape color or `"color.background.page"` | `"color.shape.1"` | Motif color |
 | `background` | shape color or `"color.background.page"` | `"color.background.page"` | Paper by default |
 | `seed` | `number` | `1` | Same seed → same pattern |

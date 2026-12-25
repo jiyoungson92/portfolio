@@ -206,6 +206,12 @@
         "$description": "The one playful shape on the 404 page. TEMPORARY."
       }
     },
+    "case-end": {
+      "ribbon-height": {
+        "$value": "{size.32}",
+        "$description": "The one ribbon line (Pattern ribbon-line) that ends a case story, across the content width (owner, 8.4a). TEMPORARY."
+      }
+    },
     "floating": {
       "offset": {
         "$value": "{space.4}",
@@ -220,6 +226,10 @@
       "lead": {
         "$value": "{measure.34}",
         "$description": "Widest a lead paragraph gets (hero supporting line, spec v3 §3: ~34em)"
+      },
+      "text": {
+        "$value": "{measure.40}",
+        "$description": "Widest body text gets (case page text, owner 8.4a: about 620–680px; 40em of 16px body text = 640px). Set it on a block in body text size, so the em is 16px. TEMPORARY."
       }
     },
     "timeline": {

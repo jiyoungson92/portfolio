@@ -39,6 +39,7 @@
   --angle-24: 24deg;
   --angle-neg-12: -12deg;
   --measure-34: 34em;
+  --measure-40: 40em;
   --ratio-16-9: 16 / 9;
   --ratio-16-10: 16 / 10;
   --blur-16: 16px; /** spec v3: header pill backdrop blur. */
@@ -190,6 +191,7 @@
   --space-stack-xs: var(--space-1); /** Tight gap, e.g. a title and its meta line. TEMPORARY. */
   --space-stack-md: var(--space-3); /** Gap between vertically stacked items */
   --space-stack-lg: var(--space-6); /** Loose gap, e.g. around a large card in a list. TEMPORARY. */
+  --space-stack-xl: var(--space-12); /** Gap between groups in a long read, e.g. the case page's top block parts and its key decisions (owner 8.4a: more rest between content). TEMPORARY. */
   --space-inline-sm: var(--space-2); /** Gap between an icon and its label on one line, e.g. a Tag. TEMPORARY. */
   --font-family-display: var(--font-family-chelsea-market); /** Only the hero sentence: Heading hero */
   --font-family-heading: var(--font-family-bricolage-grotesque); /** Headings (every Heading size except hero) */
@@ -198,6 +200,7 @@
   --font-size-display-lg: var(--font-size-900);
   --font-size-display-md: var(--font-size-800);
   --font-size-display-sm: var(--font-size-700);
+  --font-size-body-xl: var(--font-size-600); /** 24px. Lead text, e.g. the case page outcome (owner, 8.4a review). */
   --font-size-body-lg: var(--font-size-400);
   --font-size-body-md: var(--font-size-300);
   --font-size-body-sm: var(--font-size-200);
@@ -211,6 +214,7 @@
   --font-size-timeline-year: var(--font-size-650); /** Year labels beside the Work timeline rail (spec v3 §5: 26px). TEMPORARY. */
   --font-line-height-display: var(--font-line-height-tight);
   --font-line-height-body: var(--font-line-height-normal);
+  --font-line-height-lead: var(--font-line-height-snug); /** Lead text (Text xl, 24px): a slightly tighter line than body text (owner, 8.4a). */
   --font-line-height-title: var(--font-line-height-snug);
   --font-line-height-control: var(--font-line-height-snug); /** Single-line control labels such as buttons */
   --font-weight-display: var(--font-weight-regular); /** Chelsea Market has only 400; a bolder value would be faked by the browser */
@@ -263,9 +267,11 @@
   --layout-split-span-content: var(--column-8); /** Content columns */
   --layout-split-sticky-top: var(--space-24); /** How far below the viewport top a sticky left heading stops (clears the header pill, as layout.timeline.sticky-top). TEMPORARY. */
   --layout-not-found-shape-width: var(--size-fluid-120-280); /** The one playful shape on the 404 page. TEMPORARY. */
+  --layout-case-end-ribbon-height: var(--size-32); /** The one ribbon line (Pattern ribbon-line) that ends a case story, across the content width (owner, 8.4a). TEMPORARY. */
   --layout-floating-offset: var(--space-4); /** Distance of floating things (header pill) from the viewport edge: 16px (spec v3) */
   --layout-floating-menu-max-width: var(--size-320); /** Below breakpoint.desktop: widest the row of links in the floating Menu pill gets while it opens (wider than the links). TEMPORARY. */
   --layout-measure-lead: var(--measure-34); /** Widest a lead paragraph gets (hero supporting line, spec v3 §3: ~34em) */
+  --layout-measure-text: var(--measure-40); /** Widest body text gets (case page text, owner 8.4a: about 620–680px; 40em of 16px body text = 640px). Set it on a block in body text size, so the em is 16px. TEMPORARY. */
   --layout-timeline-year-width: var(--size-72); /** Year label column, labels right-aligned. TEMPORARY. */
   --layout-timeline-rail-width: var(--size-32); /** Column the rail line and its markers sit in. TEMPORARY. */
   --layout-timeline-sticky-top: var(--space-24); /** From breakpoint.desktop: how far below the viewport top a year label stops while its year scrolls past (clears the header pill: 16px offset + 48px pill + room). TEMPORARY. */
@@ -456,7 +462,11 @@
   --tag-line-height: var(--font-line-height-control);
   --text-font-family: var(--font-family-body);
   --text-font-weight: var(--font-weight-body);
-  --text-line-height: var(--font-line-height-body);
+  --text-line-height-xl: var(--font-line-height-lead);
+  --text-line-height-lg: var(--font-line-height-body);
+  --text-line-height-md: var(--font-line-height-body);
+  --text-line-height-sm: var(--font-line-height-body);
+  --text-size-xl: var(--font-size-body-xl);
   --text-size-lg: var(--font-size-body-lg);
   --text-size-md: var(--font-size-body-md);
   --text-size-sm: var(--font-size-body-sm);

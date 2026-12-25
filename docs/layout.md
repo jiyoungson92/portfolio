@@ -17,7 +17,8 @@ Page layout, grid, widths and the breakpoint. Decided in Step 8.1 from `design/p
 | Card min width | `layout.card.min-width.lg` / `.sm` | 320 / 240px (temporary) |
 | Floating things from the edge (header pill, controller) | `layout.floating.offset` | 12px |
 | Floating panels and dialogs | `layout.panel.max-width` | 480px (temporary) |
-| Two-column sections (About) | `layout.split.span.heading` / `.content` | 4 / 8 columns (stacked below the breakpoint); left heading sticky at `layout.split.sticky-top` (96px, temporary) from the breakpoint |
+| Two-column sections (About, case pages) | `layout.split.span.heading` / `.content` | 4 / 8 columns (stacked below the breakpoint). About: left heading sticky at `layout.split.sticky-top` (96px, temporary) from the breakpoint. Case pages: not sticky, and sections are divided by space (`layout.section.gap`), not hairlines (owner, 8.4a) |
+| Text line length (case pages) | `layout.measure.text` | 40em of body text ≈ 640px (owner, 8.4a: 620–680px). Text keeps to it; media uses the whole column |
 | Colour band (About top) | `layout.band.height`, `color.background.band` | fluid 300 → 480px (temporary), viridian; "About" in `font.size.band-title` (96 → 280px, temporary) in `color.text.on-band` |
 
 - **One breakpoint.** Everything that changes with width uses `breakpoint-desktop:` (768px): the header pill (top center with links and the name fold above it; bottom center below it, split into a Menu pill and the reading pill), side padding, hero split, Ask (a bottom sheet below it) and the Menu row (only below it).

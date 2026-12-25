@@ -39,7 +39,7 @@ Token types Figma variables can't hold (shadow) are reported per token as missin
 
 ## 2. Hard-coded values (`scripts/checks/hardcoded.mjs`)
 
-Scans `src/**/*.{css,ts,tsx}` (not the generated `src/styles/tokens.css` and `src/styles/tailwind-theme.css`).
+Scans `src/**/*.{css,ts,tsx}` (not the generated `src/styles/tokens.css`, `src/styles/tailwind-theme.css` and `src/styles/media-sizes.ts`).
 
 **Tailwind classes** (every string in TS/TSX, and `@apply` in CSS; rules in `docs/tokens.md` → Tailwind):
 - arbitrary values and properties: `p-[13px]`, `bg-[#333]`, `hover:text-[22px]`, `[mask-type:alpha]`. Only the reset values may be written as `[…]` (`m-[0]`).
@@ -67,7 +67,7 @@ Every `var(--x)` in the generated CSS (`src/styles/tokens.css`, `src/styles/tail
 
 ## 5. Content (`scripts/checks/content.mjs`)
 
-Reads `content/` and `public/images/` as files (rules: `docs/content.md` → Rules).
+Reads `content/`, `public/images/` and `public/videos/` as files (rules: `docs/content.md` → Rules).
 
 | Finding | Result |
 | --- | --- |
@@ -75,8 +75,11 @@ Reads `content/` and `public/images/` as files (rules: `docs/content.md` → Rul
 | Protected (NDA) case with a field outside the listing stub, or anything under `visibility` | **fail** |
 | Protected case with a non-empty `body.mdoc`, or any other file in its folder | **fail** |
 | Any file in `public/images/cases/<protected slug>/` | **fail** |
-| Image without alt text (YAML `{ image, alt }` pairs and Markdoc `![](…)`) | **fail** |
-| Image path whose file is missing from `public/` | **fail** |
+| Image without alt text (YAML `{ image, alt }` pairs, Markdoc `![](…)`, and the body's media tags: `{% figure %}` alt, `{% figure-pair %}` altA and altB, `{% video %}` alt) | **fail** |
+| Image or video path whose file is missing from `public/` (YAML and the media tags' image, imageA, imageB, video, poster) | **fail** |
+| Image in `public/images/` over 500 KB, video in `public/videos/` over 5 MB or not `.mp4`, video without a poster (`docs/content.md` → Images) | **warning**, listed apart from the placeholders; never fails |
+| More than 2 body blocks marked "Show in Highlights" in one case | **fail** |
+| Media slot rule broken: more than one image or video in a section or a `###` item (`docs/content.md` → Media slot rule); a Two-images block marked "Show in Highlights"; a `.gif` in `public/` (convert it to MP4) | **warning** (media), never fails |
 
 Not checkable by a script: whether a protected case's **title** may be public. That is a human check in every review summary (`docs/content.md` → Protected).
 
@@ -119,7 +122,7 @@ Story viewport globals (e.g. `mobile1`) are not applied by the capture; it rende
 
 `npm run test:checks` (`scripts/checks/tests/`, Node's built-in test runner). The contract tests use a frozen, consistent snapshot (`scripts/checks/tests/fixtures/consistent/`), so they test the checker and stay green while code is ahead of Figma; live drift is reported by the check itself. They feed broken inputs and expect failures, e.g. a renamed Button in the Figma manifest, a changed variable value, `#333` in CSS, `padding: 8px`, `p-[13px]` / `bg-[#333]` / `duration-150` in classes (also in a broken copy of `Button.tsx`), primitive classes such as `gap-space-4` / `bg-color-warm-900` in a component or page, a token pair below 4.5:1, a `var()` pointing at an undefined variable (also when it has a fallback, and with the generated CSS broken on purpose), and the CLI exiting 1 on a broken manifest.
 
-`content.test.mjs` uses deliberately wrong fixtures (`fixtures/content-broken/`: a protected case with `role`, `client` and metrics, with a `body.mdoc`, with an image; an image without alt in YAML and in Markdoc; a missing image file) and a correct one (`fixtures/content-ok/`: a protected stub, placeholders only warn). `work.test.mjs` checks the list rules in `src/lib/work.ts` (featured order, timeline order and year groups, "More work" = 3 and never the current case) with a made-up list, since one real case can't prove ordering. `keystatic-enabled.test.mjs` checks the editor flag (on only for `development`).
+`content.test.mjs` uses deliberately wrong fixtures (`fixtures/content-broken/`: a protected case with `role`, `client` and metrics, with a `body.mdoc`, with an image; an image without alt in YAML and in Markdoc; a missing image file) and a correct one (`fixtures/content-ok/`: a protected stub, placeholders only warn). In-memory tests cover the size limits, more than 2 "Show in Highlights" blocks, and the media slot rule (`mediaSlots`). `work.test.mjs` checks the list rules in `src/lib/work.ts` (featured order, timeline order and year groups, "More work" = 3 and never the current case) with a made-up list, since one real case can't prove ordering. `keystatic-enabled.test.mjs` checks the editor flag (on only for `development`).
 
 `conflict-markers.test.mjs` checks that the repository is clean, that a committed conflict fails with every marker, file and line (also diff3 base markers, CRLF and a lone closing marker), and that look-alikes pass (setext underlines, longer runs, markers mid-line).
 

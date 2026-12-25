@@ -41,7 +41,7 @@ Styling is **Tailwind CSS 4 with only our tokens** (decision: `docs/decisions.md
 | font size (`font.size.*`, `*.font-size.*`, `heading.size.*`, `text.size.*`) | `--text-*` | `heading.size.item` → `text-heading-size-item` |
 | font family | `--font-*` | `button.font-family` → `font-button-font-family` |
 | font weight | `--font-weight-*` | `button.font-weight` → `font-button-font-weight` |
-| line height (number) | `--leading-*` | `text.line-height` → `leading-text-line-height` |
+| line height (number) | `--leading-*` | `text.line-height.md` → `leading-text-line-height-md` |
 | letter spacing | `--tracking-*` | `heading.letter-spacing.section` → `tracking-heading-letter-spacing-section` |
 | radius | `--radius-*` | `card.radius` → `rounded-card-radius` |
 | easing (cubicBezier) | `--ease-*` | `button.transition.easing` → `ease-button-transition-easing` |
@@ -119,7 +119,7 @@ The conversions are the `size/px-to-rem-scales` and `size/fluid-clamp` transform
 ## Build
 
 - Edit only `tokens/*.json`, then run `npm run tokens` (also runs automatically before dev, build and Storybook; see `docs/architecture.md`).
-- Script: `scripts/build-tokens.mjs` → writes `src/styles/tokens.css` and `src/styles/tailwind-theme.css`.
+- Script: `scripts/build-tokens.mjs` → writes `src/styles/tokens.css`, `src/styles/tailwind-theme.css` and `src/styles/media-sizes.ts`. The last one holds next/image `sizes` strings computed from the layout tokens (breakpoint, content width, page padding, grid columns, split span, card gap): the browser picks an image file before CSS runs, so `sizes` can't read `var()`. Like the CSS files it is generated: never edit it, and the hard-coded values check skips it.
 - Both are generated files (core rule in `CLAUDE.md`).
 - `src/app/globals.css` imports `tokens.css`, and `layout.tsx` imports `globals.css`.
 - Expected warning "filtered out token references were found" (intended, keep it): the dark block (`[data-theme="dark"]`) is built in its own pass filtered to `color.dark.json`, so Style Dictionary doesn't see the primitives its colors refer to. They are all defined in the `:root` block of the same `tokens.css`, and the dark block applies on `<html>` (see Modes), so every `var()` resolves. Referenced primitives (checked 2026-12-02):
