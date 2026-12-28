@@ -49,7 +49,7 @@ const caption = () => fields.text({ label: "Caption", description: "Optional. Sh
 const highlight = () =>
   fields.checkbox({
     label: "Show in Highlights",
-    description: "Also show this on the home card in Highlights mode (up to 2 per case, in body order). Without one, the card shows the cover.",
+    description: "Also show this on the home card in Highlights mode (one per case). Without one, the card shows the cover.",
   });
 const wide = () =>
   fields.checkbox({

@@ -73,7 +73,7 @@ test("in-memory: media files over the size limits, or a video that isn't MP4, on
   assert.match(text, /loop\.gif: GIF: convert it to an MP4 video block/);
 });
 
-test("in-memory: more than 2 blocks marked Show in Highlights fail; a marked pair only warns", () => {
+test("in-memory: more than 1 block marked Show in Highlights fails; a marked pair only warns", () => {
   const body = [
     '{% figure alt="a" highlight=true /%}',
     '{% video alt="b" highlight=true /%}',
@@ -82,7 +82,7 @@ test("in-memory: more than 2 blocks marked Show in Highlights fail; a marked pai
   ].join("\n\n");
   const r = checkContent({ files: [{ path: "content/cases/x/body.mdoc", text: body }], cases: [], publicFiles: new Set() });
   assert.equal(r.ok, false);
-  assert.deepEqual(r.failures, [{ file: "content/cases/x/body.mdoc:5", problem: '3 blocks are marked "Show in Highlights" (2 at most)' }]);
+  assert.deepEqual(r.failures, [{ file: "content/cases/x/body.mdoc:3", problem: '3 blocks are marked "Show in Highlights" (1 at most)' }]);
   assert.match(r.mediaWarnings.map((w) => `${w.file}: ${w.text}`).join("\n"), /body\.mdoc:5: \{% figure-pair %\} is marked "Show in Highlights"/);
 });
 

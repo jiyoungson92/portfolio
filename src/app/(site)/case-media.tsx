@@ -34,13 +34,20 @@ export function MediaPlaceholder({ alt, kind }: { alt: string; kind?: MediaKind 
   );
 }
 
-/** An image at its own aspect ratio, as wide as its column; a placeholder until the file exists. */
-export function CaseImage({ image, sizes, kind }: { image: ContentImage; sizes: MediaSizes; kind?: MediaKind }) {
+/**
+ * How a visual sits in its column. own: its own aspect ratio (case body blocks). feature: a 16:10 box, cropped to
+ * cover (the home Highlights card, owner 8.4b).
+ */
+export type MediaFit = "own" | "feature";
+const FIT: Record<MediaFit, string> = { own: "", feature: "aspect-layout-aspect-media-feature object-cover" };
+
+/** An image at its own aspect ratio (or 16:10), as wide as its column; a placeholder until the file exists. */
+export function CaseImage({ image, sizes, kind, fit = "own" }: { image: ContentImage; sizes: MediaSizes; kind?: MediaKind; fit?: MediaFit }) {
   if (!image.src || !image.width || !image.height) return <MediaPlaceholder alt={image.alt} kind={kind} />;
-  return <Image className={MEDIA_FRAME} src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={MEDIA_SIZES[sizes]} />;
+  return <Image className={`${MEDIA_FRAME} ${FIT[fit]}`} src={image.src} alt={image.alt} width={image.width} height={image.height} sizes={MEDIA_SIZES[sizes]} />;
 }
 
-export function CaseVideo({ src, poster, alt }: { src: string; poster: string | null; alt: string }) {
+export function CaseVideo({ src, poster, alt, fit = "own" }: { src: string; poster: string | null; alt: string; fit?: MediaFit }) {
   const ref = useRef<HTMLVideoElement>(null);
   const reduced = useReducedMotion();
   const [choice, setChoice] = useState<boolean | null>(null); // null: no choice yet
@@ -64,7 +71,7 @@ export function CaseVideo({ src, poster, alt }: { src: string; poster: string | 
 
   return (
     <div className="flex flex-col items-start gap-space-stack-xs">
-      <video ref={ref} className={MEDIA_FRAME} src={src} poster={poster ?? undefined} aria-label={alt} muted loop playsInline preload="metadata" />
+      <video ref={ref} className={`${MEDIA_FRAME} ${FIT[fit]}`} src={src} poster={poster ?? undefined} aria-label={alt} muted loop playsInline preload="metadata" />
       <Button variant="text" size="sm" onClick={() => setChoice(!playing)}>
         {playing ? "Pause video" : "Play video"}
       </Button>
@@ -73,7 +80,7 @@ export function CaseVideo({ src, poster, alt }: { src: string; poster: string | 
 }
 
 /** A visual: the video (image = poster), else the image, else a placeholder. */
-export function CaseVisualView({ visual, sizes, kind }: { visual: CaseVisual; sizes: MediaSizes; kind?: MediaKind }) {
-  if (visual.video) return <CaseVideo src={visual.video} poster={visual.image.src} alt={visual.image.alt} />;
-  return <CaseImage image={visual.image} sizes={sizes} kind={kind} />;
+export function CaseVisualView({ visual, sizes, kind, fit }: { visual: CaseVisual; sizes: MediaSizes; kind?: MediaKind; fit?: MediaFit }) {
+  if (visual.video) return <CaseVideo src={visual.video} poster={visual.image.src} alt={visual.image.alt} fit={fit} />;
+  return <CaseImage image={visual.image} sizes={sizes} kind={kind} fit={fit} />;
 }

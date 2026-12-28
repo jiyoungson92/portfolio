@@ -52,8 +52,8 @@ export function mediaSlots(text) {
   return out;
 }
 
-/** How many body blocks a case may mark "Show in Highlights" (the home card shows up to 2). */
-export const MAX_HIGHLIGHTS = 2;
+/** How many body blocks a case may mark "Show in Highlights" (the home card shows one visual; owner, 8.4b). */
+export const MAX_HIGHLIGHTS = 1;
 
 /** Keys a protected case may have: the listing stub (keystatic.config.ts, everything outside `visibility`). */
 export const PROTECTED_KEYS = ["title", "period", "disciplines", "timelineYear", "current", "featured", "visibility"];
@@ -194,7 +194,7 @@ export function checkContent({ files, cases, publicFiles, publicBytes = new Map(
       }
       if (tag.name === "video" && tag.attributes.video && !tag.attributes.poster) mediaWarnings.push({ file: where, text: "{% video %} without a poster image" });
     }
-    // The home card shows up to 2 body blocks marked "Show in Highlights" (keystatic.config.ts → highlight).
+    // The home card shows the one body block marked "Show in Highlights" (keystatic.config.ts → highlight).
     const highlighted = mediaTags(f.text).filter((t) => t.attributes.highlight === true);
     if (highlighted.length > MAX_HIGHLIGHTS)
       failures.push({ file: `${f.path}:${highlighted[MAX_HIGHLIGHTS].line}`, problem: `${highlighted.length} blocks are marked "Show in Highlights" (${MAX_HIGHLIGHTS} at most)` });
