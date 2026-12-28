@@ -9,7 +9,8 @@ import { focusRing, plainList, timelineRailLine } from "./layout-classes";
 // breakpoint.desktop and moves down the page with the reader, like the home timeline's year labels. The section being
 // read gets a subtle pill, semibold text and the timeline's lemon pebble (the others regular weight); its features (`###`) open under it beside a rail
 // line, with the feature being read in ink. Every label jumps to its section. The current section (and feature) is the
-// last one whose top has passed 30% of the viewport height. Jumps are instant (docs/motion.md: no scroll effects).
+// last one whose top has passed 30% of the viewport height. Jumps are instant (docs/motion.md: no scroll effects). The nav itself
+// fades in (motion.fold, the header's scroll fade) once Background starts; until then it is inert.
 
 export type SectionNavItem = {
   id: string;
@@ -18,6 +19,8 @@ export type SectionNavItem = {
 };
 
 const READ_LINE = 0.3;
+/** The nav fades in once the first section's top reaches the middle of the screen, as Background starts (owner, 8.4b). */
+const SHOW_LINE = 0.5;
 /** Section labels: the header pill's type (body font, 16px); only the current one is semibold (owner, 8.4b). */
 const LABEL =
   "font-font-family-body text-text-size-md leading-text-line-height-md";
@@ -37,6 +40,7 @@ function lastPassed(ids: string[]) {
 }
 
 export function SectionNav({ items }: { items: SectionNavItem[] }) {
+  const [shown, setShown] = useState(false);
   const [current, setCurrent] = useState({
     section: items[0]?.id ?? "",
     sub: "",
@@ -52,6 +56,13 @@ export function SectionNav({ items }: { items: SectionNavItem[] }) {
       const section = lastPassed(list.map(([id]) => id)) || list[0][0];
       const subs = list.find(([id]) => id === section)?.[1] ?? [];
       setCurrent({ section, sub: lastPassed(subs) });
+      const first = document.getElementById(list[0][0]);
+      setShown(
+        Boolean(
+          first &&
+          first.getBoundingClientRect().top <= window.innerHeight * SHOW_LINE,
+        ),
+      );
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -69,7 +80,10 @@ export function SectionNav({ items }: { items: SectionNavItem[] }) {
   return (
     <nav
       aria-label="Case sections"
-      className="sticky top-layout-split-sticky-top p-space-container-padding rounded-radius-container bg-color-background-translucent backdrop-blur-blur-translucent border-solid border-(length:--border-width-default) border-color-border-hairline"
+      inert={!shown}
+      className={`sticky top-layout-split-sticky-top p-space-container-padding rounded-radius-container bg-color-background-translucent backdrop-blur-blur-translucent border-solid border-(length:--border-width-default) border-color-border-hairline transition-opacity duration-(--motion-fold-duration) ease-motion-fold-easing ${
+        shown ? "" : "opacity-[0]"
+      }`}
     >
       <ol className={`${plainList} flex flex-col gap-space-stack-xs`}>
         {items.map((item) => {

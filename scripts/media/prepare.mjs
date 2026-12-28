@@ -1,6 +1,8 @@
 // Converts the owner's media originals into the files the site serves (Step 8.4b; docs/content.md → Preparing media).
 //
-//   node scripts/media/prepare.mjs ~/Documents/portfolio-assets
+//   node scripts/media/prepare.mjs ~/Documents/portfolio-assets [name ...]
+//
+// With names, only those jobs run (e.g. impact-mobile); otherwise all of them.
 //
 // The originals stay outside the repository and are only read. Output goes to public/images/cases/<slug>/ and
 // public/videos/cases/<slug>/ only.
@@ -31,6 +33,7 @@ const JOBS = [
   { src: "sokos/framer/booking-room.png", slug: SOKOS, name: "feature-1-booking" },
   { src: "sokos/framer/decision-2-cms.gif", slug: SOKOS, name: "feature-2-cms" },
   { src: "sokos/framer/decision-3-design-system.png", slug: SOKOS, name: "feature-3-design-system" },
+  { src: "sokos/impact/sokos-hotels-mobile.jpg", slug: SOKOS, name: "impact-mobile" },
   // Finnair: the owner's numbering, which follows the old site's fields.
   { src: "finnair/Onboard Service Platform/00-cover.png", slug: FINNAIR, name: "00-cover" },
   { src: "finnair/Onboard Service Platform/10-challenge.png.jpg", slug: FINNAIR, name: "10-challenge" },
@@ -99,11 +102,12 @@ async function video(src, out, poster) {
 async function main() {
   const root = process.argv[2];
   if (!root) {
-    console.error("Usage: node scripts/media/prepare.mjs <originals-folder>");
+    console.error("Usage: node scripts/media/prepare.mjs <originals-folder> [name ...]");
     process.exit(2);
   }
   const repo = path.resolve(import.meta.dirname, "../..");
-  for (const job of JOBS) {
+  const only = process.argv.slice(3);
+  for (const job of JOBS.filter((j) => only.length === 0 || only.includes(j.name))) {
     const src = path.join(root, job.src);
     const images = path.join(repo, "public/images/cases", job.slug);
     await mkdir(images, { recursive: true });

@@ -15,6 +15,7 @@ import { AskTrigger } from "../../ask";
 import { ContentImageView } from "../../content-image";
 import {
   container,
+  dividedSection,
   plainList,
   sections,
   slot,
@@ -141,7 +142,10 @@ async function CaseBody({
       </article>
 
       <ModeGate mode="deep">
-        <div className="flex flex-col gap-layout-section-gap">
+        {/* A faint line and the section gap set the body apart from the case header (owner, 8.4b). */}
+        <div
+          className={`flex flex-col gap-layout-section-gap ${dividedSection}`}
+        >
           <MarkdocSections
             tree={c.body}
             append={{
@@ -256,7 +260,7 @@ function ImpactSection({ c }: { c: CaseDetail }) {
 // ultramarine, like the home "Let's talk." Heading has no color option, so its hero classes are written here. At 80px
 // four numbers don't fit in a row of the right column, so they sit 2 x 2 on every screen.
 const METRIC_VALUE =
-  "m-[0] font-heading-font-family-hero font-heading-font-weight-hero tracking-heading-letter-spacing-hero text-heading-size-hero leading-heading-line-height-display text-color-accent-default";
+  "font-heading-font-family-hero font-heading-font-weight-hero tracking-heading-letter-spacing-hero text-heading-size-hero leading-heading-line-height-display text-color-accent-default";
 
 /**
  * The outcome, numbers and award. In Deep dive (`inBody`) the body's Impact text already says the outcome, and the body
@@ -286,8 +290,11 @@ function ImpactContent({
               key={`${m.value}-${m.label}`}
               className="flex flex-col gap-space-stack-xs"
             >
-              <h3 className={METRIC_VALUE}>{m.value}</h3>
-              <Text>{m.label}</Text>
+              {/* Number and label are one heading, read together as "+24% bookings" (owner, 8.4b). */}
+              <h3 className="m-[0] flex flex-col">
+                <span className={METRIC_VALUE}>{m.value}</span>{" "}
+                <Text as="span">{m.label}</Text>
+              </h3>
               {m.description && (
                 <Text tone="secondary" size="sm">
                   {m.description}
