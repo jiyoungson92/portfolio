@@ -15,7 +15,6 @@ import { AskTrigger } from "../../ask";
 import { ContentImageView } from "../../content-image";
 import {
   container,
-  dividedSection,
   plainList,
   sections,
   slot,
@@ -142,10 +141,12 @@ async function CaseBody({
       </article>
 
       <ModeGate mode="deep">
-        {/* A faint line and the section gap set the body apart from the case header (owner, 8.4b). */}
-        <div
-          className={`flex flex-col gap-layout-section-gap ${dividedSection}`}
-        >
+        {/* A ribbon line in ultramarine sets the body apart from the case header (owner, 8.4b: a plain hairline felt
+            stark; not the green of the story's end). */}
+        <div className="flex flex-col gap-layout-section-gap">
+          <div aria-hidden="true" className="h-layout-case-end-ribbon-height">
+            <Pattern motif="ribbon-line" foreground="color.shape.1" seed={3} />
+          </div>
           <MarkdocSections
             tree={c.body}
             append={{

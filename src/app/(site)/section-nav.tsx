@@ -10,7 +10,7 @@ import { focusRing, plainList, timelineRailLine } from "./layout-classes";
 // read gets a subtle pill, semibold text and the timeline's lemon pebble (the others regular weight); its features (`###`) open under it beside a rail
 // line, with the feature being read in ink. Every label jumps to its section. The current section (and feature) is the
 // last one whose top has passed 30% of the viewport height. Jumps are instant (docs/motion.md: no scroll effects). The nav itself
-// fades in (motion.fold, the header's scroll fade) once Background starts; until then it is inert.
+// fades in quickly (motion.interaction, 150ms; owner, 8.4b: the 350ms fold fade felt slow) once Background starts; until then it is inert.
 
 export type SectionNavItem = {
   id: string;
@@ -19,8 +19,8 @@ export type SectionNavItem = {
 };
 
 const READ_LINE = 0.3;
-/** The nav fades in once the first section's top reaches the middle of the screen, as Background starts (owner, 8.4b). */
-const SHOW_LINE = 0.5;
+/** The nav fades in once a third of the screen shows the first section, as Background starts (owner, 8.4b). */
+const SHOW_LINE = 2 / 3;
 /** Section labels: the header pill's type (body font, 16px); only the current one is semibold (owner, 8.4b). */
 const LABEL =
   "font-font-family-body text-text-size-md leading-text-line-height-md";
@@ -81,7 +81,7 @@ export function SectionNav({ items }: { items: SectionNavItem[] }) {
     <nav
       aria-label="Case sections"
       inert={!shown}
-      className={`sticky top-layout-split-sticky-top p-space-container-padding rounded-radius-container bg-color-background-translucent backdrop-blur-blur-translucent border-solid border-(length:--border-width-default) border-color-border-hairline transition-opacity duration-(--motion-fold-duration) ease-motion-fold-easing ${
+      className={`sticky top-layout-split-sticky-top p-space-container-padding rounded-radius-container bg-color-background-translucent backdrop-blur-blur-translucent border-solid border-(length:--border-width-default) border-color-border-hairline transition-opacity duration-(--motion-interaction-duration) ease-motion-interaction-easing ${
         shown ? "" : "opacity-[0]"
       }`}
     >

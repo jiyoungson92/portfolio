@@ -9,14 +9,14 @@
 | --- | --- | --- |
 | `motion.duration.short` / `medium` / `long` | 150 / 350 / 560ms | Primitive scale. medium and long were slowed ~1.4× (from 250 / 400ms) at the owner's request: "interactive shapes a little slower". They are only used by the playful shape motion, so button hover (short) is unchanged. |
 | `motion.easing.standard` | `cubic-bezier(0.2, 0, 0, 1)` | Primitive |
-| `motion.interaction.duration` / `easing` | → short / standard | Hover and other direct state changes (e.g. Button colors) |
+| `motion.interaction.duration` / `easing` | → short / standard | Hover and other direct state changes (e.g. Button colors). Also the case section nav fading in as the body starts (owner, 8.4b: quick; opacity only) |
 | `motion.easing.spring` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Primitive, overshooting ease (temporary) |
 | `motion.playful.wiggle.duration` / `easing` | → medium / standard | Decorative shape wiggle on hover (`docs/shapes.md`) |
 | `motion.playful.spin.duration` / `easing` | → long / spring | One springy turn (sun click) |
 | `motion.playful.rotate.duration` / `easing` | → ambient (40s) / linear | Endless slow turn (hero sun, spec v3 §3). Always with a pause button (WCAG 2.2.2); starts paused under reduced motion |
 | `motion.duration.medium-long` | 450ms | Primitive, the owner's value for the reading-controller puck (Step 8.1), now the switch selection |
 | `motion.movement.duration` / `easing` | → medium-long / spring | Moving a thing to a new place: the reading switch's sand pill. Instant under reduced motion. |
-| `motion.fold.duration` / `easing` / `scale` | → medium / standard / 0.6 | The header name folding into the pill on scroll. Reduced motion: fade only (no scale). Also the case section nav fading in once the body starts (owner, 8.4b; opacity only). |
+| `motion.fold.duration` / `easing` / `scale` | → medium / standard / 0.6 | The header name folding into the pill on scroll. Reduced motion: fade only (no scale). |
 | `motion.highlight.duration` / `easing` | → medium / standard | The lemon highlighter on the header names (0.35s, spec v3). Reduced motion: fades in. |
 
 - Components use their component tokens (e.g. `button.transition.*`), which reference `motion.interaction.*`.
