@@ -133,6 +133,10 @@
       "body": {
         "$value": "{font.letter-spacing.normal}",
         "$description": "Font default: body text and headings below 24px"
+      },
+      "caps": {
+        "$value": "{font.letter-spacing.wide}",
+        "$description": "Small labels set in capitals (the case page facts and number labels)"
       }
     }
   }

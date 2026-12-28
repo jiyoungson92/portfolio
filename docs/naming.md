@@ -21,7 +21,7 @@
 | Space | Tailwind spacing steps (step × 4px) | `space.4` (16px), `space.18` (72px) |
 | Font size | hundreds, small to large (in-between steps like 350, 650) | `font.size.300` (16px), `font.size.600` (24px) |
 | Line height | Tailwind leading words, tight to loose: tight, snug, normal, relaxed | `font.line-height.normal` |
-| Letter spacing | words, tightest to normal: tighter, tight, snug, normal | `font.letter-spacing.tight` |
+| Letter spacing | words, tightest to widest: tighter, tight, snug, normal, wide | `font.letter-spacing.tight` |
 | Font weight | CSS weight names | `font.weight.semibold` |
 | Radius | t-shirt sizes, plus `pill` | `radius.md` |
 | Motion duration | words, short to long | `motion.duration.medium` |

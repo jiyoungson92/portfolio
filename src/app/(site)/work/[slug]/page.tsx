@@ -255,14 +255,15 @@ function ImpactSection({ c }: { c: CaseDetail }) {
   );
 }
 
+// Small capital labels for the facts and the numbers (owner, 8.4b): Text sm's font, size and muted color, in capitals,
+// semibold (font.weight.body-strong, like the header pill) and opened up with font.letter-spacing.caps. Text has no
+// weight option, so the classes are set here.
+const CAPS_LABEL =
+  "font-text-font-family font-font-weight-body-strong text-text-size-sm leading-text-line-height-sm text-color-text-secondary uppercase tracking-font-letter-spacing-caps";
+
 // The numbers in the hero style (owner, 8.4b: bigger than the section title above them): display font, fluid 40 -> 80px,
 // ultramarine, like the home "Let's talk." Heading has no color option, so its hero classes are written here. At 80px
 // four numbers don't fit in a row of the right column, so they sit 2 x 2 on every screen.
-// Small capital labels for the facts and the numbers (owner, 8.4b): Text sm's font, size and muted color, in capitals
-// and semibold (font.weight.body-strong, like the header pill). Text has no weight option, so the classes are set here.
-const CAPS_LABEL =
-  "font-text-font-family font-font-weight-body-strong text-text-size-sm leading-text-line-height-sm text-color-text-secondary uppercase";
-
 const METRIC_VALUE =
   "font-heading-font-family-hero font-heading-font-weight-hero tracking-heading-letter-spacing-hero text-heading-size-hero leading-heading-line-height-display text-color-accent-default";
 

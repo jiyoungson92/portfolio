@@ -1750,6 +1750,28 @@
       "code": "Semantic variable layout/case-end/ribbon-height (new in 8.4a)",
       "figma": "Not created yet",
       "reason": "Step 8.4a review (one ribbon line ends a case story): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.4a)."
+    },
+    {
+      "id": "v4c-primitive-font-letter-spacing-wide",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "font/letter-spacing/wide"
+      },
+      "code": "Primitive variable font/letter-spacing/wide (new after 8.4b)",
+      "figma": "Not created yet",
+      "reason": "After Step 8.4b (owner: letter spacing for small labels in capitals): code changed first; the Figma Library is synced in a later step (no Figma MCP calls)."
+    },
+    {
+      "id": "v4c-semantic-font-letter-spacing-caps",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "font/letter-spacing/caps"
+      },
+      "code": "Semantic variable font/letter-spacing/caps (new after 8.4b)",
+      "figma": "Not created yet",
+      "reason": "After Step 8.4b (owner: letter spacing for small labels in capitals): code changed first; the Figma Library is synced in a later step (no Figma MCP calls)."
     }
   ]
 }

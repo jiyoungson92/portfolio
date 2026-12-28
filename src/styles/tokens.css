@@ -125,6 +125,7 @@
   --font-letter-spacing-tight: -0.02em;
   --font-letter-spacing-snug: -0.01em;
   --font-letter-spacing-normal: 0em;
+  --font-letter-spacing-wide: 0.07em; /** Opened up for text in capitals (owner, after 8.4b: about 0.06-0.08em). */
   --color-background-page: var(--color-warm-100); /** Page background */
   --color-background-surface: var(--color-warm-50); /** Raised surfaces such as cards */
   --color-background-subtle: var(--color-warm-200); /** Quiet background for de-emphasised areas */
@@ -225,6 +226,7 @@
   --font-letter-spacing-heading-lg: var(--font-letter-spacing-tighter); /** Bricolage Grotesque at 36px and above */
   --font-letter-spacing-heading-md: var(--font-letter-spacing-tight); /** Bricolage Grotesque at 24–30px */
   --font-letter-spacing-body: var(--font-letter-spacing-normal); /** Font default: body text and headings below 24px */
+  --font-letter-spacing-caps: var(--font-letter-spacing-wide); /** Small labels set in capitals (the case page facts and number labels) */
   --layout-content-max-width: var(--size-1240); /** Widest the page content gets */
   --layout-page-padding-x-desktop: var(--space-10); /** Page side padding from breakpoint.desktop up */
   --layout-page-padding-x-mobile: var(--space-4); /** Page side padding below breakpoint.desktop: 16px (owner, Step 8.1 review; the spec's 18px is off the 4px scale). */

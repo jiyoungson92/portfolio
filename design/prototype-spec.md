@@ -258,7 +258,7 @@ Source: the owner's LinkedIn export and old site (Dec 2026). Nordkapp stays as t
 
 Superseded in 8.4b (owner): the Finnair and Sokos bodies now use the old site's structure and text as written there
 (typos fixed only; `content/cases/*/body.mdoc`). The copy below is kept for reference; the Highlights outcome and
-context still come from it.
+context still come from it. Exception (owner, after 8.4b): the Finnair Learning section uses "What I learned" below.
 
 - Title: Enhancing Onboard Service Platform · Client: Finnair · Period: 2018 to 2019
 - Role: UX designer, in-house · Category: Research, concept, UX/UI design · Website: finnair.com/fi-en
@@ -286,7 +286,7 @@ context still come from it.
   orders and payments, and service blueprints mapped the whole onboard journey, visible and hidden, from both
   passenger and crew perspectives. We made storyboards and prototypes for the team and stakeholders, which
   made the concept easy to understand and discuss.
-- What I learned (direction B, refined from the old site's text; owner to approve):
+- What I learned (direction B, refined from the old site's text; owner approved after 8.4b, used as the Finnair Learning section):
   Title: "Testing ideas within real constraints"
   Body: "This project taught me the importance of testing ideas through varied methods like user interviews,
   storyboards, and prototyping. Flexibility and clear communication were essential in overcoming technical

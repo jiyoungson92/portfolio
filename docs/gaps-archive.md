@@ -16,6 +16,9 @@ Resolved items and past check results moved out of `gaps.md` (Step 5). Open ques
 | Case text style review: feature titles, italic, page size description (8.4b) | Owner: keep the 48 → 20px step to feature titles; drop the Grand One italic (done); fix the stale `heading.size.page` descriptions to 40 → 72px (done, no visual change). |
 | Case page Impact numbers (8.4b) | Owner chose option B: the hero style (display font, fluid 40 → 80px, ultramarine, like "Let's talk."), 2 × 2 on every screen (80px numbers don't fit 4 in a row). Applies to the Highlights top and the Deep dive Impact section. |
 | Feature title size (8.4b) | Owner: keep Heading `item` (20px); no new Heading size. |
+| Finnair challenge photo rights (8.4b) | Credited (Photo: Finnair): the owner asked for the credit as the image's caption; no other image gets one. |
+| Case facts column and capital labels (8.4b) | Owner: add letter spacing to the capitals. New tokens `font.letter-spacing.wide` (0.07em, primitive) and `font.letter-spacing.caps` (semantic), applied to every capital label (case facts and number labels). |
+| Finnair Learning copy (after 8.4b) | Owner: use Appendix A's refined "What I learned" (title "Testing ideas within real constraints", "This project …", constraint examples) instead of the old site's text. |
 
 ## Resolved items (Step 8.4a case page template)
 
