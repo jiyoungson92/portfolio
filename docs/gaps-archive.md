@@ -2,6 +2,12 @@
 
 Resolved items and past check results moved out of `gaps.md` (Step 5). Open questions stay in `gaps.md`; current rules are in the topic docs.
 
+## Resolved items (Step 8.4b case media)
+
+| What | Resolution |
+| --- | --- |
+| Highlights card outcome size (8.4a) | Owner (8.4b): the outcome uses the body size (Text `md`, ink) on the card; `xl` stays on the case page header. |
+
 ## Resolved items (Step 8.4a case page template)
 
 | What | Resolution |

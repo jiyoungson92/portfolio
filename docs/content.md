@@ -73,7 +73,7 @@ Fields in **bold** are the listing stub: the only fields a protected case may ha
 | Two images side by side (`{% figure-pair %}`) | first image + **alt** ✓, second image + **alt** ✓, caption, wide | side by side from `breakpoint.desktop`, stacked on mobile |
 | Video (`{% video %}`) | video (MP4), poster image, **description** ✓ (the alt), caption, wide, Show in Highlights | muted, looped, plays only while on screen, Pause/Play button (WCAG 2.2.2), starts paused under reduced motion; the poster shows until it plays |
 
-**Show in Highlights** (owner, 8.4a): the home card's Highlights media is picked from the body, not kept in a separate field. Tick "Show in Highlights" on up to 2 Image or Video blocks; the card shows them in body order, large, before the metrics (a video plays muted with a pause button, an image is a still, an empty file shows the placeholder). Without any, the card shows the cover. The content check fails more than 2 and warns on a ticked Two-images block (not shown on the card).
+**Show in Highlights** (owner, 8.4a): the home card's Highlights media is picked from the body, not kept in a separate field. Tick "Show in Highlights" on one Image or Video block (owner, 8.4b: the card has one visual); the card shows it at 16:10, cropped to fill (a video plays muted with a pause button, an image is a still, an empty file shows the placeholder). Without one, the card shows the cover. The content check fails more than one and warns on a ticked Two-images block (not shown on the card).
 
 **Media slot rule** (owner, 8.4a): every body image or video is optional; only the cover is expected. At most one per `##` section and one per `###` item (a key decision, or a feature under Features, usually 3). A key decision may get an image, a video or a GIF, case by case; a GIF is converted to a video block (see Preparing media). What I learned has an optional slot for a photo from the award. The content check warns (never fails) when a section or item has more than one.
 
@@ -82,7 +82,7 @@ Fields in **bold** are the listing stub: the only fields a protected case may ha
 - Written by hand it looks like `{% figure image="/images/cases/sokos/booking-flow.webp" alt="…" caption="…" /%}`. A plain Markdown image (`![alt](src)`) still works but has no caption; use the Image block.
 
 **Reading mode** (the header switch, `design/prototype-spec.md` §4):
-- **Highlights** (default; the one-pager to skim, owner 8.3b): Selected cards on the home page are full width and show the most, in the case page's story order (owner, 8.4a): context, the body's "Show in Highlights" media large (the cover when there are none), the outcome (Text `lg`) right above up to 4 numbers, and the award, with no link. Other cases are not shown. A protected Selected case shows "The full story is shared on request." The case page shows the summary and a "Take the deep dive" hint.
+- **Highlights** (default; the one-pager to skim, owner 8.3b): Selected cards on the home page are full width, and one card fits a laptop screen (about 1440 × 900) without scrolling (owner, 8.4b). From `breakpoint.desktop` the one visual (the body's "Show in Highlights" block, else the cover) fills the left half at 16:10 and the text sits on the right; on mobile the visual is on top. Text order: title, meta (period · disciplines), the outcome, the context, up to 4 numbers, the award, with no link. Three text sizes only: the title size (title and numbers, Heading `item`), the body size (Text `md`: outcome in ink, context muted) and the small size (Text `sm`, muted: meta, number labels, award). Text `xl` stays on the case page header. Other cases are not shown. A protected Selected case shows "The full story is shared on request." The case page shows the summary and a "Take the deep dive" hint.
 - **Deep dive** (case by case): every case links to its page as a whole card or row with an arrow. Selected cards are horizontal and short (cover left; outcome, role, key decision right). The case page adds the body. A protected case links to its public summary page: period, disciplines and title, the one line "The full story is shared on request.", an "Ask for the full story" link to Contact, and a placeholder slot where the password goes. No body, no images. Unlocking its story with a password per case is Step 9 (`docs/decisions.md` → NDA cases).
 
 **Lists**: the home Work section is one timeline with every case (`groupByYear`): current first, then timeline year (newest first), then featured order, then title (`src/lib/work.ts`). Selected (featured) cases are large cards inside it, the others thin rows. "More work" on a case page: 3 other cases, featured first.
@@ -113,7 +113,7 @@ Side projects: title, order, year, category, description, link, card shape (`peb
 | Kind | Format | Size |
 | --- | --- | --- |
 | Image | WebP or JPG; PNG only for screenshots with fine text | longest edge ≤ 2400px, **≤ 500 KB** |
-| Video | **MP4, H.264**, no sound track, `faststart` (plays before it has fully loaded) | ≤ 1920px wide, ≤ 30 s, **≤ 5 MB** |
+| Video | **MP4, H.264**, no sound track, `faststart` (plays before it has fully loaded) | ≤ 1920px wide (1600px if it would be over 5 MB), ≤ 30 s, **≤ 5 MB** |
 | Video poster | WebP or JPG, a frame taken from the video | as an image |
 | GIF (from the owner) | converted to an MP4 video block in 8.4b, never published as `.gif` | as a video (the owner's GIF up to 5 MB) |
 
@@ -121,10 +121,11 @@ The check measures file size only (not pixels, length or codec); the preparation
 
 ### Preparing media (Step 8.4b)
 
-1. The owner puts the original files outside the repository (e.g. `~/portfolio-media/<slug>/`) with a list of "file → slot" (the slots are the `[placeholder]` alts the content check lists).
+1. The owner puts the original files outside the repository (`~/Documents/portfolio-assets/`, 8.4b; never inside the working copy) with a list of "file → slot" (the slots are the `[placeholder]` alts the content check lists).
 2. Before converting, look at every screen for data that must not be public: customer names, prices, internal URLs, people's faces. Public cases only (Sokos, Finnair onboard); protected originals never enter the repository, not even temporarily.
-3. Convert with a script (`scripts/media/prepare.mjs`, built in 8.4b): images with `sharp` (resize to the limit, WebP about q80, **strip EXIF and location data**); videos with `ffmpeg` (H.264, CRF about 28, no audio, `+faststart`); every poster is a frame taken from its video (owner, 8.4a). A GIF (up to 5 MB from the owner) becomes an MP4 video block the same way: a GIF can't be paused (WCAG 2.2.2) and is several times larger than the same clip as MP4; the content check warns on any `.gif` in `public/`. `ffmpeg` is not installed yet. Output: `public/images|videos/cases/<slug>/<slot>.<ext>`, short lowercase names (e.g. `decision-1-booking-flow.webp`).
-4. In the editor, point each slot to its file and replace the `[placeholder]` alt with real alt text. Run `npm run check` (no media warnings) and look at both reading modes at 375 and 1320.
+3. Images from the old Framer site: `node scripts/media/fetch-framer.mjs <export.csv> <originals>` reads only the public cases' rows (by Framer slug) and saves each image cell's file to `<originals>/<case>/framer/`; it lists what it couldn't download.
+4. Convert with `node scripts/media/prepare.mjs <originals>` (its JOBS list is the "file → slot" list): images with `sharp` (devDependency; resize to the limit, WebP q80, lower until ≤ 500 KB, **no EXIF or location data**); videos with `ffmpeg` (`brew install ffmpeg`; H.264, CRF 28 and up, no audio, `+faststart`, 1920px wide, 1600px if over 5 MB); every poster is a frame taken from its video (owner, 8.4a). A GIF (up to 5 MB from the owner) becomes an MP4 video block the same way: a GIF can't be paused (WCAG 2.2.2) and is several times larger than the same clip as MP4; the content check warns on any `.gif` in `public/`. Output: `public/images|videos/cases/<slug>/<slot>.<ext>`, short lowercase names (e.g. `decision-1-booking-flow.webp`).
+5. In the editor, point each slot to its file and replace the `[placeholder]` alt with real alt text. Run `npm run check` (no media warnings) and look at both reading modes at 375 and 1320.
 
 ### Placeholders
 
