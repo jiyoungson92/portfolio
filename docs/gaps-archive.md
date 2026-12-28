@@ -2,6 +2,21 @@
 
 Resolved items and past check results moved out of `gaps.md` (Step 5). Open questions stay in `gaps.md`; current rules are in the topic docs.
 
+## Resolved items (Step 8.4b case media)
+
+| What | Resolution |
+| --- | --- |
+| Highlights card outcome size (8.4a) | Owner (8.4b): the outcome uses the body size (Text `md`, ink) on the card; `xl` stays on the case page header. |
+| Sokos "+16% rooms sold" moved into the body (8.3a) | Owner (8.4b): the body uses the old site's text; the Impact section says it in the old site's words. |
+| Finnair "What I learned" direction B (8.3a) | Owner (8.4b): the old site's Learning text and title are used instead. |
+| People in case photos (8.4b) | Owner: OK to publish `40-process` (crew test on board) and `50-learned` (Red Dot team photo). |
+| Personal data in a Sokos screen (8.4b) | Owner: the name, email and phone in `solution` are a test account; keep the image as is. |
+| Same fact twice after the merge (8.4b) | Owner: the award shows once. The Sokos Grand One sentence (with the award photo slot) moved from Learning to Impact; in Deep dive the summary's award line no longer shows under the numbers (Finnair names Red Dot once, in the Learning photo caption). |
+| Case section nav corners (8.4b) | Owner: keep `radius.container` (16px), like the other cards; the pill's 999px stays on the current-section highlight. |
+| Case text style review: feature titles, italic, page size description (8.4b) | Owner: keep the 48 → 20px step to feature titles; drop the Grand One italic (done); fix the stale `heading.size.page` descriptions to 40 → 72px (done, no visual change). |
+| Case page Impact numbers (8.4b) | Owner chose option B: the hero style (display font, fluid 40 → 80px, ultramarine, like "Let's talk."), 2 × 2 on every screen (80px numbers don't fit 4 in a row). Applies to the Highlights top and the Deep dive Impact section. |
+| Feature title size (8.4b) | Owner: keep Heading `item` (20px); no new Heading size. |
+
 ## Resolved items (Step 8.4a case page template)
 
 | What | Resolution |

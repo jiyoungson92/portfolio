@@ -112,16 +112,20 @@ Results, then the full story (Deep dive). In Highlights, a hint offers "Take the
 - One switch in the header pill: **Highlights** (default) / **Deep dive**, `role="radiogroup"` with two radio buttons.
   State persists across pages.
 - Highlights (owner, 8.3b: a one-pager to skim; it looks detailed and holds a bit more on the page): Selected cards
-  are full width with outcome, context, up to 2 visuals shown large (e.g. screen recordings, each at its own size;
-  2 side by side on desktop, stacked on mobile; the cover pattern when there are none), the 4 numbers and the
-  award. Other cases are not shown. No links to case pages. Videos play muted and looped while on
+  are full width, and one card fits a laptop screen (about 1440 × 900) without scrolling (owner, 8.4b). Desktop: one
+  visual (e.g. a screen recording; the cover or its pattern when there is none) fills the left half at 16:10, the
+  text sits on the right; mobile: the visual on top, the text below. Text order: title, meta, outcome, context, the
+  4 numbers, the award. Three text sizes: the title size (title and numbers), the body size (outcome in ink, context
+  muted) and the small size (meta, number labels, award); `xl` stays on the case page header. Other cases are not
+  shown. No links to case pages. Videos play muted and looped while on
   screen, with a Pause/Play video button (WCAG 2.2.2); under reduced motion they start paused.
 - Deep dive (owner, 8.3b: case by case; every case has a page): Selected cards are horizontal (cover left; outcome,
   role and key decision right) and other cases are low containers; each card or row is one link with an arrow.
   Protected cases link to a public summary page; their story opens with a password per case (Step 9).
 - Content model per case (built in 8.3a, PR #16): a summary group (outcome, context, up to 4 metrics, award,
-  one-line key decision) + one Markdoc body written in order (challenge, decisions, process, what I learned).
-  Sokos metrics: +24% bookings, +20% revenue, +40% conversion, 4.5/5 CES; +16% rooms sold moves to the body.
+  one-line key decision) + one Markdoc body in the old site's structure (owner, 8.4b: Background, Problem, User
+  research, Concept development, Solution with features 01–03, Impact, Learning; each with a small label).
+  Sokos metrics: +24% bookings, +20% revenue, +40% conversion, 4.5/5 CES; +16% rooms sold is in the body's Impact.
   Protected cases show only a public-safe line in Highlights ("The full story is shared on request").
 
 ## 5. Work section
@@ -251,6 +255,10 @@ Source: the owner's LinkedIn export and old site (Dec 2026). Nordkapp stays as t
 ---
 
 ## Appendix A: Finnair case copy (public; based on the old public site)
+
+Superseded in 8.4b (owner): the Finnair and Sokos bodies now use the old site's structure and text as written there
+(typos fixed only; `content/cases/*/body.mdoc`). The copy below is kept for reference; the Highlights outcome and
+context still come from it.
 
 - Title: Enhancing Onboard Service Platform · Client: Finnair · Period: 2018 to 2019
 - Role: UX designer, in-house · Category: Research, concept, UX/UI design · Website: finnair.com/fi-en

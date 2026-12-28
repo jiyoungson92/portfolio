@@ -30,8 +30,8 @@ const TONE: Record<TextTone, string> = { primary: "text-text-color-primary", sec
  *
  * **Use when** showing running text, descriptions, captions or labels next to other content.
  * `tone="secondary"` is for supporting information, not for the main message.
- * `size="xl"` is for one key sentence only: the case outcome and the home How I work sentence. Longer intro
- * paragraphs stay `lg`.
+ * `size="xl"` is for one key sentence only: the case outcome on the case page and the home How I work sentence. Longer
+ * intro paragraphs stay `lg`. Cards use `md` and `sm` only (the home Highlights card, owner 8.4b).
  *
  * **Don't use when** the text starts a section (use `Heading`), is a link (use `<a>` / `next/link`),
  * or is a button label (put it inside `Button`).

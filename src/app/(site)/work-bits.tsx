@@ -11,9 +11,9 @@ import { Shape, SHAPE_COLORS } from "@/components/Shape";
 import { Text } from "@/components/Text";
 import type { WorkIntro } from "@/lib/content";
 import { groupByYear, moreWork, type CaseSummary } from "@/lib/work";
-import { CaseVisuals } from "./case-visuals";
+import { HighlightVisual } from "./case-visuals";
 import { ContentImageView } from "./content-image";
-import { cardGridSmall, focusRing, plainList, textLink } from "./layout-classes";
+import { cardGridSmall, focusRing, plainList, textLink, timelineDot, timelineLabel, timelineRailLine } from "./layout-classes";
 
 // Work lists that follow the reading switch (design/prototype-spec.md §4–5).
 // One timeline with every case; Selected cases are large cards inside it, the others thin rows.
@@ -56,6 +56,11 @@ function CaseMedia({ c, index, fill = false }: { c: CaseSummary; index: number; 
   );
 }
 
+// A number on the Highlights card is as large as the case title (owner, 8.4b: three sizes on the card), but it is not
+// a heading, so it takes the Heading item classes on a plain element instead of a Heading.
+const FIGURE =
+  "m-[0] text-heading-color font-heading-font-family-item font-heading-font-weight-item tracking-heading-letter-spacing-item text-heading-size-item leading-heading-line-height-title";
+
 /** Up to 4 numbers: a 2 × 2 grid below breakpoint.desktop, one row of 4 from it (spec v3 §5). */
 export function Metrics({ metrics }: { metrics: { value: string; label: string }[] }) {
   if (metrics.length === 0) return null;
@@ -63,7 +68,7 @@ export function Metrics({ metrics }: { metrics: { value: string; label: string }
     <ul className={`${plainList} grid grid-cols-2 breakpoint-desktop:grid-cols-4 gap-space-stack-md`}>
       {metrics.map((m) => (
         <li key={`${m.value}-${m.label}`} className="flex flex-col">
-          <Text size="lg">{m.value}</Text>
+          <p className={FIGURE}>{m.value}</p>
           <Text tone="secondary" size="sm">
             {m.label}
           </Text>
@@ -97,9 +102,11 @@ function CaseLink({ c, className, children }: { c: CaseSummary; className?: stri
 
 /**
  * A Selected case (owner, 8.3b).
- * Highlights (the one-pager to skim): a full-width card that shows the most on the page, in the case page's story
- * order: context, the "Show in Highlights" media large (up to 2; the cover pattern when there are none), the outcome
- * right above the metrics, and the award. No link.
+ * Highlights (the one-pager to skim; owner, 8.4b): a full-width card that fits one laptop screen. From
+ * breakpoint.desktop the one visual (the "Show in Highlights" block, else the cover or its pattern) fills the left
+ * half at 16:10 and the text sits right of it; below it the visual is on top. Text order: title, meta, outcome,
+ * context, the numbers, the award. Three text sizes only: the title size (title and numbers), the body size (outcome
+ * in ink, context muted) and the small size (meta, number labels, award). No link.
  * Deep dive (case by case): a horizontal card, cover left and a short body right (outcome, role, key decision); the
  * whole card links to the case page, with an arrow.
  */
@@ -134,26 +141,41 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
       </CaseLink>
     );
   }
+  const visual = c.visuals[0];
+  // Card horizontal without its media slot: the same borderless surface as before; the two columns are laid out here.
   return (
     <Card as="div" variant="horizontal">
-      <CaseTitle c={c} level={4} linked={false} />
-      {meta}
-      {/* Story order like the case page (owner, 8.4a): context, the work, then the outcome right above its numbers. */}
-      {s ? <Text>{s.context}</Text> : <Text tone="secondary">{PROTECTED_LINE}</Text>}
-      {c.visuals.length > 0 ? (
-        <CaseVisuals visuals={c.visuals} />
-      ) : (
-        <div className="overflow-hidden rounded-radius-container">
-          <CaseMedia c={c} index={index} />
+      <div className="grid grid-cols-1 breakpoint-desktop:grid-cols-2 gap-layout-card-gap items-center">
+        <div className="min-w-[0]">
+          {visual ? (
+            <HighlightVisual visual={visual} />
+          ) : (
+            <div className="overflow-hidden rounded-radius-container aspect-layout-aspect-media-feature [&>*]:w-full [&>*]:h-full [&>img]:object-cover">
+              <CaseMedia c={c} index={index} fill />
+            </div>
+          )}
         </div>
-      )}
-      {s && <Text size="lg">{s.outcome}</Text>}
-      {s && <Metrics metrics={s.metrics} />}
-      {s?.award && (
-        <Text tone="secondary" size="sm">
-          {s.award}
-        </Text>
-      )}
+        <div className="min-w-[0] flex flex-col gap-card-gap">
+          <div className="flex flex-col gap-space-stack-xs">
+            <CaseTitle c={c} level={4} linked={false} />
+            {meta}
+          </div>
+          {s ? (
+            <>
+              <Text>{s.outcome}</Text>
+              <Text tone="secondary">{s.context}</Text>
+              <Metrics metrics={s.metrics} />
+              {s.award && (
+                <Text tone="secondary" size="sm">
+                  {s.award}
+                </Text>
+              )}
+            </>
+          ) : (
+            <Text tone="secondary">{PROTECTED_LINE}</Text>
+          )}
+        </div>
+      </div>
     </Card>
   );
 }
@@ -198,9 +220,8 @@ export function WorkIntroText({ intro }: { intro: WorkIntro }) {
 const TITLE_LINE = "text-heading-size-item leading-heading-line-height-title";
 const YEAR_COLUMN = "hidden breakpoint-desktop:block flex-none w-layout-timeline-year-width";
 const RAIL_CELL = "relative hidden breakpoint-desktop:flex flex-none w-layout-timeline-rail-width justify-center";
-const RAIL_LINE = "absolute inset-y-[0] w-(length:--border-width-default) bg-color-border-subtle";
-const YEAR_LABEL =
-  "m-[0] font-heading-font-family-section font-heading-font-weight-section text-font-size-timeline-year leading-heading-line-height-display text-color-text-secondary";
+const RAIL_LINE = timelineRailLine;
+const YEAR_LABEL = `${timelineLabel} text-color-text-secondary`;
 // Row kinds: Selected cards, and the other cases as linked containers (Deep dive only).
 type RowKind = "selected" | "linked";
 const rowKind = (c: CaseSummary): RowKind => (c.featuredOrder !== null ? "selected" : "linked");
@@ -216,7 +237,7 @@ const ROW_CELL: Record<RowKind, string> = {
   linked: "flex-1 min-w-[0] py-space-stack-xs",
 };
 const MARKER: Record<Exclude<RowKind, "selected">, string> = {
-  linked: "block size-size-marker rounded-radius-control bg-color-text-secondary",
+  linked: timelineDot,
 };
 
 /**

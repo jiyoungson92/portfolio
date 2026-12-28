@@ -43,7 +43,7 @@ States: default, hover, focus-visible, disabled (`docs/states.md`).
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
 | `level` | `1–6` | **required** | Renders `<h1>`–`<h6>` (document structure) |
-| `size` | `"hero" \| "page" \| "section" \| "item" \| "small"` | from level | Visual size only. `hero` (display font, fluid 40 → 80px): the one hero sentence. `page` (fluid 30 → 48px, same range as `section` for now): page titles. `section` (fluid 30 → 48px): page section headings. `item` (20px): card, list-item and dialog titles. `small` (18px): small block titles. Fluid sizes grow with the viewport (`docs/layout.md`). |
+| `size` | `"hero" \| "page" \| "section" \| "item" \| "small"` | from level | Visual size only. `hero` (display font, fluid 40 → 80px): the one hero sentence. `page` (fluid 40 → 72px): page titles. `section` (fluid 30 → 48px): page section headings. `item` (20px): card, list-item and dialog titles. `small` (18px): small block titles. Fluid sizes grow with the viewport (`docs/layout.md`). |
 | …rest | native heading props | | `id`, `className`, `ref` |
 
 Default size per level: 1 → `page`, 2 → `section`, 3 → `item`, 4–6 → `small`. Only the sizes pages use exist (Step 8.1 cleanup: `display-lg` merged into `hero`; `display-md`, `display-sm`, `title-lg` removed; `title-md` → `item`, `title-sm` → `small`).

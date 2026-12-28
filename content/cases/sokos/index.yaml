@@ -19,8 +19,8 @@ visibility:
       - "Product development: product planning, UX/UI design, workshops"
     website: https://sokoshotels.fi/en
     cover:
-      image: null
-      alt: "[placeholder] Cover image for the Sokos Hotels booking case"
+      image: /images/cases/sokos/cover.webp
+      alt: "The renewed sokoshotels.fi front page on a laptop and a phone: \"Welcome, are you planning a trip?\" above the hotel search"
     summary:
       outcome: The renewed sokoshotels.fi became Sokos Hotels' key sales channel, with 24% more bookings.
       context: Sokoshotels.fi has long been the main sales hub for nearly 50 hotels, but its platform was out of date. As the sole UX/UI designer, I worked with the product team from vision to launch and beyond.

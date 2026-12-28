@@ -102,7 +102,7 @@ async function summarise(slug: string, entry: CaseEntry): Promise<CaseSummary> {
 const caseBodyConfig = fields.markdoc.createMarkdocConfig({
   options: { image: caseBodyImages },
   components: caseBodyComponents,
-  render: { tags: { figure: "figure", "figure-pair": "figure-pair", video: "video" } },
+  render: { tags: { label: "label", figure: "figure", "figure-pair": "figure-pair", video: "video" } },
 });
 
 type PlainTag = { $$mdtype: "Tag"; name: string; attributes: Record<string, unknown>; children: RenderableTreeNode[] };
@@ -131,7 +131,8 @@ async function resolveMedia(node: RenderableTreeNode): Promise<void> {
 
 /**
  * The home card's Highlights media: the body's image and video blocks marked "Show in Highlights", in body order,
- * up to 2 (owner, 8.4a: picked from the case page's own content; the content check fails more than 2).
+ * at most one (owner, 8.4a: picked from the case page's own content; 8.4b: the card shows one visual, and the content
+ * check fails more than one).
  */
 function highlightsOf(tree: RenderableTreeNode): CaseVisual[] {
   const out: CaseVisual[] = [];
@@ -145,7 +146,7 @@ function highlightsOf(tree: RenderableTreeNode): CaseVisual[] {
     node.children.forEach(walk);
   };
   walk(tree);
-  return out.slice(0, 2);
+  return out.slice(0, 1);
 }
 
 /** Markdoc → a plain render tree. JSON round trip: Markdoc's Tag instances become plain objects for the cache. */

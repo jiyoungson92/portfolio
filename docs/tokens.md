@@ -171,7 +171,7 @@ Letter spacing is in **em** (scales with the font size it's used with) and set p
 | Font and size | Token (semantic) | Value |
 | --- | --- | --- |
 | Chelsea Market (hero) | `font.letter-spacing.display` | −0.01em |
-| Bricolage Grotesque, fluid 30 → 48px (page, section) | `font.letter-spacing.heading-lg` | −0.03em |
+| Bricolage Grotesque, fluid 30 → 48px (section) and 40 → 72px (page) | `font.letter-spacing.heading-lg` | −0.03em |
 | Bricolage Grotesque 24–30px (no Heading size now) | `font.letter-spacing.heading-md` | −0.02em |
 | Bricolage below 24px (item, small), body text | `font.letter-spacing.body` | 0 (font default) |
 

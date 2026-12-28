@@ -375,7 +375,7 @@
   --heading-letter-spacing-item: var(--font-letter-spacing-body);
   --heading-letter-spacing-small: var(--font-letter-spacing-body);
   --heading-size-hero: var(--font-size-hero); /** Fluid 40 → 80px. The one hero sentence (display font). */
-  --heading-size-page: var(--font-size-page); /** Fluid 30 → 48px (same range as section for now; adjust in Step 8.3). Page titles such as the case title. */
+  --heading-size-page: var(--font-size-page); /** Fluid 40 → 72px (font.size.page). Page titles such as the case title. */
   --heading-size-section: var(--font-size-section); /** Fluid 30 → 48px. Page section headings. */
   --heading-size-item: var(--font-size-title-md); /** 20px. Titles of cards, list items and dialogs. */
   --heading-size-small: var(--font-size-title-sm); /** 18px. Small block titles. */

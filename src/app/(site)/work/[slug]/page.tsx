@@ -4,7 +4,12 @@ import { notFound } from "next/navigation";
 import { Heading } from "@/components/Heading";
 import { Pattern } from "@/components/Pattern";
 import { Text } from "@/components/Text";
-import { getCase, getCaseSummaries, paragraphs, type CaseDetail } from "@/lib/content";
+import {
+  getCase,
+  getCaseSummaries,
+  paragraphs,
+  type CaseDetail,
+} from "@/lib/content";
 import type { CaseSummary } from "@/lib/work";
 import { AskTrigger } from "../../ask";
 import { ContentImageView } from "../../content-image";
@@ -25,8 +30,9 @@ import { MoreWork } from "../../work-bits";
 // Case page (design/prototype-spec.md §1, §4, §8 grid). Public cases from content/cases (docs/content.md).
 // Top: back link, cover, title, context, facts. Highlights then shows the outcome, the 4 numbers and the award, and
 // ends with the "Take the deep dive" hint. Deep dive instead adds the full story as the About page's 4/8 grid (each
-// `##` section's heading on the left, not sticky; its content on the right; MarkdocSections), with the outcome, numbers
-// and award as a visible "The impact" section after Key decisions.
+// labelled body gets the section nav on the left and its sections on the right; MarkdocSections), with the numbers at the
+// end of the body's Impact section; the body names the award itself, once (owner, 8.4b; a separate "The impact" section
+// at the end if a body has none).
 // Protected (NDA) cases get a public summary page: the listing fields and one line, nothing else from the case.
 // Their story stays in a private repository; opening it with a password per case is Step 9.
 
@@ -39,11 +45,16 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
   const c = await getCase(slug);
-  if (c) return { title: `${c.title} · Jiyoung Son`, description: c.summary.outcome };
+  if (c)
+    return {
+      title: `${c.title} · Jiyoung Son`,
+      description: c.summary.outcome,
+    };
   const stub = (await getCaseSummaries()).find((x) => x.slug === slug);
-  return stub ? { title: `${stub.title} · Jiyoung Son`, description: PROTECTED_LINE } : {};
+  return stub
+    ? { title: `${stub.title} · Jiyoung Son`, description: PROTECTED_LINE }
+    : {};
 }
-
 
 const backLink = (
   <Link href="/#work" className={`self-start ${textLink}`}>
@@ -70,7 +81,11 @@ export default function CasePage({ params }: PageProps<"/work/[slug]">) {
   );
 }
 
-async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"] }) {
+async function CaseBody({
+  params,
+}: {
+  params: PageProps<"/work/[slug]">["params"];
+}) {
   const { slug } = await params;
   const [c, all] = await Promise.all([getCase(slug), getCaseSummaries()]);
   if (!c) {
@@ -81,7 +96,10 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
 
   return (
     <div className={sections}>
-      <article aria-labelledby="case-title" className="flex flex-col gap-space-stack-xl pt-layout-section-gap">
+      <article
+        aria-labelledby="case-title"
+        className="flex flex-col gap-space-stack-xl pt-layout-section-gap"
+      >
         {backLink}
 
         {/* The cover first (owner, 8.4a), at its own aspect ratio; a 16:9 pattern until there is one. */}
@@ -95,22 +113,27 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
           )}
         </div>
 
-        {/* Story order (owner, 8.4a review): title and context (the situation), facts, then the outcome with its numbers. */}
-        <div className="flex flex-col gap-space-stack-lg">
-          <Heading id="case-title" level={1} size="page">
-            {c.title}
-          </Heading>
-          <div className="flex flex-col gap-space-stack-md max-w-layout-measure-text">
-            {paragraphs(c.summary.context).map((t) => (
-              <Text key={t} size="lg">
-                {t}
-              </Text>
-            ))}
+        {/* Story order (owner, 8.4a review): title and context (the situation), facts, then the outcome with its numbers.
+            From breakpoint.desktop the facts stand in a column right of the title and context (owner, 8.4b): 8/4 of the
+            12-column grid, the About split mirrored; stacked below it. */}
+        <div className="grid grid-cols-layout-grid-columns gap-x-layout-card-gap gap-y-space-stack-xl">
+          <div className="col-span-(--layout-grid-columns) breakpoint-desktop:col-span-(--layout-split-span-content) flex flex-col gap-space-stack-lg">
+            <Heading id="case-title" level={1} size="page">
+              {c.title}
+            </Heading>
+            <div className="flex flex-col gap-space-stack-md max-w-layout-measure-text">
+              {paragraphs(c.summary.context).map((t) => (
+                <Text key={t} size="lg">
+                  {t}
+                </Text>
+              ))}
+            </div>
+          </div>
+          <div className="col-span-(--layout-grid-columns) breakpoint-desktop:col-span-(--layout-split-span-heading)">
+            <Facts c={c} />
           </div>
         </div>
-
-        <Facts c={c} />
-        {/* Highlights: the outcome and numbers close the top. Deep dive moves them to "The impact" after Key decisions. */}
+        {/* Highlights: the outcome and numbers close the top. Deep dive moves the numbers into the body's Impact. */}
         <ModeGate mode="highlights">
           <Impact c={c} />
         </ModeGate>
@@ -118,8 +141,20 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
       </article>
 
       <ModeGate mode="deep">
+        {/* A ribbon line in ultramarine sets the body apart from the case header (owner, 8.4b: a plain hairline felt
+            stark; not the green of the story's end). */}
         <div className="flex flex-col gap-layout-section-gap">
-          <MarkdocSections tree={c.body} insert={{ after: "Key decisions", node: <ImpactSection c={c} /> }} />
+          <div aria-hidden="true" className="h-layout-case-end-ribbon-height">
+            <Pattern motif="ribbon-line" foreground="color.shape.1" seed={3} />
+          </div>
+          <MarkdocSections
+            tree={c.body}
+            append={{
+              section: "Impact",
+              node: hasImpact(c) ? <ImpactContent c={c} inBody /> : null,
+              fallback: <ImpactSection c={c} />,
+            }}
+          />
         </div>
       </ModeGate>
 
@@ -144,9 +179,9 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
 }
 
 /**
- * The case header facts as labelled pairs: 4 columns from breakpoint.desktop, 2 below it (owner, 8.4a: Client, Period,
- * Role, Contribution; the category stays in the timeline and lists). A small "Visit site" link follows while the
- * service is live (the case has a website).
+ * The case header facts as labelled pairs (owner, 8.4a: Client, Period, Role, Contribution; the category stays in the
+ * timeline and lists): one under another in the column beside the title from breakpoint.desktop, 2 columns below it
+ * (owner, 8.4b). Labels in capitals (owner, 8.4b). A small "Visit site" link follows while the service is live.
  */
 function Facts({ c }: { c: CaseDetail }) {
   const facts = [
@@ -157,13 +192,11 @@ function Facts({ c }: { c: CaseDetail }) {
   ];
   return (
     <div className="flex flex-col gap-space-stack-lg">
-      <dl className="m-[0] grid grid-cols-2 breakpoint-desktop:grid-cols-4 gap-layout-card-gap">
+      <dl className="m-[0] grid grid-cols-2 breakpoint-desktop:grid-cols-1 gap-x-layout-card-gap gap-y-space-stack-lg">
         {facts.map(([label, value]) => (
           <div key={label} className="flex flex-col gap-space-stack-xs">
             <dt>
-              <Text as="span" tone="secondary" size="sm">
-                {label}
-              </Text>
+              <span className={CAPS_LABEL}>{label}</span>
             </dt>
             <dd className="m-[0]">
               <Text as="span">{value}</Text>
@@ -172,16 +205,19 @@ function Facts({ c }: { c: CaseDetail }) {
         ))}
       </dl>
       {c.website && (
-        <a href={c.website} className={`self-start text-text-size-sm leading-text-line-height-sm ${textLink}`}>
-          Visit site{" "}
-          <span aria-hidden="true">↗</span>
+        <a
+          href={c.website}
+          className={`self-start text-text-size-sm leading-text-line-height-sm ${textLink}`}
+        >
+          Visit site <span aria-hidden="true">↗</span>
         </a>
       )}
     </div>
   );
 }
 
-const hasImpact = (c: CaseDetail) => Boolean(c.summary.outcome || c.summary.metrics.length > 0 || c.summary.award);
+const hasImpact = (c: CaseDetail) =>
+  Boolean(c.summary.outcome || c.summary.metrics.length > 0 || c.summary.award);
 
 /**
  * Highlights: the outcome, numbers and award at the end of the top block. The "The impact" heading is for screen
@@ -190,7 +226,10 @@ const hasImpact = (c: CaseDetail) => Boolean(c.summary.outcome || c.summary.metr
 function Impact({ c }: { c: CaseDetail }) {
   if (!hasImpact(c)) return null;
   return (
-    <section aria-labelledby="impact-title" className="flex flex-col gap-space-stack-lg">
+    <section
+      aria-labelledby="impact-title"
+      className="flex flex-col gap-space-stack-lg"
+    >
       <h2 id="impact-title" className="sr-only">
         The impact
       </h2>
@@ -199,7 +238,7 @@ function Impact({ c }: { c: CaseDetail }) {
   );
 }
 
-/** Deep dive: the same content as a visible "The impact" row of the 4/8 grid, right after Key decisions (owner, 8.4a review). */
+/** Deep dive, for a body without an Impact section: the same content as a visible "The impact" row at the end. */
 function ImpactSection({ c }: { c: CaseDetail }) {
   if (!hasImpact(c)) return null;
   return (
@@ -216,23 +255,50 @@ function ImpactSection({ c }: { c: CaseDetail }) {
   );
 }
 
-function ImpactContent({ c }: { c: CaseDetail }) {
+// The numbers in the hero style (owner, 8.4b: bigger than the section title above them): display font, fluid 40 -> 80px,
+// ultramarine, like the home "Let's talk." Heading has no color option, so its hero classes are written here. At 80px
+// four numbers don't fit in a row of the right column, so they sit 2 x 2 on every screen.
+// Small capital labels for the facts and the numbers (owner, 8.4b): Text sm's font, size and muted color, in capitals
+// and semibold (font.weight.body-strong, like the header pill). Text has no weight option, so the classes are set here.
+const CAPS_LABEL =
+  "font-text-font-family font-font-weight-body-strong text-text-size-sm leading-text-line-height-sm text-color-text-secondary uppercase";
+
+const METRIC_VALUE =
+  "font-heading-font-family-hero font-heading-font-weight-hero tracking-heading-letter-spacing-hero text-heading-size-hero leading-heading-line-height-display text-color-accent-default";
+
+/**
+ * The outcome, numbers and award. In Deep dive (`inBody`) the body's Impact text already says the outcome, and the body
+ * names the award once in its own words (owner, 8.4b), so only the numbers are added.
+ */
+function ImpactContent({
+  c,
+  inBody = false,
+}: {
+  c: CaseDetail;
+  inBody?: boolean;
+}) {
   const { outcome, metrics, award } = c.summary;
   return (
     <>
-      {outcome && (
+      {!inBody && outcome && (
         <Text size="xl" className="max-w-layout-measure-text">
           {outcome}
         </Text>
       )}
       {metrics.length > 0 && (
-        <ul className={`${plainList} grid grid-cols-2 breakpoint-desktop:grid-cols-4 gap-layout-card-gap`}>
+        <ul
+          className={`${plainList} grid grid-cols-2 gap-x-layout-card-gap gap-y-space-stack-xl`}
+        >
           {metrics.map((m) => (
-            <li key={`${m.value}-${m.label}`} className="flex flex-col gap-space-stack-xs">
-              <Heading level={3} size="section">
-                {m.value}
-              </Heading>
-              <Text>{m.label}</Text>
+            <li
+              key={`${m.value}-${m.label}`}
+              className="flex flex-col gap-space-stack-xs"
+            >
+              {/* Label above the number (owner, 8.4b), in the facts' label style (small capitals, muted); one heading. */}
+              <h3 className="m-[0] flex flex-col gap-space-stack-xs">
+                <span className={CAPS_LABEL}>{m.label}</span>{" "}
+                <span className={METRIC_VALUE}>{m.value}</span>
+              </h3>
               {m.description && (
                 <Text tone="secondary" size="sm">
                   {m.description}
@@ -242,12 +308,18 @@ function ImpactContent({ c }: { c: CaseDetail }) {
           ))}
         </ul>
       )}
-      {award && <Text>{award}</Text>}
+      {!inBody && award && <Text>{award}</Text>}
     </>
   );
 }
 
-function MoreWorkSection({ all, currentSlug }: { all: CaseSummary[]; currentSlug: string }) {
+function MoreWorkSection({
+  all,
+  currentSlug,
+}: {
+  all: CaseSummary[];
+  currentSlug: string;
+}) {
   return (
     <section aria-labelledby="more-title">
       <div className="flex flex-col gap-layout-card-gap">
@@ -267,9 +339,14 @@ function MoreWorkSection({ all, currentSlug }: { all: CaseSummary[]; currentSlug
 function ProtectedCase({ c, all }: { c: CaseSummary; all: CaseSummary[] }) {
   return (
     <div className={sections}>
-      <article aria-labelledby="case-title" className="flex flex-col gap-layout-card-gap pt-layout-section-gap">
+      <article
+        aria-labelledby="case-title"
+        className="flex flex-col gap-layout-card-gap pt-layout-section-gap"
+      >
         {backLink}
-        <Text tone="secondary">{[c.period, c.disciplines.join(", ")].join(" · ")}</Text>
+        <Text tone="secondary">
+          {[c.period, c.disciplines.join(", ")].join(" · ")}
+        </Text>
         <Heading id="case-title" level={1} size="page">
           {c.title}
         </Heading>

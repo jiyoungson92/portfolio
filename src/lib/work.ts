@@ -39,7 +39,7 @@ export type CaseSummary = {
   /** Public cases only (null for protected). */
   role: string | null;
   summary: CaseSummaryGroup | null;
-  /** Up to 2 Highlights visuals: body image and video blocks marked "Show in Highlights" (public cases only). */
+  /** The Highlights visual: the body image or video block marked "Show in Highlights" (one at most; public cases only). */
   visuals: CaseVisual[];
   cover: ContentImage | null;
 };
