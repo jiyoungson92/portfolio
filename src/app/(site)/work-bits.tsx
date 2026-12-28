@@ -13,7 +13,7 @@ import type { WorkIntro } from "@/lib/content";
 import { groupByYear, moreWork, type CaseSummary } from "@/lib/work";
 import { HighlightVisual } from "./case-visuals";
 import { ContentImageView } from "./content-image";
-import { cardGridSmall, focusRing, plainList, textLink } from "./layout-classes";
+import { cardGridSmall, focusRing, plainList, textLink, timelineDot, timelineLabel, timelineRailLine } from "./layout-classes";
 
 // Work lists that follow the reading switch (design/prototype-spec.md §4–5).
 // One timeline with every case; Selected cases are large cards inside it, the others thin rows.
@@ -220,9 +220,8 @@ export function WorkIntroText({ intro }: { intro: WorkIntro }) {
 const TITLE_LINE = "text-heading-size-item leading-heading-line-height-title";
 const YEAR_COLUMN = "hidden breakpoint-desktop:block flex-none w-layout-timeline-year-width";
 const RAIL_CELL = "relative hidden breakpoint-desktop:flex flex-none w-layout-timeline-rail-width justify-center";
-const RAIL_LINE = "absolute inset-y-[0] w-(length:--border-width-default) bg-color-border-subtle";
-const YEAR_LABEL =
-  "m-[0] font-heading-font-family-section font-heading-font-weight-section text-font-size-timeline-year leading-heading-line-height-display text-color-text-secondary";
+const RAIL_LINE = timelineRailLine;
+const YEAR_LABEL = `${timelineLabel} text-color-text-secondary`;
 // Row kinds: Selected cards, and the other cases as linked containers (Deep dive only).
 type RowKind = "selected" | "linked";
 const rowKind = (c: CaseSummary): RowKind => (c.featuredOrder !== null ? "selected" : "linked");
@@ -238,7 +237,7 @@ const ROW_CELL: Record<RowKind, string> = {
   linked: "flex-1 min-w-[0] py-space-stack-xs",
 };
 const MARKER: Record<Exclude<RowKind, "selected">, string> = {
-  linked: "block size-size-marker rounded-radius-control bg-color-text-secondary",
+  linked: timelineDot,
 };
 
 /**

@@ -41,3 +41,12 @@ export const splitHeadingStatic =
 /** Right column's span alone, for content that sets its own gaps. */
 export const splitContentSpan = "col-span-(--layout-grid-columns) breakpoint-desktop:col-span-(--layout-split-span-content)";
 export const splitContent = `${splitContentSpan} flex flex-col gap-space-stack-md`;
+
+/**
+ * The timeline look, shared by the home Work timeline and the case page's section nav (owner, 8.4b): a label in the
+ * heading font at the timeline year size, a faint one-pixel rail line, and a small muted dot as the plain marker.
+ */
+export const timelineLabel =
+  "m-[0] font-heading-font-family-section font-heading-font-weight-section text-font-size-timeline-year leading-heading-line-height-display";
+export const timelineRailLine = "absolute inset-y-[0] w-(length:--border-width-default) bg-color-border-subtle";
+export const timelineDot = "block size-size-marker rounded-radius-control bg-color-text-secondary";
