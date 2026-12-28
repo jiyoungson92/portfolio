@@ -25,8 +25,9 @@ import { MoreWork } from "../../work-bits";
 // Case page (design/prototype-spec.md §1, §4, §8 grid). Public cases from content/cases (docs/content.md).
 // Top: back link, cover, title, context, facts. Highlights then shows the outcome, the 4 numbers and the award, and
 // ends with the "Take the deep dive" hint. Deep dive instead adds the full story as the About page's 4/8 grid (each
-// `##` section's heading on the left, not sticky; its content on the right; MarkdocSections), with the numbers and award
-// at the end of the body's Impact section (owner, 8.4b; a separate "The impact" section at the end if a body has none).
+// labelled body gets the section nav on the left and its sections on the right; MarkdocSections), with the numbers at the
+// end of the body's Impact section; the body names the award itself, once (owner, 8.4b; a separate "The impact" section
+// at the end if a body has none).
 // Protected (NDA) cases get a public summary page: the listing fields and one line, nothing else from the case.
 // Their story stays in a private repository; opening it with a password per case is Step 9.
 
@@ -110,7 +111,7 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
         </div>
 
         <Facts c={c} />
-        {/* Highlights: the outcome and numbers close the top. Deep dive moves the numbers and award into the body's Impact. */}
+        {/* Highlights: the outcome and numbers close the top. Deep dive moves the numbers into the body's Impact. */}
         <ModeGate mode="highlights">
           <Impact c={c} />
         </ModeGate>
@@ -121,7 +122,7 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
         <div className="flex flex-col gap-layout-section-gap">
           <MarkdocSections
             tree={c.body}
-            append={{ section: "Impact", node: hasImpact(c) ? <ImpactContent c={c} outcome={false} /> : null, fallback: <ImpactSection c={c} /> }}
+            append={{ section: "Impact", node: hasImpact(c) ? <ImpactContent c={c} inBody /> : null, fallback: <ImpactSection c={c} /> }}
           />
         </div>
       </ModeGate>
@@ -219,12 +220,15 @@ function ImpactSection({ c }: { c: CaseDetail }) {
   );
 }
 
-/** The outcome (unless `outcome` is false: the body's Impact text says it in Deep dive, owner 8.4b), numbers and award. */
-function ImpactContent({ c, outcome: showOutcome = true }: { c: CaseDetail; outcome?: boolean }) {
+/**
+ * The outcome, numbers and award. In Deep dive (`inBody`) the body's Impact text already says the outcome, and the body
+ * names the award once in its own words (owner, 8.4b), so only the numbers are added.
+ */
+function ImpactContent({ c, inBody = false }: { c: CaseDetail; inBody?: boolean }) {
   const { outcome, metrics, award } = c.summary;
   return (
     <>
-      {showOutcome && outcome && (
+      {!inBody && outcome && (
         <Text size="xl" className="max-w-layout-measure-text">
           {outcome}
         </Text>
@@ -246,7 +250,7 @@ function ImpactContent({ c, outcome: showOutcome = true }: { c: CaseDetail; outc
           ))}
         </ul>
       )}
-      {award && <Text>{award}</Text>}
+      {!inBody && award && <Text>{award}</Text>}
     </>
   );
 }
