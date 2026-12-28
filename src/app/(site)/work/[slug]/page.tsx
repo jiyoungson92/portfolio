@@ -196,9 +196,7 @@ function Facts({ c }: { c: CaseDetail }) {
         {facts.map(([label, value]) => (
           <div key={label} className="flex flex-col gap-space-stack-xs">
             <dt>
-              <Text as="span" tone="secondary" size="sm" className="uppercase">
-                {label}
-              </Text>
+              <span className={CAPS_LABEL}>{label}</span>
             </dt>
             <dd className="m-[0]">
               <Text as="span">{value}</Text>
@@ -260,6 +258,11 @@ function ImpactSection({ c }: { c: CaseDetail }) {
 // The numbers in the hero style (owner, 8.4b: bigger than the section title above them): display font, fluid 40 -> 80px,
 // ultramarine, like the home "Let's talk." Heading has no color option, so its hero classes are written here. At 80px
 // four numbers don't fit in a row of the right column, so they sit 2 x 2 on every screen.
+// Small capital labels for the facts and the numbers (owner, 8.4b): Text sm's font, size and muted color, in capitals
+// and semibold (font.weight.body-strong, like the header pill). Text has no weight option, so the classes are set here.
+const CAPS_LABEL =
+  "font-text-font-family font-font-weight-body-strong text-text-size-sm leading-text-line-height-sm text-color-text-secondary uppercase";
+
 const METRIC_VALUE =
   "font-heading-font-family-hero font-heading-font-weight-hero tracking-heading-letter-spacing-hero text-heading-size-hero leading-heading-line-height-display text-color-accent-default";
 
@@ -293,14 +296,7 @@ function ImpactContent({
             >
               {/* Label above the number (owner, 8.4b), in the facts' label style (small capitals, muted); one heading. */}
               <h3 className="m-[0] flex flex-col gap-space-stack-xs">
-                <Text
-                  as="span"
-                  tone="secondary"
-                  size="sm"
-                  className="uppercase"
-                >
-                  {m.label}
-                </Text>{" "}
+                <span className={CAPS_LABEL}>{m.label}</span>{" "}
                 <span className={METRIC_VALUE}>{m.value}</span>
               </h3>
               {m.description && (
