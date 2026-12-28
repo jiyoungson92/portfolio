@@ -22,13 +22,16 @@ const FINNAIR = "enhancing-onboard-service-platform";
 
 /** Original (relative to the originals folder) → slug and output name, without extension. Step 8.4b, table A. */
 const JOBS = [
+  // Sokos: named after the old site's sections (owner, 8.4b: the case follows that structure).
   { src: "sokos/booking/Layout.png", slug: SOKOS, name: "cover" },
-  { src: "sokos/framer/challenge-before-after.png", slug: SOKOS, name: "challenge-before-after" },
-  { src: "sokos/framer/how-we-worked.png", slug: SOKOS, name: "how-we-worked" },
-  { src: "sokos/framer/decision-1-booking-flow.gif", slug: SOKOS, name: "decision-1-booking-flow" },
-  { src: "sokos/framer/decision-2-cms.gif", slug: SOKOS, name: "decision-2-cms" },
-  { src: "sokos/framer/decision-3-design-system.png", slug: SOKOS, name: "decision-3-design-system" },
-  // Finnair: the owner's numbering.
+  { src: "sokos/framer/challenge-before-after.png", slug: SOKOS, name: "background-before-after" },
+  { src: "sokos/framer/decision-1-booking-flow.gif", slug: SOKOS, name: "process-booking-flow" },
+  { src: "sokos/framer/how-we-worked.png", slug: SOKOS, name: "approach-data" },
+  { src: "sokos/framer/solution.png", slug: SOKOS, name: "solution" },
+  { src: "sokos/framer/booking-room.png", slug: SOKOS, name: "feature-1-booking" },
+  { src: "sokos/framer/decision-2-cms.gif", slug: SOKOS, name: "feature-2-cms" },
+  { src: "sokos/framer/decision-3-design-system.png", slug: SOKOS, name: "feature-3-design-system" },
+  // Finnair: the owner's numbering, which follows the old site's fields.
   { src: "finnair/Onboard Service Platform/00-cover.png", slug: FINNAIR, name: "00-cover" },
   { src: "finnair/Onboard Service Platform/10-challenge.png.jpg", slug: FINNAIR, name: "10-challenge" },
   { src: "finnair/framer/15-platform.png", slug: FINNAIR, name: "15-platform" },
@@ -36,6 +39,7 @@ const JOBS = [
   { src: "finnair/framer/21-decision.png", slug: FINNAIR, name: "21-decision" },
   { src: "finnair/framer/22-decision.png", slug: FINNAIR, name: "22-decision" },
   { src: "finnair/framer/30-vision.gif", slug: FINNAIR, name: "30-vision" },
+  { src: "finnair/framer/40-process.png", slug: FINNAIR, name: "40-process" },
   { src: "finnair/Onboard Service Platform/50-learned.png", slug: FINNAIR, name: "50-learned" },
 ];
 

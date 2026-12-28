@@ -102,7 +102,7 @@ async function summarise(slug: string, entry: CaseEntry): Promise<CaseSummary> {
 const caseBodyConfig = fields.markdoc.createMarkdocConfig({
   options: { image: caseBodyImages },
   components: caseBodyComponents,
-  render: { tags: { figure: "figure", "figure-pair": "figure-pair", video: "video" } },
+  render: { tags: { label: "label", figure: "figure", "figure-pair": "figure-pair", video: "video" } },
 });
 
 type PlainTag = { $$mdtype: "Tag"; name: string; attributes: Record<string, unknown>; children: RenderableTreeNode[] };

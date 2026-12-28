@@ -7,6 +7,8 @@ Resolved items and past check results moved out of `gaps.md` (Step 5). Open ques
 | What | Resolution |
 | --- | --- |
 | Highlights card outcome size (8.4a) | Owner (8.4b): the outcome uses the body size (Text `md`, ink) on the card; `xl` stays on the case page header. |
+| Sokos "+16% rooms sold" moved into the body (8.3a) | Owner (8.4b): the body uses the old site's text; the Impact section says it in the old site's words. |
+| Finnair "What I learned" direction B (8.3a) | Owner (8.4b): the old site's Learning text and title are used instead. |
 
 ## Resolved items (Step 8.4a case page template)
 

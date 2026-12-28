@@ -74,11 +74,31 @@ function render(node: RenderableTreeNode | RenderableTreeNode[], base: HeadingLe
       return <FigurePairBlock key={key} attributes={node.attributes} />;
     case "video":
       return <VideoBlock key={key} attributes={node.attributes} />;
+    case "label":
+      return <SectionLabel key={key} text={String(node.attributes.text ?? "")} />;
     case "hr":
       return <hr key={key} className="w-full border-t-solid border-t-(length:--border-width-default) border-t-color-border-subtle" />;
     default:
       return <span key={key}>{children}</span>;
   }
+}
+
+/** A heading's small label (`{% label %}` right after it, owner 8.4b: the old site's eyebrow such as BACKGROUND or 01). */
+function SectionLabel({ text }: { text: string }) {
+  return (
+    <Text tone="secondary" size="sm">
+      {text}
+    </Text>
+  );
+}
+
+const isLabel = (node: RenderableTreeNode | undefined): node is PlainTag => isTag(node) && node.name === "label";
+const labelText = (node: PlainTag) => String(node.attributes.text ?? "");
+
+/** A `###` with its label: the label goes above the heading (it is written right after it). */
+function labelsFirst(group: RenderableTreeNode[]): RenderableTreeNode[] {
+  if (isTag(group[0]) && group[0].name === "h3" && isLabel(group[1])) return [group[1], group[0], ...group.slice(2)];
+  return group;
 }
 
 const MEDIA_TAGS = new Set(["figure", "figure-pair", "video"]);
@@ -146,12 +166,14 @@ function subsectionsOf(items: RenderableTreeNode[]): RenderableTreeNode[][] {
  * length (layout.measure.text, about 640px) while media uses the whole column; 24px between a text block and media
  * (space.stack.lg), 48px between key decisions (space.stack.xl), 12px between paragraphs (space.stack.md).
  */
-function SectionContent({ items }: { items: RenderableTreeNode[] }) {
+function SectionContent({ items, top, extra }: { items: RenderableTreeNode[]; top?: ReactNode; extra?: ReactNode }) {
   return (
     <div className={`${splitContentSpan} flex flex-col gap-space-stack-xl`}>
       {subsectionsOf(items).map((group, g) => (
         <div key={g} className="flex flex-col gap-space-stack-lg">
-          {blocksOf(group).map((block, b) =>
+          {/* The heading of a labelled section leads its first group, 24px above the text like any block. */}
+          {g === 0 && top}
+          {blocksOf(labelsFirst(group)).map((block, b) =>
             block.media ? (
               render(block.items, 1, b)
             ) : (
@@ -162,6 +184,8 @@ function SectionContent({ items }: { items: RenderableTreeNode[] }) {
           )}
         </div>
       ))}
+      {top && items.length === 0 && top}
+      {extra}
     </div>
   );
 }
@@ -173,29 +197,50 @@ function SectionContent({ items }: { items: RenderableTreeNode[] }) {
  * content after it continues in the right column. Headings: `##` → h2, `###` → h3 (the case title is the h1).
  */
 /**
- * The case body as 4/8 grid rows, one per `##` section. `insert` adds a section of the page's own (e.g. Results)
- * right after the `##` section whose title matches `insert.after` (case-insensitive), or at the end if none does.
+ * The case body as 4/8 grid rows, one per `##` section. `append` adds the page's own content (e.g. the numbers and
+ * award) at the end of the `##` section whose label or title matches `append.section` (case-insensitive); if none
+ * does, `append.fallback` is added after the last section.
  */
-export function MarkdocSections({ tree, insert }: { tree: RenderableTreeNode; insert?: { after: string; node: ReactNode } }) {
-  const out: ReactNode[] = [];
-  let inserted = false;
-  sectionsOf(tree).forEach((section, i) => {
-    out.push(<SectionRow key={i} section={section} index={i} />);
-    if (insert && !inserted && section.heading && anchor(plainText(section.heading)) === anchor(insert.after)) {
-      out.push(<Fragment key="insert">{insert.node}</Fragment>);
-      inserted = true;
-    }
-  });
-  if (insert && !inserted) out.push(<Fragment key="insert">{insert.node}</Fragment>);
+export function MarkdocSections({
+  tree,
+  append,
+}: {
+  tree: RenderableTreeNode;
+  append?: { section: string; node: ReactNode; fallback: ReactNode };
+}) {
+  const list = sectionsOf(tree);
+  const matches = (s: Section) => {
+    const names = [s.heading ? plainText(s.heading) : "", isLabel(s.items[0]) ? labelText(s.items[0]) : ""];
+    return Boolean(append) && names.some((n) => n && anchor(n) === anchor(append!.section));
+  };
+  const target = list.findIndex(matches);
+  const out: ReactNode[] = list.map((section, i) => (
+    <SectionRow key={i} section={section} index={i} extra={i === target ? append?.node : undefined} />
+  ));
+  if (append && target < 0) out.push(<Fragment key="append">{append.fallback}</Fragment>);
   return out;
 }
 
-function SectionRow({ section, index: i }: { section: Section; index: number }) {
+/**
+ * One `##` section. Without a label its heading sits on the left. With a label (owner, 8.4b: the old site's
+ * structure) the small label sits on the left and the heading leads the content on the right.
+ */
+function SectionRow({ section, index: i, extra }: { section: Section; index: number; extra?: ReactNode }) {
   const title = section.heading ? plainText(section.heading) : "";
   const id = section.heading ? `section-${anchor(title) || i}` : undefined;
-  const runs = runsOf(section.items);
+  const label = section.heading && isLabel(section.items[0]) ? section.items[0] : null;
+  const items = label ? section.items.slice(1) : section.items;
+  const heading = section.heading ? (
+    <Heading id={id} level={2} size="section">
+      {section.heading.children.map((child, k) => render(child, 1, k))}
+    </Heading>
+  ) : null;
+  const runs = runsOf(items);
   // The heading sits in the first text run; a section that starts with a wide block gets an empty one for it.
   if (section.heading && (runs.length === 0 || runs[0].wide)) runs.unshift({ wide: false, items: [] });
+  // The page's extra content goes at the end of the last text-column run (a new run if the section ends wide).
+  if (extra && (runs.length === 0 || runs[runs.length - 1].wide)) runs.push({ wide: false, items: [] });
+  const lastText = runs.length - 1;
   return (
     <section aria-labelledby={id} className="flex flex-col gap-space-stack-xl">
       {runs.map((run, r) =>
@@ -204,15 +249,15 @@ function SectionRow({ section, index: i }: { section: Section; index: number }) 
         ) : (
           <div key={r} className={split}>
             {r === 0 && section.heading ? (
-              <div className={splitHeadingStatic}>
-                <Heading id={id} level={2} size="section">
-                  {section.heading.children.map((child, k) => render(child, 1, k))}
-                </Heading>
-              </div>
+              <div className={splitHeadingStatic}>{label ? <SectionLabel text={labelText(label)} /> : heading}</div>
             ) : (
               <div aria-hidden="true" className="hidden breakpoint-desktop:block breakpoint-desktop:col-span-(--layout-split-span-heading)" />
             )}
-            <SectionContent items={run.items} />
+            <SectionContent
+              items={run.items}
+              top={r === 0 && label ? heading : undefined}
+              extra={r === lastText && extra ? <div className="flex flex-col gap-space-stack-lg">{extra}</div> : undefined}
+            />
           </div>
         ),
       )}

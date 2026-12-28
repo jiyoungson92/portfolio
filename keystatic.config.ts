@@ -63,6 +63,14 @@ const wide = () =>
  * placeholder with the alt text, and 8.4b only adds files.
  */
 export const caseBodyComponents = {
+  label: block({
+    label: "Section label",
+    description:
+      "A short label for the heading right above it (e.g. Background, 01). Under a ## heading it shows small on the left and the heading moves to the right; under a ### heading it shows small above it.",
+    schema: {
+      text: fields.text({ label: "Label", validation: { length: { min: 1 } } }),
+    },
+  }),
   figure: block({
     label: "Image",
     description: "One image with alt text and an optional caption.",
@@ -183,7 +191,7 @@ export default config({
         // `visibility`, so it is top-level; it must stay empty for a protected case.
         body: fields.markdoc({
           label: "Body (the full story)",
-          description: "Sections as ## headings (Challenge, key decisions, Process, What I learned): each is a row of the case page (heading left, text right). Media: the Image, Two images and Video blocks. Leave empty for a protected case.",
+          description: "Sections as ## titles, each followed by a Section label (Background, Problem, User research, Concept development, Solution with ### features 01–03, Impact, Learning): each is a row of the case page (label left, title and text right). Media: the Image, Two images and Video blocks. Leave empty for a protected case.",
           options: { image: CASE_IMAGES },
           components: caseBodyComponents,
         }),

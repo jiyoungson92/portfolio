@@ -123,8 +123,9 @@ Results, then the full story (Deep dive). In Highlights, a hint offers "Take the
   role and key decision right) and other cases are low containers; each card or row is one link with an arrow.
   Protected cases link to a public summary page; their story opens with a password per case (Step 9).
 - Content model per case (built in 8.3a, PR #16): a summary group (outcome, context, up to 4 metrics, award,
-  one-line key decision) + one Markdoc body written in order (challenge, decisions, process, what I learned).
-  Sokos metrics: +24% bookings, +20% revenue, +40% conversion, 4.5/5 CES; +16% rooms sold moves to the body.
+  one-line key decision) + one Markdoc body in the old site's structure (owner, 8.4b: Background, Problem, User
+  research, Concept development, Solution with features 01–03, Impact, Learning; each with a small label).
+  Sokos metrics: +24% bookings, +20% revenue, +40% conversion, 4.5/5 CES; +16% rooms sold is in the body's Impact.
   Protected cases show only a public-safe line in Highlights ("The full story is shared on request").
 
 ## 5. Work section
@@ -254,6 +255,10 @@ Source: the owner's LinkedIn export and old site (Dec 2026). Nordkapp stays as t
 ---
 
 ## Appendix A: Finnair case copy (public; based on the old public site)
+
+Superseded in 8.4b (owner): the Finnair and Sokos bodies now use the old site's structure and text as written there
+(typos fixed only; `content/cases/*/body.mdoc`). The copy below is kept for reference; the Highlights outcome and
+context still come from it.
 
 - Title: Enhancing Onboard Service Platform · Client: Finnair · Period: 2018 to 2019
 - Role: UX designer, in-house · Category: Research, concept, UX/UI design · Website: finnair.com/fi-en

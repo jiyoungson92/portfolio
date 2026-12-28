@@ -25,8 +25,8 @@ import { MoreWork } from "../../work-bits";
 // Case page (design/prototype-spec.md §1, §4, §8 grid). Public cases from content/cases (docs/content.md).
 // Top: back link, cover, title, context, facts. Highlights then shows the outcome, the 4 numbers and the award, and
 // ends with the "Take the deep dive" hint. Deep dive instead adds the full story as the About page's 4/8 grid (each
-// `##` section's heading on the left, not sticky; its content on the right; MarkdocSections), with the outcome, numbers
-// and award as a visible "The impact" section after Key decisions.
+// `##` section's heading on the left, not sticky; its content on the right; MarkdocSections), with the numbers and award
+// at the end of the body's Impact section (owner, 8.4b; a separate "The impact" section at the end if a body has none).
 // Protected (NDA) cases get a public summary page: the listing fields and one line, nothing else from the case.
 // Their story stays in a private repository; opening it with a password per case is Step 9.
 
@@ -110,7 +110,7 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
         </div>
 
         <Facts c={c} />
-        {/* Highlights: the outcome and numbers close the top. Deep dive moves them to "The impact" after Key decisions. */}
+        {/* Highlights: the outcome and numbers close the top. Deep dive moves the numbers and award into the body's Impact. */}
         <ModeGate mode="highlights">
           <Impact c={c} />
         </ModeGate>
@@ -119,7 +119,10 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
 
       <ModeGate mode="deep">
         <div className="flex flex-col gap-layout-section-gap">
-          <MarkdocSections tree={c.body} insert={{ after: "Key decisions", node: <ImpactSection c={c} /> }} />
+          <MarkdocSections
+            tree={c.body}
+            append={{ section: "Impact", node: hasImpact(c) ? <ImpactContent c={c} outcome={false} /> : null, fallback: <ImpactSection c={c} /> }}
+          />
         </div>
       </ModeGate>
 
@@ -199,7 +202,7 @@ function Impact({ c }: { c: CaseDetail }) {
   );
 }
 
-/** Deep dive: the same content as a visible "The impact" row of the 4/8 grid, right after Key decisions (owner, 8.4a review). */
+/** Deep dive, for a body without an Impact section: the same content as a visible "The impact" row at the end. */
 function ImpactSection({ c }: { c: CaseDetail }) {
   if (!hasImpact(c)) return null;
   return (
@@ -216,11 +219,12 @@ function ImpactSection({ c }: { c: CaseDetail }) {
   );
 }
 
-function ImpactContent({ c }: { c: CaseDetail }) {
+/** The outcome (unless `outcome` is false: the body's Impact text says it in Deep dive, owner 8.4b), numbers and award. */
+function ImpactContent({ c, outcome: showOutcome = true }: { c: CaseDetail; outcome?: boolean }) {
   const { outcome, metrics, award } = c.summary;
   return (
     <>
-      {outcome && (
+      {showOutcome && outcome && (
         <Text size="xl" className="max-w-layout-measure-text">
           {outcome}
         </Text>
