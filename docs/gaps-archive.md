@@ -12,6 +12,7 @@ Resolved items and past check results moved out of `gaps.md` (Step 5). Open ques
 | People in case photos (8.4b) | Owner: OK to publish `40-process` (crew test on board) and `50-learned` (Red Dot team photo). |
 | Personal data in a Sokos screen (8.4b) | Owner: the name, email and phone in `solution` are a test account; keep the image as is. |
 | Same fact twice after the merge (8.4b) | Owner: the award shows once. The Sokos Grand One sentence (with the award photo slot) moved from Learning to Impact; in Deep dive the summary's award line no longer shows under the numbers (Finnair names Red Dot once, in the Learning photo caption). |
+| Case section nav corners (8.4b) | Owner: keep `radius.container` (16px), like the other cards; the pill's 999px stays on the current-section highlight. |
 
 ## Resolved items (Step 8.4a case page template)
 
