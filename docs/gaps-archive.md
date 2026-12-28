@@ -14,6 +14,7 @@ Resolved items and past check results moved out of `gaps.md` (Step 5). Open ques
 | Same fact twice after the merge (8.4b) | Owner: the award shows once. The Sokos Grand One sentence (with the award photo slot) moved from Learning to Impact; in Deep dive the summary's award line no longer shows under the numbers (Finnair names Red Dot once, in the Learning photo caption). |
 | Case section nav corners (8.4b) | Owner: keep `radius.container` (16px), like the other cards; the pill's 999px stays on the current-section highlight. |
 | Case text style review: feature titles, italic, page size description (8.4b) | Owner: keep the 48 → 20px step to feature titles; drop the Grand One italic (done); fix the stale `heading.size.page` descriptions to 40 → 72px (done, no visual change). |
+| Case page Impact numbers (8.4b) | Owner chose option B: the hero style (display font, fluid 40 → 80px, ultramarine, like "Let's talk."), 2 × 2 on every screen (80px numbers don't fit 4 in a row). Applies to the Highlights top and the Deep dive Impact section. |
 
 ## Resolved items (Step 8.4a case page template)
 

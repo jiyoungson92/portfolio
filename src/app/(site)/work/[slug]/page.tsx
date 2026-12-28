@@ -220,6 +220,12 @@ function ImpactSection({ c }: { c: CaseDetail }) {
   );
 }
 
+// The numbers in the hero style (owner, 8.4b: bigger than the section title above them): display font, fluid 40 -> 80px,
+// ultramarine, like the home "Let's talk." Heading has no color option, so its hero classes are written here. At 80px
+// four numbers don't fit in a row of the right column, so they sit 2 x 2 on every screen.
+const METRIC_VALUE =
+  "m-[0] font-heading-font-family-hero font-heading-font-weight-hero tracking-heading-letter-spacing-hero text-heading-size-hero leading-heading-line-height-display text-color-accent-default";
+
 /**
  * The outcome, numbers and award. In Deep dive (`inBody`) the body's Impact text already says the outcome, and the body
  * names the award once in its own words (owner, 8.4b), so only the numbers are added.
@@ -234,12 +240,10 @@ function ImpactContent({ c, inBody = false }: { c: CaseDetail; inBody?: boolean 
         </Text>
       )}
       {metrics.length > 0 && (
-        <ul className={`${plainList} grid grid-cols-2 breakpoint-desktop:grid-cols-4 gap-layout-card-gap`}>
+        <ul className={`${plainList} grid grid-cols-2 gap-x-layout-card-gap gap-y-space-stack-xl`}>
           {metrics.map((m) => (
             <li key={`${m.value}-${m.label}`} className="flex flex-col gap-space-stack-xs">
-              <Heading level={3} size="section">
-                {m.value}
-              </Heading>
+              <h3 className={METRIC_VALUE}>{m.value}</h3>
               <Text>{m.label}</Text>
               {m.description && (
                 <Text tone="secondary" size="sm">
