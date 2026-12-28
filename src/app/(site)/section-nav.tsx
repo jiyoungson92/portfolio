@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 import { Shape } from "@/components/Shape";
 import { focusRing, plainList, timelineRailLine } from "./layout-classes";
 
-// The case page's section nav (owner, 8.4b): every section label at once in a card that sticks in the left column from
+// The case page's section nav (owner, 8.4b): every section label at once, no visible title (named "Case sections" for
+// screen readers), in a card with the header pill's surface (translucent, blurred, hairline border) that sticks in the left column from
 // breakpoint.desktop and moves down the page with the reader, like the home timeline's year labels. The section being
-// read gets a subtle pill, ink text and the timeline's lemon pebble; its features (`###`) open under it beside a rail
+// read gets a subtle pill, semibold text and the timeline's lemon pebble (the others regular weight); its features (`###`) open under it beside a rail
 // line, with the feature being read in ink. Every label jumps to its section. The current section (and feature) is the
 // last one whose top has passed 30% of the viewport height. Jumps are instant (docs/motion.md: no scroll effects).
 
@@ -17,8 +18,9 @@ export type SectionNavItem = {
 };
 
 const READ_LINE = 0.3;
+/** Section labels: the header pill's type (body font, 16px); only the current one is semibold (owner, 8.4b). */
 const LABEL =
-  "font-heading-font-family-section font-heading-font-weight-section text-text-size-md leading-text-line-height-md";
+  "font-font-family-body text-text-size-md leading-text-line-height-md";
 const SMALL =
   "font-text-font-family font-text-font-weight text-text-size-sm leading-text-line-height-sm";
 const LINK = `flex items-center gap-space-stack-xs no-underline rounded-radius-control ${focusRing} hover:text-color-interactive-hover`;
@@ -66,10 +68,9 @@ export function SectionNav({ items }: { items: SectionNavItem[] }) {
 
   return (
     <nav
-      aria-label="Sections"
-      className="sticky top-layout-split-sticky-top flex flex-col gap-space-stack-md p-space-container-padding rounded-radius-container bg-color-background-surface"
+      aria-label="Case sections"
+      className="sticky top-layout-split-sticky-top p-space-container-padding rounded-radius-container bg-color-background-translucent backdrop-blur-blur-translucent border-solid border-(length:--border-width-default) border-color-border-hairline"
     >
-      <p className={`m-[0] ${SMALL} text-color-text-secondary`}>On this page</p>
       <ol className={`${plainList} flex flex-col gap-space-stack-xs`}>
         {items.map((item) => {
           const active = item.id === current.section;
@@ -81,9 +82,9 @@ export function SectionNav({ items }: { items: SectionNavItem[] }) {
                 onClick={() => setCurrent({ section: item.id, sub: "" })}
                 className={`${LINK} ${LABEL} px-space-stack-md py-space-stack-xs ${
                   active
-                    ? "bg-color-background-subtle text-color-text-primary"
-                    : "text-color-text-secondary"
-                }`}
+                    ? "bg-color-background-subtle font-font-weight-body-strong"
+                    : "font-text-font-weight"
+                } text-color-text-primary`}
               >
                 <span
                   aria-hidden="true"
