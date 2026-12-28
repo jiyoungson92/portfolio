@@ -291,10 +291,17 @@ function ImpactContent({
               key={`${m.value}-${m.label}`}
               className="flex flex-col gap-space-stack-xs"
             >
-              {/* Number and label are one heading, read together as "+24% bookings" (owner, 8.4b). */}
-              <h3 className="m-[0] flex flex-col">
-                <span className={METRIC_VALUE}>{m.value}</span>{" "}
-                <Text as="span">{m.label}</Text>
+              {/* Label above the number (owner, 8.4b), in the facts' label style (small capitals, muted); one heading. */}
+              <h3 className="m-[0] flex flex-col gap-space-stack-xs">
+                <Text
+                  as="span"
+                  tone="secondary"
+                  size="sm"
+                  className="uppercase"
+                >
+                  {m.label}
+                </Text>{" "}
+                <span className={METRIC_VALUE}>{m.value}</span>
               </h3>
               {m.description && (
                 <Text tone="secondary" size="sm">
