@@ -193,10 +193,12 @@
   --tracking-font-letter-spacing-tight: var(--font-letter-spacing-tight);
   --tracking-font-letter-spacing-snug: var(--font-letter-spacing-snug);
   --tracking-font-letter-spacing-normal: var(--font-letter-spacing-normal);
+  --tracking-font-letter-spacing-wide: var(--font-letter-spacing-wide);
   --tracking-font-letter-spacing-display: var(--font-letter-spacing-display);
   --tracking-font-letter-spacing-heading-lg: var(--font-letter-spacing-heading-lg);
   --tracking-font-letter-spacing-heading-md: var(--font-letter-spacing-heading-md);
   --tracking-font-letter-spacing-body: var(--font-letter-spacing-body);
+  --tracking-font-letter-spacing-caps: var(--font-letter-spacing-caps);
   --spacing-layout-content-max-width: var(--layout-content-max-width);
   --spacing-layout-page-padding-x-desktop: var(--layout-page-padding-x-desktop);
   --spacing-layout-page-padding-x-mobile: var(--layout-page-padding-x-mobile);

@@ -163,6 +163,10 @@
       },
       "normal": {
         "$value": "0em"
+      },
+      "wide": {
+        "$value": "0.07em",
+        "$description": "Opened up for text in capitals (owner, after 8.4b: about 0.06-0.08em)."
       }
     }
   }

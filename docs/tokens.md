@@ -174,5 +174,6 @@ Letter spacing is in **em** (scales with the font size it's used with) and set p
 | Bricolage Grotesque, fluid 30 → 48px (section) and 40 → 72px (page) | `font.letter-spacing.heading-lg` | −0.03em |
 | Bricolage Grotesque 24–30px (no Heading size now) | `font.letter-spacing.heading-md` | −0.02em |
 | Bricolage below 24px (item, small), body text | `font.letter-spacing.body` | 0 (font default) |
+| Small labels in capitals (Inter) | `font.letter-spacing.caps` | 0.07em |
 
 When a font size changes, re-check which row it falls in and update `tokens/component/heading.json`.
