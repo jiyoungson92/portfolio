@@ -13,6 +13,7 @@ Resolved items and past check results moved out of `gaps.md` (Step 5). Open ques
 | Personal data in a Sokos screen (8.4b) | Owner: the name, email and phone in `solution` are a test account; keep the image as is. |
 | Same fact twice after the merge (8.4b) | Owner: the award shows once. The Sokos Grand One sentence (with the award photo slot) moved from Learning to Impact; in Deep dive the summary's award line no longer shows under the numbers (Finnair names Red Dot once, in the Learning photo caption). |
 | Case section nav corners (8.4b) | Owner: keep `radius.container` (16px), like the other cards; the pill's 999px stays on the current-section highlight. |
+| Case text style review: feature titles, italic, page size description (8.4b) | Owner: keep the 48 → 20px step to feature titles; drop the Grand One italic (done); fix the stale `heading.size.page` descriptions to 40 → 72px (done, no visual change). |
 
 ## Resolved items (Step 8.4a case page template)
 

@@ -10,7 +10,7 @@ export type HeadingProps = ComponentPropsWithRef<"h1"> & {
   /**
    * Visual size. Default: based on level (1 → page, 2 → section, 3 → item, 4–6 → small).
    * "hero": the one hero sentence (display font, fluid 40 → 80px). "page": page titles such as the case
-   * title (fluid 30 → 48px). "section": page section headings (fluid 30 → 48px). "item": titles of cards,
+   * title (fluid 40 → 72px). "section": page section headings (fluid 30 → 48px). "item": titles of cards,
    * list items and dialogs (20px). "small": small block titles (18px).
    */
   size?: HeadingSize;
