@@ -12,7 +12,7 @@ const ReadingContext = createContext<ReadingContextValue | null>(null);
 
 export type ReadingProviderProps = {
   children: ReactNode;
-  /** Starting mode. Default: "highlights". */
+  /** Starting mode. Default: "deep". */
   initialMode?: ReadingMode;
 };
 

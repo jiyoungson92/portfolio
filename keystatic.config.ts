@@ -204,7 +204,7 @@ export default config({
       format: { data: "yaml" },
       schema: {
         title: fields.slug({ name: { label: "Title", ...required } }),
-        order: fields.integer({ label: "Order", description: "1 = first card.", validation: { isRequired: true, min: 1 } }),
+        order: fields.integer({ label: "Order", description: "Order within a year: cards show the newest year first, then 1, 2, 3…", validation: { isRequired: true, min: 1 } }),
         year: fields.integer({ label: "Year", validation: { isRequired: true } }),
         category: fields.text({ label: "Category", description: "Shown next to the year, e.g. Strategy or UX/UI.", ...required }),
         description: fields.text({ label: "Description", multiline: true, ...required }),

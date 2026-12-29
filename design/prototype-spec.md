@@ -109,7 +109,7 @@ Results, then the full story (Deep dive). In Highlights, a hint offers "Take the
 
 ## 4. Reading controller
 
-- One switch in the header pill: **Highlights** (default) / **Deep dive**, `role="radiogroup"` with two radio buttons.
+- One switch in the header pill: **Deep dive** (default, first) / **Highlights** (owner, after 8.5: order and default swapped), `role="radiogroup"` with two radio buttons.
   State persists across pages.
 - Highlights (owner, 8.3b: a one-pager to skim; it looks detailed and holds a bit more on the page): Selected cards
   are full width, and one card fits a laptop screen (about 1440 × 900) without scrolling (owner, 8.4b). Desktop: one

@@ -221,7 +221,8 @@ async function getSideProjectsCached(version: string): Promise<SideProject[]> {
   const all = await reader().collections.sideProjects.all();
   return Promise.all(
     all
-    .toSorted((a, b) => a.entry.order - b.entry.order)
+    // Latest first (owner, after 8.5): newest year first, then the editor's order within a year.
+    .toSorted((a, b) => b.entry.year - a.entry.year || a.entry.order - b.entry.order)
     .map(async ({ slug, entry }) => ({
       slug,
       title: entry.title,

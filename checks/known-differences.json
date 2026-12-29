@@ -1772,6 +1772,13 @@
       "code": "Semantic variable font/letter-spacing/caps (new after 8.4b)",
       "figma": "Not created yet",
       "reason": "After Step 8.4b (owner: letter spacing for small labels in capitals): code changed first; the Figma Library is synced in a later step (no Figma MCP calls)."
+    },
+    {
+      "id": "v5-reading-controller-order",
+      "compared": false,
+      "code": "ReadingController: Deep dive first and selected by default, Highlights second",
+      "figma": "Highlights first and selected, Deep dive second",
+      "reason": "After Step 8.5 (owner: Deep dive first and default): code changed first; the Figma Library is synced in a later step (no Figma MCP calls). Remove when the Figma ReadingController and SiteHeader examples are updated."
     }
   ]
 }

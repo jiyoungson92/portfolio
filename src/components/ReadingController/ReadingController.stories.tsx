@@ -23,17 +23,17 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** Default: Highlights selected. */
-export const Highlights: Story = {
+/** Default: Deep dive selected (the first option). */
+export const DeepDive: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("radiogroup", { name: "Reading mode" })).toBeVisible();
-    await expect(canvas.getByRole("radio", { name: "Highlights" })).toBeChecked();
-    await expect(canvas.getByRole("radio", { name: "Deep dive" })).not.toBeChecked();
+    await expect(canvas.getByRole("radio", { name: "Deep dive" })).toBeChecked();
+    await expect(canvas.getByRole("radio", { name: "Highlights" })).not.toBeChecked();
   },
 };
 
-/** Deep dive selected: the sand pill sits under the second option. */
-export const DeepDive: Story = { args: { initialMode: "deep" } };
+/** Highlights selected: the sand pill sits under the second option. */
+export const Highlights: Story = { args: { initialMode: "highlights" } };
 
 /** Hover on the unselected option, forced with the pseudo-states addon. */
 export const Hover: Story = { parameters: { pseudo: { hover: true } } };
@@ -44,9 +44,9 @@ export const FocusVisible: Story = { parameters: { pseudo: { focusVisible: true 
 /** A click selects the other option. */
 export const ClickSelects: Story = {
   play: async ({ canvas }) => {
-    await userEvent.click(canvas.getByRole("radio", { name: "Deep dive" }));
-    await expect(canvas.getByRole("radio", { name: "Deep dive" })).toBeChecked();
-    await expect(canvas.getByRole("radio", { name: "Highlights" })).not.toBeChecked();
+    await userEvent.click(canvas.getByRole("radio", { name: "Highlights" }));
+    await expect(canvas.getByRole("radio", { name: "Highlights" })).toBeChecked();
+    await expect(canvas.getByRole("radio", { name: "Deep dive" })).not.toBeChecked();
   },
 };
 
@@ -56,18 +56,18 @@ export const KeyboardFlow: Story = {
     const highlights = canvas.getByRole("radio", { name: "Highlights" });
     const deep = canvas.getByRole("radio", { name: "Deep dive" });
     await userEvent.tab();
-    await expect(highlights).toHaveFocus();
-    await expect(deep).toHaveAttribute("tabindex", "-1");
-
-    await userEvent.keyboard("{ArrowRight}");
     await expect(deep).toHaveFocus();
-    await expect(deep).toBeChecked();
+    await expect(highlights).toHaveAttribute("tabindex", "-1");
 
     await userEvent.keyboard("{ArrowRight}");
     await expect(highlights).toHaveFocus();
     await expect(highlights).toBeChecked();
 
-    await userEvent.keyboard("{ArrowLeft}");
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(deep).toHaveFocus();
     await expect(deep).toBeChecked();
+
+    await userEvent.keyboard("{ArrowLeft}");
+    await expect(highlights).toBeChecked();
   },
 };

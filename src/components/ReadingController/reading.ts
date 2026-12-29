@@ -3,10 +3,10 @@
 
 export type ReadingMode = "highlights" | "deep";
 
-/** The two options, in display order. */
-export const READING_MODES: ReadingMode[] = ["highlights", "deep"];
+/** The two options, in display order: Deep dive first (owner, after 8.5). */
+export const READING_MODES: ReadingMode[] = ["deep", "highlights"];
 
 export const READING_MODE_LABEL: Record<ReadingMode, string> = { highlights: "Highlights", deep: "Deep dive" };
 
-/** Starting mode: Highlights (spec v3). */
-export const DEFAULT_READING_MODE: ReadingMode = "highlights";
+/** Starting mode: Deep dive (owner, after 8.5; was Highlights in spec v3). */
+export const DEFAULT_READING_MODE: ReadingMode = "deep";
