@@ -4,6 +4,9 @@
     "$description": "Viewport widths where the layout changes. TEMPORARY values.",
     "768": {
       "$value": "768px"
+    },
+    "1200": {
+      "$value": "1200px"
     }
   },
   "column": {

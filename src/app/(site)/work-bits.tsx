@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Card } from "@/components/Card";
 import { Heading, type HeadingLevel } from "@/components/Heading";
 import { ArrowRightIcon } from "@/components/icons";
@@ -91,10 +91,69 @@ function Arrow({ onTitleLine = false }: { onTitleLine?: boolean }) {
   );
 }
 
+/**
+ * Deep dive hover (owner, after 8.5): over a case link the mouse pointer itself becomes a dark "Read case" pill, in
+ * the primary Button look. Mouse only (fine pointer that can hover); touch and keyboard keep the card's own hover and
+ * focus ring. One element for the whole list, moved with a unitless matrix() (pixels) so it follows the pointer
+ * exactly; it only fades in and out, so nothing changes under prefers-reduced-motion. Decorative: the link carries the name.
+ */
+function ReadCaseCursor() {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+    let x = 0;
+    let y = 0;
+    let mouse = false;
+    const update = () => {
+      const over = mouse && fine.matches && document.elementFromPoint(x, y)?.closest("[data-read-case]");
+      el.dataset.show = over ? "true" : "false";
+      el.style.transform = `matrix(1, 0, 0, 1, ${x}, ${y})`;
+    };
+    const onMove = (e: PointerEvent) => {
+      mouse = e.pointerType === "mouse";
+      x = e.clientX;
+      y = e.clientY;
+      update();
+    };
+    // Scrolling moves the page under a still pointer: check again what is under it.
+    const onScroll = () => update();
+    const onLeave = () => {
+      el.dataset.show = "false";
+    };
+    document.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onLeave);
+    return () => {
+      document.removeEventListener("pointermove", onMove);
+      window.removeEventListener("scroll", onScroll);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
+    };
+  }, []);
+  return (
+    <span
+      ref={ref}
+      aria-hidden="true"
+      data-show="false"
+      className="fixed left-[0] top-[0] z-20 w-[0] h-[0] flex items-center justify-center pointer-events-none opacity-[0] data-[show=true]:opacity-[100%] transition-opacity duration-(--motion-interaction-duration) ease-motion-interaction-easing"
+    >
+      <span className="inline-flex items-center whitespace-nowrap gap-space-control-padding-y-md rounded-button-radius min-h-button-min-height-md py-button-padding-y-md px-button-padding-x-md bg-button-primary-background-default text-button-primary-text-default font-button-font-family font-button-font-weight text-button-font-size-md leading-button-line-height">
+        Read case
+        <ArrowRightIcon />
+      </span>
+    </span>
+  );
+}
+
 /** A whole card or row as one link to the case page (Deep dive). Protected cases link to their public summary page. */
 function CaseLink({ c, className, children }: { c: CaseSummary; className?: string; children: ReactNode }) {
   return (
-    <Link href={`/work/${c.slug}`} className={`group block no-underline text-color-text-primary rounded-card-radius ${focusRing} ${className ?? ""}`}>
+    <Link
+      href={`/work/${c.slug}`}
+      data-read-case=""
+      className={`group block no-underline text-color-text-primary rounded-card-radius pointer-fine:cursor-none ${focusRing} ${className ?? ""}`}
+    >
       {children}
     </Link>
   );
@@ -120,7 +179,11 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
   if (deep) {
     return (
       <CaseLink c={c}>
-        <Card as="div" variant="horizontal" media={<CaseMedia c={c} index={index} fill />}>
+        <Card
+          as="div"
+          variant="horizontal"
+          media={<CaseMedia c={c} index={index} fill />}
+        >
           <div className="flex items-start justify-between gap-space-stack-md">
             <Heading level={4} size="item" className="group-hover:text-color-interactive-hover">
               {c.title}
@@ -252,6 +315,7 @@ export function WorkList({ cases: all }: { cases: CaseSummary[] }) {
   let selectedIndex = 0;
   return (
     <div className="flex flex-col gap-layout-card-gap breakpoint-desktop:gap-[0]">
+      {deep && <ReadCaseCursor />}
       {groupByYear(cases).map((group) => {
         const first = rowKind(group.cases[0]);
         return (

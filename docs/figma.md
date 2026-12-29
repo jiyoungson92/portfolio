@@ -66,10 +66,18 @@ Times are Helsinki time. Sources: Claude Code session logs (`~/.claude/projects/
 | 2026-12-02 | ~22:05 | `create_session` | Heading sizes and ReadingController cleanup | Unknown |
 | 2026-12-02 | ~22:07 | `use_figma` | `guard-variables.js`: guard (0 of 9 instances use removed variants) + variables (1 created, 159 updated, 0 deleted) | Unknown |
 | 2026-12-02 | ~22:09 | `use_figma` | `guard-extend.js`: guard + Heading renamed/removed in place (5 sizes), ReadingController one state-only set | Unknown |
+| 2026-12-29 | ~13:50 | `whoami` | Account check (home page capture) | No |
+| 2026-12-29 | ~13:50 | `create_new_file` | New file "Portfolio Home – Playground" (owner's request, not Portfolio-DS) | No |
+| 2026-12-29 | ~13:51 | `create_session` | Home page capture | Unknown |
+| 2026-12-29 | ~13:52 | `generate_figma_design` ×3 | Home page at 1440px from the local dev server (1 start + 2 status polls) | No |
 
 **November 2026:** 19 calls: `whoami` 5 (exempt), `create_session` 5, `use_figma` 9. If `create_session` and `use_figma` count: 14 of 20.
 
-**December 2026 so far:** 4 calls: `whoami` 1 (exempt), `create_session` 1, `use_figma` 2. When the monthly limit resets is not stated, so it is unknown whether November's count carries over. Worst case (no reset, both kinds count): **17 of 20 used, 3 left**. If it reset on December 1: 3 of 20. Plan with the worst case until Figma says otherwise (a rate-limit error, or `whoami` after hitting it).
+**December 2026 so far:** 10 calls: `whoami` 2, `create_new_file` 1 and `generate_figma_design` 3 (all exempt), `create_session` 2, `use_figma` 2. When the monthly limit resets is not stated, so it is unknown whether November's count carries over. Worst case (no reset, both kinds count): **18 of 20 used, 2 left**. If it reset on December 1: 4 of 20. Plan with the worst case until Figma says otherwise (a rate-limit error, or `whoami` after hitting it).
+
+## Home page capture (outside the sync)
+
+[Portfolio Home – Playground](https://www.figma.com/design/2i5F3OpZyJEIdmMjzAsPxX) is a separate file in the owner's personal team, for the owner to experiment in. It holds a `generate_figma_design` capture of the home page (raw frames, not Library components or variables), so the Library-only rule above does not apply to it, and the sync never reads or writes it. The capture script was injected only in the browser, not added to the code.
 
 ## Sync
 

@@ -68,105 +68,120 @@
         "text": {
           "$type": "number",
           "$value": "{column.7}",
-          "$description": "Hero text columns"
+          "$description": "Unused since the hero recomposition (owner, after 8.5): the headline spans the full grid. Kept because the Figma Library has it; remove at the next Figma sync."
         },
         "media": {
           "$type": "number",
-          "$value": "{column.5}",
-          "$description": "Hero composition columns"
-        }
-      },
-      "frame": {
-        "max-width": {
-          "$value": "{size.560}",
-          "$description": "The hero composition is one square frame up to this width (spec v3 §3)"
+          "$value": "{column.7}",
+          "$description": "Hero composition columns, from breakpoint.desktop: the right side of the grid, behind the headline (owner, after 8.5)"
         }
       },
       "shape": {
-        "$description": "Hero shapes, placed and sized in % of the frame width so the composition scales as one unit (spec v3 §3 table).",
+        "$description": "Hero shapes, placed and sized in % of the frame width so the composition scales as one unit. Three shapes with clear strong / medium / weak weight (owner, after 8.5).",
         "lake": {
-          "$description": "Strong",
+          "$description": "Strong: the large lemon form behind the headline",
           "left": {
-            "$value": "{percent.26}"
+            "$value": "{percent.6}"
           },
           "top": {
-            "$value": "{percent.26}"
+            "$value": "{percent.3-8}"
           },
           "width": {
-            "$value": "{percent.78}"
+            "$value": "{percent.88}"
           },
           "rotate": {
             "$value": "{angle.0}"
           }
         },
-        "moon": {
-          "$description": "Medium",
-          "left": {
-            "$value": "{percent.9}"
-          },
-          "top": {
-            "$value": "{percent.52}"
-          },
-          "width": {
-            "$value": "{percent.28}"
-          },
-          "rotate": {
-            "$value": "{angle.24}"
-          }
-        },
         "sun": {
-          "$description": "Focal: touches the lake edge",
+          "$description": "Weak: the small vermilion sun at the lake's lower left edge",
           "left": {
-            "$value": "{percent.27}"
+            "$value": "{percent.3-8}"
           },
           "top": {
-            "$value": "{percent.20}"
+            "$value": "{percent.66}"
           },
           "width": {
-            "$value": "{percent.27}"
+            "$value": "{percent.20}"
           },
           "rotate": {
             "$value": "{angle.12}"
           }
         },
         "pebble": {
-          "$description": "Weak",
+          "$description": "Medium: the ultramarine pebble over the lake's right edge (owner, after 8.5)",
           "left": {
-            "$value": "{percent.80}"
+            "$value": "{percent.65}"
+          },
+          "top": {
+            "$value": "{percent.65}"
+          },
+          "width": {
+            "$value": "{percent.26}"
+          },
+          "rotate": {
+            "$value": "{angle.neg-12}"
+          }
+        }
+      },
+      "measure": {
+        "$value": "{measure.26}",
+        "$description": "Widest the hero supporting line gets: narrower than a lead paragraph, so it reads as a short column under the headline (owner, after 8.5)"
+      },
+      "underline": {
+        "height": {
+          "$value": "{size.20}",
+          "$description": "Height of the wavy ribbon line (Pattern ribbon-line) under one headline word (owner, after 8.5). TEMPORARY."
+        },
+        "offset": {
+          "$value": "{space.0-5}",
+          "$description": "How far the wavy line is pulled up toward its word, so it clears the next line (owner, after 8.5). TEMPORARY."
+        }
+      },
+      "mobile": {
+        "$description": "Below breakpoint.desktop (owner, after 8.5): only the lake, large behind the text, placed in % of the text block (left and width of its width, top of its height) so it takes no space of its own; the sun sits small above the headline.",
+        "lake": {
+          "left": {
+            "$value": "{percent.12}"
           },
           "top": {
             "$value": "{percent.6}"
           },
           "width": {
-            "$value": "{percent.12}"
+            "$value": "{percent.140}"
           },
-          "rotate": {
-            "$value": "{angle.neg-12}"
+          "max-width": {
+            "$value": "{size.480}",
+            "$description": "The mobile lake never grows past this, so on wider phones and small tablets it stays inside the hero instead of running into the next section. TEMPORARY."
           }
         },
-        "fragment": {
-          "$description": "Weakest",
-          "left": {
-            "$value": "{percent.8}"
-          },
-          "top": {
-            "$value": "{percent.88}"
-          },
+        "sun": {
           "width": {
-            "$value": "{percent.3-8}"
+            "$value": "{size.44}",
+            "$description": "The sun above the headline; also its touch target (it is the pause button). TEMPORARY."
           },
-          "rotate": {
-            "$value": "{angle.20}"
+          "offset": {
+            "$value": "{space.1}",
+            "$description": "How far the sun is pulled left so the drawn shape, not its touch target, lines up with the page margin (owner, after 8.5). TEMPORARY."
           }
         }
       },
-      "ask": {
-        "$description": "Center point of the Ask about me button on the lake, in % of the frame (spec v3 §3: about 66% / 65%).",
-        "left": {
-          "$value": "{percent.66}"
-        },
-        "top": {
-          "$value": "{percent.65}"
+      "compact": {
+        "$description": "Hero in Highlights (owner, after 8.5): short, so the cases show on the first screen. Only the lake stays: from breakpoint.desktop larger, moved up and right so it runs off the top and the right edge behind the headline like a background; the Work band covers what falls below the hero. Below breakpoint.desktop it stays as in Deep dive.",
+        "lake": {
+          "scale": {
+            "$type": "number",
+            "$value": "{motion.scale.120}",
+            "$description": "The lake's size in Highlights, as a factor of its Deep dive size. TEMPORARY."
+          },
+          "shift-x": {
+            "$value": "{percent.40}",
+            "$description": "How far right the lake moves, as a share of its own width. TEMPORARY."
+          },
+          "shift-y": {
+            "$value": "{percent.28}",
+            "$description": "How far up the lake moves, as a share of its own height. TEMPORARY."
+          }
         }
       }
     },
@@ -270,7 +285,11 @@
     "$type": "dimension",
     "desktop": {
       "$value": "{breakpoint.768}",
-      "$description": "The only breakpoint: below it the mobile layout. Card grids don't use it; they drop columns by card min width."
+      "$description": "The main breakpoint: below it the mobile layout. Card grids don't use it; they drop columns by card min width."
+    },
+    "wide": {
+      "$value": "{breakpoint.1200}",
+      "$description": "Hero only (owner, after 8.5): below it the sun sits above the headline and the supporting line takes the primary text color, because in the narrow desktop layout the shapes run into the text."
     }
   }
 }

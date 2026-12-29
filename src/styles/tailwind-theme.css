@@ -4,7 +4,7 @@
  */
 
 /* Tailwind theme: tokens only (docs/tokens.md → Tailwind). Class = utility + token name, e.g. bg-color-background-page. */
-/* No theme namespace in Tailwind, use the variable shorthand: --angle-0, --angle-12, --angle-20, --angle-24, --angle-neg-12, --column-4, --column-5, --column-7, --column-8, --column-12, --motion-duration-short, --motion-duration-medium, --motion-duration-medium-long, --motion-duration-long, --motion-duration-ambient, --motion-scale-60, --motion-interaction-duration, --motion-playful-wiggle-duration, --motion-playful-spin-duration, --motion-playful-rotate-duration, --motion-fold-duration, --motion-fold-scale, --motion-highlight-duration, --motion-movement-duration, --border-width-1, --border-width-2, --border-width-1-5, --border-width-default, --border-width-strong, --layout-grid-columns, --layout-hero-span-text, --layout-hero-span-media, --layout-hero-shape-lake-rotate, --layout-hero-shape-moon-rotate, --layout-hero-shape-sun-rotate, --layout-hero-shape-pebble-rotate, --layout-hero-shape-fragment-rotate, --layout-split-span-heading, --layout-split-span-content, --focus-ring-width, --focus-ring-offset, --ask-chat-composer-border-width, --ask-chat-focus-ring-width, --ask-chat-focus-ring-offset, --button-border-width, --button-focus-ring-width, --button-focus-ring-offset, --button-transition-duration, --card-border-width, --dialog-border-width, --reading-controller-focus-ring-width, --reading-controller-focus-ring-offset, --reading-controller-transition-duration, --reading-controller-slide-transition-duration, --shape-wiggle-duration, --shape-spin-duration, --shape-rotate-duration, --site-header-border-width, --site-header-divider-border-width, --site-header-focus-ring-width, --site-header-focus-ring-offset, --site-header-transition-duration, --site-header-fold-duration, --site-header-fold-scale, --site-header-highlight-transition-duration, --site-header-menu-duration, --tag-border-width */
+/* No theme namespace in Tailwind, use the variable shorthand: --angle-0, --angle-12, --angle-20, --angle-24, --angle-neg-12, --column-4, --column-5, --column-7, --column-8, --column-12, --motion-duration-tick, --motion-duration-short, --motion-duration-medium, --motion-duration-medium-long, --motion-duration-long, --motion-duration-ambient, --motion-scale-60, --motion-scale-120, --motion-interaction-duration, --motion-playful-wiggle-duration, --motion-playful-spin-duration, --motion-playful-rotate-duration, --motion-fold-duration, --motion-fold-scale, --motion-highlight-duration, --motion-movement-duration, --motion-swap-duration, --motion-swap-exit-duration, --motion-swap-stagger, --motion-swap-scale, --border-width-1, --border-width-2, --border-width-1-5, --border-width-default, --border-width-strong, --layout-grid-columns, --layout-hero-span-text, --layout-hero-span-media, --layout-hero-shape-lake-rotate, --layout-hero-shape-sun-rotate, --layout-hero-shape-pebble-rotate, --layout-hero-compact-lake-scale, --layout-split-span-heading, --layout-split-span-content, --focus-ring-width, --focus-ring-offset, --ask-chat-composer-border-width, --ask-chat-focus-ring-width, --ask-chat-focus-ring-offset, --button-border-width, --button-focus-ring-width, --button-focus-ring-offset, --button-transition-duration, --card-border-width, --dialog-border-width, --reading-controller-focus-ring-width, --reading-controller-focus-ring-offset, --reading-controller-transition-duration, --reading-controller-slide-transition-duration, --shape-wiggle-duration, --shape-spin-duration, --shape-rotate-duration, --site-header-border-width, --site-header-divider-border-width, --site-header-focus-ring-width, --site-header-focus-ring-offset, --site-header-transition-duration, --site-header-fold-duration, --site-header-fold-scale, --site-header-highlight-transition-duration, --site-header-menu-duration, --tag-border-width */
 @theme inline {
   --*: initial;
   --color-color-warm-50: var(--color-warm-50);
@@ -63,7 +63,9 @@
   --spacing-percent-78: var(--percent-78);
   --spacing-percent-80: var(--percent-80);
   --spacing-percent-88: var(--percent-88);
+  --spacing-percent-140: var(--percent-140);
   --spacing-percent-3-8: var(--percent-3-8);
+  --spacing-measure-26: var(--measure-26);
   --spacing-measure-34: var(--measure-34);
   --spacing-measure-40: var(--measure-40);
   --aspect-ratio-16-9: var(--ratio-16-9);
@@ -80,6 +82,8 @@
   --ease-motion-fold-easing: var(--motion-fold-easing);
   --ease-motion-highlight-easing: var(--motion-highlight-easing);
   --ease-motion-movement-easing: var(--motion-movement-easing);
+  --ease-motion-swap-exit-easing: var(--motion-swap-exit-easing);
+  --ease-motion-swap-enter-easing: var(--motion-swap-enter-easing);
   --radius-radius-sm: var(--radius-sm);
   --radius-radius-md: var(--radius-md);
   --radius-radius-lg: var(--radius-lg);
@@ -109,6 +113,7 @@
   --spacing-size-control-min-height-md: var(--size-control-min-height-md);
   --spacing-size-icon-sm: var(--size-icon-sm);
   --spacing-size-icon-md: var(--size-icon-md);
+  --spacing-size-icon-lg: var(--size-icon-lg);
   --spacing-size-marker: var(--size-marker);
   --spacing-size-marker-lg: var(--size-marker-lg);
   --spacing-size-logo: var(--size-logo);
@@ -126,6 +131,7 @@
   --spacing-space-18: var(--space-18);
   --spacing-space-20: var(--space-20);
   --spacing-space-24: var(--space-24);
+  --spacing-space-0-5: var(--space-0-5);
   --spacing-space-control-padding-x-sm: var(--space-control-padding-x-sm);
   --spacing-space-control-padding-x-md: var(--space-control-padding-x-md);
   --spacing-space-control-padding-y-sm: var(--space-control-padding-y-sm);
@@ -210,24 +216,26 @@
   --spacing-layout-card-min-width-sm: var(--layout-card-min-width-sm);
   --spacing-layout-card-media-width: var(--layout-card-media-width);
   --spacing-layout-panel-max-width: var(--layout-panel-max-width);
-  --spacing-layout-hero-frame-max-width: var(--layout-hero-frame-max-width);
   --spacing-layout-hero-shape-lake-left: var(--layout-hero-shape-lake-left);
   --spacing-layout-hero-shape-lake-top: var(--layout-hero-shape-lake-top);
   --spacing-layout-hero-shape-lake-width: var(--layout-hero-shape-lake-width);
-  --spacing-layout-hero-shape-moon-left: var(--layout-hero-shape-moon-left);
-  --spacing-layout-hero-shape-moon-top: var(--layout-hero-shape-moon-top);
-  --spacing-layout-hero-shape-moon-width: var(--layout-hero-shape-moon-width);
   --spacing-layout-hero-shape-sun-left: var(--layout-hero-shape-sun-left);
   --spacing-layout-hero-shape-sun-top: var(--layout-hero-shape-sun-top);
   --spacing-layout-hero-shape-sun-width: var(--layout-hero-shape-sun-width);
   --spacing-layout-hero-shape-pebble-left: var(--layout-hero-shape-pebble-left);
   --spacing-layout-hero-shape-pebble-top: var(--layout-hero-shape-pebble-top);
   --spacing-layout-hero-shape-pebble-width: var(--layout-hero-shape-pebble-width);
-  --spacing-layout-hero-shape-fragment-left: var(--layout-hero-shape-fragment-left);
-  --spacing-layout-hero-shape-fragment-top: var(--layout-hero-shape-fragment-top);
-  --spacing-layout-hero-shape-fragment-width: var(--layout-hero-shape-fragment-width);
-  --spacing-layout-hero-ask-left: var(--layout-hero-ask-left);
-  --spacing-layout-hero-ask-top: var(--layout-hero-ask-top);
+  --spacing-layout-hero-measure: var(--layout-hero-measure);
+  --spacing-layout-hero-underline-height: var(--layout-hero-underline-height);
+  --spacing-layout-hero-underline-offset: var(--layout-hero-underline-offset);
+  --spacing-layout-hero-mobile-lake-left: var(--layout-hero-mobile-lake-left);
+  --spacing-layout-hero-mobile-lake-top: var(--layout-hero-mobile-lake-top);
+  --spacing-layout-hero-mobile-lake-width: var(--layout-hero-mobile-lake-width);
+  --spacing-layout-hero-mobile-lake-max-width: var(--layout-hero-mobile-lake-max-width);
+  --spacing-layout-hero-mobile-sun-width: var(--layout-hero-mobile-sun-width);
+  --spacing-layout-hero-mobile-sun-offset: var(--layout-hero-mobile-sun-offset);
+  --spacing-layout-hero-compact-lake-shift-x: var(--layout-hero-compact-lake-shift-x);
+  --spacing-layout-hero-compact-lake-shift-y: var(--layout-hero-compact-lake-shift-y);
   --spacing-layout-band-height: var(--layout-band-height);
   --spacing-layout-band-portrait-width: var(--layout-band-portrait-width);
   --spacing-layout-split-sticky-top: var(--layout-split-sticky-top);
@@ -414,7 +422,9 @@
 /* Breakpoints need literal values: media queries can't read var(). Variant = token name, e.g. breakpoint-desktop: */
 @theme {
   --breakpoint-breakpoint-768: 768px;
+  --breakpoint-breakpoint-1200: 1200px;
   --breakpoint-breakpoint-desktop: 768px;
+  --breakpoint-breakpoint-wide: 1200px;
 }
 
 /* Layout grids Tailwind can't write without an arbitrary value (scripts/lib/tailwind.mjs → tailwindUtilities). */

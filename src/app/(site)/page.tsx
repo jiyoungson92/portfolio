@@ -9,9 +9,11 @@ import { getAbout, getCaseSummaries, getContact, getHero, getHomeHowIWork, getSi
 import { AskTrigger } from "./ask";
 import { ContactEmail } from "./contact-email";
 import { ContentImageView } from "./content-image";
-import { HeroComposition } from "./hero-composition";
+import { HandDrawnArrowDown } from "./hero-arrow";
+import { HeroComposition, HeroSun } from "./hero-composition";
+import { HeroSwap } from "./hero-swap";
 import { ModeGate, SideProjectsGate } from "./reading-bits";
-import { cardGridLarge, container, dividedSection, plainList, sections, textLink } from "./layout-classes";
+import { cardGridLarge, container, dividedSection, focusRing, plainList, sections, textLink } from "./layout-classes";
 import { WorkIntroText, WorkList } from "./work-bits";
 
 // Home (design/prototype-spec.md §1). Content comes from content/ (docs/content.md).
@@ -67,6 +69,9 @@ function SideProjectCards({ projects }: { projects: SideProject[] }) {
   );
 }
 
+/** The headline word that gets the wavy underline (owner, after 8.5). If a headline doesn't have it, no underline. */
+const UNDERLINED_WORD = "curiosity";
+
 export default async function Home() {
   const [hero, cases, workIntro, sideProjects, homeHowIWork, about, contact] = await Promise.all([
     getHero(),
@@ -78,28 +83,59 @@ export default async function Home() {
     getContact(),
   ]);
   const highlighted = sideProjects.filter((p) => p.highlight);
+  const selectedCount = cases.filter((c) => c.featuredOrder !== null).length;
 
   return (
-    <main>
+    // overflow-x-clip: the hero shapes may run off the right edge of the screen without a sideways scroll.
+    <main className="overflow-x-clip">
       <div className={sections}>
-        <section aria-labelledby="hero-title" className={`${container} grid grid-cols-layout-grid-columns gap-layout-card-gap items-center pt-layout-section-gap`}>
-          <div className="col-span-(--layout-grid-columns) breakpoint-desktop:col-span-(--layout-hero-span-text) flex flex-col gap-space-stack-md">
-            <Text tone="secondary">{hero.eyebrow}</Text>
-            <Heading id="hero-title" level={1} size="hero">
-              {hero.headline}
-            </Heading>
-            <Text size="lg" className="max-w-layout-measure-lead">
-              {hero.supportingLine}
-            </Text>
-          </div>
-          <div className="col-span-(--layout-grid-columns) breakpoint-desktop:col-span-(--layout-hero-span-media) flex flex-col items-center gap-space-stack-md">
-            <HeroComposition>
-              <AskTrigger inverse />
-            </HeroComposition>
-          </div>
-        </section>
+        {/* Hero (owner, after 8.5). Deep dive: the headline across the full width, the supporting line, Ask about me
+            and the arrow to Work under it on the left; from breakpoint.desktop the shapes sit in the same grid row on
+            the right, behind the text. Highlights: a short headline and one line with a link to the selected cases;
+            only the lake stays, smaller, and the shapes take no height, so the cases show on the first screen.
+            Switching modes rebuilds the headline word by word (HeroSwap). The text column lets clicks through to the
+            sun button except on its own content. No eyebrow on screen (owner); content/hero.yaml keeps the value.
+            Below breakpoint.wide the sun sits above the headline, so the section starts closer to the header. */}
+        <HeroSwap
+          headlines={{ deep: hero.headline, highlights: hero.highlightsHeadline }}
+          underlined={UNDERLINED_WORD}
+          above={<HeroSun place="inline" />}
+          className={`${container} grid grid-cols-layout-grid-columns gap-layout-card-gap pt-layout-section-gap max-breakpoint-wide:pt-space-stack-lg`}
+          textClassName="relative z-10 col-span-(--layout-grid-columns) col-start-1 row-start-1 flex flex-col items-start gap-space-stack-md pointer-events-none [&>*]:pointer-events-auto"
+          shapesClassName="relative col-span-(--layout-grid-columns) max-breakpoint-desktop:col-start-1 breakpoint-desktop:col-span-(--layout-hero-span-media) breakpoint-desktop:-col-end-1 row-start-1 flex justify-center group-data-[mode=highlights]:h-[0]"
+          shapes={<HeroComposition />}
+          extras={{
+            deep: (
+              <>
+                {/* Below breakpoint.wide the lake can sit behind this text, where the muted tone falls under 4.5:1
+                    (3.91:1 on lemon), so it takes the primary text color there. */}
+                <Text size="lg" tone="secondary" className="max-w-layout-hero-measure max-breakpoint-wide:text-color-text-primary">
+                  {hero.supportingLine}
+                </Text>
+                <AskTrigger />
+                <a
+                  href="#work"
+                  aria-label="Go to Work"
+                  className={`flex items-center justify-center min-w-size-control-min-height-md min-h-size-control-min-height-md rounded-radius-control text-shape-color-2 hover:text-color-interactive-hover transition-colors duration-(--motion-interaction-duration) ease-motion-interaction-easing ${focusRing}`}
+                >
+                  <HandDrawnArrowDown />
+                </a>
+              </>
+            ),
+            // Highlights (owner, after 8.5): where you are now, then the selected cases right below.
+            highlights: (
+              <Text size="lg">
+                {hero.highlightsLine} ·{" "}
+                <a href="#work" className={textLink}>
+                  {selectedCount} selected cases ↓
+                </a>
+              </Text>
+            ),
+          }}
+        />
 
-        <section id="work" aria-labelledby="work-title" className="bg-color-background-subtle py-layout-section-gap">
+        {/* relative: the band paints over the hero lake where it runs below the hero (Highlights). */}
+        <section id="work" aria-labelledby="work-title" className="relative bg-color-background-subtle py-layout-section-gap">
           <div className={`${container} flex flex-col gap-layout-card-gap`}>
             <div className="flex flex-col gap-space-stack-xs">
               <Heading id="work-title" level={2} size="section">

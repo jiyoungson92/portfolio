@@ -32,23 +32,27 @@
   --percent-78: 78%;
   --percent-80: 80%;
   --percent-88: 88%;
+  --percent-140: 140%;
   --percent-3-8: 3.8%;
   --angle-0: 0deg;
   --angle-12: 12deg;
   --angle-20: 20deg;
   --angle-24: 24deg;
   --angle-neg-12: -12deg;
+  --measure-26: 26em;
   --measure-34: 34em;
   --measure-40: 40em;
   --ratio-16-9: 16 / 9;
   --ratio-16-10: 16 / 10;
   --blur-16: 16px; /** spec v3: header pill backdrop blur. */
   --breakpoint-768: 768px;
+  --breakpoint-1200: 1200px;
   --column-4: 4;
   --column-5: 5;
   --column-7: 7;
   --column-8: 8;
   --column-12: 12;
+  --motion-duration-tick: 0.03s; /** The step between items that move one after another (hero word tiles). */
   --motion-duration-short: 0.15s;
   --motion-duration-medium: 0.35s;
   --motion-duration-medium-long: 0.45s; /** Owner's choice for the reading-controller puck (Step 8.1). */
@@ -58,6 +62,7 @@
   --motion-easing-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /** Overshooting ease for one springy movement. TEMPORARY. */
   --motion-easing-linear: cubic-bezier(0, 0, 1, 1); /** Constant speed, for continuous loops. */
   --motion-scale-60: 0.6;
+  --motion-scale-120: 1.2;
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 16px;
@@ -95,6 +100,7 @@
   --space-18: 4.5rem;
   --space-20: 5rem;
   --space-24: 6rem;
+  --space-0-5: 0.125rem;
   --font-family-chelsea-market: var(--font-chelsea-market), Georgia, serif; /** Chelsea Market (next/font variable from src/app/fonts.ts) with a fallback stack. */
   --font-family-bricolage-grotesque: var(--font-bricolage-grotesque), system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; /** Bricolage Grotesque (next/font variable) with a fallback stack. */
   --font-family-inter: var(--font-inter), system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; /** Inter (next/font variable) with a fallback stack. */
@@ -155,7 +161,8 @@
   --color-shape-3: var(--color-lemon-500);
   --color-shape-4: var(--color-viridian-500);
   --blur-translucent: var(--blur-16); /** Backdrop blur behind translucent bars (color.background.translucent). TEMPORARY. */
-  --breakpoint-desktop: var(--breakpoint-768); /** The only breakpoint: below it the mobile layout. Card grids don't use it; they drop columns by card min width. */
+  --breakpoint-desktop: var(--breakpoint-768); /** The main breakpoint: below it the mobile layout. Card grids don't use it; they drop columns by card min width. */
+  --breakpoint-wide: var(--breakpoint-1200); /** Hero only (owner, after 8.5): below it the sun sits above the headline and the supporting line takes the primary text color, because in the narrow desktop layout the shapes run into the text. */
   --motion-interaction-duration: var(--motion-duration-short); /** Hover and other direct interactions */
   --motion-interaction-easing: var(--motion-easing-standard);
   --motion-playful-wiggle-duration: var(--motion-duration-medium); /** Paper-like wiggle on hover (decorative shapes) */
@@ -171,6 +178,12 @@
   --motion-highlight-easing: var(--motion-easing-standard);
   --motion-movement-duration: var(--motion-duration-medium-long); /** Moving a thing to a new place (reading switch selection). Off under reduced motion. */
   --motion-movement-easing: var(--motion-easing-spring);
+  --motion-swap-duration: var(--motion-duration-medium); /** One word arriving, and the shared words sliding. */
+  --motion-swap-exit-duration: var(--motion-duration-short); /** One word folding away: quicker than arriving, so the whole swap stays under a second. */
+  --motion-swap-stagger: var(--motion-duration-tick); /** Delay between one word and the next. */
+  --motion-swap-exit-easing: var(--motion-easing-standard);
+  --motion-swap-enter-easing: var(--motion-easing-spring); /** A small overshoot, so each word clicks into place. */
+  --motion-swap-scale: var(--motion-scale-60); /** How small a word gets as it folds away or before it arrives. */
   --radius-control: var(--radius-pill); /** Small interactive controls such as buttons: pill (fully rounded ends) */
   --radius-container: var(--radius-lg); /** Large containers such as cards */
   --radius-logo: var(--radius-sm); /** Corners of a company logo next to an Experience entry (owner, after 8.5: 4px). */
@@ -180,6 +193,7 @@
   --size-control-min-height-md: var(--size-44); /** Minimum touch target for medium controls */
   --size-icon-sm: var(--size-16); /** Icons beside a small label, e.g. the shape in a Tag. TEMPORARY. */
   --size-icon-md: var(--size-20); /** Small inline icons (close, send, chat). TEMPORARY. */
+  --size-icon-lg: var(--size-40); /** A large hand-drawn icon that is a control's only content, e.g. the hero arrow to Work. TEMPORARY. */
   --size-marker: var(--size-8); /** Small dot marking a position, e.g. timeline rows. TEMPORARY. */
   --size-marker-lg: var(--size-20); /** Larger marker for milestones, e.g. the lemon pebble of a Selected case on the timeline. TEMPORARY. */
   --size-logo: var(--size-28); /** Company logo next to an Experience entry (spec v3 §8: 28px). */
@@ -239,31 +253,32 @@
   --layout-card-media-width: var(--percent-40); /** Share of a horizontal card taken by its media, from breakpoint.desktop (owner, 8.3b: 40%). */
   --layout-panel-max-width: var(--size-480); /** Floating panels and dialogs on wide screens (reading controller, Ask). TEMPORARY. */
   --layout-grid-columns: var(--column-12); /** Columns of the page grid (from breakpoint.desktop up) */
-  --layout-hero-span-text: var(--column-7); /** Hero text columns */
-  --layout-hero-span-media: var(--column-5); /** Hero composition columns */
-  --layout-hero-frame-max-width: var(--size-560); /** The hero composition is one square frame up to this width (spec v3 §3) */
-  --layout-hero-shape-lake-left: var(--percent-26);
-  --layout-hero-shape-lake-top: var(--percent-26);
-  --layout-hero-shape-lake-width: var(--percent-78);
+  --layout-hero-span-text: var(--column-7); /** Unused since the hero recomposition (owner, after 8.5): the headline spans the full grid. Kept because the Figma Library has it; remove at the next Figma sync. */
+  --layout-hero-span-media: var(--column-7); /** Hero composition columns, from breakpoint.desktop: the right side of the grid, behind the headline (owner, after 8.5) */
+  --layout-hero-shape-lake-left: var(--percent-6);
+  --layout-hero-shape-lake-top: var(--percent-3-8);
+  --layout-hero-shape-lake-width: var(--percent-88);
   --layout-hero-shape-lake-rotate: var(--angle-0);
-  --layout-hero-shape-moon-left: var(--percent-9);
-  --layout-hero-shape-moon-top: var(--percent-52);
-  --layout-hero-shape-moon-width: var(--percent-28);
-  --layout-hero-shape-moon-rotate: var(--angle-24);
-  --layout-hero-shape-sun-left: var(--percent-27);
-  --layout-hero-shape-sun-top: var(--percent-20);
-  --layout-hero-shape-sun-width: var(--percent-27);
+  --layout-hero-shape-sun-left: var(--percent-3-8);
+  --layout-hero-shape-sun-top: var(--percent-66);
+  --layout-hero-shape-sun-width: var(--percent-20);
   --layout-hero-shape-sun-rotate: var(--angle-12);
-  --layout-hero-shape-pebble-left: var(--percent-80);
-  --layout-hero-shape-pebble-top: var(--percent-6);
-  --layout-hero-shape-pebble-width: var(--percent-12);
+  --layout-hero-shape-pebble-left: var(--percent-65);
+  --layout-hero-shape-pebble-top: var(--percent-65);
+  --layout-hero-shape-pebble-width: var(--percent-26);
   --layout-hero-shape-pebble-rotate: var(--angle-neg-12);
-  --layout-hero-shape-fragment-left: var(--percent-8);
-  --layout-hero-shape-fragment-top: var(--percent-88);
-  --layout-hero-shape-fragment-width: var(--percent-3-8);
-  --layout-hero-shape-fragment-rotate: var(--angle-20);
-  --layout-hero-ask-left: var(--percent-66);
-  --layout-hero-ask-top: var(--percent-65);
+  --layout-hero-measure: var(--measure-26); /** Widest the hero supporting line gets: narrower than a lead paragraph, so it reads as a short column under the headline (owner, after 8.5) */
+  --layout-hero-underline-height: var(--size-20); /** Height of the wavy ribbon line (Pattern ribbon-line) under one headline word (owner, after 8.5). TEMPORARY. */
+  --layout-hero-underline-offset: var(--space-0-5); /** How far the wavy line is pulled up toward its word, so it clears the next line (owner, after 8.5). TEMPORARY. */
+  --layout-hero-mobile-lake-left: var(--percent-12);
+  --layout-hero-mobile-lake-top: var(--percent-6);
+  --layout-hero-mobile-lake-width: var(--percent-140);
+  --layout-hero-mobile-lake-max-width: var(--size-480); /** The mobile lake never grows past this, so on wider phones and small tablets it stays inside the hero instead of running into the next section. TEMPORARY. */
+  --layout-hero-mobile-sun-width: var(--size-44); /** The sun above the headline; also its touch target (it is the pause button). TEMPORARY. */
+  --layout-hero-mobile-sun-offset: var(--space-1); /** How far the sun is pulled left so the drawn shape, not its touch target, lines up with the page margin (owner, after 8.5). TEMPORARY. */
+  --layout-hero-compact-lake-scale: var(--motion-scale-120); /** The lake's size in Highlights, as a factor of its Deep dive size. TEMPORARY. */
+  --layout-hero-compact-lake-shift-x: var(--percent-40); /** How far right the lake moves, as a share of its own width. TEMPORARY. */
+  --layout-hero-compact-lake-shift-y: var(--percent-28); /** How far up the lake moves, as a share of its own height. TEMPORARY. */
   --layout-band-height: var(--size-fluid-300-480); /** Band height: ~300px on a phone, 480px on wide screens (spec: 340 → 480, mobile ~300). TEMPORARY. */
   --layout-band-portrait-width: var(--size-fluid-120-280); /** Pebble-shaped portrait on the band's right. TEMPORARY. */
   --layout-split-span-heading: var(--column-4); /** Heading columns */

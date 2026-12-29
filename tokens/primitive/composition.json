@@ -49,6 +49,9 @@
     },
     "88": {
       "$value": "88%"
+    },
+    "140": {
+      "$value": "140%"
     }
   },
   "angle": {
@@ -73,6 +76,9 @@
   "measure": {
     "$type": "dimension",
     "$description": "Line lengths in em, so they follow the text size.",
+    "26": {
+      "$value": "26em"
+    },
     "34": {
       "$value": "34em"
     },

@@ -35,7 +35,7 @@ The shape language: abstract, nature-inspired cut-paper forms used as decoration
 | --- | --- | --- |
 | `ribbon` | Wavy stripes, one color; each row varies slightly in thickness and wave | Shape color on paper, or paper on a shape color |
 | `pebble` | A pebble in every other cell, with small offsets in size, angle and position | Shape color on paper, or tone-on-tone |
-| `ribbon-line` | One continuous wavy stripe, like one row of `ribbon`, in a thin band (owner, 8.4a: the end of a case story, 32px, viridian; 8.4b: also in ultramarine between the case header and the Deep dive body). The band keeps its height; a wider band shows more of the wave | Shape color on paper |
+| `ribbon-line` | One continuous wavy stripe, like one row of `ribbon`, in a thin band (owner, 8.4a: the end of a case story, 32px, viridian; 8.4b: also in ultramarine between the case header and the Deep dive body). The band keeps its height; a wider band shows more of the wave. After 8.5 (owner): also under the hero headline word, over the lake, with no background | Shape color on paper, or shape color with no background (`background="none"`) over another surface |
 
 Patterns are **generated from a `seed`** (`src/components/Pattern/generate.ts`), so the same seed gives the same pattern on every render, on the server and in the browser. Change the seed for a different arrangement.
 

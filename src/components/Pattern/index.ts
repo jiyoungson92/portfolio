@@ -1,2 +1,2 @@
 export { Pattern } from "./Pattern";
-export type { PatternMotif, PatternProps } from "./Pattern";
+export type { PatternBackground, PatternMotif, PatternProps } from "./Pattern";

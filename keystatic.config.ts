@@ -240,6 +240,13 @@ export default config({
         eyebrow: fields.text({ label: "Eyebrow", ...required }),
         headline: fields.text({ label: "Headline (one-sentence introduction)", multiline: true, ...required }),
         supportingLine: fields.text({ label: "Supporting line", description: "One or two sentences under the headline.", multiline: true, ...required }),
+        highlightsHeadline: fields.text({
+          label: "Headline in Highlights",
+          description: "The short version: who you are, what you bring. Words it shares with the headline stay in place when the reader switches modes.",
+          multiline: true,
+          ...required,
+        }),
+        highlightsLine: fields.text({ label: "Line under it in Highlights", description: "Where you are now. The number of selected cases and a link to them follow it.", ...required }),
       },
     }),
     work: singleton({

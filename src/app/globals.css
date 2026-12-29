@@ -17,3 +17,19 @@
 @import "../components/Shape/Shape.css";
 /* Header pill: safe-area utilities (bottom-site-header-safe, pb-page-safe-bottom). */
 @import "../components/SiteHeader/SiteHeader.css";
+
+/* Hero underline (owner, after 8.5): the wavy ribbon line under one headline word reveals from the left once, like the
+   header highlighter (motion.highlight). Used as motion-safe:animate-hero-underline, so under reduced motion it is
+   simply there. Only 0 and 100% are written directly (reset values). */
+@utility animate-hero-underline {
+  animation: hero-underline-reveal var(--motion-highlight-duration) var(--motion-highlight-easing) both;
+}
+
+@keyframes hero-underline-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}

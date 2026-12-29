@@ -83,6 +83,38 @@
         "$type": "cubicBezier",
         "$value": "{motion.easing.spring}"
       }
+    },
+    "swap": {
+      "$description": "Hero headline swap between reading modes (owner, after 8.5): words leave and arrive one by one like bricks, the shared words slide to their new places. Instant under reduced motion.",
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.medium}",
+        "$description": "One word arriving, and the shared words sliding."
+      },
+      "exit-duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.short}",
+        "$description": "One word folding away: quicker than arriving, so the whole swap stays under a second."
+      },
+      "stagger": {
+        "$type": "duration",
+        "$value": "{motion.duration.tick}",
+        "$description": "Delay between one word and the next."
+      },
+      "exit-easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.standard}"
+      },
+      "enter-easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.spring}",
+        "$description": "A small overshoot, so each word clicks into place."
+      },
+      "scale": {
+        "$type": "number",
+        "$value": "{motion.scale.60}",
+        "$description": "How small a word gets as it folds away or before it arrives."
+      }
     }
   }
 }

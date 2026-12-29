@@ -7,13 +7,19 @@ import { PATTERN_VIEWBOX, RIBBON_LINE_VIEWBOX, pebbleCheck, ribbonLine, ribbonSt
 
 export type PatternMotif = "ribbon" | "pebble" | "ribbon-line";
 
+/** What a pattern sits on: a pattern color, or "none" (no background; the motif sits on whatever is behind it). */
+export type PatternBackground = PatternColor | "none";
+
 export type PatternProps = Omit<SVGAttributes<SVGSVGElement>, "color" | "children"> & {
   /** The one motif: ribbon (wavy stripes), pebble (loose check) or ribbon-line (one wavy stripe, for a thin band). Never mixed. */
   motif: PatternMotif;
   /** Motif color. Default: "color.shape.1". */
   foreground?: PatternColor;
-  /** Background color. Default: "color.background.page" (paper). */
-  background?: PatternColor;
+  /**
+   * Background color, or "none" for no background: only the motif is drawn and whatever is behind the pattern shows
+   * through, e.g. a ribbon line under a headline word that sits over the hero shapes. Default: "color.background.page" (paper).
+   */
+  background?: PatternBackground;
   /** Same seed → same pattern on every render. Default: 1. */
   seed?: number;
   /** Small surprise: each pebble wiggles on hover. Off under prefers-reduced-motion. Default: false. */
@@ -29,6 +35,7 @@ export type PatternProps = Omit<SVGAttributes<SVGSVGElement>, "color" | "childre
  *
  * **Use when** a surface needs texture: a section background, a card media placeholder, a band
  * between sections. Variants: shape color on paper, paper on a shape color, or tone-on-tone.
+ * `background="none"` draws only the motif, for a ribbon line that sits over another surface (e.g. under a hero word).
  *
  * **Don't use when** text sits directly on it (it hurts legibility), or you need more than one motif.
  * Use a plain token background instead.
@@ -60,7 +67,7 @@ export function Pattern({
       style={style}
       {...rest}
     >
-      <rect className={PATTERN_FILL_CLASS[background]} width={width} height={height} />
+      {background === "none" ? null : <rect className={PATTERN_FILL_CLASS[background]} width={width} height={height} />}
       <g className={PATTERN_FILL_CLASS[foreground]}>
         {line ? (
           <path d={ribbonLine(seed)} />
