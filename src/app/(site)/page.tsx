@@ -69,7 +69,7 @@ function SideProjectCards({ projects }: { projects: SideProject[] }) {
 }
 
 /** The headline word that gets the wavy underline (owner, after 8.5). If the headline no longer has it, no underline. */
-const UNDERLINED_WORD = "complicated";
+const UNDERLINED_WORD = "curiosity";
 
 /**
  * The hero headline with a wavy ultramarine ribbon line (Pattern ribbon-line) under one word. The line reveals from
@@ -114,7 +114,8 @@ export default async function Home() {
             No eyebrow on screen (owner); content/hero.yaml keeps the value. */}
         <section aria-labelledby="hero-title" className={`${container} grid grid-cols-layout-grid-columns gap-layout-card-gap pt-layout-section-gap`}>
           <div className="relative z-10 col-span-(--layout-grid-columns) breakpoint-desktop:col-start-1 breakpoint-desktop:row-start-1 flex flex-col items-start gap-space-stack-md pointer-events-none [&>*]:pointer-events-auto">
-            <Heading id="hero-title" level={1} size="hero">
+            {/* A little more room under the headline than between the items below it (owner, after 8.5). */}
+            <Heading id="hero-title" level={1} size="hero" className="mb-space-stack-md">
               <HeroHeadline text={hero.headline} />
             </Heading>
             <Text size="lg" tone="secondary" className="max-w-layout-hero-measure">

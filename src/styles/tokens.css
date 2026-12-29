@@ -253,8 +253,8 @@
   --layout-hero-shape-sun-width: var(--percent-20);
   --layout-hero-shape-sun-rotate: var(--angle-12);
   --layout-hero-shape-pebble-left: var(--percent-66);
-  --layout-hero-shape-pebble-top: var(--percent-66);
-  --layout-hero-shape-pebble-width: var(--percent-28);
+  --layout-hero-shape-pebble-top: var(--percent-40);
+  --layout-hero-shape-pebble-width: var(--percent-26);
   --layout-hero-shape-pebble-rotate: var(--angle-neg-12);
   --layout-hero-measure: var(--measure-26); /** Widest the hero supporting line gets: narrower than a lead paragraph, so it reads as a short column under the headline (owner, after 8.5) */
   --layout-hero-underline-height: var(--size-20); /** Height of the wavy ribbon line (Pattern ribbon-line) under one headline word (owner, after 8.5). TEMPORARY. */

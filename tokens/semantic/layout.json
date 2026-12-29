@@ -115,15 +115,15 @@
           }
         },
         "pebble": {
-          "$description": "Medium: the ultramarine pebble on the lake's lower right edge",
+          "$description": "Medium: the ultramarine pebble over the lake's right edge (owner, after 8.5)",
           "left": {
             "$value": "{percent.66}"
           },
           "top": {
-            "$value": "{percent.66}"
+            "$value": "{percent.40}"
           },
           "width": {
-            "$value": "{percent.28}"
+            "$value": "{percent.26}"
           },
           "rotate": {
             "$value": "{angle.neg-12}"
