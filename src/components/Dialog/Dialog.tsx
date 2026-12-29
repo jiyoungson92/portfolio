@@ -20,8 +20,14 @@ export type DialogProps = {
   /** Extra classes for the dialog box (layout only). */
   className?: string;
   /** The element the dialog grows out of when it opens and shrinks back into when it closes, e.g. the Ask bar. Default: none (no animation). */
-  origin?: HTMLElement | null;
+  origin?: DialogOrigin;
+  /** Keep one height (`dialog.height`, capped by the viewport) however much content there is, e.g. a conversation that scrolls inside. Default: false (as tall as its content). */
+  fixedHeight?: boolean;
 };
+
+/** The element a dialog grows out of, or a function read on open and again on close, for an origin that changes meanwhile (the AskBar folds back into its pill while the dialog is open). */
+export type DialogOrigin = HTMLElement | null | (() => HTMLElement | null);
+const resolve = (origin: DialogOrigin | undefined) => (typeof origin === "function" ? origin() : (origin ?? null));
 
 /** Motion values from the tokens (dialog.morph.*), read when a morph starts. */
 function morphTiming(phase: "open" | "close") {
@@ -106,14 +112,14 @@ const CLOSE =
  *
  * @import import { Dialog } from "@/components/Dialog";
  */
-export function Dialog({ open, onClose, title, description, closeLabel = "Close", children, className, origin }: DialogProps) {
+export function Dialog({ open, onClose, title, description, closeLabel = "Close", children, className, origin, fixedHeight = false }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const running = useRef<Animation[]>([]);
   const closing = useRef(false);
   // The origin it opened from, so it shrinks back into the same element.
-  const openedFrom = useRef<HTMLElement | null>(null);
+  const openedFrom = useRef<DialogOrigin>(null);
   const titleId = useId();
   const descriptionId = useId();
 
@@ -134,12 +140,12 @@ export function Dialog({ open, onClose, title, description, closeLabel = "Close"
         openedFrom.current = origin ?? null;
         dialog.showModal();
       }
-      running.current = morph(dialog, contentRef.current, openedFrom.current, "open");
+      running.current = morph(dialog, contentRef.current, resolve(openedFrom.current), "open");
       const first = dialog.querySelector<HTMLElement>("[data-autofocus]") ?? dialog.querySelector<HTMLElement>("button");
       first?.focus();
     } else if (!open && dialog.open && !closing.current) {
       stop(); // Closing while it is still growing: shrink from where it is.
-      const shrink = morph(dialog, contentRef.current, openedFrom.current, "close");
+      const shrink = morph(dialog, contentRef.current, resolve(openedFrom.current), "close");
       if (shrink.length === 0) {
         dialog.close();
         return;
@@ -167,7 +173,11 @@ export function Dialog({ open, onClose, title, description, closeLabel = "Close"
     const dialog = ref.current;
     if (!dialog) return;
     const closed = () => {
-      opener.current?.focus();
+      // The opener may be gone (a suggestion chip of a bar that has folded back) or never focused (Safari doesn't
+      // focus buttons on click): then focus the origin.
+      const o = opener.current;
+      const back = o?.isConnected && o !== document.body ? o : (resolve(openedFrom.current) ?? o);
+      back?.focus();
       opener.current = null;
       onCloseRef.current();
     };
@@ -180,7 +190,7 @@ export function Dialog({ open, onClose, title, description, closeLabel = "Close"
       ref={ref}
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
-      className={cx(BOX, className)}
+      className={cx(BOX, fixedHeight && "h-dialog-height", className)}
       onKeyDown={(event) => {
         // Escape is handled here (not only by the native cancel), so it behaves the same for every keyboard source.
         if (event.key === "Escape") {
@@ -198,7 +208,7 @@ export function Dialog({ open, onClose, title, description, closeLabel = "Close"
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div ref={contentRef} className="flex flex-col gap-dialog-gap p-dialog-padding min-h-[0] overflow-y-auto">
+      <div ref={contentRef} className="flex flex-col flex-1 gap-dialog-gap p-dialog-padding min-h-[0] overflow-y-auto">
         <div className="flex items-start gap-dialog-gap">
           <div className="flex flex-col flex-1">
             <h2 id={titleId} className="m-[0] font-dialog-title-font-family font-dialog-title-font-weight text-dialog-title-font-size leading-dialog-title-line-height">

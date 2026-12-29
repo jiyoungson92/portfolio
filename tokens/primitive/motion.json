@@ -10,6 +10,10 @@
       "short": {
         "$value": "150ms"
       },
+      "medium-short": {
+        "$value": "250ms",
+        "$description": "Between short and medium: the AskBar word flip (owner: a bit faster than medium)."
+      },
       "medium": {
         "$value": "350ms"
       },

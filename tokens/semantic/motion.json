@@ -117,10 +117,10 @@
       }
     },
     "flip": {
-      "$description": "Words flipping in turn inside one place (AskBar's 'Ask about …', owner, Ask redesign). Stops after one round (WCAG 2.2.2: under 5s), replays on hover. Off under reduced motion.",
+      "$description": "AskBar's words flipping in turn, looping (owner). Pauses while the pill is hovered or focused, while it is off screen and while the tab is hidden; under reduced motion only the last word shows.",
       "duration": {
         "$type": "duration",
-        "$value": "{motion.duration.medium}",
+        "$value": "{motion.duration.medium-short}",
         "$description": "One word flipping out and the next flipping in."
       },
       "easing": {

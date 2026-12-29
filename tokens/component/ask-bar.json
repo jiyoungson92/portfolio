@@ -236,6 +236,14 @@
         "default": {
           "$value": "{color.text.primary}"
         }
+      },
+      "font-family": {
+        "$value": "{font.family.display}",
+        "$type": "fontFamily"
+      },
+      "font-weight": {
+        "$value": "{font.weight.display}",
+        "$type": "fontWeight"
       }
     },
     "marker-2": {
@@ -250,6 +258,14 @@
         "default": {
           "$value": "{color.interactive.inverse.default}"
         }
+      },
+      "font-family": {
+        "$value": "{font.family.heading}",
+        "$type": "fontFamily"
+      },
+      "font-weight": {
+        "$value": "{font.weight.heading}",
+        "$type": "fontWeight"
       }
     },
     "marker-3": {
@@ -264,6 +280,14 @@
         "default": {
           "$value": "{color.text.on-band}"
         }
+      },
+      "font-family": {
+        "$value": "{font.family.body}",
+        "$type": "fontFamily"
+      },
+      "font-weight": {
+        "$value": "{font.weight.body-strong}",
+        "$type": "fontWeight"
       }
     },
     "flip": {

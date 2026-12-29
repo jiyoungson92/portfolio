@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState, type R
 import { AskBar, type AskBarHandle } from "@/components/AskBar";
 import { AskChat, type AskMessage } from "@/components/AskChat";
 import { Button } from "@/components/Button";
-import { Dialog } from "@/components/Dialog";
+import { Dialog, type DialogOrigin } from "@/components/Dialog";
 import { ChatIcon } from "@/components/icons";
 
 // Ask about me (design/prototype-spec.md §7). On the home page it is inline (owner, Ask redesign): an "Ask about …"
@@ -16,7 +16,7 @@ const SUGGESTIONS = ["[placeholder] Suggested question 1", "[placeholder] Sugges
 const answer = () => "[placeholder] Canned answer. Real answers come in Step 8.6.";
 
 /** How Ask opens: a question to put in the field (not sent), a thread to start with, and the element it grows out of. */
-export type AskOpenOptions = { question?: string; messages?: AskMessage[]; origin?: HTMLElement | null };
+export type AskOpenOptions = { question?: string; messages?: AskMessage[]; origin?: DialogOrigin };
 type OpenAsk = (options?: AskOpenOptions) => void;
 
 /** `register`: the page's inline bar announces itself (null when it leaves), so `openAsk` opens it instead of the dialog. */
@@ -33,7 +33,7 @@ export function AskProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [question, setQuestion] = useState("");
   const [messages, setMessages] = useState<AskMessage[]>([]);
-  const [origin, setOrigin] = useState<HTMLElement | null>(null);
+  const [origin, setOrigin] = useState<DialogOrigin>(null);
   // A new conversation each time it opens.
   const [session, setSession] = useState(0);
   const inline = useRef<AskBarHandle | null>(null);
@@ -47,7 +47,7 @@ export function AskProvider({ children }: { children: ReactNode }) {
         if (inline.current && messages.length === 0) return inline.current.expand(question);
         setQuestion(question);
         setMessages(messages);
-        setOrigin(origin);
+        setOrigin(() => origin); // A function origin is stored, not called as an updater.
         setSession((n) => n + 1);
         setOpen(true);
       },
@@ -57,10 +57,10 @@ export function AskProvider({ children }: { children: ReactNode }) {
   return (
     <AskContext.Provider value={value}>
       {children}
-      <Dialog open={open} origin={origin} onClose={() => setOpen(false)} title="Ask about me" description="Answers come only from this portfolio and my CV.">
+      <Dialog open={open} origin={origin} fixedHeight onClose={() => setOpen(false)} title="Ask about me" description="Answers come only from this portfolio and my CV.">
         {/* Mounted from the first open on, so it shrinks away with the dialog; a new conversation each time. */}
         {session > 0 ? (
-          <AskChat key={session} suggestions={messages.length ? [] : SUGGESTIONS} answer={answer} initialDraft={question} initialMessages={messages} />
+          <AskChat key={session} suggestions={SUGGESTIONS} answer={answer} initialDraft={question} initialMessages={messages} />
         ) : null}
       </Dialog>
     </AskContext.Provider>
@@ -76,7 +76,7 @@ export function AskInline({ className }: { className?: string }) {
   useEffect(() => {
     if (!register) return;
     // A stable handle that always calls the bar's latest expand.
-    register({ expand: (question) => bar.current?.expand(question) });
+    register({ expand: (question) => bar.current?.expand(question), surface: () => bar.current?.surface() ?? null });
     return () => register(null);
   }, [register]);
   // The first question opens the dialog out of the bar, with the answer in it (owner: answers under the bar left
@@ -87,7 +87,7 @@ export function AskInline({ className }: { className?: string }) {
       topics={TOPICS}
       suggestions={SUGGESTIONS}
       answer={answer}
-      onAsk={(q, origin) => openAsk?.({ messages: [{ role: "question", text: q }, { role: "answer", text: answer() }], origin })}
+      onAsk={(q) => openAsk?.({ messages: [{ role: "question", text: q }, { role: "answer", text: answer() }], origin: () => bar.current?.surface() ?? null })}
       className={className}
     />
   );
@@ -97,7 +97,7 @@ export function AskInline({ className }: { className?: string }) {
 export function AskTrigger({ children = "Ask about me", inverse = false }: { children?: ReactNode; inverse?: boolean }) {
   const openAsk = useOpenAsk();
   return (
-    <Button variant={inverse ? "text-inverse" : "text"} onClick={() => openAsk()} className="gap-space-control-padding-y-md whitespace-nowrap">
+    <Button variant={inverse ? "text-inverse" : "text"} onClick={(e) => openAsk({ origin: e.currentTarget })} className="gap-space-control-padding-y-md whitespace-nowrap">
       <ChatIcon />
       {children}
     </Button>

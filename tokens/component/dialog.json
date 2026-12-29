@@ -31,8 +31,13 @@
       "$type": "dimension"
     },
     "max-width": {
-      "$value": "{layout.panel.max-width}",
+      "$value": "{layout.dialog.max-width}",
       "$type": "dimension"
+    },
+    "height": {
+      "$value": "{layout.dialog.height}",
+      "$type": "dimension",
+      "$description": "With fixedHeight: the dialog keeps this height and its content scrolls inside."
     },
     "text": {
       "$type": "color",

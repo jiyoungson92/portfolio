@@ -37,7 +37,7 @@ Styling is **Tailwind CSS 4 with only our tokens** (decision: `docs/decisions.md
 | Token type | Tailwind namespace | Example token → class |
 | --- | --- | --- |
 | color | `--color-*` | `button.primary.background.default` → `bg-button-primary-background-default`; `color.text.primary` → `text-color-text-primary` |
-| spacing, padding, gap, min-height, size (incl. `*.icon-size`), offset, max-width, `layout.*` (dimension) | `--spacing-*` | `button.padding-x.md` → `px-button-padding-x-md`; `layout.content.max-width` → `max-w-layout-content-max-width` |
+| spacing, padding, gap, min-height, height, size (incl. `*.icon-size`), offset, max-width, `layout.*` (dimension) | `--spacing-*` | `button.padding-x.md` → `px-button-padding-x-md`; `layout.content.max-width` → `max-w-layout-content-max-width` |
 | font size (`font.size.*`, `*.font-size.*`, `heading.size.*`, `text.size.*`) | `--text-*` | `heading.size.item` → `text-heading-size-item` |
 | font family | `--font-*` | `button.font-family` → `font-button-font-family` |
 | font weight | `--font-weight-*` | `button.font-weight` → `font-button-font-weight` |

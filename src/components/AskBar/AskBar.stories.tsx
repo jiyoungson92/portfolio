@@ -43,18 +43,18 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** At rest: the pill with the moon, "Ask about" and the words flipping in turn on their highlighters (one round, ending on the last; hover replays it). */
+/** At rest: the pill with the moon, "Ask about" and the words flipping in turn, each on its own highlighter and typeface, round and round (paused while hovered or focused). */
 export const Collapsed: Story = {};
 
 /** One word only: no flipping. */
 export const SingleTopic: Story = { args: { topics: ["me"] } };
 
-/** The flip runs one round and stops on the last word. */
-export const FlipRound: Story = {
+/** The flip loops: after the last word it starts again from the first. The test only checks that it moves on (timers in a background tab are slow). */
+export const FlipLoops: Story = {
   play: async ({ canvasElement }) => {
     const words = () => [...canvasElement.querySelectorAll("button [aria-hidden] > span")].map((el) => el.classList.contains("visible"));
     await expect(words()).toEqual([true, false, false]);
-    await waitFor(() => expect(words()).toEqual([false, false, true]), { timeout: 6000 });
+    await waitFor(() => expect(words()).toEqual([false, true, false]), { timeout: 8000 });
   },
 };
 

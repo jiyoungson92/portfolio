@@ -45,7 +45,7 @@ export const EnterAndShiftEnter: Story = {
     await userEvent.type(input, "first line{Shift>}{Enter}{/Shift}second line");
     await expect(input).toHaveValue("first line\nsecond line");
     await expect(args.answer).not.toHaveBeenCalled();
-    await userEvent.keyboard("{Enter}");
+    await userEvent.type(input, "{Enter}");
     await expect(args.answer).toHaveBeenCalledWith("first line\nsecond line");
     await expect(input).toHaveValue("");
   },

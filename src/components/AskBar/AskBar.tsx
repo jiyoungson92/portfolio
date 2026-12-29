@@ -10,6 +10,8 @@ import { Shape } from "../Shape";
 export type AskBarHandle = {
   /** Stretches the button into the bar (if it isn't open yet), puts `question` in the field (not sent) and focuses it. */
   expand: (question?: string) => void;
+  /** What is on screen now: the open bar, or the pill when folded. A dialog can grow out of it and shrink back into it. */
+  surface: () => HTMLElement | null;
 };
 
 export type AskBarProps = {
@@ -55,11 +57,11 @@ const TRIGGER = cx(
 );
 // A square-cornered highlighter block, like the one under the header name.
 const MARKER = "col-start-1 row-start-1 justify-self-start px-ask-bar-marker-padding-x";
-// One highlighter per word, in turn (owner: highlighter backgrounds). Each pair passes 4.5:1.
+// One highlighter and typeface per word, in turn (owner: highlighter backgrounds, a change of typeface). Each color pair passes 4.5:1.
 const MARKERS = [
-  "bg-ask-bar-marker-1-background-default text-ask-bar-marker-1-text-default",
-  "bg-ask-bar-marker-2-background-default text-ask-bar-marker-2-text-default",
-  "bg-ask-bar-marker-3-background-default text-ask-bar-marker-3-text-default",
+  "bg-ask-bar-marker-1-background-default text-ask-bar-marker-1-text-default font-ask-bar-marker-1-font-family font-ask-bar-marker-1-font-weight",
+  "bg-ask-bar-marker-2-background-default text-ask-bar-marker-2-text-default font-ask-bar-marker-2-font-family font-ask-bar-marker-2-font-weight",
+  "bg-ask-bar-marker-3-background-default text-ask-bar-marker-3-text-default font-ask-bar-marker-3-font-family font-ask-bar-marker-3-font-weight",
 ];
 // The send button: a full circle (owner, Ask redesign).
 const SEND = cx(
@@ -128,74 +130,80 @@ function spoken(words: string[]) {
 }
 
 /**
- * The words after the label, flipping in turn like a split-flap sign: one round, ending on the last word, replayed
- * on hover. All words sit in one grid cell, so the pill keeps the width of the longest. Under reduced motion only
- * the last word shows. Hidden from assistive technology: the button's name lists every word.
+ * The words after the label, flipping in turn like a split-flap sign, round and round (owner). Each flip folds the
+ * word shut and springs the next one open. It pauses while the pill is hovered or focused (WCAG 2.2.2: a way to
+ * stop it), while the pill is off screen and while the tab is hidden. All words sit in one grid cell, so the pill
+ * keeps the width of the longest. Under reduced motion only the last word shows. Hidden from assistive technology:
+ * the button's visually hidden text lists every word.
  */
 function FlipWords({ topics }: { topics: string[] }) {
   const [step, setStep] = useState(0);
   const reduced = useSyncExternalStore(subscribeReducedMotion, reducedMotion, () => false);
-  const shown = reduced ? topics.length - 1 : step;
+  const shown = reduced ? topics.length - 1 : step % topics.length;
   const words = useRef<(HTMLSpanElement | null)[]>([]);
-  const timers = useRef<number[]>([]);
-  const animate = useRef(false);
   const root = useRef<HTMLSpanElement>(null);
-
-  const stop = () => {
-    timers.current.forEach((t) => window.clearTimeout(t));
-    timers.current = [];
-  };
-
-  // One round from the current word: each word stays `interval`, then folds shut (scaleY to 0) and the next one opens.
-  const schedule = () => {
-    stop();
-    if (topics.length < 2 || reducedMotion()) return;
-    const { duration, interval } = flipTiming();
-    for (let i = 1; i < topics.length; i++) {
-      timers.current.push(
-        window.setTimeout(() => {
-          const leaving = words.current[i - 1];
-          const shut = leaving?.animate([{ transform: "none" }, { transform: "scaleY(0)" }], { duration: duration / 3, easing: "ease-in", fill: "forwards" });
-          const next = () => {
-            shut?.cancel();
-            animate.current = true;
-            setStep(i);
-            if (i === topics.length - 1) timers.current = [];
-          };
-          if (shut) shut.finished.then(next, () => {});
-          else next();
-        }, interval * i),
-      );
-    }
-  };
+  const animate = useRef(false);
 
   useEffect(() => {
+    const pill = root.current?.parentElement;
+    if (!pill || topics.length < 2 || reduced) return;
+    let timer = 0;
+    let shut: Animation | undefined;
+    let hovered = false;
+    let focused = false;
+    let visible = true;
+    const paused = () => hovered || focused || !visible || document.hidden;
+
+    // Each word stays `interval`, then folds shut (scaleY to 0) and the next one opens.
+    const tick = () => {
+      if (paused()) return;
+      const { duration } = flipTiming();
+      const leaving = words.current[shown];
+      shut = leaving?.animate([{ transform: "none" }, { transform: "scaleY(0)" }], { duration: duration / 2, easing: "ease-in", fill: "forwards" });
+      const next = () => {
+        shut?.cancel();
+        animate.current = true;
+        setStep((n) => n + 1);
+      };
+      if (shut) shut.finished.then(next, () => {});
+      else next();
+    };
+    const schedule = () => {
+      window.clearTimeout(timer);
+      if (!paused()) timer = window.setTimeout(tick, flipTiming().interval);
+    };
+    const update = () => (paused() ? window.clearTimeout(timer) : schedule());
+    const on = (set: (v: boolean) => void, v: boolean) => () => {
+      set(v);
+      update();
+    };
+    const enter = on((v) => (hovered = v), true);
+    const leave = on((v) => (hovered = v), false);
+    const focusIn = on((v) => (focused = v), true);
+    const focusOut = on((v) => (focused = v), false);
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    });
+    io.observe(pill);
+    pill.addEventListener("pointerenter", enter);
+    pill.addEventListener("pointerleave", leave);
+    pill.addEventListener("focus", focusIn);
+    pill.addEventListener("blur", focusOut);
+    document.addEventListener("visibilitychange", update);
     schedule();
-    return stop;
-    // Replays only when the words change.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [topics.join("|")]);
-
-  // Hover after the round has ended: start again from the first word.
-  const replay = () => {
-    if (reduced || timers.current.length > 0 || step !== topics.length - 1) return;
-    animate.current = true;
-    setStep(0);
-    schedule();
-  };
-
-  // Hovering anywhere on the button (the parent) replays it.
-  const replayRef = useRef(replay);
-  useEffect(() => {
-    replayRef.current = replay;
-  });
-  useEffect(() => {
-    const target = root.current?.parentElement;
-    if (!target) return;
-    const onEnter = () => replayRef.current();
-    target.addEventListener("pointerenter", onEnter);
-    return () => target.removeEventListener("pointerenter", onEnter);
-  }, []);
+    return () => {
+      window.clearTimeout(timer);
+      shut?.cancel();
+      io.disconnect();
+      pill.removeEventListener("pointerenter", enter);
+      pill.removeEventListener("pointerleave", leave);
+      pill.removeEventListener("focus", focusIn);
+      pill.removeEventListener("blur", focusOut);
+      document.removeEventListener("visibilitychange", update);
+    };
+    // Runs again after every flip (shown), so the next one is scheduled from the word now showing.
+  }, [shown, reduced, topics.length]);
 
   // The new word opens with a small spring.
   useLayoutEffect(() => {
@@ -283,7 +291,7 @@ export function AskBar({
       requestAnimationFrame(() => input?.setSelectionRange(input.value.length, input.value.length));
     }
   }
-  useImperativeHandle(ref, () => ({ expand }));
+  useImperativeHandle(ref, () => ({ expand, surface: () => barRef.current ?? triggerRef.current }));
 
   /** Folds back into the button. `refocus`: give focus back to the button (Escape), not when focus left on its own. */
   function collapse(refocus: boolean) {
@@ -331,7 +339,13 @@ export function AskBar({
     const text = question.trim();
     if (!text) return;
     setDraft("");
-    if (onAsk && barRef.current) return onAsk(text, barRef.current);
+    if (onAsk && barRef.current) {
+      // Handed on (the home page's dialog grows out of the bar): the bar folds back into its pill meanwhile, and the
+      // dialog shrinks back into the pill when it closes.
+      onAsk(text, barRef.current);
+      collapse(false);
+      return;
+    }
     setMessages((m) => [...m, { role: "question", text }, { role: "answer", text: answer(text) }]);
     inputRef.current?.focus();
   }

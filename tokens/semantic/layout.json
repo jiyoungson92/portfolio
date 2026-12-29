@@ -56,6 +56,16 @@
         "$description": "Floating panels and dialogs on wide screens (reading controller, Ask). TEMPORARY."
       }
     },
+    "dialog": {
+      "max-width": {
+        "$value": "{size.640}",
+        "$description": "Dialogs on wide screens (owner, Ask redesign: about 640px, so the conversation has room)."
+      },
+      "height": {
+        "$value": "{size.640}",
+        "$description": "Fixed height of dialogs that hold a growing conversation (owner, Ask redesign); capped by the viewport. TEMPORARY value."
+      }
+    },
     "grid": {
       "columns": {
         "$type": "number",
