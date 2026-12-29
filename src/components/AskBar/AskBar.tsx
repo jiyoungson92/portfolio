@@ -15,6 +15,8 @@ export type AskBarHandle = {
 export type AskBarProps = {
   /** Returns the answer to a question. Canned answers for now; the real chat is Step 8.6. */
   answer: (question: string) => string;
+  /** Hands each question on instead of answering under the bar, e.g. to a dialog that grows out of the bar (`bar` is the bar element to grow from). Without it, answers appear in cards under the bar. */
+  onAsk?: (question: string, bar: HTMLElement) => void;
   /** Suggested questions shown as chips under the open bar until the first question. Clicking one asks it. */
   suggestions?: string[];
   /** First words of the button the bar grows out of. Default: "Ask about". */
@@ -223,7 +225,8 @@ function FlipWords({ topics }: { topics: string[] }) {
 /**
  * Ask about me, in the page: a pill button ("Ask about" + words flipping in turn on highlighter colors) that
  * stretches sideways into an input bar, like a search button turning into a search field. The bar has the header pill's translucent look, a moon before the field and a
- * send button. Suggested questions sit under it until the first question; each answer appears in a card under
+ * send button. Suggested questions sit under it until the first question. With `onAsk` each question is handed on
+ * (the home page opens the Ask dialog out of the bar); without it each answer appears in a card under
  * the bar and pushes the page down. Enter sends (never while an input method is composing). Escape folds it
  * back into the button, and so does leaving it while it's empty. Under reduced motion it opens and closes
  * instantly. New answers are announced politely to screen readers.
@@ -236,6 +239,7 @@ function FlipWords({ topics }: { topics: string[] }) {
  */
 export function AskBar({
   answer,
+  onAsk,
   suggestions = [],
   label = "Ask about",
   topics = ["me"],
@@ -326,8 +330,9 @@ export function AskBar({
   function ask(question: string) {
     const text = question.trim();
     if (!text) return;
-    setMessages((m) => [...m, { role: "question", text }, { role: "answer", text: answer(text) }]);
     setDraft("");
+    if (onAsk && barRef.current) return onAsk(text, barRef.current);
+    setMessages((m) => [...m, { role: "question", text }, { role: "answer", text: answer(text) }]);
     inputRef.current?.focus();
   }
 
@@ -406,7 +411,7 @@ export function AskBar({
         </ul>
       ) : null}
 
-      {expanded ? (
+      {expanded && !onAsk ? (
         // Always there while open, so screen readers already know the live region when the first answer arrives.
         <div role="log" aria-live="polite" aria-label="Conversation" className="flex flex-col gap-ask-bar-stack-gap w-full">
           {pairs(messages).map(([question, reply], i) => (

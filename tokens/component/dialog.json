@@ -62,6 +62,29 @@
         "$value": "{font.line-height.title}",
         "$type": "number"
       }
+    },
+    "morph": {
+      "$description": "The dialog grows out of the element it was opened from (owner, Ask redesign: the AskBar after the first question) and shrinks back into it. Instant under reduced motion.",
+      "open": {
+        "duration": {
+          "$value": "{motion.movement.duration}",
+          "$type": "duration"
+        },
+        "easing": {
+          "$value": "{motion.movement.easing}",
+          "$type": "cubicBezier"
+        }
+      },
+      "close": {
+        "duration": {
+          "$value": "{motion.fold.duration}",
+          "$type": "duration"
+        },
+        "easing": {
+          "$value": "{motion.fold.easing}",
+          "$type": "cubicBezier"
+        }
+      }
     }
   }
 }

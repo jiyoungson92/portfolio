@@ -182,8 +182,9 @@ A two-option switch, **Deep dive** (default, first) / **Highlights** (spec v3 §
 | `description` | `string` | | Accessible description |
 | `closeLabel` | `string` | `"Close"` | |
 | `children` | `ReactNode` | | Mark the element to focus on open with `data-autofocus` |
+| `origin` | `HTMLElement \| null` | | Element it grows out of on open and shrinks back into on close (the AskBar) |
 
-Native `<dialog>` with `showModal()`. Centered modal with `dialog.scrim` on wide screens, bottom sheet below the breakpoint. Focus returns to the opener on close. A 1px hairline border like the header pill and a display-font title (owner, Ask redesign). No animation.
+Native `<dialog>` with `showModal()`. Centered modal with `dialog.scrim` on wide screens, bottom sheet below the breakpoint. Focus returns to the opener on close. A 1px hairline border like the header pill and a display-font title (owner, Ask redesign). With `origin` it grows out of that element: the box starts on it, clipped to its size and corners, and moves to its place while the clip opens (`dialog.morph.open` → `motion.movement`; closing `dialog.morph.close` → `motion.fold`); the scrim fades and the content fades in after the box. Never scaled, so the content is never squeezed. Without `origin`, and under reduced motion, no animation.
 
 ## AskChat
 
@@ -202,8 +203,10 @@ Enter sends, Shift+Enter adds a line, Enter while an IME is composing never send
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
 | `answer` | `(question: string) => string` | **required** | Canned answers for now (real chat: Step 8.6) |
+| `onAsk` | `(question, bar: HTMLElement) => void` | | Hands each question on instead of answering under the bar; the home page opens the Ask dialog out of `bar` |
 | `suggestions` | `string[]` | `[]` | Chips under the open bar until the first question; clicking one asks it |
-| `label` | `ReactNode` | `"Ask about me"` | The text button the bar grows out of |
+| `label` | `string` | `"Ask about"` | First words of the pill the bar grows out of |
+| `topics` | `string[]` | `["me"]` | Words flipping in turn after the label, on highlighter colors 1–3 (then repeating); the home page passes Jiyoung, Projects, anything |
 | `placeholder` | `string` | `"Ask me anything"` | |
 | `inputLabel` | `string` | `"Your question"` | Visually hidden label |
 | `defaultExpanded` | `boolean` | `false` | Stories |
@@ -211,7 +214,7 @@ Enter sends, Shift+Enter adds a line, Enter while an IME is composing never send
 | `ref` | `Ref<AskBarHandle>` | | `expand(question?)`: opens it from outside with a question in the field (not sent), e.g. the hero words |
 | `className` | `string` | | Layout only; the open bar fills this element's width |
 
-Ask about me in the page flow (owner, Ask redesign): a `text` Button that stretches sideways into a bar, like a search button turning into a search field (`ask-bar.expand` → `motion.movement`, instant under reduced motion). The bar has the header pill's translucent surface, blur and 1px hairline, a `moon` Shape (`color.shape.1`) before the field and a primary send button; the focus ring goes around the whole bar (`focus-within`). Each question and its answer appear in one card under the bar and push the page down; suggestions show until the first question. Enter sends (never while an IME composes); Escape folds it back and focuses the button; leaving an empty bar folds it back. Used in the home hero through `AskInline` (`src/app/(site)/ask.tsx`), which also makes every `openAsk` on that page (the hero words) open the bar instead of the dialog.
+Ask about me in the page flow (owner, Ask redesign): a pill with the moon, "Ask about" and words flipping in turn, each on a square-cornered highlighter block like the header name's, that stretches sideways into a bar, like a search button turning into a search field (`ask-bar.expand` → `motion.movement`, instant under reduced motion). The pill and the bar are the same height (the label is as tall as the 44px send button), so opening only widens it. The flip (`ask-bar.flip` → `motion.flip`) runs one round, under 5 s, and stops on the last word (WCAG 2.2.2); hovering the pill replays it; under reduced motion only the last word shows. The flipping words are `aria-hidden`; visually hidden text gives the button the name "Ask about Jiyoung, Projects or anything". The bar has the header pill's translucent surface, blur and 1px hairline, the `moon` Shape (`color.shape.1`) before the field and a round send button; the focus ring goes around the whole bar (`focus-within`). Without `onAsk`, each question and its answer appear in one card under the bar; with it (the home page) the first question opens the Ask dialog, which grows out of the bar (`Dialog` `origin`). Suggestions show until the first question. Enter sends (never while an IME composes); Escape folds it back and focuses the button; leaving an empty bar folds it back. Used in the home hero through `AskInline` (`src/app/(site)/ask.tsx`), which also makes the hero words open the bar with their question.
 
 ### Color token combinations (`ask-bar.*`)
 
@@ -222,7 +225,12 @@ Ask about me in the page flow (owner, Ask redesign): a `text` Button that stretc
 | `chip.background`, `chip.text.default / hover` | ✓ | Sand pill, ink, ultramarine on hover (as AskChat's chips) |
 | `answer.background / border-color / text / label` | ✓ | Surface card with a subtle border, ink text, muted label |
 | `focus-ring.color` | ✓ | `focus.ring` |
-| `*.disabled` | ✗ | Nothing in the bar has its own disabled look; the send button is a Button |
+| `trigger.text.default / hover` | ✓ | Ink, ultramarine on hover |
+| `marker-1.background / text` | ✓ | `highlight` (lemon) + ink |
+| `marker-2.background / text` | ✓ | `background.accent` (ultramarine) + `interactive.inverse` (surface) |
+| `marker-3.background / text` | ✓ | `background.band` (viridian) + `text.on-band`, 4.98:1 (rule tightened to text, 4.5:1) |
+| vermilion marker | ✗ | 4.14:1 with ink and 3.91:1 with surface: under 4.5:1 for text |
+| `send.background.default / hover / disabled`, `send.text.default / disabled` | ✓ | As the primary Button: `interactive.*`, `text.on-interactive`, `text.disabled` |
 | `background.hover` / `border-color.hover` | ✗ | The bar itself is not a control; its parts carry the hover looks |
 
 ## Shared icons

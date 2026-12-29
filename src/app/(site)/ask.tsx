@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AskBar, type AskBarHandle } from "@/components/AskBar";
-import { AskChat } from "@/components/AskChat";
+import { AskChat, type AskMessage } from "@/components/AskChat";
 import { Button } from "@/components/Button";
 import { Dialog } from "@/components/Dialog";
 import { ChatIcon } from "@/components/icons";
@@ -15,8 +15,8 @@ const TOPICS = ["Jiyoung", "Projects", "anything"];
 const SUGGESTIONS = ["[placeholder] Suggested question 1", "[placeholder] Suggested question 2", "[placeholder] Suggested question 3"];
 const answer = () => "[placeholder] Canned answer. Real answers come in Step 8.6.";
 
-/** How Ask opens: a question to put in the field (not sent). */
-export type AskOpenOptions = { question?: string };
+/** How Ask opens: a question to put in the field (not sent), a thread to start with, and the element it grows out of. */
+export type AskOpenOptions = { question?: string; messages?: AskMessage[]; origin?: HTMLElement | null };
 type OpenAsk = (options?: AskOpenOptions) => void;
 
 /** `register`: the page's inline bar announces itself (null when it leaves), so `openAsk` opens it instead of the dialog. */
@@ -32,6 +32,8 @@ export function useOpenAsk(): OpenAsk {
 export function AskProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [question, setQuestion] = useState("");
+  const [messages, setMessages] = useState<AskMessage[]>([]);
+  const [origin, setOrigin] = useState<HTMLElement | null>(null);
   // A new conversation each time it opens.
   const [session, setSession] = useState(0);
   const inline = useRef<AskBarHandle | null>(null);
@@ -40,9 +42,12 @@ export function AskProvider({ children }: { children: ReactNode }) {
       register: (handle) => {
         inline.current = handle;
       },
-      openAsk: ({ question = "" } = {}) => {
-        if (inline.current) return inline.current.expand(question);
+      openAsk: ({ question = "", messages = [], origin = null } = {}) => {
+        // A question picked on the page goes into the inline bar, if the page has one.
+        if (inline.current && messages.length === 0) return inline.current.expand(question);
         setQuestion(question);
+        setMessages(messages);
+        setOrigin(origin);
         setSession((n) => n + 1);
         setOpen(true);
       },
@@ -52,16 +57,21 @@ export function AskProvider({ children }: { children: ReactNode }) {
   return (
     <AskContext.Provider value={value}>
       {children}
-      <Dialog open={open} onClose={() => setOpen(false)} title="Ask about me" description="Answers come only from this portfolio and my CV.">
-        {open ? <AskChat key={session} suggestions={SUGGESTIONS} answer={answer} initialDraft={question} /> : null}
+      <Dialog open={open} origin={origin} onClose={() => setOpen(false)} title="Ask about me" description="Answers come only from this portfolio and my CV.">
+        {/* Mounted from the first open on, so it shrinks away with the dialog; a new conversation each time. */}
+        {session > 0 ? (
+          <AskChat key={session} suggestions={messages.length ? [] : SUGGESTIONS} answer={answer} initialDraft={question} initialMessages={messages} />
+        ) : null}
       </Dialog>
     </AskContext.Provider>
   );
 }
 
-/** Ask about me in the page flow (AskBar). While it is on the page, every `openAsk` (e.g. the hero words) opens it. */
+/** Ask about me in the page flow (AskBar). While it is on the page, `openAsk` with a question (the hero words) opens it; its first question opens the dialog out of the bar. */
 export function AskInline({ className }: { className?: string }) {
-  const register = useContext(AskContext)?.register;
+  const context = useContext(AskContext);
+  const register = context?.register;
+  const openAsk = context?.openAsk;
   const bar = useRef<AskBarHandle>(null);
   useEffect(() => {
     if (!register) return;
@@ -69,7 +79,18 @@ export function AskInline({ className }: { className?: string }) {
     register({ expand: (question) => bar.current?.expand(question) });
     return () => register(null);
   }, [register]);
-  return <AskBar ref={bar} topics={TOPICS} suggestions={SUGGESTIONS} answer={answer} className={className} />;
+  // The first question opens the dialog out of the bar, with the answer in it (owner: answers under the bar left
+  // awkward space in the hero).
+  return (
+    <AskBar
+      ref={bar}
+      topics={TOPICS}
+      suggestions={SUGGESTIONS}
+      answer={answer}
+      onAsk={(q, origin) => openAsk?.({ messages: [{ role: "question", text: q }, { role: "answer", text: answer() }], origin })}
+      className={className}
+    />
+  );
 }
 
 /** A text button that opens the Ask dialog. `inverse`: on the hero lake (Button `text-inverse`). */

@@ -447,6 +447,10 @@
   --dialog-title-font-weight: var(--font-weight-display);
   --dialog-title-font-size: var(--font-size-title-lg); /** TEMPORARY. */
   --dialog-title-line-height: var(--font-line-height-title);
+  --dialog-morph-open-duration: var(--motion-movement-duration);
+  --dialog-morph-open-easing: var(--motion-movement-easing);
+  --dialog-morph-close-duration: var(--motion-fold-duration);
+  --dialog-morph-close-easing: var(--motion-fold-easing);
   --heading-color: var(--color-text-primary);
   --heading-font-family-hero: var(--font-family-display);
   --heading-font-family-page: var(--font-family-heading);

@@ -110,6 +110,16 @@ export const EscapeCollapses: Story = {
 };
 
 /** Opened from outside with `expand(question)`: the question waits in the field, not sent (the hero words use this). */
+/** With `onAsk`: questions are handed on (the home page opens the Ask dialog out of the bar), nothing appears under the bar. */
+export const HandsQuestionsOn: Story = {
+  args: { defaultExpanded: true, onAsk: fn() },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: SUGGESTIONS[0] }));
+    await expect(args.onAsk).toHaveBeenCalledWith(SUGGESTIONS[0], expect.any(HTMLElement));
+    await expect(args.answer).not.toHaveBeenCalled();
+  },
+};
+
 export const ExpandWithQuestion: Story = {
   render: (args) => <ExpandFromOutside {...args} />,
   play: async ({ args, canvas }) => {

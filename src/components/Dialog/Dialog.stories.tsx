@@ -63,6 +63,31 @@ export const CloseButton: Story = {
 };
 
 /** Open on load (for the look). Below breakpoint.desktop it is a bottom sheet. */
+function FromOrigin({ title, description }: Args) {
+  const [open, setOpen] = useState(false);
+  const [origin, setOrigin] = useState<HTMLElement | null>(null);
+  return (
+    <>
+      <Button onClick={(e) => (setOrigin(e.currentTarget), setOpen(true))}>Open dialog</Button>
+      <Dialog open={open} origin={origin} onClose={() => setOpen(false)} title={title} description={description}>
+        <Text>Dialog content goes here.</Text>
+      </Dialog>
+    </>
+  );
+}
+
+/** With `origin`: grows out of that element and shrinks back into it (instant under reduced motion). */
+export const GrowsFromOrigin: Story = {
+  render: (args) => <FromOrigin title={args.title} description={args.description} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Open dialog" }));
+    const dialog = await within(document.body).findByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await userEvent.keyboard("{Escape}");
+  },
+};
+
 export const Open: Story = { render: (args) => <Demo title={args.title} description={args.description} startOpen /> };
 
 /** Bottom sheet on a phone-sized viewport. */

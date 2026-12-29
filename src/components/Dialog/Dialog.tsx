@@ -19,7 +19,63 @@ export type DialogProps = {
   children?: ReactNode;
   /** Extra classes for the dialog box (layout only). */
   className?: string;
+  /** The element the dialog grows out of when it opens and shrinks back into when it closes, e.g. the Ask bar. Default: none (no animation). */
+  origin?: HTMLElement | null;
 };
+
+/** Motion values from the tokens (dialog.morph.*), read when a morph starts. */
+function morphTiming(phase: "open" | "close") {
+  const style = getComputedStyle(document.documentElement);
+  const raw = style.getPropertyValue(`--dialog-morph-${phase}-duration`).trim();
+  const duration = raw.endsWith("ms") ? parseFloat(raw) : parseFloat(raw) * 1000;
+  return { duration: Number.isFinite(duration) ? duration : 0, easing: style.getPropertyValue(`--dialog-morph-${phase}-easing`).trim() || "ease" };
+}
+
+/**
+ * Grows the dialog out of `from` (open) or shrinks it back into it (close): the box starts on the origin, clipped to
+ * the origin's size with its corners, and moves to its place while the clip opens to the whole box (never scaled, so
+ * the content is never squeezed). The scrim fades; the content fades in after the box and out before it.
+ * Returns the running animations, or none when there is no origin or reduced motion is on.
+ */
+function morph(dialog: HTMLDialogElement, content: HTMLElement | null, from: HTMLElement | null | undefined, phase: "open" | "close"): Animation[] {
+  if (!from || !from.isConnected || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return [];
+  const a = from.getBoundingClientRect();
+  const b = dialog.getBoundingClientRect();
+  if (a.width === 0 || a.height === 0 || b.width === 0) return [];
+  const { duration, easing } = morphTiming(phase);
+  if (duration <= 0) return [];
+  const box = getComputedStyle(dialog);
+  const corners = [box.borderTopLeftRadius, box.borderTopRightRadius, box.borderBottomRightRadius, box.borderBottomLeftRadius].join(" ");
+  const round = getComputedStyle(from).borderTopLeftRadius;
+  const dx = a.left + a.width / 2 - (b.left + b.width / 2);
+  const dy = a.top + a.height / 2 - (b.top + b.height / 2);
+  const insetX = Math.max((b.width - a.width) / 2, 0);
+  const insetY = Math.max((b.height - a.height) / 2, 0);
+  const small = { clipPath: `inset(${insetY}px ${insetX}px round ${round})`, transform: `translate(${dx}px, ${dy}px)` };
+  const full = { clipPath: `inset(0 round ${corners})`, transform: "none" };
+  const fade = phase === "open" ? [0, 1] : [1, 0];
+  const animations = [dialog.animate(phase === "open" ? [small, full] : [full, small], { duration, easing, fill: "both" })];
+  try {
+    animations.push(dialog.animate({ opacity: fade }, { duration, easing: "linear", pseudoElement: "::backdrop", fill: "both" }));
+  } catch {
+    // ::backdrop animation not supported: the scrim just appears.
+  }
+  if (content) {
+    const [start, end] = phase === "open" ? [0.5, 1] : [0, 0.5];
+    animations.push(
+      content.animate(
+        [
+          { opacity: fade[0], offset: 0 },
+          { opacity: fade[0], offset: start },
+          { opacity: fade[1], offset: end },
+          { opacity: fade[1], offset: 1 },
+        ],
+        { duration, easing: "linear", fill: "both" },
+      ),
+    );
+  }
+  return animations;
+}
 
 // Tailwind classes from tokens/component/dialog.json (docs/tokens.md → Tailwind).
 const BOX = cx(
@@ -40,7 +96,8 @@ const CLOSE =
  * `breakpoint.desktop`. Built on the native `<dialog>` (`showModal()`), so the page behind is inert and
  * focus stays inside. On open, focus moves to the element marked `data-autofocus` (or the close button);
  * on close it returns to the element that opened it. Closes with the × button, a click on the scrim
- * and Escape. No open/close animation.
+ * and Escape. With `origin` it grows out of that element and shrinks back into it; under reduced motion, and
+ * without `origin`, it opens and closes instantly.
  *
  * **Use when** a short, focused task must interrupt the page, e.g. asking a question (Ask about me).
  *
@@ -49,23 +106,56 @@ const CLOSE =
  *
  * @import import { Dialog } from "@/components/Dialog";
  */
-export function Dialog({ open, onClose, title, description, closeLabel = "Close", children, className }: DialogProps) {
+export function Dialog({ open, onClose, title, description, closeLabel = "Close", children, className, origin }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLElement | null>(null);
+  const running = useRef<Animation[]>([]);
+  const closing = useRef(false);
+  // The origin it opened from, so it shrinks back into the same element.
+  const openedFrom = useRef<HTMLElement | null>(null);
   const titleId = useId();
   const descriptionId = useId();
 
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
-    if (open && !dialog.open) {
-      opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      dialog.showModal();
+    const stop = () => {
+      running.current.forEach((a) => a.cancel());
+      running.current = [];
+      closing.current = false;
+    };
+    if (open && (!dialog.open || closing.current)) {
+      // Opening, or reopening while it is still shrinking away.
+      const reopening = dialog.open;
+      stop();
+      if (!reopening) {
+        opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        openedFrom.current = origin ?? null;
+        dialog.showModal();
+      }
+      running.current = morph(dialog, contentRef.current, openedFrom.current, "open");
       const first = dialog.querySelector<HTMLElement>("[data-autofocus]") ?? dialog.querySelector<HTMLElement>("button");
       first?.focus();
-    } else if (!open && dialog.open) {
-      dialog.close();
+    } else if (!open && dialog.open && !closing.current) {
+      stop(); // Closing while it is still growing: shrink from where it is.
+      const shrink = morph(dialog, contentRef.current, openedFrom.current, "close");
+      if (shrink.length === 0) {
+        dialog.close();
+        return;
+      }
+      running.current = shrink;
+      closing.current = true;
+      shrink[0].finished.then(
+        () => {
+          stop();
+          dialog.close();
+        },
+        () => {}, // Cancelled: reopened before it finished.
+      );
     }
+    // origin is read when it opens; a later change doesn't restart it.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   // However the dialog was closed: return focus to the opener and tell the parent (keeps `open` in sync).
@@ -108,7 +198,7 @@ export function Dialog({ open, onClose, title, description, closeLabel = "Close"
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="flex flex-col gap-dialog-gap p-dialog-padding min-h-[0] overflow-y-auto">
+      <div ref={contentRef} className="flex flex-col gap-dialog-gap p-dialog-padding min-h-[0] overflow-y-auto">
         <div className="flex items-start gap-dialog-gap">
           <div className="flex flex-col flex-1">
             <h2 id={titleId} className="m-[0] font-dialog-title-font-family font-dialog-title-font-weight text-dialog-title-font-size leading-dialog-title-line-height">
