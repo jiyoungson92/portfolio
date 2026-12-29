@@ -120,7 +120,9 @@ export default async function Home() {
                 <Text size="lg" tone="secondary" className="max-w-layout-hero-measure max-breakpoint-wide:text-color-text-primary">
                   {hero.supportingLine}
                 </Text>
-                <AskInline className="w-full max-w-layout-hero-measure" />
+                {/* The measure is in em: on the supporting line's font size, so the bar ends where the line does. Everything
+                    inside the bar sets its own size. */}
+                <AskInline className="w-full max-w-layout-hero-measure text-font-size-body-lg" />
                 <a
                   href="#work"
                   aria-label="Go to Work"
