@@ -334,7 +334,7 @@ function CaseRow({ c }: { c: CaseSummary }) {
 /**
  * Work section header (owner, work polish): the title names the reading mode ("Deep dive: Projects" /
  * "TL;DR: 3 Selected projects", content/work.yaml) and quiet labels under it (the years covered, the selected cases with
- * their lemon pebble, and in Deep dive the total; Tag inverse, owner). No intro line (owner: the labels already say it).
+ * their lemon pebble, and in Deep dive the total; Tag soft, owner). No intro line (owner: the labels already say it).
  */
 export function WorkHeader({ intro, cases }: { intro: WorkIntro; cases: CaseSummary[] }) {
   const { mode } = useReading();
@@ -350,15 +350,15 @@ export function WorkHeader({ intro, cases }: { intro: WorkIntro; cases: CaseSumm
       </Heading>
       <ul aria-label="At a glance" className={`${plainList} flex flex-wrap gap-space-inline-sm`}>
         {since !== null && (
-          <Tag as="li" variant="inverse">
+          <Tag as="li" variant="soft">
             <span aria-hidden="true">&rsquo;{String(since).slice(-2)} to Present</span>
             <span className="sr-only">{since} to present</span>
           </Tag>
         )}
-        <Tag as="li" variant="inverse" shape="pebble">
+        <Tag as="li" variant="soft" shape="pebble">
           {selected} selected projects
         </Tag>
-        {deep && <Tag as="li" variant="inverse">{total} projects in total</Tag>}
+        {deep && <Tag as="li" variant="soft">{total} projects in total</Tag>}
       </ul>
     </div>
   );

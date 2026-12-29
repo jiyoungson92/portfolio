@@ -20,13 +20,17 @@
         "$value": "#dfd6c8",
         "$description": "Derived: paper mixed 15% toward muted"
       },
+      "400": {
+        "$value": "#a89a88",
+        "$description": "Derived: between warm.300 and muted. Outline of the soft Tag (owner, work polish). TEMPORARY."
+      },
       "600": {
         "$value": "#6b5a48",
         "$description": "muted"
       },
       "800": {
         "$value": "#4a3d32",
-        "$description": "Warm dark brown between muted and ink (owner, work polish: ink read too black on the inverse tags)."
+        "$description": "Warm dark brown between muted and ink: text of the soft Tag (owner, work polish)."
       },
       "900": {
         "$value": "#1e1a16",

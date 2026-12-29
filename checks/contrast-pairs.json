@@ -244,13 +244,13 @@
       "rule": "Text on the dark frosted cursor label is at least 4.5:1 (alpha ignored: checked against solid ink; at 72% over the sand band it stays well above)."
     },
     {
-      "id": "text-inverse",
-      "fg": "color.text.inverse",
+      "id": "text-label",
+      "fg": "color.text.label",
       "bg": [
-        "color.background.inverse"
+        "color.background.label"
       ],
       "kind": "text",
-      "rule": "Text on the dark solid label surface (Tag inverse) is at least 4.5:1."
+      "rule": "Text on a soft label (Tag soft) is at least 4.5:1."
     }
   ]
 }

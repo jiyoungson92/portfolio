@@ -15,7 +15,7 @@ const meta = {
   component: Tag,
   args: { children: "Design systems", variant: "quiet", shape: "pebble", as: "span" },
   argTypes: {
-    variant: { control: "inline-radio", options: ["quiet", "inverse"] },
+    variant: { control: "inline-radio", options: ["quiet", "soft"] },
     shape: { control: "select", options: [undefined, "pebble", "leaf", "sun", "moon", "drop"] },
     as: { control: "inline-radio", options: ["span", "li"] },
   },
@@ -30,11 +30,11 @@ export const WithShape: Story = {};
 /** Label only. */
 export const WithoutShape: Story = { args: { shape: undefined } };
 
-/** Variant inverse: light text on a dark warm brown fill, with a lemon icon. */
-export const Inverse: Story = { args: { variant: "inverse" } };
+/** Variant soft: warm neutral fill, warm outline, dark warm text, lemon icon, slightly rounded corners. */
+export const Soft: Story = { args: { variant: "soft" } };
 
-/** Variant inverse, label only. */
-export const InverseWithoutShape: Story = { args: { variant: "inverse", shape: undefined } };
+/** Variant soft, label only. */
+export const SoftWithoutShape: Story = { args: { variant: "soft", shape: undefined } };
 
 /**
  * Every recommended shape, and a tag without one, in both variants. Tag is not interactive, so there are no hover,
@@ -44,7 +44,7 @@ export const AllShapes: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div className="flex flex-col gap-space-4">
-      {(["quiet", "inverse"] as const).map((variant) => (
+      {(["quiet", "soft"] as const).map((variant) => (
         <div key={variant} className="flex flex-wrap gap-space-2">
           {SKILLS.map(({ label, shape }) => (
             <Tag key={label} variant={variant} shape={shape}>

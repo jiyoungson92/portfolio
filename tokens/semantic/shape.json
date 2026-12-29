@@ -15,7 +15,7 @@
     },
     "label": {
       "$value": "{radius.md}",
-      "$description": "Small floating labels, e.g. the \"Read case\" label beside the mouse pointer on the Work timeline (owner: not a pill button). TEMPORARY."
+      "$description": "Small labels: the soft Tag and the \"Read case\" label beside the mouse pointer on the Work timeline (owner: a slightly rounded rectangle, not a pill). TEMPORARY."
     }
   },
   "size": {

@@ -30,8 +30,8 @@
       "inverse-translucent": {
         "$value": "{color.overlay.72}"
       },
-      "inverse": {
-        "$value": "{color.warm.800}"
+      "label": {
+        "$value": "{color.warm.100}"
       }
     },
     "text": {
@@ -51,8 +51,8 @@
         "$value": "{color.warm.50}",
         "$description": "Large text on color.background.band (surface color). At least 3:1, so large text only."
       },
-      "inverse": {
-        "$value": "{color.warm.50}"
+      "label": {
+        "$value": "{color.warm.800}"
       }
     },
     "border": {
@@ -67,6 +67,9 @@
       },
       "rail": {
         "$value": "{color.overlay.20}"
+      },
+      "label": {
+        "$value": "{color.warm.400}"
       }
     },
     "interactive": {

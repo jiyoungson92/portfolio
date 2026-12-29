@@ -77,13 +77,13 @@ Color tokens: no new colors. `horizontal` reuses `card.background` and `card.med
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `variant` | `"quiet" \| "inverse"` | `"quiet"` | quiet: thin subtle border, no fill. inverse: warm dark brown fill, surface text, lemon icon (owner ran `/add-component Tag inverse`) |
-| `shape` | `ShapeName` | none | Decorative shape before the label (`size.icon.sm`, `aria-hidden`; `color.shape.1` on quiet, `color.shape.3` on inverse). Use the small round shapes: pebble, leaf, sun, moon, drop |
+| `variant` | `"quiet" \| "soft"` | `"quiet"` | quiet: pill, thin subtle border, no fill. soft: warm neutral chip, paper fill, warm outline, dark warm text, lemon icon, 8px corners (owner ran `/add-component Tag inverse`, then chose this warm neutral look over the dark one) |
+| `shape` | `ShapeName` | none | Decorative shape before the label (`size.icon.sm`, `aria-hidden`; `color.shape.1` on quiet, `color.shape.3` on soft). Use the small round shapes: pebble, leaf, sun, moon, drop |
 | `as` | `"span" \| "li"` | `"span"` | `li` inside a `<ul>` |
 | `children` | `ReactNode` | | The label |
 | …rest | native props | | `aria-*`, `className` (layout only), `ref` |
 
-A label with pill corners. Variant quiet (spec v3 home "How I work": 1px subtle border, no fill): the skills on the home page (`about.whatIDo`). Variant inverse is its negative (warm dark brown fill, surface text, lemon icon): the facts under the home Work title. Not interactive: no hover, focus or disabled state, never a filter or link.
+A label with pill corners. Variant quiet (spec v3 home "How I work": 1px subtle border, no fill): the skills on the home page (`about.whatIDo`). Variant soft is a warm neutral chip (paper fill, warm outline, dark warm text, lemon icon, 8px corners): the facts under the home Work title. Not interactive: no hover, focus or disabled state, never a filter or link.
 
 ### Color token combinations (`tag.*`)
 
@@ -92,11 +92,11 @@ A label with pill corners. Variant quiet (spec v3 home "How I work": 1px subtle 
 | `border-color` | ✓ | `border.subtle` (structure, not something you operate: spec §10) |
 | `text-color` | ✓ | `text.primary` |
 | `background` | ✗ | Quiet has no fill (`bg-transparent`) |
-| `inverse.background` | ✓ | `background.inverse` (warm.800, a warm dark brown) |
-| `inverse.text` | ✓ | `text.inverse` (surface); contrast rule `text-inverse` |
-| `inverse.border` | ✓ | `background.inverse`: the border takes the fill color so both variants keep the same size |
+| `soft.background` | ✓ | `background.label` (paper) |
+| `soft.text` | ✓ | `text.label` (warm.800); contrast rule `text-label` |
+| `soft.border` | ✓ | `border.label` (warm.400), decorative: the tag is not operable |
 | `*.hover` / `*.disabled` | ✗ | Not interactive, so no states |
-| icon color | ✗ | The icon is a `Shape`; its color comes from `shape.color.1` (quiet) or `shape.color.3` (inverse), set in the component |
+| icon color | ✗ | The icon is a `Shape`; its color comes from `shape.color.1` (quiet) or `shape.color.3` (soft), set in the component |
 
 ## Shape
 
