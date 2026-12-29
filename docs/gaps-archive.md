@@ -2,6 +2,13 @@
 
 Resolved items and past check results moved out of `gaps.md` (Step 5). Open questions stay in `gaps.md`; current rules are in the topic docs.
 
+## Resolved items (Step 8.5 content migration)
+
+| What | Resolution |
+| --- | --- |
+| CV link (8.3c) | Owner (8.5): the CV PDF is in `public/cv/cv-jiyoung-son.pdf` (text-based, no phone or address) and `about.cv` points to it. |
+| Company logos (8.3c) | Owner (8.5): logos in `public/images/logos/` (Nordkapp SVG; the others 56px WebP, 2× the 28px slot). Decorative next to the company name: `alt=""`. |
+
 ## Resolved items (Step 8.4b case media)
 
 | What | Resolution |

@@ -9,6 +9,7 @@ import { getAbout, getCaseSummaries, getContact, getHero, getHomeHowIWork, getSi
 import { AskTrigger } from "./ask";
 import { ContactEmail } from "./contact-email";
 import { ContentImageView } from "./content-image";
+import { CvLink } from "./cv-link";
 import { HeroComposition } from "./hero-composition";
 import { cardGridSmall, container, dividedSection, plainList, sections, textLink } from "./layout-classes";
 import { WorkIntroText, WorkList } from "./work-bits";
@@ -155,6 +156,11 @@ export default async function Home() {
                   LinkedIn
                 </a>
               </Text>
+              {about.cv && (
+                <Text size="lg" as="span">
+                  <CvLink href={about.cv} />
+                </Text>
+              )}
             </div>
           </div>
         </section>

@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { Card } from "@/components/Card";
 import { Heading } from "@/components/Heading";
 import { Shape } from "@/components/Shape";
+import { Tag } from "@/components/Tag";
 import { Text } from "@/components/Text";
-import { getAbout, getContact, getHowIWork, paragraphs, type ExperienceEntry } from "@/lib/content";
+import { getAbout, getContact, getHowIWork, getSideProjects, paragraphs, type ExperienceEntry } from "@/lib/content";
 import { ContactEmail } from "../contact-email";
+import { CvLink } from "../cv-link";
 import { ContentImageView } from "../content-image";
 import { container, dividedSection, plainList, sections, split, splitContent, splitHeading, textLink } from "../layout-classes";
 
@@ -34,12 +36,12 @@ function SplitSection({ id, title, first = false, aside, children }: { id: strin
   );
 }
 
-/** Company logo at 28px; until the owner's file exists, the company's initial in a neutral circle (decorative). */
+/** Company logo at 28px, decorative next to the company name (alt=""); until the file exists, the initial in a neutral circle. */
 function Logo({ entry }: { entry: ExperienceEntry }) {
   if (entry.logo) {
     // Plain <img>: content images have no stored dimensions yet (gaps.md).
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={entry.logo} alt={entry.company} className="block flex-none size-size-logo object-contain" />;
+    return <img src={entry.logo} alt="" className="block flex-none size-size-logo object-contain" />;
   }
   return (
     <span aria-hidden="true" className="flex flex-none items-center justify-center size-size-logo rounded-radius-control bg-color-background-subtle">
@@ -50,17 +52,10 @@ function Logo({ entry }: { entry: ExperienceEntry }) {
   );
 }
 
-function CvLink({ href, children }: { href: string | null; children: string }) {
-  if (!href) return null; // Hidden until the CV link is set in the editor (gaps.md).
-  return (
-    <a href={href} className={`self-start ${textLink}`}>
-      {children}
-    </a>
-  );
-}
-
 export default async function About() {
-  const [about, howIWork, contact] = await Promise.all([getAbout(), getHowIWork(), getContact()]);
+  const [about, howIWork, contact, sideProjects] = await Promise.all([getAbout(), getHowIWork(), getContact(), getSideProjects()]);
+  // About lists only the side projects that have a status (the home cards list them all; gaps.md).
+  const listed = sideProjects.filter((p) => p.status);
 
   return (
     <main>
@@ -116,7 +111,7 @@ export default async function About() {
                   {about.cv && (
                     <li>
                       <Text as="span">
-                        <CvLink href={about.cv}>CV</CvLink>
+                        <CvLink href={about.cv} />
                       </Text>
                     </li>
                   )}
@@ -155,7 +150,7 @@ export default async function About() {
           title="Experience"
           aside={
             <Text as="span">
-              <CvLink href={about.cv}>View my CV</CvLink>
+              <CvLink href={about.cv} className="self-start" />
             </Text>
           }
         >
@@ -182,6 +177,25 @@ export default async function About() {
             ))}
           </ul>
         </SplitSection>
+
+        {listed.length > 0 && (
+          <SplitSection id="side-title" title="Side projects">
+            <ul className={`${plainList} flex flex-col`}>
+              {listed.map((p, i) => (
+                <li
+                  key={p.slug}
+                  className={`flex flex-col items-start gap-space-stack-xs py-space-stack-md ${i > 0 ? "border-t-solid border-t-(length:--border-width-default) border-t-color-border-subtle" : ""}`}
+                >
+                  <Heading level={3} size="item">
+                    {p.title}
+                  </Heading>
+                  <Text>{p.description}</Text>
+                  <Tag>{p.status}</Tag>
+                </li>
+              ))}
+            </ul>
+          </SplitSection>
+        )}
 
         <SplitSection id="outside-title" title="Outside of work">
           <ul className={`${plainList} grid grid-cols-1 breakpoint-desktop:grid-cols-2 gap-layout-card-gap`}>

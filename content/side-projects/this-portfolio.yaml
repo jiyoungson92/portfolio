@@ -1,0 +1,13 @@
+title: This portfolio
+order: 6
+year: 2026
+category: Design system
+description: >-
+  Built from scratch with an AI-ready design system: tokens, components and checks that let AI agents work within
+  design rules.
+link: null
+media: moon
+image:
+  image: null
+  alt: '[placeholder] This portfolio image'
+status: Live
