@@ -57,7 +57,7 @@ export function AskProvider({ children }: { children: ReactNode }) {
   return (
     <AskContext.Provider value={value}>
       {children}
-      <Dialog open={open} origin={origin} fixedHeight onClose={() => setOpen(false)} title="Ask about me">
+      <Dialog open={open} origin={origin} fixedHeight onClose={() => setOpen(false)} title="Ask me anything">
         {/* Mounted from the first open on, so it shrinks away with the dialog; a new conversation each time. */}
         {session > 0 ? (
           <AskChat key={session} suggestions={SUGGESTIONS} answer={answer} initialDraft={question} initialMessages={messages} />
