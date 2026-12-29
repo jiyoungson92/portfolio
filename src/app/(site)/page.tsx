@@ -40,6 +40,34 @@ function SideMedia({ project, index }: { project: SideProject; index: number }) 
   );
 }
 
+/** Side project cards: shape or image, title, "category, year", description and status tag. */
+function SideProjectCards({ projects }: { projects: SideProject[] }) {
+  return (
+    <ul className={`${cardGridLarge} ${plainList}`}>
+      {projects.map((p, i) => (
+        <Card as="li" key={p.slug} media={<SideMedia project={p} index={i} />}>
+          <Heading level={3} size="small">
+            {p.link ? (
+              <a href={p.link} className={textLink}>
+                {p.title}
+              </a>
+            ) : (
+              p.title
+            )}
+          </Heading>
+          <Text tone="secondary" size="sm">
+            {p.category}, {p.year}
+          </Text>
+          {paragraphs(p.description).map((t) => (
+            <Text key={t}>{t}</Text>
+          ))}
+          {p.status && <Tag className="self-start">{p.status}</Tag>}
+        </Card>
+      ))}
+    </ul>
+  );
+}
+
 export default async function Home() {
   const [hero, cases, workIntro, sideProjects, homeHowIWork, about, contact] = await Promise.all([
     getHero(),
@@ -84,8 +112,8 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* Side projects (owner, after 8.5): Deep dive shows every project as a card, 3 to a row at most;
-            Highlights, the brief one-pager, lists only the ones marked "Show in Highlights" (name, one line, status). */}
+        {/* Side projects (owner, after 8.5): cards, 3 to a row at most. Deep dive shows every project;
+            Highlights, the brief one-pager, only the ones marked "Show in Highlights". */}
         <SideProjectsGate highlighted={highlighted.length > 0}>
           <section id="side-projects" aria-labelledby="side-title" className={container}>
             <div className="flex flex-col gap-layout-card-gap">
@@ -93,47 +121,10 @@ export default async function Home() {
                 Side projects
               </Heading>
               <ModeGate mode="deep">
-                <ul className={`${cardGridLarge} ${plainList}`}>
-                  {sideProjects.map((p, i) => (
-                    <Card as="li" key={p.slug} media={<SideMedia project={p} index={i} />}>
-                      <Heading level={3} size="small">
-                        {p.link ? (
-                          <a href={p.link} className={textLink}>
-                            {p.title}
-                          </a>
-                        ) : (
-                          p.title
-                        )}
-                      </Heading>
-                      <Text tone="secondary" size="sm">
-                        {p.category}, {p.year}
-                      </Text>
-                      {paragraphs(p.description).map((t) => (
-                        <Text key={t}>{t}</Text>
-                      ))}
-                      {p.status && <Tag className="self-start">{p.status}</Tag>}
-                    </Card>
-                  ))}
-                </ul>
+                <SideProjectCards projects={sideProjects} />
               </ModeGate>
               <ModeGate mode="highlights">
-                <ul className={`${cardGridLarge} ${plainList}`}>
-                  {highlighted.map((p) => (
-                    <li key={p.slug} className="flex flex-col items-start gap-space-stack-xs">
-                      <Heading level={3} size="item">
-                        {p.link ? (
-                          <a href={p.link} className={textLink}>
-                            {p.title}
-                          </a>
-                        ) : (
-                          p.title
-                        )}
-                      </Heading>
-                      <Text>{p.description}</Text>
-                      {p.status && <Tag>{p.status}</Tag>}
-                    </li>
-                  ))}
-                </ul>
+                <SideProjectCards projects={highlighted} />
               </ModeGate>
             </div>
           </section>

@@ -183,8 +183,8 @@ Music learning at home and on the go (Strategy, 2025). Media: tone-on-tone pebbl
 stripes, moon on viridian.
 
 After Step 8.5 (owner): 6 projects, newest year first (jiyoung.work portfolio, FinViz AI, Milo, then the three
-above), up to 3 cards a row, in Deep dive only. Highlights lists just the projects marked "Show in Highlights"
-(the 3 AI projects) as name, one line and status tag. About has no side projects list.
+above), up to 3 cards a row, in Deep dive only. Highlights shows just the projects marked "Show in Highlights"
+(the 3 AI projects) as the same cards. Case page "More work": 3 cards to a row at most. About has no side projects list.
 
 ## 8. About page (/about), redesigned Dec 2026
 

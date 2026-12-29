@@ -8,6 +8,10 @@
     "container": {
       "$value": "{radius.lg}",
       "$description": "Large containers such as cards"
+    },
+    "logo": {
+      "$value": "{radius.sm}",
+      "$description": "Corners of a company logo next to an Experience entry (owner, after 8.5: 4px)."
     }
   },
   "size": {

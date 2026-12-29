@@ -1779,6 +1779,17 @@
       "code": "ReadingController: Deep dive first and selected by default, Highlights second",
       "figma": "Highlights first and selected, Deep dive second",
       "reason": "After Step 8.5 (owner: Deep dive first and default): code changed first; the Figma Library is synced in a later step (no Figma MCP calls). Remove when the Figma ReadingController and SiteHeader examples are updated."
+    },
+    {
+      "id": "v5-semantic-radius-logo",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "radius/logo"
+      },
+      "code": "Semantic variable radius/logo (new after 8.5)",
+      "figma": "Not created yet",
+      "reason": "After Step 8.5 (owner: 4px corners on the company logos): code changed first; the Figma Library is synced in a later step (no Figma MCP calls). Remove when the variable exists in Figma."
     }
   ]
 }

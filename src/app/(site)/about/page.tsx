@@ -40,7 +40,7 @@ function Logo({ entry }: { entry: ExperienceEntry }) {
   if (entry.logo) {
     // Plain <img>: content images have no stored dimensions yet (gaps.md).
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={entry.logo} alt="" className="block flex-none size-size-logo object-contain" />;
+    return <img src={entry.logo} alt="" className="block flex-none size-size-logo rounded-radius-logo object-contain" />;
   }
   return (
     <span aria-hidden="true" className="flex flex-none items-center justify-center size-size-logo rounded-radius-control bg-color-background-subtle">
