@@ -2,7 +2,7 @@
 
 import { useRef, type KeyboardEvent } from "react";
 import { cx } from "../cx";
-import { READING_MODES, READING_MODE_LABEL, type ReadingMode } from "./reading";
+import { READING_MODES, READING_MODE_LABEL, READING_MODE_NAME, type ReadingMode } from "./reading";
 import { useReading } from "./ReadingProvider";
 
 export type ReadingControllerProps = {
@@ -27,7 +27,7 @@ const INDICATOR_POSITION: Record<ReadingMode, string> = { deep: "left-[0]", high
 
 /**
  * The reading switch: one control, shared by every page, with two options, **Deep dive** (short cards that
- * link to the full case pages; first and the default) and **Highlights** (the case summaries on the home cards).
+ * link to the full case pages; first and the default) and **Highlights**, labelled "TL;DR" (owner, after 8.5; the case summaries on the home cards).
  * A radio group: Tab reaches the selected option, the arrow keys move and select. The selected option
  * sits on a sand pill that slides between the two (no movement under reduced motion).
  *
@@ -77,6 +77,7 @@ export function ReadingController({ className }: ReadingControllerProps) {
             type="button"
             role="radio"
             aria-checked={checked}
+            aria-label={READING_MODE_NAME[option] === READING_MODE_LABEL[option] ? undefined : READING_MODE_NAME[option]}
             tabIndex={checked ? 0 : -1}
             className={cx(OPTION, OPTION_TEXT[checked ? "selected" : "default"])}
             onClick={() => setMode(option)}

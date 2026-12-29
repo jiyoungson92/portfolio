@@ -28,12 +28,20 @@ export const DeepDive: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("radiogroup", { name: "Reading mode" })).toBeVisible();
     await expect(canvas.getByRole("radio", { name: "Deep dive" })).toBeChecked();
-    await expect(canvas.getByRole("radio", { name: "Highlights" })).not.toBeChecked();
+    await expect(canvas.getByRole("radio", { name: "TL;DR, short version" })).not.toBeChecked();
   },
 };
 
-/** Highlights selected: the sand pill sits under the second option. */
-export const Highlights: Story = { args: { initialMode: "highlights" } };
+/** TL;DR (the Highlights mode) selected: the sand pill sits under the second option. */
+export const Highlights: Story = {
+  name: "TL;DR",
+  args: { initialMode: "highlights" },
+  play: async ({ canvas }) => {
+    const tldr = canvas.getByRole("radio", { name: "TL;DR, short version" });
+    await expect(tldr).toBeChecked();
+    await expect(tldr).toHaveTextContent("TL;DR");
+  },
+};
 
 /** Hover on the unselected option, forced with the pseudo-states addon. */
 export const Hover: Story = { parameters: { pseudo: { hover: true } } };
@@ -44,8 +52,8 @@ export const FocusVisible: Story = { parameters: { pseudo: { focusVisible: true 
 /** A click selects the other option. */
 export const ClickSelects: Story = {
   play: async ({ canvas }) => {
-    await userEvent.click(canvas.getByRole("radio", { name: "Highlights" }));
-    await expect(canvas.getByRole("radio", { name: "Highlights" })).toBeChecked();
+    await userEvent.click(canvas.getByRole("radio", { name: "TL;DR, short version" }));
+    await expect(canvas.getByRole("radio", { name: "TL;DR, short version" })).toBeChecked();
     await expect(canvas.getByRole("radio", { name: "Deep dive" })).not.toBeChecked();
   },
 };
@@ -53,7 +61,7 @@ export const ClickSelects: Story = {
 /** Tab reaches only the selected option; the arrow keys move and select, and wrap around. */
 export const KeyboardFlow: Story = {
   play: async ({ canvas }) => {
-    const highlights = canvas.getByRole("radio", { name: "Highlights" });
+    const highlights = canvas.getByRole("radio", { name: "TL;DR, short version" });
     const deep = canvas.getByRole("radio", { name: "Deep dive" });
     await userEvent.tab();
     await expect(deep).toHaveFocus();

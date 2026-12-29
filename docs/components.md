@@ -159,7 +159,7 @@ Spec v3 (`design/prototype-spec.md` §2):
 | --- | --- | --- | --- |
 | `className` | `string` | | Layout only |
 
-A two-option switch, **Highlights** (default) / **Deep dive** (spec v3 §4), placed in the header pill by `SiteHeader` (no frame of its own). Mode comes from `ReadingProvider` (`useReading()` → `mode`, `setMode`), in the site layout so it persists across navigation. Model: `src/components/ReadingController/reading.ts` (`READING_MODES`, `READING_MODE_LABEL`).
+A two-option switch, **Deep dive** (default, first) / **Highlights** (spec v3 §4; after 8.5 the owner swapped the order and the default), labelled **TL;DR** on screen (owner, after 8.5) with the accessible name "TL;DR, short version" (the visible label first, WCAG 2.5.3; "TL;DR" alone can be read out letter by letter). The mode keeps the name `highlights` in code, docs and the content fields ("Show in Highlights"), placed in the header pill by `SiteHeader` (no frame of its own). Mode comes from `ReadingProvider` (`useReading()` → `mode`, `setMode`), in the site layout so it persists across navigation. Model: `src/components/ReadingController/reading.ts` (`READING_MODES`, `READING_MODE_LABEL`, `READING_MODE_NAME`).
 
 - `role="radiogroup"` ("Reading mode") with two `role="radio"` buttons, roving tabindex; arrow keys move and select (and wrap). Both options are the same width; the sand pill (`option.background.selected`) slides between them with `slide-transition` (`motion.movement.*`, none under reduced motion). Unselected text is muted (`text.secondary`), hover ultramarine.
 - Replaced the 8.1 controller (presets, 3 × 3 map, bottom sheet) in Step 8.3a: `docs/decisions.md`.
