@@ -125,7 +125,8 @@ Results, then the full story (Deep dive). In Highlights, a hint offers "Take the
 - Content model per case (built in 8.3a, PR #16): a summary group (outcome, context, up to 4 metrics, award,
   one-line key decision) + one Markdoc body in the old site's structure (owner, 8.4b: Background, Problem, User
   research, Concept development, Solution with features 01–03, Impact, Learning; each with a small label).
-  Sokos metrics: +24% bookings, +20% revenue, +40% conversion, 4.5/5 CES; +16% rooms sold is in the body's Impact.
+  Sokos metrics (owner, after 8.4b: from the Grand One 2025 submission): +20% revenue, +16% rooms sold, +40%
+  conversion rate, 4.5/5 ease of booking (customer rating); the body's Impact no longer repeats rooms sold.
   Protected cases show only a public-safe line in Highlights ("The full story is shared on request").
 
 ## 5. Work section
