@@ -143,6 +143,22 @@
         "$value": "{motion.duration.extra-long}",
         "$description": "How long each word stays."
       }
+    },
+    "tooltip": {
+      "$description": "A tooltip fading in after a short hover pause and out at once (owner, Tooltip). Keyboard focus shows it without the pause. Opacity only, so it stays under reduced motion.",
+      "delay": {
+        "$type": "duration",
+        "$value": "{motion.duration.medium-short}",
+        "$description": "How long the pointer rests before the tooltip shows (owner: a short pause). TEMPORARY."
+      },
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.short}"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.standard}"
+      }
     }
   }
 }

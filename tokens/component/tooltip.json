@@ -1,0 +1,64 @@
+{
+  "tooltip": {
+    "$description": "Tooltip (owner): a short description beside a control, shown on hover (after a pause) and keyboard focus. Dark frosted, like the Work timeline's Read case label: ink at 72% with blur, light text, 8px corners. One look, no variants; placement bottom or top.",
+    "background": {
+      "$type": "color",
+      "$value": "{color.background.inverse-translucent}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.text.on-interactive}"
+    },
+    "backdrop-blur": {
+      "$type": "dimension",
+      "$value": "{blur.translucent}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.label}"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.control.padding-x.sm}"
+    },
+    "padding-y": {
+      "$type": "dimension",
+      "$value": "{space.control.padding-y.sm}"
+    },
+    "offset": {
+      "$type": "dimension",
+      "$value": "{space.stack.xs}",
+      "$description": "Gap between the control and the tooltip; the pointer can cross it without the tooltip closing (WCAG 1.4.13 hoverable). TEMPORARY."
+    },
+    "font-family": {
+      "$type": "fontFamily",
+      "$value": "{font.family.body}"
+    },
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font.weight.body}"
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{font.size.body.sm}"
+    },
+    "line-height": {
+      "$type": "number",
+      "$value": "{font.line-height.control}"
+    },
+    "transition": {
+      "delay": {
+        "$type": "duration",
+        "$value": "{motion.tooltip.delay}"
+      },
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.tooltip.duration}"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.tooltip.easing}"
+      }
+    }
+  }
+}

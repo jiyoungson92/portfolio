@@ -24,6 +24,7 @@ Keystatic **0.6.10** (`@keystatic/core`, `@keystatic/next` 5.0.5), **local mode 
 | Work section title (one per reading mode; may use `{selected}` and `{total}`) | `content/work.yaml` |
 | How I work (home: one sentence above the skill tags) | `content/home-how-i-work.yaml` |
 | How I work now (About page) | `content/how-i-work.yaml` |
+| Reading switch hints (the header Deep dive / TL;DR tooltips) | `content/reading.yaml` |
 | Contact | `content/contact.yaml` (heading, LinkedIn; the email is not here, see below) |
 | About | `content/about.yaml` |
 | Images | `public/images/cases/<slug>/`, `public/images/side-projects/<slug>/`, `public/images/about/`, company logos in `public/images/logos/` (in this repository) |

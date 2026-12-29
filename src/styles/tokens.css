@@ -206,6 +206,9 @@
   --motion-flip-duration: var(--motion-duration-medium-short); /** One word flipping out and the next flipping in. */
   --motion-flip-easing: var(--motion-easing-spring);
   --motion-flip-interval: var(--motion-duration-extra-long); /** How long each word stays. */
+  --motion-tooltip-delay: var(--motion-duration-medium-short); /** How long the pointer rests before the tooltip shows (owner: a short pause). TEMPORARY. */
+  --motion-tooltip-duration: var(--motion-duration-short);
+  --motion-tooltip-easing: var(--motion-easing-standard);
   --radius-control: var(--radius-pill); /** Small interactive controls such as buttons: pill (fully rounded ends) */
   --radius-container: var(--radius-lg); /** Large containers such as cards */
   --radius-logo: var(--radius-sm); /** Corners of a company logo next to an Experience entry (owner, after 8.5: 4px). */
@@ -625,6 +628,20 @@
   --text-size-sm: var(--font-size-body-sm);
   --text-color-primary: var(--color-text-primary);
   --text-color-secondary: var(--color-text-secondary);
+  --tooltip-background: var(--color-background-inverse-translucent);
+  --tooltip-text: var(--color-text-on-interactive);
+  --tooltip-backdrop-blur: var(--blur-translucent);
+  --tooltip-radius: var(--radius-label);
+  --tooltip-padding-x: var(--space-control-padding-x-sm);
+  --tooltip-padding-y: var(--space-control-padding-y-sm);
+  --tooltip-offset: var(--space-stack-xs); /** Gap between the control and the tooltip; the pointer can cross it without the tooltip closing (WCAG 1.4.13 hoverable). TEMPORARY. */
+  --tooltip-font-family: var(--font-family-body);
+  --tooltip-font-weight: var(--font-weight-body);
+  --tooltip-font-size: var(--font-size-body-sm);
+  --tooltip-line-height: var(--font-line-height-control);
+  --tooltip-transition-delay: var(--motion-tooltip-delay);
+  --tooltip-transition-duration: var(--motion-tooltip-duration);
+  --tooltip-transition-easing: var(--motion-tooltip-easing);
 }
 
 [data-theme="dark"] {

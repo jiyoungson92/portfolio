@@ -20,6 +20,7 @@
 | `motion.duration.extra-long` | 1600ms | Primitive: how long each flipping word stays. |
 | `motion.duration.medium-short` | 250ms | Primitive: the word flip (owner: a bit faster than medium). |
 | `motion.flip.duration` / `easing` / `interval` | → medium-short / spring / extra-long | AskBar's words flipping in turn, looping (owner, Ask redesign). Paused on hover, focus, off screen and hidden tab (WCAG 2.2.2). Reduced motion: last word only. |
+| `motion.tooltip.delay` / `duration` / `easing` | → medium-short / short / standard | A tooltip fading in after a short hover pause (owner, Tooltip); at once on keyboard focus; fades out quickly (no pause) when the pointer or focus leaves. Opacity only, so it stays under reduced motion. |
 | `motion.easing.in-out` | 0.45, 0, 0.2, 1 | Primitive: starts softly and settles. |
 | `motion.morph.duration` / `easing` | → medium-long / in-out | Growing out of an element and shrinking back into it (the Ask dialog and the bar), same curve both ways, no overshoot (owner). |
 | `motion.highlight.duration` / `easing` | → medium / standard | The lemon highlighter on the header names (0.35s, spec v3). Reduced motion: fades in. |

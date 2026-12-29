@@ -79,3 +79,28 @@ export const KeyboardFlow: Story = {
     await expect(highlights).toBeChecked();
   },
 };
+
+const HINTS = { deep: "Every case, with the full story behind it", highlights: "Three selected cases, results at a glance" };
+
+/** With `hints`: each option gets a Tooltip below it, and the hint is the option's accessible description. */
+export const WithHints: Story = {
+  args: { hints: HINTS },
+  decorators: [
+    (Story) => (
+      <div className="flex justify-center p-space-16">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("radio", { name: "Deep dive" })).toHaveAccessibleDescription(HINTS.deep);
+    await expect(canvas.getByRole("radio", { name: "TL;DR, short version" })).toHaveAccessibleDescription(HINTS.highlights);
+  },
+};
+
+/** With `hints`, keyboard focus forced: the selected option's tooltip shows at once. */
+export const WithHintsFocusVisible: Story = {
+  ...WithHints,
+  play: undefined,
+  parameters: { pseudo: { focusVisible: ['[role="radio"][aria-checked="true"]'] } },
+};

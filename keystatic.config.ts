@@ -271,6 +271,15 @@ export default config({
         }),
       },
     }),
+    reading: singleton({
+      label: "Reading switch hints",
+      path: "content/reading",
+      format: { data: "yaml" },
+      schema: {
+        hintDeepDive: fields.text({ label: "Hint for Deep dive", description: "One short line in the tooltip on the header's Deep dive option.", ...required }),
+        hintHighlights: fields.text({ label: "Hint for TL;DR", description: "One short line in the tooltip on the header's TL;DR option.", ...required }),
+      },
+    }),
     contact: singleton({
       label: "Contact",
       path: "content/contact",

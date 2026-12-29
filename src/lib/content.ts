@@ -290,6 +290,21 @@ async function getWorkIntroCached(version: string): Promise<WorkIntro> {
   return { titleHighlights: work.titleHighlights, titleDeepDive: work.titleDeepDive };
 }
 
+/** Reading switch hints: one line per mode, shown in a tooltip on the header switch. */
+export type ReadingHints = { deep: string; highlights: string };
+
+export async function getReadingHints(): Promise<ReadingHints> {
+  return getReadingHintsCached(contentVersion());
+}
+
+async function getReadingHintsCached(version: string): Promise<ReadingHints> {
+  "use cache";
+  cacheLife("max");
+  void version; // only part of the cache key (contentVersion)
+  const reading = await reader().singletons.reading.readOrThrow();
+  return { deep: reading.hintDeepDive, highlights: reading.hintHighlights };
+}
+
 /** Contact copy. The email is not here: see src/lib/contact-email.ts. */
 export type Contact = { heading: string; linkedin: string };
 

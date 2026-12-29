@@ -161,6 +161,7 @@ Spec v3 (`design/prototype-spec.md` §2):
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
+| `hints` | `Partial<Record<ReadingMode, string>>` | none | One line per option, shown in a `Tooltip` below it and read as its description (owner). The site passes them from `content/reading.yaml` |
 | `className` | `string` | | Layout only |
 
 A two-option switch, **Deep dive** (default, first) / **Highlights** (spec v3 §4; after 8.5 the owner swapped the order and the default), labelled **TL;DR** on screen (owner, after 8.5) with the accessible name "TL;DR, short version" (the visible label first, WCAG 2.5.3; "TL;DR" alone can be read out letter by letter). The mode keeps the name `highlights` in code, docs and the content fields ("Show in Highlights"), placed in the header pill by `SiteHeader` (no frame of its own). Mode comes from `ReadingProvider` (`useReading()` → `mode`, `setMode`), in the site layout so it persists across navigation. Model: `src/components/ReadingController/reading.ts` (`READING_MODES`, `READING_MODE_LABEL`, `READING_MODE_NAME`).
@@ -175,6 +176,26 @@ A two-option switch, **Deep dive** (default, first) / **Highlights** (spec v3 §
 | `text.selected / default / hover` | ✓ | Ink / muted / ultramarine |
 | `background.selected` | ✓ | Sand pill, the same as the header's current page |
 | `background.default / hover` | ✗ | Options sit on the pill's own surface; hover changes only the text |
+
+## Tooltip
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `content` | `string` | | One line of plain text; also the control's accessible description (`aria-describedby`) |
+| `children` | `ReactElement` | | The one focusable control it describes; it gets `aria-describedby` (an existing one is kept) |
+| `placement` | `"bottom" \| "top"` | `"bottom"` | Side the bubble opens on, centered on the control |
+| `className` | `string` | | Layout only, on the wrapper (`inline-flex`, `relative`) |
+
+A short hint beside a control (owner ran `/add-component Tooltip new`): a dark frosted bubble, ink at 72% with blur and light text, 8px corners, like the Work timeline's Read case label. It fades in (`motion.tooltip.*`, opacity only) after the pointer rests on the control for a short pause (250ms) and at once on keyboard focus (`:focus-visible`); it stays while the pointer moves onto it (the gap is padding of the bubble's layer, WCAG 1.4.13); Escape hides an open one until the pointer or focus leaves. Not drawn below `breakpoint.desktop` (touch screens; the owner's choice), where the text stays the description. Not interactive itself: no links or controls inside. First use: the reading switch's Deep dive / TL;DR.
+
+### Color token combinations (`tooltip.*`)
+
+| Token | Created? | Why |
+| --- | --- | --- |
+| `background` | ✓ | `background.inverse-translucent` (ink at 72%), shared with the Read case label |
+| `text` | ✓ | `text.on-interactive` (paper); contrast rule `on-inverse-translucent` |
+| `border` | ✗ | The dark bubble stands out on every light surface without one |
+| `*.hover` / `*.disabled` | ✗ | Not interactive, so no states; on a disabled control it never shows |
 
 ## Dialog
 
