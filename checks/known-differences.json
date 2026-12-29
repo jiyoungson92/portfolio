@@ -1872,6 +1872,96 @@
       "code": "Semantic variable layout/hero/mobile/sun/offset (new)",
       "figma": "Not created yet",
       "reason": "Hero follow-up (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "motion/duration/tick"
+      },
+      "code": "Primitive variable motion/duration/tick (new)",
+      "figma": "Not created yet",
+      "reason": "Highlights hero (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "motion/scale/40"
+      },
+      "code": "Primitive variable motion/scale/40 (new)",
+      "figma": "Not created yet",
+      "reason": "Highlights hero (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/compact/lake/scale"
+      },
+      "code": "Semantic variable layout/hero/compact/lake/scale (new)",
+      "figma": "Not created yet",
+      "reason": "Highlights hero (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "motion/swap/duration"
+      },
+      "code": "Semantic variable motion/swap/duration (new)",
+      "figma": "Not created yet",
+      "reason": "Highlights hero (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "motion/swap/exit-duration"
+      },
+      "code": "Semantic variable motion/swap/exit-duration (new)",
+      "figma": "Not created yet",
+      "reason": "Highlights hero (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "motion/swap/stagger"
+      },
+      "code": "Semantic variable motion/swap/stagger (new)",
+      "figma": "Not created yet",
+      "reason": "Highlights hero (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "motion/swap/exit-easing"
+      },
+      "code": "Semantic variable motion/swap/exit-easing (new)",
+      "figma": "Not created yet",
+      "reason": "Highlights hero (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "motion/swap/enter-easing"
+      },
+      "code": "Semantic variable motion/swap/enter-easing (new)",
+      "figma": "Not created yet",
+      "reason": "Highlights hero (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "motion/swap/scale"
+      },
+      "code": "Semantic variable motion/swap/scale (new)",
+      "figma": "Not created yet",
+      "reason": "Highlights hero (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
     }
   ]
 }

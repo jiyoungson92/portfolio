@@ -165,6 +165,16 @@
             "$description": "How far the sun is pulled left so the drawn shape, not its touch target, lines up with the page margin (owner, after 8.5). TEMPORARY."
           }
         }
+      },
+      "compact": {
+        "$description": "Hero in Highlights (owner, after 8.5): short, so the cases show on the first screen. Only the lake stays, smaller, behind the headline.",
+        "lake": {
+          "scale": {
+            "$type": "number",
+            "$value": "{motion.scale.40}",
+            "$description": "The lake's size in Highlights, as a share of its Deep dive size. TEMPORARY."
+          }
+        }
       }
     },
     "band": {

@@ -240,7 +240,7 @@ async function getSideProjectsCached(version: string): Promise<SideProject[]> {
   );
 }
 
-export type Hero = { eyebrow: string; headline: string; supportingLine: string };
+export type Hero = { eyebrow: string; headline: string; supportingLine: string; highlightsHeadline: string; highlightsLine: string };
 
 export async function getHero(): Promise<Hero> {
   return getHeroCached(contentVersion());
@@ -251,7 +251,13 @@ async function getHeroCached(version: string): Promise<Hero> {
   cacheLife("max");
   void version; // only part of the cache key (contentVersion)
   const hero = await reader().singletons.hero.readOrThrow();
-  return { eyebrow: hero.eyebrow, headline: hero.headline, supportingLine: hero.supportingLine };
+  return {
+    eyebrow: hero.eyebrow,
+    headline: hero.headline,
+    supportingLine: hero.supportingLine,
+    highlightsHeadline: hero.highlightsHeadline,
+    highlightsLine: hero.highlightsLine,
+  };
 }
 
 /** "How I work now" (About page). */

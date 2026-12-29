@@ -13,8 +13,8 @@ import { useReducedMotion } from "./use-reduced-motion";
 /** Where the sun sits: in the frame from breakpoint.wide, or inline above the headline below it (owner, after 8.5: in the narrow desktop layout the sun ran into the text). */
 const SUN_PLACE = {
   frame:
-    "absolute max-breakpoint-wide:hidden left-layout-hero-shape-sun-left top-layout-hero-shape-sun-top w-layout-hero-shape-sun-width rotate-(--layout-hero-shape-sun-rotate)",
-  inline: "breakpoint-wide:hidden w-layout-hero-mobile-sun-width -ml-layout-hero-mobile-sun-offset",
+    "absolute max-breakpoint-wide:hidden left-layout-hero-shape-sun-left top-layout-hero-shape-sun-top w-layout-hero-shape-sun-width rotate-(--layout-hero-shape-sun-rotate) transition-all duration-(--motion-swap-duration) ease-motion-swap-exit-easing group-data-[mode=highlights]:opacity-[0] group-data-[mode=highlights]:invisible",
+  inline: "breakpoint-wide:hidden group-data-[mode=highlights]:hidden w-layout-hero-mobile-sun-width -ml-layout-hero-mobile-sun-offset",
 } as const;
 
 /**
@@ -64,14 +64,16 @@ const shapeFill = "block w-full h-auto";
  * edge and the small vermilion sun at its lower left edge. Below breakpoint.desktop: the frame covers the text block
  * (it takes no space of its own) and holds only the lake, large behind the text; the sun is inline above the
  * headline (`HeroSun place="inline"`, also up to breakpoint.wide) and the pebble is not shown.
+ * In Highlights (the hero section's data-mode, HeroSwap) only the lake stays, shrunk toward its top; the pebble and the
+ * sun fade away.
  */
 export function HeroComposition() {
   return (
     <div className="max-breakpoint-desktop:absolute max-breakpoint-desktop:inset-x-[0] max-breakpoint-desktop:inset-y-[0] breakpoint-desktop:relative breakpoint-desktop:w-full breakpoint-desktop:aspect-square">
-      <Placed slot="left-layout-hero-mobile-lake-left top-layout-hero-mobile-lake-top w-layout-hero-mobile-lake-width max-breakpoint-desktop:max-w-layout-hero-mobile-lake-max-width breakpoint-desktop:left-layout-hero-shape-lake-left breakpoint-desktop:top-layout-hero-shape-lake-top breakpoint-desktop:w-layout-hero-shape-lake-width rotate-(--layout-hero-shape-lake-rotate)">
+      <Placed slot="left-layout-hero-mobile-lake-left top-layout-hero-mobile-lake-top w-layout-hero-mobile-lake-width max-breakpoint-desktop:max-w-layout-hero-mobile-lake-max-width breakpoint-desktop:left-layout-hero-shape-lake-left breakpoint-desktop:top-layout-hero-shape-lake-top breakpoint-desktop:w-layout-hero-shape-lake-width rotate-(--layout-hero-shape-lake-rotate) origin-top transition-transform duration-(--motion-swap-duration) ease-motion-swap-enter-easing group-data-[mode=highlights]:scale-(--layout-hero-compact-lake-scale)">
         <Shape name="lake" color="color.shape.3" playful className={shapeFill} />
       </Placed>
-      <Placed slot="max-breakpoint-desktop:hidden left-layout-hero-shape-pebble-left top-layout-hero-shape-pebble-top w-layout-hero-shape-pebble-width rotate-(--layout-hero-shape-pebble-rotate)">
+      <Placed slot="max-breakpoint-desktop:hidden left-layout-hero-shape-pebble-left top-layout-hero-shape-pebble-top w-layout-hero-shape-pebble-width rotate-(--layout-hero-shape-pebble-rotate) transition-all duration-(--motion-swap-duration) ease-motion-swap-exit-easing group-data-[mode=highlights]:opacity-[0] group-data-[mode=highlights]:invisible">
         <Shape name="pebble" color="color.shape.1" playful className={shapeFill} />
       </Placed>
       <HeroSun place="frame" />

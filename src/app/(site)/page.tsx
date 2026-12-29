@@ -11,6 +11,7 @@ import { ContactEmail } from "./contact-email";
 import { ContentImageView } from "./content-image";
 import { HandDrawnArrowDown } from "./hero-arrow";
 import { HeroComposition, HeroSun } from "./hero-composition";
+import { HeroSwap } from "./hero-swap";
 import { ModeGate, SideProjectsGate } from "./reading-bits";
 import { cardGridLarge, container, dividedSection, focusRing, plainList, sections, textLink } from "./layout-classes";
 import { WorkIntroText, WorkList } from "./work-bits";
@@ -68,31 +69,8 @@ function SideProjectCards({ projects }: { projects: SideProject[] }) {
   );
 }
 
-/** The headline word that gets the wavy underline (owner, after 8.5). If the headline no longer has it, no underline. */
+/** The headline word that gets the wavy underline (owner, after 8.5). If a headline doesn't have it, no underline. */
 const UNDERLINED_WORD = "curiosity";
-
-/**
- * The hero headline with a wavy ultramarine ribbon line (Pattern ribbon-line) under one word. The line reveals from
- * the left once on load (motion-safe only) and is hidden from assistive technology, so the heading reads as plain text.
- * It sits right under the word and behind the letters, so where it meets the next line the letters stay on top (owner, after 8.5).
- */
-function HeroHeadline({ text }: { text: string }) {
-  const at = text.indexOf(UNDERLINED_WORD);
-  if (at < 0) return text;
-  const end = at + UNDERLINED_WORD.length;
-  return (
-    <>
-      {text.slice(0, at)}
-      <span className="relative inline-block">
-        {UNDERLINED_WORD}
-        <span aria-hidden="true" className="absolute -z-10 inset-x-[0] top-full -translate-y-layout-hero-underline-offset h-layout-hero-underline-height motion-safe:animate-hero-underline">
-          <Pattern motif="ribbon-line" foreground="color.shape.1" background="none" seed={5} />
-        </span>
-      </span>
-      {text.slice(end)}
-    </>
-  );
-}
 
 export default async function Home() {
   const [hero, cases, workIntro, sideProjects, homeHowIWork, about, contact] = await Promise.all([
@@ -105,40 +83,55 @@ export default async function Home() {
     getContact(),
   ]);
   const highlighted = sideProjects.filter((p) => p.highlight);
+  const selectedCount = cases.filter((c) => c.featuredOrder !== null).length;
 
   return (
     <main>
       <div className={sections}>
-        {/* Hero (owner, after 8.5): the headline across the full width, the supporting line, Ask about me and the
-            arrow to Work under it on the left; from breakpoint.desktop the shapes sit in the same grid row on the right,
-            behind the text. The text column lets clicks through to the sun button except on its own content.
-            No eyebrow on screen (owner); content/hero.yaml keeps the value. Below breakpoint.wide the sun sits above the
-            headline, so the section starts closer to the header (owner: no big gap between the name and the sun). */}
-        <section aria-labelledby="hero-title" className={`${container} grid grid-cols-layout-grid-columns gap-layout-card-gap pt-layout-section-gap max-breakpoint-wide:pt-space-stack-lg overflow-x-clip`}>
-          <div className="relative z-10 col-span-(--layout-grid-columns) col-start-1 row-start-1 flex flex-col items-start gap-space-stack-md pointer-events-none [&>*]:pointer-events-auto">
-            <HeroSun place="inline" />
-            {/* A little more room under the headline than between the items below it (owner, after 8.5). */}
-            <Heading id="hero-title" level={1} size="hero" className="mb-space-stack-md">
-              <HeroHeadline text={hero.headline} />
-            </Heading>
-            {/* Below breakpoint.wide the lake can sit behind this text, where the muted tone falls under 4.5:1 (3.91:1 on lemon),
-                so it takes the primary text color there. */}
-            <Text size="lg" tone="secondary" className="max-w-layout-hero-measure max-breakpoint-wide:text-color-text-primary">
-              {hero.supportingLine}
-            </Text>
-            <AskTrigger />
-            <a
-              href="#work"
-              aria-label="Go to Work"
-              className={`flex items-center justify-center min-w-size-control-min-height-md min-h-size-control-min-height-md rounded-radius-control text-shape-color-2 hover:text-color-interactive-hover transition-colors duration-(--motion-interaction-duration) ease-motion-interaction-easing ${focusRing}`}
-            >
-              <HandDrawnArrowDown />
-            </a>
-          </div>
-          <div className="relative col-span-(--layout-grid-columns) max-breakpoint-desktop:col-start-1 breakpoint-desktop:col-span-(--layout-hero-span-media) breakpoint-desktop:-col-end-1 row-start-1 flex justify-center">
-            <HeroComposition />
-          </div>
-        </section>
+        {/* Hero (owner, after 8.5). Deep dive: the headline across the full width, the supporting line, Ask about me
+            and the arrow to Work under it on the left; from breakpoint.desktop the shapes sit in the same grid row on
+            the right, behind the text. Highlights: a short headline and one line with a link to the selected cases;
+            only the lake stays, smaller, and the shapes take no height, so the cases show on the first screen.
+            Switching modes rebuilds the headline word by word (HeroSwap). The text column lets clicks through to the
+            sun button except on its own content. No eyebrow on screen (owner); content/hero.yaml keeps the value.
+            Below breakpoint.wide the sun sits above the headline, so the section starts closer to the header. */}
+        <HeroSwap
+          headlines={{ deep: hero.headline, highlights: hero.highlightsHeadline }}
+          underlined={UNDERLINED_WORD}
+          above={<HeroSun place="inline" />}
+          className={`${container} grid grid-cols-layout-grid-columns gap-layout-card-gap pt-layout-section-gap max-breakpoint-wide:pt-space-stack-lg overflow-x-clip data-[mode=highlights]:overflow-clip`}
+          textClassName="relative z-10 col-span-(--layout-grid-columns) col-start-1 row-start-1 flex flex-col items-start gap-space-stack-md pointer-events-none [&>*]:pointer-events-auto"
+          shapesClassName="relative col-span-(--layout-grid-columns) max-breakpoint-desktop:col-start-1 breakpoint-desktop:col-span-(--layout-hero-span-media) breakpoint-desktop:-col-end-1 row-start-1 flex justify-center group-data-[mode=highlights]:h-[0]"
+          shapes={<HeroComposition />}
+          extras={{
+            deep: (
+              <>
+                {/* Below breakpoint.wide the lake can sit behind this text, where the muted tone falls under 4.5:1
+                    (3.91:1 on lemon), so it takes the primary text color there. */}
+                <Text size="lg" tone="secondary" className="max-w-layout-hero-measure max-breakpoint-wide:text-color-text-primary">
+                  {hero.supportingLine}
+                </Text>
+                <AskTrigger />
+                <a
+                  href="#work"
+                  aria-label="Go to Work"
+                  className={`flex items-center justify-center min-w-size-control-min-height-md min-h-size-control-min-height-md rounded-radius-control text-shape-color-2 hover:text-color-interactive-hover transition-colors duration-(--motion-interaction-duration) ease-motion-interaction-easing ${focusRing}`}
+                >
+                  <HandDrawnArrowDown />
+                </a>
+              </>
+            ),
+            // Highlights (owner, after 8.5): where you are now, then the selected cases right below.
+            highlights: (
+              <Text size="lg">
+                {hero.highlightsLine} ·{" "}
+                <a href="#work" className={textLink}>
+                  {selectedCount} selected cases ↓
+                </a>
+              </Text>
+            ),
+          }}
+        />
 
         <section id="work" aria-labelledby="work-title" className="bg-color-background-subtle py-layout-section-gap">
           <div className={`${container} flex flex-col gap-layout-card-gap`}>
