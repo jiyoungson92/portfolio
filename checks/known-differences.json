@@ -1982,6 +1982,291 @@
       "code": "Semantic variable layout/hero/compact/lake/shift-y (new)",
       "figma": "Not created yet",
       "reason": "Highlights hero (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "id": "ask-redesign-askbar-component",
+      "match": {
+        "type": "component-code-only",
+        "component": "AskBar"
+      },
+      "code": "AskBar component (inline Ask in the home hero)",
+      "figma": "Not created yet",
+      "reason": "Ask redesign (feat/ask-morph): code changed first; the owner accepted recording it here so the MVP can merge, and the Figma Library is synced in a later step."
+    },
+    {
+      "id": "ask-redesign-askchat-initialdraft",
+      "match": {
+        "type": "prop-code-only",
+        "component": "AskChat",
+        "prop": "initialDraft"
+      },
+      "code": "AskChat.initialDraft (string)",
+      "figma": "Not created yet",
+      "reason": "Ask redesign (feat/ask-morph): code changed first; the owner accepted recording it here so the MVP can merge, and the Figma Library is synced in a later step."
+    },
+    {
+      "id": "ask-redesign-dialog-origin",
+      "match": {
+        "type": "prop-code-only",
+        "component": "Dialog",
+        "prop": "origin"
+      },
+      "code": "Dialog.origin (element it grows out of (not expressible in Figma))",
+      "figma": "Not created yet",
+      "reason": "Ask redesign (feat/ask-morph): code changed first; the owner accepted recording it here so the MVP can merge, and the Figma Library is synced in a later step."
+    },
+    {
+      "id": "ask-redesign-dialog-fixedheight",
+      "match": {
+        "type": "prop-code-only",
+        "component": "Dialog",
+        "prop": "fixedHeight"
+      },
+      "code": "Dialog.fixedHeight (boolean)",
+      "figma": "Not created yet",
+      "reason": "Ask redesign (feat/ask-morph): code changed first; the owner accepted recording it here so the MVP can merge, and the Figma Library is synced in a later step."
+    },
+    {
+      "id": "ask-redesign-dialog-titleaccent",
+      "match": {
+        "type": "prop-code-only",
+        "component": "Dialog",
+        "prop": "titleAccent"
+      },
+      "code": "Dialog.titleAccent (slot under the title)",
+      "figma": "Not created yet",
+      "reason": "Ask redesign (feat/ask-morph): code changed first; the owner accepted recording it here so the MVP can merge, and the Figma Library is synced in a later step."
+    },
+    {
+      "id": "ask-redesign-dialog-shape",
+      "match": {
+        "type": "prop-code-only",
+        "component": "Dialog",
+        "prop": "shape"
+      },
+      "code": "Dialog.shape (rounded | scalloped)",
+      "figma": "Not created yet",
+      "reason": "Ask redesign (feat/ask-morph): code changed first; the owner accepted recording it here so the MVP can merge, and the Figma Library is synced in a later step."
+    },
+    {
+      "id": "ask-redesign-primitive-measure-3-6",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "measure/3-6"
+      },
+      "code": "Primitive variable measure/3-6 (new in the Ask redesign)",
+      "figma": "Not created yet",
+      "reason": "Ask redesign (feat/ask-morph): code changed first; the owner accepted recording it here so the MVP can merge, and the Figma Library is synced in a later step."
+    },
+    {
+      "id": "ask-redesign-primitive-count-3",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "count/3"
+      },
+      "code": "Primitive variable count/3 (new in the Ask redesign)",
+      "figma": "Not created yet",
+      "reason": "Ask redesign (feat/ask-morph): code changed first; the owner accepted recording it here so the MVP can merge, and the Figma Library is synced in a later step."
+    },
+    {
+      "id": "ask-redesign-primitive-count-5",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "count/5"
+      },
+      "code": "Primitive variable count/5 (new in the Ask redesign)",
+      "figma": "Not created yet",
+      "reason": "Ask redesign (feat/ask-morph): code changed first; the owner accepted recording it here so the MVP can merge, and the Figma Library is synced in a later step."
+    },
+    {
+      "id": "ask-redesign-primitive-proportion-60",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "proportion/60"
+      },
+      "code": "Primitive variable proportion/60 (new in the Ask redesign)",
+      "figma": "Not created yet",
+      "reason": "Ask redesign (feat/ask-morph): code changed first; the owner accepted recording it here so the MVP can merge, and the Figma Library is synced in a later step."
+    },
+    {
+      "id": "ask-redesign-primitive-motion-duration-medium-short",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "motion/duration/medium-short"
+      },
+      "code": "Primitive variable motion/duration/medium-short (new in the Ask redesign)",
+      "figma": "Not created yet",
+      "reason": "Ask redesign (feat/ask-morph): code changed first; the owner accepted recording it here so the MVP can merge, and the Figma Library is synced in a later step."
+    },
+    {
+      "id": "ask-redesign-primitive-motion-duration-extra-long",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "motion/duration/extra-long"
+      },
+      "code": "Primitive variable motion/duration/extra-long (new in the Ask redesign)",
+      "figma": "Not created yet",
+      "reason": "Ask redesign (feat/ask-morph): code changed first; the owner accepted recording it here so the MVP can merge, and the Figma Library is synced in a later step."
+    },
+    {
+      "id": "ask-redesign-primitive-motion-easing-in-out",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "motion/easing/in-out"
+      },
+      "code": "Primitive variable motion/easing/in-out (new in the Ask redesign)",
+      "figma": "Not created yet",
+      "reason": "Ask redesign (feat/ask-morph): code changed first; the owner accepted recording it here so the MVP can merge, and the Figma Library is synced in a later step."
+    },
+    {
+      "id": "ask-redesign-primitive-size-640",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "size/640"
+      },
+      "code": "Primitive variable size/640 (new in the Ask redesign)",
+      "figma": "Not created yet",
+      "reason": "Ask redesign (feat/ask-morph): code changed first; the owner accepted recording it here so the MVP can merge, and the Figma Library is synced in a later step."
+    },
+    {
+      "id": "ask-redesign-semantic-layout-dialog-max-width",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/dialog/max-width"
+      },
+      "code": "Semantic variable layout/dialog/max-width (new in the Ask redesign)",
+      "figma": "Not created yet",
+      "reason": "Ask redesign (feat/ask-morph): code changed first; the owner accepted recording it here so the MVP can merge, and the Figma Library is synced in a later step."
+    },
+    {
+      "id": "ask-redesign-semantic-layout-dialog-height",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/dialog/height"
+      },
+      "code": "Semantic variable layout/dialog/height (new in the Ask redesign)",
+      "figma": "Not created yet",
+      "reason": "Ask redesign (feat/ask-morph): code changed first; the owner accepted recording it here so the MVP can merge, and the Figma Library is synced in a later step."
+    },
+    {
+      "id": "ask-redesign-semantic-motion-morph-duration",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "motion/morph/duration"
+      },
+      "code": "Semantic variable motion/morph/duration (new in the Ask redesign)",
+      "figma": "Not created yet",
+      "reason": "Ask redesign (feat/ask-morph): code changed first; the owner accepted recording it here so the MVP can merge, and the Figma Library is synced in a later step."
+    },
+    {
+      "id": "ask-redesign-semantic-motion-morph-easing",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "motion/morph/easing"
+      },
+      "code": "Semantic variable motion/morph/easing (new in the Ask redesign)",
+      "figma": "Not created yet",
+      "reason": "Ask redesign (feat/ask-morph): code changed first; the owner accepted recording it here so the MVP can merge, and the Figma Library is synced in a later step."
+    },
+    {
+      "id": "ask-redesign-semantic-motion-flip-duration",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "motion/flip/duration"
+      },
+      "code": "Semantic variable motion/flip/duration (new in the Ask redesign)",
+      "figma": "Not created yet",
+      "reason": "Ask redesign (feat/ask-morph): code changed first; the owner accepted recording it here so the MVP can merge, and the Figma Library is synced in a later step."
+    },
+    {
+      "id": "ask-redesign-semantic-motion-flip-easing",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "motion/flip/easing"
+      },
+      "code": "Semantic variable motion/flip/easing (new in the Ask redesign)",
+      "figma": "Not created yet",
+      "reason": "Ask redesign (feat/ask-morph): code changed first; the owner accepted recording it here so the MVP can merge, and the Figma Library is synced in a later step."
+    },
+    {
+      "id": "ask-redesign-semantic-motion-flip-interval",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "motion/flip/interval"
+      },
+      "code": "Semantic variable motion/flip/interval (new in the Ask redesign)",
+      "figma": "Not created yet",
+      "reason": "Ask redesign (feat/ask-morph): code changed first; the owner accepted recording it here so the MVP can merge, and the Figma Library is synced in a later step."
+    },
+    {
+      "id": "ask-redesign-semantic-size-divider-ribbon",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "size/divider/ribbon"
+      },
+      "code": "Semantic variable size/divider/ribbon (new in the Ask redesign)",
+      "figma": "Not created yet",
+      "reason": "Ask redesign (feat/ask-morph): code changed first; the owner accepted recording it here so the MVP can merge, and the Figma Library is synced in a later step."
+    },
+    {
+      "id": "ask-redesign-semantic-size-divider-ribbon-max-width",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "size/divider/ribbon-max-width"
+      },
+      "code": "Semantic variable size/divider/ribbon-max-width (new in the Ask redesign)",
+      "figma": "Not created yet",
+      "reason": "Ask redesign (feat/ask-morph): code changed first; the owner accepted recording it here so the MVP can merge, and the Figma Library is synced in a later step."
+    },
+    {
+      "id": "ask-redesign-semantic-scallop-count-compact",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "scallop/count/compact"
+      },
+      "code": "Semantic variable scallop/count/compact (new in the Ask redesign)",
+      "figma": "Not created yet",
+      "reason": "Ask redesign (feat/ask-morph): code changed first; the owner accepted recording it here so the MVP can merge, and the Figma Library is synced in a later step."
+    },
+    {
+      "id": "ask-redesign-semantic-scallop-count-wide",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "scallop/count/wide"
+      },
+      "code": "Semantic variable scallop/count/wide (new in the Ask redesign)",
+      "figma": "Not created yet",
+      "reason": "Ask redesign (feat/ask-morph): code changed first; the owner accepted recording it here so the MVP can merge, and the Figma Library is synced in a later step."
+    },
+    {
+      "id": "ask-redesign-semantic-scallop-bulge",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "scallop/bulge"
+      },
+      "code": "Semantic variable scallop/bulge (new in the Ask redesign)",
+      "figma": "Not created yet",
+      "reason": "Ask redesign (feat/ask-morph): code changed first; the owner accepted recording it here so the MVP can merge, and the Figma Library is synced in a later step."
     }
   ]
 }
