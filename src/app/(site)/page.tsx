@@ -74,6 +74,7 @@ const UNDERLINED_WORD = "curiosity";
 /**
  * The hero headline with a wavy ultramarine ribbon line (Pattern ribbon-line) under one word. The line reveals from
  * the left once on load (motion-safe only) and is hidden from assistive technology, so the heading reads as plain text.
+ * It sits right under the word and behind the letters, so where it meets the next line the letters stay on top (owner, after 8.5).
  */
 function HeroHeadline({ text }: { text: string }) {
   const at = text.indexOf(UNDERLINED_WORD);
@@ -84,7 +85,7 @@ function HeroHeadline({ text }: { text: string }) {
       {text.slice(0, at)}
       <span className="relative inline-block">
         {UNDERLINED_WORD}
-        <span aria-hidden="true" className="absolute inset-x-[0] top-full h-layout-hero-underline-height motion-safe:animate-hero-underline">
+        <span aria-hidden="true" className="absolute -z-10 inset-x-[0] top-full h-layout-hero-underline-height motion-safe:animate-hero-underline">
           <Pattern motif="ribbon-line" foreground="color.shape.1" background="none" seed={5} />
         </span>
       </span>
@@ -111,17 +112,18 @@ export default async function Home() {
         {/* Hero (owner, after 8.5): the headline across the full width, the supporting line, Ask about me and the
             arrow to Work under it on the left; from breakpoint.desktop the shapes sit in the same grid row on the right,
             behind the text. The text column lets clicks through to the sun button except on its own content.
-            No eyebrow on screen (owner); content/hero.yaml keeps the value. */}
-        <section aria-labelledby="hero-title" className={`${container} grid grid-cols-layout-grid-columns gap-layout-card-gap pt-layout-section-gap overflow-x-clip`}>
+            No eyebrow on screen (owner); content/hero.yaml keeps the value. Below breakpoint.wide the sun sits above the
+            headline, so the section starts closer to the header (owner: no big gap between the name and the sun). */}
+        <section aria-labelledby="hero-title" className={`${container} grid grid-cols-layout-grid-columns gap-layout-card-gap pt-layout-section-gap max-breakpoint-wide:pt-space-stack-lg overflow-x-clip`}>
           <div className="relative z-10 col-span-(--layout-grid-columns) col-start-1 row-start-1 flex flex-col items-start gap-space-stack-md pointer-events-none [&>*]:pointer-events-auto">
             <HeroSun place="inline" />
             {/* A little more room under the headline than between the items below it (owner, after 8.5). */}
             <Heading id="hero-title" level={1} size="hero" className="mb-space-stack-md">
               <HeroHeadline text={hero.headline} />
             </Heading>
-            {/* Below breakpoint.desktop the lake sits behind this text, where the muted tone falls under 4.5:1 (3.91:1 on lemon),
+            {/* Below breakpoint.wide the lake can sit behind this text, where the muted tone falls under 4.5:1 (3.91:1 on lemon),
                 so it takes the primary text color there. */}
-            <Text size="lg" tone="secondary" className="max-w-layout-hero-measure max-breakpoint-desktop:text-color-text-primary">
+            <Text size="lg" tone="secondary" className="max-w-layout-hero-measure max-breakpoint-wide:text-color-text-primary">
               {hero.supportingLine}
             </Text>
             <AskTrigger />

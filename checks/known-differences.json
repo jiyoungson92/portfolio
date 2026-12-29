@@ -1812,6 +1812,36 @@
       "code": "Primitive variable percent/140 (new: the mobile hero lake, wider than its text block)",
       "figma": "Not created yet",
       "reason": "Hero follow-up (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "breakpoint/1200"
+      },
+      "code": "Primitive variable breakpoint/1200 (new)",
+      "figma": "Not created yet",
+      "reason": "Hero follow-up (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "breakpoint/wide"
+      },
+      "code": "Semantic variable breakpoint/wide (new)",
+      "figma": "Not created yet",
+      "reason": "Hero follow-up (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/mobile/lake/max-width"
+      },
+      "code": "Semantic variable layout/hero/mobile/lake/max-width (new)",
+      "figma": "Not created yet",
+      "reason": "Hero follow-up (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
     }
   ]
 }

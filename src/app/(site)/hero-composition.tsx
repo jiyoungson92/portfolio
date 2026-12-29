@@ -10,11 +10,11 @@ import { useReducedMotion } from "./use-reduced-motion";
 // Decorative shapes wiggle on hover (mouse only). The sun turns slowly and is a real button that pauses and plays it
 // (WCAG 2.2.2); under prefers-reduced-motion it starts paused.
 
-/** Where the sun sits: in the desktop frame, or inline above the headline below breakpoint.desktop. */
+/** Where the sun sits: in the frame from breakpoint.wide, or inline above the headline below it (owner, after 8.5: in the narrow desktop layout the sun ran into the text). */
 const SUN_PLACE = {
   frame:
-    "absolute max-breakpoint-desktop:hidden left-layout-hero-shape-sun-left top-layout-hero-shape-sun-top w-layout-hero-shape-sun-width rotate-(--layout-hero-shape-sun-rotate)",
-  inline: "breakpoint-desktop:hidden w-layout-hero-mobile-sun-width",
+    "absolute max-breakpoint-wide:hidden left-layout-hero-shape-sun-left top-layout-hero-shape-sun-top w-layout-hero-shape-sun-width rotate-(--layout-hero-shape-sun-rotate)",
+  inline: "breakpoint-wide:hidden w-layout-hero-mobile-sun-width",
 } as const;
 
 /**
@@ -63,12 +63,12 @@ const shapeFill = "block w-full h-auto";
  * headline, with three shapes of clear weight: a large lemon lake, a medium ultramarine pebble over its lower right
  * edge and the small vermilion sun at its lower left edge. Below breakpoint.desktop: the frame covers the text block
  * (it takes no space of its own) and holds only the lake, large behind the text; the sun is inline above the
- * headline (`HeroSun place="inline"`) and the pebble is not shown.
+ * headline (`HeroSun place="inline"`, also up to breakpoint.wide) and the pebble is not shown.
  */
 export function HeroComposition() {
   return (
     <div className="max-breakpoint-desktop:absolute max-breakpoint-desktop:inset-x-[0] max-breakpoint-desktop:inset-y-[0] breakpoint-desktop:relative breakpoint-desktop:w-full breakpoint-desktop:aspect-square">
-      <Placed slot="left-layout-hero-mobile-lake-left top-layout-hero-mobile-lake-top w-layout-hero-mobile-lake-width breakpoint-desktop:left-layout-hero-shape-lake-left breakpoint-desktop:top-layout-hero-shape-lake-top breakpoint-desktop:w-layout-hero-shape-lake-width rotate-(--layout-hero-shape-lake-rotate)">
+      <Placed slot="left-layout-hero-mobile-lake-left top-layout-hero-mobile-lake-top w-layout-hero-mobile-lake-width max-breakpoint-desktop:max-w-layout-hero-mobile-lake-max-width breakpoint-desktop:left-layout-hero-shape-lake-left breakpoint-desktop:top-layout-hero-shape-lake-top breakpoint-desktop:w-layout-hero-shape-lake-width rotate-(--layout-hero-shape-lake-rotate)">
         <Shape name="lake" color="color.shape.3" playful className={shapeFill} />
       </Placed>
       <Placed slot="max-breakpoint-desktop:hidden left-layout-hero-shape-pebble-left top-layout-hero-shape-pebble-top w-layout-hero-shape-pebble-width rotate-(--layout-hero-shape-pebble-rotate)">

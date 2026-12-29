@@ -46,6 +46,7 @@
   --ratio-16-10: 16 / 10;
   --blur-16: 16px; /** spec v3: header pill backdrop blur. */
   --breakpoint-768: 768px;
+  --breakpoint-1200: 1200px;
   --column-4: 4;
   --column-5: 5;
   --column-7: 7;
@@ -157,7 +158,8 @@
   --color-shape-3: var(--color-lemon-500);
   --color-shape-4: var(--color-viridian-500);
   --blur-translucent: var(--blur-16); /** Backdrop blur behind translucent bars (color.background.translucent). TEMPORARY. */
-  --breakpoint-desktop: var(--breakpoint-768); /** The only breakpoint: below it the mobile layout. Card grids don't use it; they drop columns by card min width. */
+  --breakpoint-desktop: var(--breakpoint-768); /** The main breakpoint: below it the mobile layout. Card grids don't use it; they drop columns by card min width. */
+  --breakpoint-wide: var(--breakpoint-1200); /** Hero only (owner, after 8.5): below it the sun sits above the headline and the supporting line takes the primary text color, because in the narrow desktop layout the shapes run into the text. */
   --motion-interaction-duration: var(--motion-duration-short); /** Hover and other direct interactions */
   --motion-interaction-easing: var(--motion-easing-standard);
   --motion-playful-wiggle-duration: var(--motion-duration-medium); /** Paper-like wiggle on hover (decorative shapes) */
@@ -261,6 +263,7 @@
   --layout-hero-mobile-lake-left: var(--percent-12);
   --layout-hero-mobile-lake-top: var(--percent-6);
   --layout-hero-mobile-lake-width: var(--percent-140);
+  --layout-hero-mobile-lake-max-width: var(--size-480); /** The mobile lake never grows past this, so on wider phones and small tablets it stays inside the hero instead of running into the next section. TEMPORARY. */
   --layout-hero-mobile-sun-width: var(--size-44); /** The sun above the headline; also its touch target (it is the pause button). TEMPORARY. */
   --layout-band-height: var(--size-fluid-300-480); /** Band height: ~300px on a phone, 480px on wide screens (spec: 340 → 480, mobile ~300). TEMPORARY. */
   --layout-band-portrait-width: var(--size-fluid-120-280); /** Pebble-shaped portrait on the band's right. TEMPORARY. */

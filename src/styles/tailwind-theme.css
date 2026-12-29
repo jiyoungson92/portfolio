@@ -227,6 +227,7 @@
   --spacing-layout-hero-mobile-lake-left: var(--layout-hero-mobile-lake-left);
   --spacing-layout-hero-mobile-lake-top: var(--layout-hero-mobile-lake-top);
   --spacing-layout-hero-mobile-lake-width: var(--layout-hero-mobile-lake-width);
+  --spacing-layout-hero-mobile-lake-max-width: var(--layout-hero-mobile-lake-max-width);
   --spacing-layout-hero-mobile-sun-width: var(--layout-hero-mobile-sun-width);
   --spacing-layout-band-height: var(--layout-band-height);
   --spacing-layout-band-portrait-width: var(--layout-band-portrait-width);
@@ -414,7 +415,9 @@
 /* Breakpoints need literal values: media queries can't read var(). Variant = token name, e.g. breakpoint-desktop: */
 @theme {
   --breakpoint-breakpoint-768: 768px;
+  --breakpoint-breakpoint-1200: 1200px;
   --breakpoint-breakpoint-desktop: 768px;
+  --breakpoint-breakpoint-wide: 1200px;
 }
 
 /* Layout grids Tailwind can't write without an arbitrary value (scripts/lib/tailwind.mjs → tailwindUtilities). */

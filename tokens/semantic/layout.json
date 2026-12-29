@@ -145,6 +145,10 @@
           },
           "width": {
             "$value": "{percent.140}"
+          },
+          "max-width": {
+            "$value": "{size.480}",
+            "$description": "The mobile lake never grows past this, so on wider phones and small tablets it stays inside the hero instead of running into the next section. TEMPORARY."
           }
         },
         "sun": {
@@ -255,7 +259,11 @@
     "$type": "dimension",
     "desktop": {
       "$value": "{breakpoint.768}",
-      "$description": "The only breakpoint: below it the mobile layout. Card grids don't use it; they drop columns by card min width."
+      "$description": "The main breakpoint: below it the mobile layout. Card grids don't use it; they drop columns by card min width."
+    },
+    "wide": {
+      "$value": "{breakpoint.1200}",
+      "$description": "Hero only (owner, after 8.5): below it the sun sits above the headline and the supporting line takes the primary text color, because in the narrow desktop layout the shapes run into the text."
     }
   }
 }
