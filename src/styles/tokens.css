@@ -373,6 +373,7 @@
   --ask-bar-flip-interval: var(--motion-flip-interval);
   --ask-chat-gap: var(--space-container-padding);
   --ask-chat-chips-gap: var(--space-control-padding-y-md);
+  --ask-chat-thread-padding-y: var(--space-stack-lg); /** Room above and below the thread, which its edges fade over, so the conversation softly runs under the title and the suggestions instead of being cut (owner). The fade is as tall. */
   --ask-chat-message-question-background: var(--color-background-subtle);
   --ask-chat-message-question-text: var(--color-text-primary);
   --ask-chat-message-answer-text: var(--color-text-primary);

@@ -99,7 +99,7 @@ export function AskChat({ suggestions = [], answer, initialMessages = [], initia
   return (
     <div className={cx("flex flex-col flex-1 min-h-[0] gap-ask-chat-gap", className)}>
       {/* Fills the room above the suggestions and the composer; in a fixed-height dialog only this part scrolls. */}
-      <div ref={logRef} role="log" aria-live="polite" aria-label="Conversation" className="flex flex-col flex-1 min-h-[0] overflow-y-auto overscroll-contain gap-ask-chat-message-gap">
+      <div ref={logRef} role="log" aria-live="polite" aria-label="Conversation" className="flex flex-col flex-1 min-h-[0] overflow-y-auto overscroll-contain gap-ask-chat-message-gap py-ask-chat-thread-padding-y mask-ask-chat-thread">
         {messages.map((m, i) => (
           // Questions on the right in a sand bubble, answers on the left (owner, Ask redesign). The labels stay for
           // screen readers; the sides say it visually.
@@ -144,7 +144,10 @@ export function AskChat({ suggestions = [], answer, initialMessages = [], initia
           onKeyDown={onKeyDown}
         />
         <button type="submit" aria-label="Send" disabled={!draft.trim()} className={SEND}>
-          <SendIcon />
+          {/* data-morph-turn: Dialog turns it half round as the dialog shrinks back into where it came from. */}
+          <span data-morph-turn="" className="inline-flex">
+            <SendIcon />
+          </span>
         </button>
       </form>
     </div>

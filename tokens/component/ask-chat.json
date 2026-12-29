@@ -9,6 +9,13 @@
       "$value": "{space.control.padding-y.md}",
       "$type": "dimension"
     },
+    "thread": {
+      "padding-y": {
+        "$value": "{space.stack.lg}",
+        "$type": "dimension",
+        "$description": "Room above and below the thread, which its edges fade over, so the conversation softly runs under the title and the suggestions instead of being cut (owner). The fade is as tall."
+      }
+    },
     "message": {
       "$type": "color",
       "question": {

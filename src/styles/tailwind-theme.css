@@ -315,6 +315,7 @@
   --ease-ask-bar-flip-easing: var(--ask-bar-flip-easing);
   --spacing-ask-chat-gap: var(--ask-chat-gap);
   --spacing-ask-chat-chips-gap: var(--ask-chat-chips-gap);
+  --spacing-ask-chat-thread-padding-y: var(--ask-chat-thread-padding-y);
   --color-ask-chat-message-question-background: var(--ask-chat-message-question-background);
   --color-ask-chat-message-question-text: var(--ask-chat-message-question-text);
   --color-ask-chat-message-answer-text: var(--ask-chat-message-answer-text);

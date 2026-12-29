@@ -68,7 +68,8 @@ function morph(dialog: HTMLDialogElement, content: HTMLElement | null, from: HTM
     // ::backdrop animation not supported: the scrim just appears.
   }
   if (content) {
-    const [start, end] = phase === "open" ? [0.5, 1] : [0, 0.5];
+    // Closing, the content stays a little longer, so a turning arrow (below) can be seen before it fades.
+    const [start, end] = phase === "open" ? [0.5, 1] : [0.25, 0.6];
     animations.push(
       content.animate(
         [
@@ -80,6 +81,22 @@ function morph(dialog: HTMLDialogElement, content: HTMLElement | null, from: HTM
         { duration, easing: "linear", fill: "both" },
       ),
     );
+  }
+  // Closing: anything marked data-morph-turn (AskChat's send arrow) turns half round, pointing back the way the
+  // dialog is going (owner, Ask redesign). Easing is the morph's, done in the first 40%, before the content fades.
+  if (phase === "close") {
+    dialog.querySelectorAll<HTMLElement>("[data-morph-turn]").forEach((el) => {
+      animations.push(
+        el.animate(
+          [
+            { transform: "none", offset: 0 },
+            { transform: "rotate(0.5turn)", offset: 0.4 },
+            { transform: "rotate(0.5turn)", offset: 1 },
+          ],
+          { duration, easing, fill: "both" },
+        ),
+      );
+    });
   }
   return animations;
 }
