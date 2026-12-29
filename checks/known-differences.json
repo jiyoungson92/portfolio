@@ -1842,6 +1842,36 @@
       "code": "Semantic variable layout/hero/mobile/lake/max-width (new)",
       "figma": "Not created yet",
       "reason": "Hero follow-up (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "space/0-5"
+      },
+      "code": "Primitive variable space/0-5 (new)",
+      "figma": "Not created yet",
+      "reason": "Hero follow-up (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/underline/offset"
+      },
+      "code": "Semantic variable layout/hero/underline/offset (new)",
+      "figma": "Not created yet",
+      "reason": "Hero follow-up (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/mobile/sun/offset"
+      },
+      "code": "Semantic variable layout/hero/mobile/sun/offset (new)",
+      "figma": "Not created yet",
+      "reason": "Hero follow-up (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
     }
   ]
 }

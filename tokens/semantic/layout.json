@@ -132,6 +132,10 @@
         "height": {
           "$value": "{size.20}",
           "$description": "Height of the wavy ribbon line (Pattern ribbon-line) under one headline word (owner, after 8.5). TEMPORARY."
+        },
+        "offset": {
+          "$value": "{space.0-5}",
+          "$description": "How far the wavy line is pulled up toward its word, so it clears the next line (owner, after 8.5). TEMPORARY."
         }
       },
       "mobile": {
@@ -155,6 +159,10 @@
           "width": {
             "$value": "{size.44}",
             "$description": "The sun above the headline; also its touch target (it is the pause button). TEMPORARY."
+          },
+          "offset": {
+            "$value": "{space.1}",
+            "$description": "How far the sun is pulled left so the drawn shape, not its touch target, lines up with the page margin (owner, after 8.5). TEMPORARY."
           }
         }
       }

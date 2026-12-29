@@ -129,6 +129,7 @@
   --spacing-space-18: var(--space-18);
   --spacing-space-20: var(--space-20);
   --spacing-space-24: var(--space-24);
+  --spacing-space-0-5: var(--space-0-5);
   --spacing-space-control-padding-x-sm: var(--space-control-padding-x-sm);
   --spacing-space-control-padding-x-md: var(--space-control-padding-x-md);
   --spacing-space-control-padding-y-sm: var(--space-control-padding-y-sm);
@@ -224,11 +225,13 @@
   --spacing-layout-hero-shape-pebble-width: var(--layout-hero-shape-pebble-width);
   --spacing-layout-hero-measure: var(--layout-hero-measure);
   --spacing-layout-hero-underline-height: var(--layout-hero-underline-height);
+  --spacing-layout-hero-underline-offset: var(--layout-hero-underline-offset);
   --spacing-layout-hero-mobile-lake-left: var(--layout-hero-mobile-lake-left);
   --spacing-layout-hero-mobile-lake-top: var(--layout-hero-mobile-lake-top);
   --spacing-layout-hero-mobile-lake-width: var(--layout-hero-mobile-lake-width);
   --spacing-layout-hero-mobile-lake-max-width: var(--layout-hero-mobile-lake-max-width);
   --spacing-layout-hero-mobile-sun-width: var(--layout-hero-mobile-sun-width);
+  --spacing-layout-hero-mobile-sun-offset: var(--layout-hero-mobile-sun-offset);
   --spacing-layout-band-height: var(--layout-band-height);
   --spacing-layout-band-portrait-width: var(--layout-band-portrait-width);
   --spacing-layout-split-sticky-top: var(--layout-split-sticky-top);

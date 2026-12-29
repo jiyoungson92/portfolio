@@ -14,7 +14,7 @@ import { useReducedMotion } from "./use-reduced-motion";
 const SUN_PLACE = {
   frame:
     "absolute max-breakpoint-wide:hidden left-layout-hero-shape-sun-left top-layout-hero-shape-sun-top w-layout-hero-shape-sun-width rotate-(--layout-hero-shape-sun-rotate)",
-  inline: "breakpoint-wide:hidden w-layout-hero-mobile-sun-width",
+  inline: "breakpoint-wide:hidden w-layout-hero-mobile-sun-width -ml-layout-hero-mobile-sun-offset",
 } as const;
 
 /**
