@@ -9,7 +9,7 @@ export type CardProps = HTMLAttributes<HTMLElement> & {
   media?: ReactNode;
   /**
    * Layout. stacked: media on top, with a border. horizontal: media left (40%) and body right from breakpoint.desktop,
-   * media on top at 16:10 below it; no border. Default: "stacked".
+   * media on top at 16:10 below it; a 1px hairline border. Default: "stacked".
    */
   variant?: CardVariant;
   /** Rendered element. Default: "div". */
@@ -19,10 +19,11 @@ export type CardProps = HTMLAttributes<HTMLElement> & {
 
 // Tailwind classes from tokens/component/card.json (docs/tokens.md → Tailwind).
 const CARD = "m-[0] flex flex-col overflow-hidden bg-card-background border-solid border-(length:--card-border-width) rounded-card-radius";
-// Horizontal: no visible border (the transparent border keeps the same size as stacked cards).
+// Horizontal: the header pill's hairline (owner, work polish: a transparent border let the white card show around the media),
+// over the page, not the card (background clipped to the padding box).
 const VARIANT: Record<CardVariant, string> = {
   stacked: "border-card-border-color",
-  horizontal: "border-transparent breakpoint-desktop:flex-row",
+  horizontal: "border-card-horizontal-border-color bg-clip-padding breakpoint-desktop:flex-row",
 };
 const MEDIA_BASE = "bg-card-media-background [&>:is(img,svg,video)]:block [&>:is(img,svg,video)]:w-full";
 // Stacked: the media keeps its own height. Horizontal: a 16:10 box on top, then a 40% column the full height of the
@@ -40,7 +41,7 @@ const BODY_VARIANT: Record<CardVariant, string> = { stacked: "", horizontal: "fl
  * A static container with a surface background, border, rounded corners and inner padding.
  * An optional `media` area sits edge to edge at the top.
  * Variant **horizontal**: media on the left (40%) and the body on the right from `breakpoint.desktop`, stacked below it
- * (media 16:10 on top); no border.
+ * (media 16:10 on top); a 1px hairline border, like the header pill.
  *
  * **Use when** grouping related content into one visual unit, e.g. a project preview.
  * Use `as` to pick the right element (`article` for standalone content, `li` inside a list).

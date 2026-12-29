@@ -479,6 +479,7 @@
   --card-padding: var(--space-container-padding);
   --card-gap: var(--space-stack-md);
   --card-media-background: var(--color-background-subtle);
+  --card-horizontal-border-color: var(--color-border-hairline);
   --card-horizontal-media-width: var(--layout-card-media-width);
   --card-horizontal-media-aspect: var(--layout-aspect-media-feature);
   --dialog-background: var(--color-background-surface);
