@@ -69,24 +69,24 @@
       }
     },
     "morph": {
-      "$description": "The dialog grows out of the element it was opened from (owner, Ask redesign: the AskBar after the first question) and shrinks back into it (motion.return: no overshoot). Instant under reduced motion.",
+      "$description": "The dialog grows out of the element it was opened from (the AskBar, the case page's button) and shrinks back into it, on the same curve both ways (motion.morph). Instant under reduced motion.",
       "open": {
         "duration": {
-          "$value": "{motion.movement.duration}",
+          "$value": "{motion.morph.duration}",
           "$type": "duration"
         },
         "easing": {
-          "$value": "{motion.movement.easing}",
+          "$value": "{motion.morph.easing}",
           "$type": "cubicBezier"
         }
       },
       "close": {
         "duration": {
-          "$value": "{motion.return.duration}",
+          "$value": "{motion.morph.duration}",
           "$type": "duration"
         },
         "easing": {
-          "$value": "{motion.return.easing}",
+          "$value": "{motion.morph.easing}",
           "$type": "cubicBezier"
         }
       }

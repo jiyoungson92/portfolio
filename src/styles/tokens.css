@@ -182,8 +182,8 @@
   --motion-highlight-easing: var(--motion-easing-standard);
   --motion-movement-duration: var(--motion-duration-medium-long); /** Moving a thing to a new place (reading switch selection). Off under reduced motion. */
   --motion-movement-easing: var(--motion-easing-spring);
-  --motion-return-duration: var(--motion-duration-medium-long);
-  --motion-return-easing: var(--motion-easing-in-out);
+  --motion-morph-duration: var(--motion-duration-medium-long);
+  --motion-morph-easing: var(--motion-easing-in-out);
   --motion-swap-duration: var(--motion-duration-medium); /** One word arriving, and the shared words sliding. */
   --motion-swap-exit-duration: var(--motion-duration-short); /** One word folding away: quicker than arriving, so the whole swap stays under a second. */
   --motion-swap-stagger: var(--motion-duration-tick); /** Delay between one word and the next. */
@@ -470,10 +470,10 @@
   --dialog-title-font-weight: var(--font-weight-heading);
   --dialog-title-font-size: var(--font-size-title-lg); /** TEMPORARY. */
   --dialog-title-line-height: var(--font-line-height-title);
-  --dialog-morph-open-duration: var(--motion-movement-duration);
-  --dialog-morph-open-easing: var(--motion-movement-easing);
-  --dialog-morph-close-duration: var(--motion-return-duration);
-  --dialog-morph-close-easing: var(--motion-return-easing);
+  --dialog-morph-open-duration: var(--motion-morph-duration);
+  --dialog-morph-open-easing: var(--motion-morph-easing);
+  --dialog-morph-close-duration: var(--motion-morph-duration);
+  --dialog-morph-close-easing: var(--motion-morph-easing);
   --heading-color: var(--color-text-primary);
   --heading-font-family-hero: var(--font-family-display);
   --heading-font-family-page: var(--font-family-heading);

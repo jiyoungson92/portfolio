@@ -84,8 +84,8 @@
         "$value": "{motion.easing.spring}"
       }
     },
-    "return": {
-      "$description": "Shrinking back into the element something grew out of (the Ask dialog into the bar). No overshoot.",
+    "morph": {
+      "$description": "Growing out of an element and shrinking back into it (the Ask dialog and the bar), both ways on the same curve, no overshoot (owner: open and close should feel the same).",
       "duration": {
         "$value": "{motion.duration.medium-long}",
         "$type": "duration"
