@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent, type SVGAttributes } from "react";
+import { useEffect, useId, useRef, useState, type MouseEvent, type SVGAttributes } from "react";
 import { cx } from "../cx";
 import { SHAPE_COLORS, type ShapeColor } from "./colors";
 import { SHAPES, type ShapeName } from "./shapes";
@@ -19,7 +19,15 @@ export type ShapeProps = Omit<SVGAttributes<SVGSVGElement>, "color" | "children"
    * Movement is off under prefers-reduced-motion; color changes stay. Default: false.
    */
   playful?: boolean;
+  /**
+   * Image mode: a photo cut to the shape (cropped to fill, centered), e.g. the About portrait in a pebble.
+   * The photo carries content, so the shape is announced as an image with this alt text; `color` and `playful` are ignored.
+   */
+  image?: ShapeImage;
 };
+
+/** A photo for Shape's image mode. `alt` is required: describe what the photo shows. */
+export type ShapeImage = { src: string; alt: string };
 
 /**
  * A decorative cut-paper shape from the shape language (`docs/shapes.md`): leaf, lake, pebble, sun,
@@ -29,12 +37,40 @@ export type ShapeProps = Omit<SVGAttributes<SVGSVGElement>, "color" | "children"
  * **Use when** adding visual rhythm or emphasis next to content: list markers (leaf), a hero
  * background form (lake), section dividers (ribbon). Use at most 2–3 shapes per composition.
  *
+ * **Image mode** (`image`): a photo cut to the shape, e.g. the About portrait in a pebble. The only case where a
+ * Shape is not hidden: it is announced as an image with the photo's alt text.
+ *
  * **Don't use when** the shape would carry meaning on its own (status, labels, icons in buttons).
  * Shapes are decorative; put the meaning in text. If a click must do something, use a `Button`.
+ * Don't use image mode for a photo that must be seen whole (a screenshot, a diagram): the shape crops it.
  *
  * @import import { Shape } from "@/components/Shape";
  */
-export function Shape({ name, color = "color.shape.1", size = 24, playful = false, className, style, onClick, onAnimationEnd, ...rest }: ShapeProps) {
+export function Shape({ name, color = "color.shape.1", size = 24, playful = false, image, className, style, onClick, onAnimationEnd, ...rest }: ShapeProps) {
+  // Always called (hooks rule); only image mode uses it, for the clip path's id.
+  const clipId = useId();
+  if (image) return <ShapeImageView name={name} size={size} image={image} clipId={clipId} className={className} style={style} {...rest} />;
+  return <ShapeFill name={name} color={color} size={size} playful={playful} className={className} style={style} onClick={onClick} onAnimationEnd={onAnimationEnd} {...rest} />;
+}
+
+/** Image mode: the shape's paths clip the photo, which fills the shape's viewBox (like object-fit: cover). */
+function ShapeImageView({ name, size, image, clipId, className, ...rest }: Omit<ShapeProps, "image" | "color" | "playful"> & { size: number; image: ShapeImage; clipId: string }) {
+  const shape = SHAPES[name];
+  const [x, y, width, height] = shape.viewBox.split(/\s+/).map(Number);
+  return (
+    <svg viewBox={shape.viewBox} width={size} height={size} role="img" aria-label={image.alt} data-shape={name} className={cx("inline-block flex-none", className)} {...rest}>
+      <clipPath id={clipId}>
+        {shape.d.map((d, i) => (
+          <path key={i} d={d} />
+        ))}
+      </clipPath>
+      <image href={image.src} x={x} y={y} width={width} height={height} preserveAspectRatio="xMidYMid slice" clipPath={`url(#${clipId})`} />
+    </svg>
+  );
+}
+
+/** The flat-color shape (every use but image mode). */
+function ShapeFill({ name, color = "color.shape.1", size = 24, playful = false, className, style, onClick, onAnimationEnd, ...rest }: Omit<ShapeProps, "image">) {
   const shape = SHAPES[name];
   const [clicks, setClicks] = useState(0);
   const [spinning, setSpinning] = useState(false);

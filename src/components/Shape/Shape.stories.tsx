@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, userEvent, waitFor } from "storybook/test";
+import portrait from "../../../public/images/about/portrait.webp";
 import { Text } from "../Text";
 import { SHAPE_COLORS } from "./colors";
 import { Shape } from "./Shape";
@@ -121,3 +122,34 @@ export const PebbleClick: Story = {
   },
 };
 
+/** A sample photo for image mode: the About portrait (public/images/about/portrait.webp). */
+const PHOTO = { src: portrait.src, alt: "Portrait of Jiyoung Son" };
+
+/** Image mode: a photo cut to the shape, cropped to fill. Announced as an image with its alt text (not hidden). */
+export const Image: Story = {
+  args: { name: "pebble", size: 280, image: PHOTO },
+  play: async ({ canvas, canvasElement }) => {
+    await expect(canvas.getByRole("img", { name: "Portrait of Jiyoung Son" })).toBeVisible();
+    const svg = canvasElement.querySelector<SVGSVGElement>('svg[data-shape="pebble"]')!;
+    await expect(svg).not.toHaveAttribute("aria-hidden");
+    await expect(svg.querySelector("clipPath path")).not.toBeNull();
+  },
+};
+
+/** Image mode in every shape at the same size. The ribbon and fragments are thin, so a photo hardly reads in them. */
+export const ImageAllShapes: Story = {
+  parameters: { controls: { include: ["size"] } },
+  args: { size: 160 },
+  render: (args) => (
+    <div className={`${grid} items-end`}>
+      {SHAPE_NAMES.map((name) => (
+        <div key={name} className={cell}>
+          <Shape size={args.size} name={name} image={PHOTO} />
+          <Text as="span" size="sm" tone="secondary">
+            {name}
+          </Text>
+        </div>
+      ))}
+    </div>
+  ),
+};

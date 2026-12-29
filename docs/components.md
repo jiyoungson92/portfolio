@@ -104,8 +104,9 @@ Decorative cut-paper shape. Rules and roles: `docs/shapes.md`.
 | `color` | `"color.shape.1"`…`"color.shape.4"` | `"color.shape.1"` | Only shape color tokens |
 | `size` | `number` (px) | `24` | Square the shape fits into; aspect ratio kept |
 | `playful` | `boolean` | `false` | Hover wiggle; click spins `sun` / cycles `pebble` colors (mouse and touch only). Movement off under reduced motion |
+| `image` | `{ src: string; alt: string }` | — | **Image mode** (owner, after 8.5): the photo cut to the shape with an SVG `clipPath` of the shape's paths, cropped to fill and centered. `color` and `playful` are ignored. Used for the About portrait (pebble) |
 
-Always `aria-hidden`, never focusable.
+Always `aria-hidden`, never focusable, except image mode: there the photo is content, so the SVG is `role="img"` with the photo's alt text as its name (still not focusable). No new tokens: the clip uses the shape's own paths.
 
 ## Pattern
 

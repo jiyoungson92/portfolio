@@ -60,9 +60,13 @@ export default async function About() {
         {/* Top band: one colour token, "About" on its bottom edge at the content line, the portrait on the right. */}
         <div className="bg-color-background-band">
           <div className={`${container} h-layout-band-height flex flex-col justify-between breakpoint-desktop:flex-row breakpoint-desktop:items-end`}>
-            {/* Portrait placeholder: a pebble. The photo, masked to the pebble, comes later (gaps.md). */}
+            {/* Portrait: the photo cut to a pebble (Shape image mode, owner after 8.5); a lemon pebble until a photo is set. */}
             <div className="order-first self-end w-layout-band-portrait-width pt-space-stack-lg breakpoint-desktop:order-last breakpoint-desktop:self-center breakpoint-desktop:pt-[0]">
-              <Shape name="pebble" color="color.shape.3" className="block w-full h-auto" />
+              {about.portrait.src ? (
+                <Shape name="pebble" image={{ src: about.portrait.src, alt: about.portrait.alt }} className="block w-full h-auto" />
+              ) : (
+                <Shape name="pebble" color="color.shape.3" className="block w-full h-auto" />
+              )}
             </div>
             <h1 className="m-[0] font-font-family-display font-font-weight-display tracking-font-letter-spacing-display text-font-size-band-title leading-font-line-height-display text-color-text-on-band">
               About
