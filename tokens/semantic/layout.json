@@ -117,10 +117,10 @@
         "pebble": {
           "$description": "Medium: the ultramarine pebble over the lake's right edge (owner, after 8.5)",
           "left": {
-            "$value": "{percent.66}"
+            "$value": "{percent.65}"
           },
           "top": {
-            "$value": "{percent.40}"
+            "$value": "{percent.65}"
           },
           "width": {
             "$value": "{percent.26}"
