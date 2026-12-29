@@ -8,3 +8,4 @@ media: ribbon
 image:
   image: null
   alt: "[placeholder] Ordering tomorrow's meal image"
+highlight: false

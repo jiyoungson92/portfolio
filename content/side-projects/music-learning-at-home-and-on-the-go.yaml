@@ -8,3 +8,4 @@ media: moon
 image:
   image: null
   alt: '[placeholder] Music learning image'
+highlight: false

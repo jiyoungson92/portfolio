@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import { Card } from "@/components/Card";
 import { Heading } from "@/components/Heading";
 import { Shape } from "@/components/Shape";
-import { Tag } from "@/components/Tag";
 import { Text } from "@/components/Text";
-import { getAbout, getContact, getHowIWork, getSideProjects, paragraphs, type ExperienceEntry } from "@/lib/content";
+import { getAbout, getContact, getHowIWork, paragraphs, type ExperienceEntry } from "@/lib/content";
 import { ContactEmail } from "../contact-email";
 import { CvLink } from "../cv-link";
 import { ContentImageView } from "../content-image";
@@ -53,9 +52,7 @@ function Logo({ entry }: { entry: ExperienceEntry }) {
 }
 
 export default async function About() {
-  const [about, howIWork, contact, sideProjects] = await Promise.all([getAbout(), getHowIWork(), getContact(), getSideProjects()]);
-  // About lists only the side projects that have a status (the home cards list them all; gaps.md).
-  const listed = sideProjects.filter((p) => p.status);
+  const [about, howIWork, contact] = await Promise.all([getAbout(), getHowIWork(), getContact()]);
 
   return (
     <main>
@@ -177,25 +174,6 @@ export default async function About() {
             ))}
           </ul>
         </SplitSection>
-
-        {listed.length > 0 && (
-          <SplitSection id="side-title" title="Side projects">
-            <ul className={`${plainList} flex flex-col`}>
-              {listed.map((p, i) => (
-                <li
-                  key={p.slug}
-                  className={`flex flex-col items-start gap-space-stack-xs py-space-stack-md ${i > 0 ? "border-t-solid border-t-(length:--border-width-default) border-t-color-border-subtle" : ""}`}
-                >
-                  <Heading level={3} size="item">
-                    {p.title}
-                  </Heading>
-                  <Text>{p.description}</Text>
-                  <Tag>{p.status}</Tag>
-                </li>
-              ))}
-            </ul>
-          </SplitSection>
-        )}
 
         <SplitSection id="outside-title" title="Outside of work">
           <ul className={`${plainList} grid grid-cols-1 breakpoint-desktop:grid-cols-2 gap-layout-card-gap`}>

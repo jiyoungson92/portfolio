@@ -206,8 +206,10 @@ export type SideProject = {
   link: string | null;
   media: "pebble-check" | "ribbon" | "moon";
   image: ContentImage;
-  /** Short status shown as a Tag on About, e.g. "Live". Only projects with one are listed on About. */
+  /** Short status shown as a Tag, e.g. "Live". */
   status: string | null;
+  /** Listed on the home page in Highlights too (owner, after 8.5). */
+  highlight: boolean;
 };
 
 export async function getSideProjects(): Promise<SideProject[]> {
@@ -233,6 +235,7 @@ async function getSideProjectsCached(version: string): Promise<SideProject[]> {
       media: entry.media,
       image: await image(entry.image),
       status: entry.status || null,
+      highlight: entry.highlight,
     })),
   );
 }

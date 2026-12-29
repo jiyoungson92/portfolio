@@ -11,6 +11,12 @@ export function ModeGate({ mode, children }: { mode: ReadingMode; children: Reac
   return reading.mode === mode ? children : null;
 }
 
+/** Home Side projects: always in Deep dive; in Highlights only when some project is marked "Show in Highlights". */
+export function SideProjectsGate({ highlighted, children }: { highlighted: boolean; children: ReactNode }) {
+  const { mode } = useReading();
+  return mode === "deep" || highlighted ? children : null;
+}
+
 /** Case page in Highlights: a hint at the end of the summary with a button that switches to Deep dive. */
 export function DeepDiveHint() {
   const { mode, setMode } = useReading();

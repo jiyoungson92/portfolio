@@ -8,3 +8,4 @@ media: pebble-check
 image:
   image: null
   alt: '[placeholder] Laundry machine KPI trees image'
+highlight: false

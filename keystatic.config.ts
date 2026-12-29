@@ -221,8 +221,12 @@ export default config({
         }),
         image: imageWithAlt("Image", "side-projects"),
         status: fields.text({
-          label: "Status (About page)",
-          description: "Optional. A short status shown as a tag on the About page, e.g. Live or Concept, Maven course 2025. Only projects with a status are listed on About; the description is their one line there.",
+          label: "Status",
+          description: "Optional. A short status shown as a tag, e.g. Live or Concept, Maven course 2025.",
+        }),
+        highlight: fields.checkbox({
+          label: "Show in Highlights",
+          description: "Also list this project on the home page in Highlights (name, one line, status). Deep dive shows every project as a card.",
         }),
       },
     }),

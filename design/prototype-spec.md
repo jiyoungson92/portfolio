@@ -182,6 +182,10 @@ Laundry machine KPI trees (Strategy, 2025) · Ordering tomorrow's meal for homec
 Music learning at home and on the go (Strategy, 2025). Media: tone-on-tone pebble check, lemon ribbon
 stripes, moon on viridian.
 
+After Step 8.5 (owner): 6 projects, newest year first (jiyoung.work portfolio, FinViz AI, Milo, then the three
+above), up to 3 cards a row, in Deep dive only. Highlights lists just the projects marked "Show in Highlights"
+(the 3 AI projects) as name, one line and status tag. About has no side projects list.
+
 ## 8. About page (/about), redesigned Dec 2026
 
 **Top band (hero):** full-width colour band (viridian for now; the band colour is a single token), about
