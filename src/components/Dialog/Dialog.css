@@ -1,5 +1,5 @@
 /* shape="scalloped" (owner, Ask redesign): round arches along the top edge, and the bottom edge too on the desktop
-   modal, instead of rounded corners. A mask can't be written as a token class, so it lives here, built from the
+   modal, instead of rounded corners, the outer arches curving down into the sides. A mask can't be written as a token class, so it lives here, built from the
    dialog.scallop.* tokens. The arches are a row of circles, one per tile of width --scallop-width: each circle's
    radius is a share (dialog.scallop.bulge) of that width, so over half the width they overlap into points between
    them. --scallop-depth is how far those points sit below the arch tops; the surface keeps that much padding so
@@ -15,7 +15,9 @@
 /* On the dialog's inner surface. */
 @utility mask-dialog-scalloped {
   --scallop-count: var(--dialog-scallop-count-compact);
-  --scallop-width: calc(100cqw / var(--scallop-count));
+  /* Like a row of tall capsules overlapping (owner's reference): the outer arches curve down into straight sides.
+     So the circles sit a radius in from each side, and the width holds (count - 1) spacings plus two radii. */
+  --scallop-width: calc(100cqw / (var(--scallop-count) - 1 + 2 * var(--dialog-scallop-bulge)));
   --scallop-radius: calc(var(--scallop-width) * var(--dialog-scallop-bulge));
   --scallop-depth: calc(var(--scallop-width) * (var(--dialog-scallop-bulge) - sqrt(var(--dialog-scallop-bulge) * var(--dialog-scallop-bulge) - 0.25)));
   /* The edge softens over the hairline width, so the arches don't look jagged. */
@@ -26,7 +28,13 @@
      as tall as the arches, the browser bled the tile's filled bottom row into its top row as a faint line. The body
      layer covers the rest of the circle. */
   --scallop-tile: calc(var(--scallop-radius) * 2);
+  /* The first circle's centre is a radius in from the left: the tiles start half a spacing before it. */
+  --scallop-start: calc(var(--scallop-width) * (var(--dialog-scallop-bulge) - 0.5));
   padding-top: var(--scallop-depth);
+  /* The outer arches: corners rounded with the arch radius, so they curve into the sides. They also trim the part
+     circles the tiles repeat beyond the ends. */
+  border-top-left-radius: var(--scallop-radius);
+  border-top-right-radius: var(--scallop-radius);
   /* Bottom sheet: arches on top, the bottom sits on the screen edge. */
   mask-image:
     radial-gradient(circle var(--scallop-radius) at center var(--scallop-radius), black var(--scallop-edge), transparent var(--scallop-radius)),
@@ -35,7 +43,7 @@
     var(--scallop-width) var(--scallop-tile),
     100% calc(100% - var(--scallop-depth) + var(--scallop-overlap));
   mask-position:
-    0 0,
+    var(--scallop-start) 0,
     0 calc(var(--scallop-depth) - var(--scallop-overlap));
   mask-repeat: repeat-x, no-repeat;
 
@@ -43,6 +51,8 @@
   @variant breakpoint-desktop {
     --scallop-count: var(--dialog-scallop-count-wide);
     padding-bottom: var(--scallop-depth);
+    border-bottom-left-radius: var(--scallop-radius);
+    border-bottom-right-radius: var(--scallop-radius);
     mask-image:
       radial-gradient(circle var(--scallop-radius) at center var(--scallop-radius), black var(--scallop-edge), transparent var(--scallop-radius)),
       linear-gradient(black, black),
@@ -52,9 +62,9 @@
       100% calc(100% - var(--scallop-depth) * 2 + var(--scallop-overlap) * 2),
       var(--scallop-width) var(--scallop-tile);
     mask-position:
-      0 0,
+      var(--scallop-start) 0,
       0 calc(var(--scallop-depth) - var(--scallop-overlap)),
-      0 100%;
+      var(--scallop-start) 100%;
     mask-repeat: repeat-x, no-repeat, repeat-x;
   }
 }
