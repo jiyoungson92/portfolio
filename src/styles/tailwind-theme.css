@@ -121,6 +121,7 @@
   --spacing-size-marker: var(--size-marker);
   --spacing-size-marker-lg: var(--size-marker-lg);
   --spacing-size-logo: var(--size-logo);
+  --spacing-size-divider-ribbon: var(--size-divider-ribbon);
   --spacing-space-0: var(--space-0);
   --spacing-space-1: var(--space-1);
   --spacing-space-2: var(--space-2);
@@ -349,6 +350,7 @@
   --color-ask-chat-send-text-disabled: var(--ask-chat-send-text-disabled);
   --spacing-ask-chat-send-min-height: var(--ask-chat-send-min-height);
   --radius-ask-chat-send-radius: var(--ask-chat-send-radius);
+  --spacing-ask-chat-divider-height: var(--ask-chat-divider-height);
   --color-button-primary-background-default: var(--button-primary-background-default);
   --color-button-primary-background-hover: var(--button-primary-background-hover);
   --color-button-primary-background-disabled: var(--button-primary-background-disabled);

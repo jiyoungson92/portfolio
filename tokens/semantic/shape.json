@@ -57,6 +57,12 @@
     "logo": {
       "$value": "{size.28}",
       "$description": "Company logo next to an Experience entry (spec v3 §8: 28px)."
+    },
+    "divider": {
+      "ribbon": {
+        "$value": "{size.16}",
+        "$description": "Height of a small ribbon-line divider inside a component, e.g. between the Ask dialog's parts (owner, Ask redesign). TEMPORARY."
+      }
     }
   },
   "border-width": {

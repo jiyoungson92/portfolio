@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { cx } from "../cx";
+import { Pattern } from "../Pattern";
 import { Shape } from "../Shape";
 import { SendIcon } from "../icons";
 
@@ -42,6 +43,14 @@ const SEND =
   "outline-ask-chat-focus-ring-color focus-visible:outline-solid focus-visible:outline-(length:--ask-chat-focus-ring-width) focus-visible:outline-offset-(--ask-chat-focus-ring-offset)";
 const INPUT =
   "flex-1 min-w-[0] field-sizing-content resize-none bg-transparent text-ask-chat-composer-text placeholder:text-ask-chat-composer-placeholder text-ask-chat-font-size-md outline-none";
+
+// A small ribbon line (Pattern ribbon-line) under the dialog title and above the suggestions (owner, Ask redesign).
+// Decorative, so hidden from assistive technology; viridian, like the line that ends a case story (owner: not the moon's ultramarine).
+const DIVIDER = (
+  <div aria-hidden="true" className="flex-none h-ask-chat-divider-height">
+    <Pattern motif="ribbon-line" foreground="color.shape.4" background="none" seed={3} />
+  </div>
+);
 
 /**
  * The Ask about me conversation: the thread (questions right, answers left), suggested questions just above the
@@ -98,6 +107,7 @@ export function AskChat({ suggestions = [], answer, initialMessages = [], initia
 
   return (
     <div className={cx("flex flex-col flex-1 min-h-[0] gap-ask-chat-gap", className)}>
+      {DIVIDER}
       {/* Fills the room above the suggestions and the composer; in a fixed-height dialog only this part scrolls. */}
       <div ref={logRef} role="log" aria-live="polite" aria-label="Conversation" className="flex flex-col flex-1 min-h-[0] overflow-y-auto overscroll-contain gap-ask-chat-message-gap py-ask-chat-thread-padding-y mask-ask-chat-thread">
         {messages.map((m, i) => (
@@ -116,6 +126,7 @@ export function AskChat({ suggestions = [], answer, initialMessages = [], initia
         ))}
       </div>
 
+      {suggestions.length > 0 ? DIVIDER : null}
       {suggestions.length > 0 ? (
         <ul aria-label="Suggested questions" className="flex flex-wrap gap-ask-chat-chips-gap list-none m-[0] p-[0]">
           {suggestions.map((s) => (
