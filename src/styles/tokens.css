@@ -342,8 +342,8 @@
   --ask-bar-focus-ring-color: var(--color-focus-ring);
   --ask-bar-focus-ring-width: var(--focus-ring-width);
   --ask-bar-focus-ring-offset: var(--focus-ring-offset);
-  --ask-bar-expand-duration: var(--motion-movement-duration);
-  --ask-bar-expand-easing: var(--motion-movement-easing);
+  --ask-bar-expand-duration: var(--motion-morph-duration);
+  --ask-bar-expand-easing: var(--motion-morph-easing);
   --ask-bar-send-background-default: var(--color-interactive-default);
   --ask-bar-send-background-hover: var(--color-interactive-hover);
   --ask-bar-send-background-disabled: var(--color-interactive-disabled);

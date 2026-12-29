@@ -152,13 +152,13 @@
       }
     },
     "expand": {
-      "$description": "The button stretching into the bar (and back): like the mobile Menu pill widening. Instant under reduced motion.",
+      "$description": "The pill stretching into the bar and folding back, with the send arrow turning half round on the fold: the same in-out curve as the Ask dialog, no overshoot (owner: clean, not wobbly). Instant under reduced motion.",
       "duration": {
-        "$value": "{motion.movement.duration}",
+        "$value": "{motion.morph.duration}",
         "$type": "duration"
       },
       "easing": {
-        "$value": "{motion.movement.easing}",
+        "$value": "{motion.morph.easing}",
         "$type": "cubicBezier"
       }
     },
