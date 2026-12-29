@@ -39,7 +39,7 @@ function morphTiming(phase: "open" | "close") {
 
 /**
  * Grows the dialog out of `from` (open) or shrinks it back into it (close): the box starts on the origin, clipped to
- * the origin's size with its corners, and moves to its place while the clip opens to the whole box (never scaled, so
+ * the origin's size with its corners (around a `data-morph-anchor` inside, if there is one), and moves to its place while the clip opens to the whole box (never scaled, so
  * the content is never squeezed). The scrim fades; the content fades in after the box and out before it.
  * Returns the running animations, or none when there is no origin or reduced motion is on.
  */
@@ -54,11 +54,18 @@ function morph(dialog: HTMLDialogElement, content: HTMLElement | null, from: HTM
   const corners = [box.borderTopLeftRadius, box.borderTopRightRadius, box.borderBottomRightRadius, box.borderBottomLeftRadius].join(" ");
   // A pill's radius is huge (9999px): cap it at half its height, or the box turns round long before it is small.
   const round = `${Math.min(parseFloat(getComputedStyle(from).borderTopLeftRadius) || 0, a.height / 2, a.width / 2)}px`;
-  const dx = a.left + a.width / 2 - (b.left + b.width / 2);
-  const dy = a.top + a.height / 2 - (b.top + b.height / 2);
-  const insetX = Math.max((b.width - a.width) / 2, 0);
-  const insetY = Math.max((b.height - a.height) / 2, 0);
-  const small = { clipPath: `inset(${insetY}px ${insetX}px round ${round})`, transform: `translate(${dx}px, ${dy}px)` };
+  // Where the small box sits inside the dialog. With a data-morph-anchor inside (AskChat's composer, which looks like
+  // the AskBar), the box shrinks onto that element, right edges together, so the composer lands on the bar and its
+  // send arrow on the bar's (owner: the arrow should be seen turning). Otherwise the middle of the dialog.
+  const anchor = dialog.querySelector<HTMLElement>("[data-morph-anchor]")?.getBoundingClientRect();
+  const w = Math.min(a.width, anchor?.width ?? b.width);
+  const h = Math.min(a.height, anchor?.height ?? b.height);
+  const right = anchor ? anchor.right : b.left + (b.width + w) / 2;
+  const middle = anchor ? anchor.top + anchor.height / 2 : b.top + b.height / 2;
+  const insets = [middle - h / 2 - b.top, b.right - right, b.bottom - (middle + h / 2), right - w - b.left].map((v) => `${Math.max(v, 0)}px`);
+  const dx = a.right - right;
+  const dy = a.top + a.height / 2 - middle;
+  const small = { clipPath: `inset(${insets.join(" ")} round ${round})`, transform: `translate(${dx}px, ${dy}px)` };
   const full = { clipPath: `inset(0 round ${corners})`, transform: "none" };
   const fade = phase === "open" ? [0, 1] : [1, 0];
   const animations = [dialog.animate(phase === "open" ? [small, full] : [full, small], { duration, easing, fill: "both" })];
@@ -68,8 +75,8 @@ function morph(dialog: HTMLDialogElement, content: HTMLElement | null, from: HTM
     // ::backdrop animation not supported: the scrim just appears.
   }
   if (content) {
-    // Closing, the content stays a little longer, so a turning arrow (below) can be seen before it fades.
-    const [start, end] = phase === "open" ? [0.5, 1] : [0.25, 0.6];
+    // Closing, the content stays until late, so the anchor (the composer) and its turning arrow are seen landing.
+    const [start, end] = phase === "open" ? [0.5, 1] : [0.6, 1];
     animations.push(
       content.animate(
         [
@@ -83,14 +90,14 @@ function morph(dialog: HTMLDialogElement, content: HTMLElement | null, from: HTM
     );
   }
   // Closing: anything marked data-morph-turn (AskChat's send arrow) turns half round, pointing back the way the
-  // dialog is going (owner, Ask redesign). Easing is the morph's, done in the first 40%, before the content fades.
+  // dialog is going (owner, Ask redesign). Easing is the morph's, done in the first 60%, before the content fades.
   if (phase === "close") {
     dialog.querySelectorAll<HTMLElement>("[data-morph-turn]").forEach((el) => {
       animations.push(
         el.animate(
           [
             { transform: "none", offset: 0 },
-            { transform: "rotate(0.5turn)", offset: 0.4 },
+            { transform: "rotate(0.5turn)", offset: 0.6 },
             { transform: "rotate(0.5turn)", offset: 1 },
           ],
           { duration, easing, fill: "both" },

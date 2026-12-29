@@ -127,7 +127,8 @@ export function AskChat({ suggestions = [], answer, initialMessages = [], initia
           ))}
         </ul>
       ) : null}
-      <form className={COMPOSER} onSubmit={onSubmit}>
+      {/* data-morph-anchor: the dialog grows out of and shrinks onto this field, which looks like the AskBar. */}
+      <form data-morph-anchor="" className={COMPOSER} onSubmit={onSubmit}>
         <Shape name="moon" color="color.shape.1" className="flex-none size-ask-chat-composer-icon-size" />
         <label htmlFor={inputId} className="sr-only">
           {inputLabel}
