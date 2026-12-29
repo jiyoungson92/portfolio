@@ -1886,16 +1886,6 @@
     {
       "match": {
         "type": "variable-code-only",
-        "collection": "Primitive",
-        "variable": "motion/scale/40"
-      },
-      "code": "Primitive variable motion/scale/40 (new)",
-      "figma": "Not created yet",
-      "reason": "Highlights hero (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
-    },
-    {
-      "match": {
-        "type": "variable-code-only",
         "collection": "Semantic",
         "variable": "layout/hero/compact/lake/scale"
       },
@@ -1960,6 +1950,36 @@
         "variable": "motion/swap/scale"
       },
       "code": "Semantic variable motion/swap/scale (new)",
+      "figma": "Not created yet",
+      "reason": "Highlights hero (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "motion/scale/120"
+      },
+      "code": "Primitive variable motion/scale/120 (new)",
+      "figma": "Not created yet",
+      "reason": "Highlights hero (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/compact/lake/shift-x"
+      },
+      "code": "Semantic variable layout/hero/compact/lake/shift-x (new)",
+      "figma": "Not created yet",
+      "reason": "Highlights hero (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/compact/lake/shift-y"
+      },
+      "code": "Semantic variable layout/hero/compact/lake/shift-y (new)",
       "figma": "Not created yet",
       "reason": "Highlights hero (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
     }

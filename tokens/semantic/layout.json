@@ -167,12 +167,20 @@
         }
       },
       "compact": {
-        "$description": "Hero in Highlights (owner, after 8.5): short, so the cases show on the first screen. Only the lake stays, smaller, behind the headline.",
+        "$description": "Hero in Highlights (owner, after 8.5): short, so the cases show on the first screen. Only the lake stays: from breakpoint.desktop larger, moved up and right so it runs off the top and the right edge behind the headline like a background; the Work band covers what falls below the hero. Below breakpoint.desktop it stays as in Deep dive.",
         "lake": {
           "scale": {
             "$type": "number",
-            "$value": "{motion.scale.40}",
-            "$description": "The lake's size in Highlights, as a share of its Deep dive size. TEMPORARY."
+            "$value": "{motion.scale.120}",
+            "$description": "The lake's size in Highlights, as a factor of its Deep dive size. TEMPORARY."
+          },
+          "shift-x": {
+            "$value": "{percent.40}",
+            "$description": "How far right the lake moves, as a share of its own width. TEMPORARY."
+          },
+          "shift-y": {
+            "$value": "{percent.28}",
+            "$description": "How far up the lake moves, as a share of its own height. TEMPORARY."
           }
         }
       }

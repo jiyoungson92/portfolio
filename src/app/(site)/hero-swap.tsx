@@ -128,7 +128,6 @@ export function HeroSwap({ headlines, underlined, extras, above, shapes, classNa
     running.current.forEach((a) => a.cancel());
     running.current = [];
     window.clearTimeout(swapTimer.current);
-    if (sectionRef.current) sectionRef.current.style.overflow = "";
   };
 
   useEffect(() => {
@@ -208,9 +207,7 @@ export function HeroSwap({ headlines, underlined, extras, above, shapes, classNa
     }
     // Measured heights, not design values: the section eases between the two layouts' natural heights.
     const height = section.getBoundingClientRect().height;
-    section.style.overflow = "clip";
     const grow = section.animate([{ height: `${from.height}px` }, { height: `${height}px` }], { duration: t.duration + extrasDelay, easing: t.exitEasing });
-    grow.finished.then(() => (section.style.overflow = "")).catch(() => {});
     animations.push(grow);
     running.current = animations;
   }, [shown, words]);

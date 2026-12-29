@@ -86,7 +86,8 @@ export default async function Home() {
   const selectedCount = cases.filter((c) => c.featuredOrder !== null).length;
 
   return (
-    <main>
+    // overflow-x-clip: the hero shapes may run off the right edge of the screen without a sideways scroll.
+    <main className="overflow-x-clip">
       <div className={sections}>
         {/* Hero (owner, after 8.5). Deep dive: the headline across the full width, the supporting line, Ask about me
             and the arrow to Work under it on the left; from breakpoint.desktop the shapes sit in the same grid row on
@@ -99,7 +100,7 @@ export default async function Home() {
           headlines={{ deep: hero.headline, highlights: hero.highlightsHeadline }}
           underlined={UNDERLINED_WORD}
           above={<HeroSun place="inline" />}
-          className={`${container} grid grid-cols-layout-grid-columns gap-layout-card-gap pt-layout-section-gap max-breakpoint-wide:pt-space-stack-lg overflow-x-clip data-[mode=highlights]:overflow-clip`}
+          className={`${container} grid grid-cols-layout-grid-columns gap-layout-card-gap pt-layout-section-gap max-breakpoint-wide:pt-space-stack-lg`}
           textClassName="relative z-10 col-span-(--layout-grid-columns) col-start-1 row-start-1 flex flex-col items-start gap-space-stack-md pointer-events-none [&>*]:pointer-events-auto"
           shapesClassName="relative col-span-(--layout-grid-columns) max-breakpoint-desktop:col-start-1 breakpoint-desktop:col-span-(--layout-hero-span-media) breakpoint-desktop:-col-end-1 row-start-1 flex justify-center group-data-[mode=highlights]:h-[0]"
           shapes={<HeroComposition />}
@@ -133,7 +134,8 @@ export default async function Home() {
           }}
         />
 
-        <section id="work" aria-labelledby="work-title" className="bg-color-background-subtle py-layout-section-gap">
+        {/* relative: the band paints over the hero lake where it runs below the hero (Highlights). */}
+        <section id="work" aria-labelledby="work-title" className="relative bg-color-background-subtle py-layout-section-gap">
           <div className={`${container} flex flex-col gap-layout-card-gap`}>
             <div className="flex flex-col gap-space-stack-xs">
               <Heading id="work-title" level={2} size="section">
