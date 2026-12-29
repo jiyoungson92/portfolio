@@ -76,7 +76,7 @@ function morph(dialog: HTMLDialogElement, content: HTMLElement | null, from: HTM
   }
   if (content) {
     // Closing, the content stays until late, so the anchor (the composer) and its turning arrow are seen landing.
-    const [start, end] = phase === "open" ? [0.5, 1] : [0.6, 1];
+    const [start, end] = phase === "open" ? [0.5, 1] : [0.8, 1];
     animations.push(
       content.animate(
         [
@@ -90,16 +90,13 @@ function morph(dialog: HTMLDialogElement, content: HTMLElement | null, from: HTM
     );
   }
   // Closing: anything marked data-morph-turn (AskChat's send arrow) turns half round, pointing back the way the
-  // dialog is going (owner, Ask redesign). Easing is the morph's, done in the first 60%, before the content fades.
+  // dialog is going (owner, Ask redesign), on the morph's own curve.
   if (phase === "close") {
     dialog.querySelectorAll<HTMLElement>("[data-morph-turn]").forEach((el) => {
       animations.push(
         el.animate(
-          [
-            { transform: "none", offset: 0 },
-            { transform: "rotate(0.5turn)", offset: 0.6 },
-            { transform: "rotate(0.5turn)", offset: 1 },
-          ],
+          [{ transform: "none" }, { transform: "rotate(0.5turn)" }],
+          // Over the whole close, so it is still turning as it lands (done early, it was missed at full speed).
           { duration, easing, fill: "both" },
         ),
       );
