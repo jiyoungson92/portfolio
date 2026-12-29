@@ -86,13 +86,16 @@ function morph(dialog: HTMLDialogElement, content: HTMLElement | null, from: HTM
 
 // Tailwind classes from tokens/component/dialog.json (docs/tokens.md → Tailwind).
 const BOX = cx(
-  "flex-col max-h-[100%] w-full max-w-[100%] overflow-hidden bg-dialog-background text-dialog-text-primary border-solid border-(length:--dialog-border-width) border-dialog-border-color",
+  "flex-col max-h-[100%] w-full max-w-[100%] overflow-hidden overscroll-contain bg-dialog-background text-dialog-text-primary border-solid border-(length:--dialog-border-width) border-dialog-border-color",
   "backdrop:bg-dialog-scrim open:flex",
   // Preflight sets margin: 0, so the native centering (margin: auto) is set again here.
   // Mobile: bottom sheet (full width, at the bottom, rounded top). Desktop: centered modal.
   "mx-auto mt-auto mb-[0] border-b-[0] rounded-t-dialog-radius",
   "breakpoint-desktop:my-auto breakpoint-desktop:max-w-dialog-max-width breakpoint-desktop:border-b-(length:--dialog-border-width) breakpoint-desktop:rounded-dialog-radius",
 );
+// While open, the page behind doesn't scroll on touch screens (a drag on the sheet moved the page). Only below the
+// breakpoint, where scrollbars float over the page: hiding a desktop scrollbar would shift the layout.
+const PAGE_LOCK = "max-breakpoint-desktop:overflow-hidden";
 const CLOSE =
   "inline-flex items-center justify-center flex-none size-size-control-min-height-md rounded-radius-control cursor-pointer text-dialog-text-primary " +
   "hover:bg-color-background-subtle transition-colors duration-(--motion-interaction-duration) ease-motion-interaction-easing " +
@@ -140,6 +143,7 @@ export function Dialog({ open, onClose, title, description, closeLabel = "Close"
         opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
         openedFrom.current = origin ?? null;
         dialog.showModal();
+        document.documentElement.classList.add(PAGE_LOCK);
       }
       running.current = morph(dialog, contentRef.current, resolve(openedFrom.current), "open");
       const first = dialog.querySelector<HTMLElement>("[data-autofocus]") ?? dialog.querySelector<HTMLElement>("button");
@@ -174,6 +178,7 @@ export function Dialog({ open, onClose, title, description, closeLabel = "Close"
     const dialog = ref.current;
     if (!dialog) return;
     const closed = () => {
+      document.documentElement.classList.remove(PAGE_LOCK);
       // The opener may be gone (a suggestion chip of a bar that has folded back) or never focused (Safari doesn't
       // focus buttons on click): then focus the origin.
       const o = opener.current;
@@ -183,7 +188,10 @@ export function Dialog({ open, onClose, title, description, closeLabel = "Close"
       onCloseRef.current();
     };
     dialog.addEventListener("close", closed);
-    return () => dialog.removeEventListener("close", closed);
+    return () => {
+      dialog.removeEventListener("close", closed);
+      document.documentElement.classList.remove(PAGE_LOCK);
+    };
   }, []);
 
   return (
@@ -210,7 +218,7 @@ export function Dialog({ open, onClose, title, description, closeLabel = "Close"
       }}
     >
       {/* Fixed height: the content (e.g. AskChat's thread) scrolls itself, so this box doesn't add a second scrollbar. */}
-      <div ref={contentRef} className={cx("flex flex-col flex-1 gap-dialog-gap p-dialog-padding min-h-[0]", fixedHeight ? "overflow-hidden" : "overflow-y-auto")}>
+      <div ref={contentRef} className={cx("flex flex-col flex-1 gap-dialog-gap p-dialog-padding min-h-[0]", fixedHeight ? "overflow-hidden" : "overflow-y-auto overscroll-contain")}>
         <div className="flex items-start gap-dialog-gap">
           <div className="flex flex-col flex-1">
             <h2 id={titleId} className="m-[0] font-dialog-title-font-family font-dialog-title-font-weight text-dialog-title-font-size leading-dialog-title-line-height">
