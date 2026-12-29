@@ -71,6 +71,10 @@
         "$value": "{measure.3-6}",
         "$description": "Length of that accent at the text size it sits under: about the width of \"Ask me\" in the heading font (owner)."
       }
+    },
+    "cursor": {
+      "$value": "{size.16}",
+      "$description": "The round cursor that replaces the mouse pointer over the Work timeline (owner). TEMPORARY."
     }
   },
   "border-width": {

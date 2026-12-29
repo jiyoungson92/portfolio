@@ -54,6 +54,10 @@
       }
     },
     "overlay": {
+      "72": {
+        "$value": "#1e1a16b8",
+        "$description": "ink at 72% (the Work timeline cursor, a dark frosted label). TEMPORARY."
+      },
       "$description": "Ink with transparency, for layers over the page.",
       "40": {
         "$value": "#1e1a1666",

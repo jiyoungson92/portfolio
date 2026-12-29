@@ -233,6 +233,15 @@
       ],
       "kind": "non-text",
       "rule": "The inverse focus ring is at least 3:1 against the accent surface it sits on."
+    },
+    {
+      "id": "on-inverse-translucent",
+      "fg": "color.text.on-interactive",
+      "bg": [
+        "color.background.inverse-translucent"
+      ],
+      "kind": "text",
+      "rule": "Text on the dark frosted cursor label is at least 4.5:1 (alpha ignored: checked against solid ink; at 72% over the sand band it stays well above)."
     }
   ]
 }

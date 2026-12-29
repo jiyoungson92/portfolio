@@ -250,14 +250,12 @@ export default config({
       },
     }),
     work: singleton({
-      label: "Work (home section intro)",
+      label: "Work (home section titles)",
       path: "content/work",
       format: { data: "yaml" },
       schema: {
         titleDeepDive: fields.text({ label: "Title in Deep dive", description: "The section title in Deep dive. {selected} becomes the number of selected cases, {total} the number of all cases.", ...required }),
         titleHighlights: fields.text({ label: "Title in Highlights (TL;DR)", description: "The section title in TL;DR. {selected} becomes the number of selected cases, {total} the number of all cases.", ...required }),
-        introHighlights: fields.text({ label: "Intro in Highlights", description: "One or two sentences under the title and its labels.", multiline: true, ...required }),
-        introDeepDive: fields.text({ label: "Intro in Deep dive", description: "One or two sentences under the title and its labels.", multiline: true, ...required }),
       },
     }),
     howIWork: singleton({

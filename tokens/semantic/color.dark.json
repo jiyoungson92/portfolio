@@ -26,6 +26,9 @@
       "band": {
         "$value": "{color.viridian.500}",
         "$description": "Full-width colour band at the top of a page, e.g. About (spec v3 §8: one token, viridian for now). Text on it: text.on-band."
+      },
+      "inverse-translucent": {
+        "$value": "{color.overlay.72}"
       }
     },
     "text": {

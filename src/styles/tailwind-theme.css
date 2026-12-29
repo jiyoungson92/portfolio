@@ -20,6 +20,7 @@
   --color-color-overlay-10: var(--color-overlay-10);
   --color-color-overlay-20: var(--color-overlay-20);
   --color-color-overlay-40: var(--color-overlay-40);
+  --color-color-overlay-72: var(--color-overlay-72);
   --color-color-surface-alpha-72: var(--color-surface-alpha-72);
   --color-color-background-page: var(--color-background-page);
   --color-color-background-surface: var(--color-background-surface);
@@ -29,6 +30,7 @@
   --color-color-background-highlight: var(--color-background-highlight);
   --color-color-background-accent: var(--color-background-accent);
   --color-color-background-band: var(--color-background-band);
+  --color-color-background-inverse-translucent: var(--color-background-inverse-translucent);
   --color-color-text-primary: var(--color-text-primary);
   --color-color-text-secondary: var(--color-text-secondary);
   --color-color-text-on-interactive: var(--color-text-on-interactive);
@@ -127,6 +129,7 @@
   --spacing-size-logo: var(--size-logo);
   --spacing-size-divider-ribbon: var(--size-divider-ribbon);
   --spacing-size-divider-ribbon-max-width: var(--size-divider-ribbon-max-width);
+  --spacing-size-cursor: var(--size-cursor);
   --spacing-space-0: var(--space-0);
   --spacing-space-1: var(--space-1);
   --spacing-space-2: var(--space-2);

@@ -275,8 +275,8 @@ async function getHowIWorkCached(version: string): Promise<HowIWork> {
   return { body: how.body, markers: [...how.markers] };
 }
 
-/** Home Work section title and intro, one of each per reading mode. Titles may hold {selected} and {total}. */
-export type WorkIntro = { highlights: string; deepDive: string; titleHighlights: string; titleDeepDive: string };
+/** Home Work section title, one per reading mode. Titles may hold {selected} and {total}. */
+export type WorkIntro = { titleHighlights: string; titleDeepDive: string };
 
 export async function getWorkIntro(): Promise<WorkIntro> {
   return getWorkIntroCached(contentVersion());
@@ -287,12 +287,7 @@ async function getWorkIntroCached(version: string): Promise<WorkIntro> {
   cacheLife("max");
   void version; // only part of the cache key (contentVersion)
   const work = await reader().singletons.work.readOrThrow();
-  return {
-    highlights: work.introHighlights,
-    deepDive: work.introDeepDive,
-    titleHighlights: work.titleHighlights,
-    titleDeepDive: work.titleDeepDive,
-  };
+  return { titleHighlights: work.titleHighlights, titleDeepDive: work.titleDeepDive };
 }
 
 /** Contact copy. The email is not here: see src/lib/contact-email.ts. */

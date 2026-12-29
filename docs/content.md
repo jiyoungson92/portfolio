@@ -21,7 +21,7 @@ Keystatic **0.6.10** (`@keystatic/core`, `@keystatic/next` 5.0.5), **local mode 
 | Cases | `content/cases/<slug>/index.yaml` + `body.mdoc` (public only) |
 | Side projects | `content/side-projects/<slug>.yaml` |
 | Hero | `content/hero.yaml` |
-| Work section title and intro (one of each per reading mode; titles may use `{selected}` and `{total}`) | `content/work.yaml` |
+| Work section title (one per reading mode; may use `{selected}` and `{total}`) | `content/work.yaml` |
 | How I work (home: one sentence above the skill tags) | `content/home-how-i-work.yaml` |
 | How I work now (About page) | `content/how-i-work.yaml` |
 | Contact | `content/contact.yaml` (heading, LinkedIn; the email is not here, see below) |

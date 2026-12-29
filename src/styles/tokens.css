@@ -17,6 +17,7 @@
   --color-overlay-10: rgba(30, 26, 22, 0.1); /** ink at 10% (spec v3: header pill hairline). TEMPORARY. */
   --color-overlay-20: rgba(30, 26, 22, 0.2); /** ink at 20% (the Work timeline rail). TEMPORARY. */
   --color-overlay-40: rgba(30, 26, 22, 0.4); /** ink at 40%. TEMPORARY. */
+  --color-overlay-72: rgba(30, 26, 22, 0.72); /** ink at 72% (the Work timeline cursor, a dark frosted label). TEMPORARY. */
   --color-surface-alpha-72: rgba(251, 247, 240, 0.72); /** surface at 72% (spec v3: header pill, with a backdrop blur). TEMPORARY. */
   --percent-6: 6%;
   --percent-8: 8%;
@@ -149,6 +150,7 @@
   --color-background-highlight: var(--color-lemon-500); /** Highlighter behind text on hover and focus (header short name). Text on it: accent.default or text.primary. */
   --color-background-accent: var(--color-ultramarine-500); /** Ultramarine surface that inverse controls sit on, e.g. the hero lake (spec v3 §3). */
   --color-background-band: var(--color-viridian-500); /** Full-width colour band at the top of a page, e.g. About (spec v3 §8: one token, viridian for now). Text on it: text.on-band. */
+  --color-background-inverse-translucent: var(--color-overlay-72); /** Dark frosted surface over the page, always with blur.translucent behind it: the Work timeline cursor dot and its "Read case" label (owner: negative tone, the case shows through blurred). Text on it: text.on-interactive. TEMPORARY. */
   --color-text-primary: var(--color-warm-900); /** Default text */
   --color-text-secondary: var(--color-warm-600); /** Supporting text */
   --color-text-on-interactive: var(--color-warm-50); /** Text on filled interactive backgrounds */
@@ -215,6 +217,7 @@
   --size-logo: var(--size-28); /** Company logo next to an Experience entry (spec v3 §8: 28px). */
   --size-divider-ribbon: var(--size-8); /** Height of a short ribbon-line accent inside a component, e.g. under the Ask dialog's title (owner: short and thin). TEMPORARY. */
   --size-divider-ribbon-max-width: var(--measure-3-6); /** Length of that accent at the text size it sits under: about the width of "Ask me" in the heading font (owner). */
+  --size-cursor: var(--size-16); /** The round cursor that replaces the mouse pointer over the Work timeline (owner). TEMPORARY. */
   --border-width-default: var(--border-width-1); /** Default border */
   --border-width-strong: var(--border-width-1-5); /** Borders of things you can operate (with color.border.strong) */
   --space-control-padding-x-sm: var(--space-3); /** Horizontal padding inside small controls */
@@ -623,6 +626,7 @@
   --color-background-highlight: var(--color-lemon-500);
   --color-background-accent: var(--color-ultramarine-500);
   --color-background-band: var(--color-viridian-500); /** Full-width colour band at the top of a page, e.g. About (spec v3 §8: one token, viridian for now). Text on it: text.on-band. */
+  --color-background-inverse-translucent: var(--color-overlay-72);
   --color-text-primary: var(--color-warm-900);
   --color-text-secondary: var(--color-warm-600);
   --color-text-on-interactive: var(--color-warm-50);

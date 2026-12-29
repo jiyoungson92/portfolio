@@ -47,6 +47,16 @@ function CaseTitle({ c, level, linked }: { c: CaseSummary; level: HeadingLevel; 
  * `fill`: no box of its own; it fills the card's media area (Card `horizontal` sets the size).
  */
 function CaseMedia({ c, index, fill = false }: { c: CaseSummary; index: number; fill?: boolean }) {
+  // In the horizontal card the image keeps its own ratio, centered in the media column (owner, work polish: on tablet
+  // widths the card grows taller than the image and cover-cropping cut the important parts away); the card's media
+  // background shows above and below.
+  if (c.cover?.src && fill) {
+    return (
+      <div className="flex items-center">
+        <ContentImageView image={c.cover} />
+      </div>
+    );
+  }
   if (c.cover?.src) return <ContentImageView image={c.cover} />;
   const pattern = <Pattern motif={index % 2 === 0 ? "ribbon" : "pebble"} foreground={SHAPE_COLORS[index % SHAPE_COLORS.length]} seed={index + 1} />;
   if (fill) return pattern;
@@ -95,26 +105,34 @@ function Arrow({ onTitleLine = false }: { onTitleLine?: boolean }) {
 }
 
 /**
- * Deep dive hover (owner, after 8.5; restyled in the work polish): over a case link a "Read case" label follows the
- * mouse pointer. The pointer itself stays visible (owner: keep the default cursor); the label sits just below and right
- * of its tip, a small frosted label in the header pill look (translucent surface and blur, so the case shows through
- * it, blurred; owner: not a dark pill button). Mouse only (fine pointer that can hover); touch and keyboard keep the
- * card's own hover and focus ring. One element for the whole list, moved with a unitless matrix() (pixels) so it
- * follows the pointer exactly; it only fades in and out, so nothing changes under prefers-reduced-motion. Decorative:
- * the link carries the name.
+ * Timeline cursor (owner, work polish). Over the timeline the mouse pointer becomes a small round dot in a dark frosted
+ * tone (ink at 72% with blur, so what is under it shows through, blurred); over a case link (Deep dive) the dot gives
+ * way to a "Read case" label in the same tone, just below and right of the pointer. Mouse only (fine pointer that can
+ * hover): the native pointer is hidden only inside the timeline and only once this has mounted, so without JavaScript,
+ * on touch and for keyboard users nothing changes. One element for the whole list, moved with a unitless matrix()
+ * (pixels) so it follows the pointer exactly; it only fades, so nothing changes under prefers-reduced-motion.
+ * Decorative: the link carries the name.
  */
-function ReadCaseCursor() {
+function TimelineCursor() {
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    // The timeline it sits in (its DOM parent; on screen it is fixed to the viewport).
+    const zone = el?.closest<HTMLElement>("[data-cursor-area]");
+    if (!el || !zone) return;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const ready = () => {
+      zone.dataset.cursorReady = fine.matches ? "true" : "false";
+    };
+    ready();
+    fine.addEventListener("change", ready);
     let x = 0;
     let y = 0;
     let mouse = false;
     const update = () => {
-      const over = mouse && fine.matches && document.elementFromPoint(x, y)?.closest("[data-read-case]");
-      el.dataset.show = over ? "true" : "false";
+      const under = mouse && fine.matches ? document.elementFromPoint(x, y) : null;
+      const inZone = !!under && zone.contains(under);
+      el.dataset.state = !inZone ? "off" : under.closest("[data-read-case]") ? "label" : "dot";
       el.style.transform = `matrix(1, 0, 0, 1, ${x}, ${y})`;
     };
     const onMove = (e: PointerEvent) => {
@@ -126,25 +144,32 @@ function ReadCaseCursor() {
     // Scrolling moves the page under a still pointer: check again what is under it.
     const onScroll = () => update();
     const onLeave = () => {
-      el.dataset.show = "false";
+      el.dataset.state = "off";
     };
     document.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
     return () => {
+      fine.removeEventListener("change", ready);
+      delete zone.dataset.cursorReady;
       document.removeEventListener("pointermove", onMove);
       window.removeEventListener("scroll", onScroll);
       document.documentElement.removeEventListener("pointerleave", onLeave);
     };
   }, []);
+  const fade = "transition-opacity duration-(--motion-interaction-duration) ease-motion-interaction-easing opacity-[0]";
+  const frosted = "bg-color-background-inverse-translucent backdrop-blur-blur-translucent";
   return (
     <span
       ref={ref}
       aria-hidden="true"
-      data-show="false"
-      className="fixed left-[0] top-[0] z-20 w-[0] h-[0] pointer-events-none opacity-[0] data-[show=true]:opacity-[100%] transition-opacity duration-(--motion-interaction-duration) ease-motion-interaction-easing"
+      data-state="off"
+      className="group/cursor fixed left-[0] top-[0] z-20 w-[0] h-[0] flex items-center justify-center pointer-events-none"
     >
-      <span className="absolute left-layout-timeline-cursor-offset top-layout-timeline-cursor-offset inline-flex items-center whitespace-nowrap gap-space-inline-sm rounded-radius-label py-space-control-padding-y-sm px-space-control-padding-x-sm bg-color-background-translucent backdrop-blur-blur-translucent border-solid border-(length:--border-width-default) border-color-border-hairline text-color-text-primary font-text-font-family font-text-font-weight text-text-size-sm leading-text-line-height-sm">
+      <span className={`flex-none size-size-cursor rounded-radius-control ${frosted} ${fade} group-data-[state=dot]/cursor:opacity-[100%]`} />
+      <span
+        className={`absolute left-layout-timeline-cursor-offset top-layout-timeline-cursor-offset inline-flex items-center whitespace-nowrap gap-space-inline-sm rounded-radius-label py-space-control-padding-y-sm px-space-control-padding-x-sm ${frosted} text-color-text-on-interactive font-text-font-family font-text-font-weight text-text-size-sm leading-text-line-height-sm ${fade} group-data-[state=label]/cursor:opacity-[100%]`}
+      >
         Read case
         <ArrowRightIcon />
       </span>
@@ -165,8 +190,8 @@ function CaseLink({ c, className, children }: { c: CaseSummary; className?: stri
   );
 }
 
-/** A thin rule above a card's closing group (facts, numbers): border.subtle, one stack gap below it. */
-const RULE = "border-t-solid border-t-(length:--border-width-default) border-t-color-border-subtle pt-space-stack-md";
+/** A thin rule above a card's closing group (facts, numbers): the header pill's hairline (owner), one stack gap below it. */
+const RULE = "border-t-solid border-t-(length:--border-width-default) border-t-color-border-hairline pt-space-stack-md";
 /** One line of small text: its font size and line height, so `h-lh` matches it. */
 const SMALL_LINE = "text-text-size-sm leading-text-line-height-sm";
 
@@ -308,8 +333,8 @@ function CaseRow({ c }: { c: CaseSummary }) {
 
 /**
  * Work section header (owner, work polish): the title names the reading mode ("Deep dive: Projects" /
- * "TL;DR: 3 Selected projects", content/work.yaml), quiet labels under it (the years covered, the selected cases with
- * their lemon pebble, and in Deep dive the total), then one intro line per mode.
+ * "TL;DR: 3 Selected projects", content/work.yaml) and quiet labels under it (the years covered, the selected cases with
+ * their pebble, and in Deep dive the total). No intro line (owner: the labels already say it).
  */
 export function WorkHeader({ intro, cases }: { intro: WorkIntro; cases: CaseSummary[] }) {
   const { mode } = useReading();
@@ -335,9 +360,6 @@ export function WorkHeader({ intro, cases }: { intro: WorkIntro; cases: CaseSumm
         </Tag>
         {deep && <Tag as="li">{total} projects in total</Tag>}
       </ul>
-      <Text tone="secondary" className="max-w-layout-measure-lead">
-        {deep ? intro.deepDive : intro.highlights}
-      </Text>
     </div>
   );
 }
@@ -360,15 +382,20 @@ const rowKind = (c: CaseSummary): RowKind => (c.featuredOrder !== null ? "select
 // The first line of each kind: its font size and line height, so `h-lh` matches it.
 const LINE: Record<RowKind, string> = { selected: TITLE_LINE, linked: TITLE_LINE };
 // Space above a row's first line: the row's own padding, plus the card or container padding.
-// Linked rows have no padding of their own (work polish): they touch, divided by a hairline, so their first line
-// starts at the row's own padding.
-const LINE_OFFSET: Record<RowKind, string> = {
-  selected: "pt-space-stack-lg [&>*]:mt-card-padding",
-  linked: "[&>*]:mt-space-stack-md",
+// Split in two (work polish): the row's padding goes on the cell, the card or container padding on the marker or label
+// alone, so the rail line (absolute, full height) is never pushed down and the rail runs unbroken.
+const LINE_PAD: Record<RowKind, string> = {
+  selected: "pt-space-stack-lg",
+  linked: "pt-space-stack-xs",
 };
+const LINE_GAP: Record<RowKind, string> = {
+  selected: "mt-card-padding",
+  linked: "mt-space-stack-md",
+};
+// Linked rows keep a small padding (work polish): their hover surface stops short of the hairline dividers.
 const ROW_CELL: Record<RowKind, string> = {
   selected: "flex-1 min-w-[0] py-space-stack-xs breakpoint-desktop:py-space-stack-lg",
-  linked: "flex-1 min-w-[0]",
+  linked: "flex-1 min-w-[0] py-space-stack-xs",
 };
 /** Hairline above a linked row that follows another linked row. */
 const ROW_DIVIDER = "border-t-solid border-t-(length:--border-width-default) border-t-color-border-hairline";
@@ -394,8 +421,11 @@ export function WorkList({ cases: all }: { cases: CaseSummary[] }) {
   const ordered = groups.flatMap((g) => g.cases);
   const divided = new Set(ordered.filter((c, i) => i > 0 && rowKind(c) === "linked" && rowKind(ordered[i - 1]) === "linked").map((c) => c.slug));
   return (
-    <div className="flex flex-col gap-layout-card-gap breakpoint-desktop:gap-[0]">
-      {deep && <ReadCaseCursor />}
+    <div
+      data-cursor-area=""
+      className="flex flex-col gap-layout-card-gap breakpoint-desktop:gap-[0] data-[cursor-ready=true]:cursor-none data-[cursor-ready=true]:[&_*]:cursor-none"
+    >
+      <TimelineCursor />
       {groups.map((group) => {
         const first = rowKind(group.cases[0]);
         return (
@@ -403,8 +433,8 @@ export function WorkList({ cases: all }: { cases: CaseSummary[] }) {
             {/* Desktop: the sticky year beside the rail. Mobile: the same heading above the rows. Only one is ever
                 displayed, so assistive technology meets the year once. */}
             <div className={YEAR_COLUMN}>
-              <div className={`sticky top-layout-timeline-sticky-top flex justify-end ${LINE_OFFSET[first]} ${LINE[first]}`}>
-                <div className="flex items-center h-lh">
+              <div className={`sticky top-layout-timeline-sticky-top flex justify-end ${LINE_PAD[first]} ${LINE[first]}`}>
+                <div className={`flex items-center h-lh ${LINE_GAP[first]}`}>
                   <h3 className={YEAR_LABEL}>
                     {group.label}
                   </h3>
@@ -418,9 +448,9 @@ export function WorkList({ cases: all }: { cases: CaseSummary[] }) {
                   const kind = rowKind(c);
                   return (
                     <li key={c.slug} className="group/row flex gap-space-stack-md">
-                      <div className={`${RAIL_CELL} items-start ${LINE_OFFSET[kind]} ${LINE[kind]}`} aria-hidden="true">
+                      <div className={`${RAIL_CELL} items-start ${LINE_PAD[kind]} ${LINE[kind]}`} aria-hidden="true">
                         <span className={RAIL_LINE} />
-                        <span className="relative flex items-center h-lh">
+                        <span className={`relative flex items-center h-lh ${LINE_GAP[kind]}`}>
                           {kind === "selected" ? (
                             <Shape name="pebble" color="color.shape.3" className={PEBBLE_MARKER} />
                           ) : (
