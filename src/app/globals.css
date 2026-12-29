@@ -17,6 +17,8 @@
 @import "../components/Shape/Shape.css";
 /* Header pill: safe-area utilities (bottom-site-header-safe, pb-page-safe-bottom). */
 @import "../components/SiteHeader/SiteHeader.css";
+@import "../components/AskChat/AskChat.css";
+@import "../components/Dialog/Dialog.css";
 
 /* Hero underline (owner, after 8.5): the wavy ribbon line under one headline word reveals from the left once, like the
    header highlighter (motion.highlight). Used as motion-safe:animate-hero-underline, so under reduced motion it is

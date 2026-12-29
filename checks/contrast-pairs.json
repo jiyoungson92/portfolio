@@ -140,8 +140,8 @@
       "bg": [
         "color.background.band"
       ],
-      "kind": "large-text",
-      "rule": "The large title on the colour band (About) is at least 3:1. Only large text goes on the band."
+      "kind": "text",
+      "rule": "Text on the colour band is at least 4.5:1: the large About title, and AskBar's small third word marker (owner, Ask redesign)."
     },
     {
       "id": "highlight-text",

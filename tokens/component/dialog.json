@@ -10,11 +10,12 @@
       "$type": "color"
     },
     "border-color": {
-      "$value": "{color.border.strong}",
-      "$type": "color"
+      "$value": "{color.border.hairline}",
+      "$type": "color",
+      "$description": "1px hairline like the header pill (owner, Ask redesign: the black border felt heavy). Decorative: the scrim separates the dialog from the page."
     },
     "border-width": {
-      "$value": "{border-width.strong}",
+      "$value": "{border-width.default}",
       "$type": "dimension"
     },
     "radius": {
@@ -30,8 +31,13 @@
       "$type": "dimension"
     },
     "max-width": {
-      "$value": "{layout.panel.max-width}",
+      "$value": "{layout.dialog.max-width}",
       "$type": "dimension"
+    },
+    "height": {
+      "$value": "{layout.dialog.height}",
+      "$type": "dimension",
+      "$description": "With fixedHeight: the dialog keeps this height and its content scrolls inside."
     },
     "text": {
       "$type": "color",
@@ -40,6 +46,80 @@
       },
       "secondary": {
         "$value": "{color.text.secondary}"
+      }
+    },
+    "title": {
+      "font-family": {
+        "$value": "{font.family.heading}",
+        "$type": "fontFamily",
+        "$description": "Heading font (owner, Ask redesign)."
+      },
+      "font-weight": {
+        "$value": "{font.weight.heading}",
+        "$type": "fontWeight"
+      },
+      "font-size": {
+        "$value": "{font.size.title.lg}",
+        "$type": "dimension",
+        "$description": "TEMPORARY."
+      },
+      "line-height": {
+        "$value": "{font.line-height.title}",
+        "$type": "number"
+      }
+    },
+    "title-accent": {
+      "$description": "Optional accent right under the title (titleAccent), e.g. the Ask dialog's short vermilion ribbon line (owner, Ask redesign). Its length is in em of the title size.",
+      "gap": {
+        "$value": "{space.stack.xs}",
+        "$type": "dimension"
+      },
+      "height": {
+        "$value": "{size.divider.ribbon}",
+        "$type": "dimension"
+      },
+      "max-width": {
+        "$value": "{size.divider.ribbon-max-width}",
+        "$type": "dimension"
+      }
+    },
+    "morph": {
+      "$description": "The dialog grows out of the element it was opened from (the AskBar, the case page's button) and shrinks back into it, on the same curve both ways (motion.morph). Instant under reduced motion.",
+      "open": {
+        "duration": {
+          "$value": "{motion.morph.duration}",
+          "$type": "duration"
+        },
+        "easing": {
+          "$value": "{motion.morph.easing}",
+          "$type": "cubicBezier"
+        }
+      },
+      "close": {
+        "duration": {
+          "$value": "{motion.morph.duration}",
+          "$type": "duration"
+        },
+        "easing": {
+          "$value": "{motion.morph.easing}",
+          "$type": "cubicBezier"
+        }
+      }
+    },
+    "scallop": {
+      "$description": "shape=\"scalloped\": round arches along the top edge (and the bottom on the desktop modal) instead of rounded corners (owner, Ask redesign).",
+      "count": {
+        "$type": "number",
+        "compact": {
+          "$value": "{scallop.count.compact}"
+        },
+        "wide": {
+          "$value": "{scallop.count.wide}"
+        }
+      },
+      "bulge": {
+        "$type": "number",
+        "$value": "{scallop.bulge}"
       }
     }
   }

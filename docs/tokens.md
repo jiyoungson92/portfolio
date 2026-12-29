@@ -37,7 +37,7 @@ Styling is **Tailwind CSS 4 with only our tokens** (decision: `docs/decisions.md
 | Token type | Tailwind namespace | Example token → class |
 | --- | --- | --- |
 | color | `--color-*` | `button.primary.background.default` → `bg-button-primary-background-default`; `color.text.primary` → `text-color-text-primary` |
-| spacing, padding, gap, min-height, size, offset, max-width, `layout.*` (dimension) | `--spacing-*` | `button.padding-x.md` → `px-button-padding-x-md`; `layout.content.max-width` → `max-w-layout-content-max-width` |
+| spacing, padding, gap, min-height, height, size (incl. `*.icon-size`), offset, max-width, `layout.*` (dimension) | `--spacing-*` | `button.padding-x.md` → `px-button-padding-x-md`; `layout.content.max-width` → `max-w-layout-content-max-width` |
 | font size (`font.size.*`, `*.font-size.*`, `heading.size.*`, `text.size.*`) | `--text-*` | `heading.size.item` → `text-heading-size-item` |
 | font family | `--font-*` | `button.font-family` → `font-button-font-family` |
 | font weight | `--font-weight-*` | `button.font-weight` → `font-button-font-weight` |
@@ -62,7 +62,7 @@ Styling is **Tailwind CSS 4 with only our tokens** (decision: `docs/decisions.md
 
 Column spans are numbers without a theme namespace: `col-span-(--layout-hero-span-text)`.
 
-Tailwind has **no theme namespace** for durations, border widths, outline widths and offsets, scale factors, rotation angles (`angle.*`, `*.rotate`), and grid column counts and spans. Those tokens are used with the variable shorthand, and only those (the generated file lists them):
+Tailwind has **no theme namespace** for durations, border widths, outline widths and offsets, scale factors, rotation angles (`angle.*`, `*.rotate`), grid column counts and spans, and plain counts and multipliers (`count.*`, `proportion.*`, `*.scallop.*`, read only in CSS `calc()`, e.g. the scalloped Dialog's mask in `Dialog.css`). Those tokens are used with the variable shorthand, and only those (the generated file lists them):
 
 - `duration-(--button-transition-duration)`, `rotate-(--layout-hero-shape-sun-rotate)`, `scale-(--site-header-fold-scale)`, `border-(length:--card-border-width)`, `focus-visible:outline-(length:--button-focus-ring-width)`, `focus-visible:outline-offset-(--button-focus-ring-offset)`
 

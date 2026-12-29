@@ -1,0 +1,308 @@
+{
+  "ask-bar": {
+    "$description": "AskBar (owner, Ask redesign): \"Ask about me\" stretches sideways into an input bar in the page, like a search button; answers appear in a card under it.",
+    "background": {
+      "$value": "{color.background.translucent}",
+      "$type": "color",
+      "$description": "The header pill's surface (owner: like the top nav)."
+    },
+    "backdrop-blur": {
+      "$value": "{blur.translucent}",
+      "$type": "dimension"
+    },
+    "border-color": {
+      "$value": "{color.border.hairline}",
+      "$type": "color",
+      "$description": "1px hairline like the header pill. The field is still recognisable by its placeholder, moon and send button. TEMPORARY."
+    },
+    "border-width": {
+      "$value": "{border-width.default}",
+      "$type": "dimension"
+    },
+    "radius": {
+      "$value": "{radius.control}",
+      "$type": "dimension"
+    },
+    "padding": {
+      "$value": "{space.control.padding-y.sm}",
+      "$description": "Inner padding of the bar: 4px, like the header pill.",
+      "$type": "dimension"
+    },
+    "padding-x": {
+      "$value": "{space.control.padding-x.sm}",
+      "$description": "Room before the moon. TEMPORARY.",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{space.control.padding-y.md}",
+      "$type": "dimension"
+    },
+    "icon-size": {
+      "$value": "{size.icon.md}",
+      "$type": "dimension"
+    },
+    "stack": {
+      "gap": {
+        "$value": "{space.stack.md}",
+        "$description": "Space between the bar, the suggestions and the answers.",
+        "$type": "dimension"
+      }
+    },
+    "input": {
+      "text": {
+        "$value": "{color.text.primary}",
+        "$type": "color"
+      },
+      "placeholder": {
+        "$value": "{color.text.secondary}",
+        "$type": "color"
+      },
+      "font-size": {
+        "$value": "{font.size.body.md}",
+        "$type": "dimension"
+      }
+    },
+    "chip": {
+      "background": {
+        "$value": "{color.background.subtle}",
+        "$type": "color"
+      },
+      "text": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.text.primary}"
+        },
+        "hover": {
+          "$value": "{color.interactive.hover}"
+        }
+      },
+      "radius": {
+        "$value": "{radius.control}",
+        "$type": "dimension"
+      },
+      "padding-x": {
+        "$value": "{space.control.padding-x.sm}",
+        "$type": "dimension"
+      },
+      "padding-y": {
+        "$value": "{space.control.padding-y.sm}",
+        "$type": "dimension"
+      },
+      "min-height": {
+        "$value": "{size.control.min-height.compact}",
+        "$type": "dimension"
+      },
+      "font-size": {
+        "$value": "{font.size.body.sm}",
+        "$type": "dimension"
+      }
+    },
+    "answer": {
+      "background": {
+        "$value": "{color.background.surface}",
+        "$type": "color",
+        "$description": "The answer card under the bar."
+      },
+      "border-color": {
+        "$value": "{color.border.subtle}",
+        "$type": "color"
+      },
+      "radius": {
+        "$value": "{radius.container}",
+        "$type": "dimension"
+      },
+      "padding": {
+        "$value": "{space.stack.md}",
+        "$type": "dimension"
+      },
+      "gap": {
+        "$value": "{space.stack.md}",
+        "$type": "dimension"
+      },
+      "text": {
+        "$value": "{color.text.primary}",
+        "$type": "color"
+      },
+      "label": {
+        "$value": "{color.text.secondary}",
+        "$type": "color"
+      },
+      "font-size": {
+        "$type": "dimension",
+        "md": {
+          "$value": "{font.size.body.md}"
+        },
+        "sm": {
+          "$value": "{font.size.body.sm}"
+        }
+      }
+    },
+    "focus-ring": {
+      "color": {
+        "$value": "{color.focus.ring}",
+        "$type": "color"
+      },
+      "width": {
+        "$value": "{focus.ring.width}",
+        "$type": "dimension"
+      },
+      "offset": {
+        "$value": "{focus.ring.offset}",
+        "$type": "dimension"
+      }
+    },
+    "expand": {
+      "$description": "The pill stretching into the bar and folding back, with the send arrow turning half round on the fold: the same in-out curve as the Ask dialog, no overshoot (owner: clean, not wobbly). Instant under reduced motion.",
+      "duration": {
+        "$value": "{motion.morph.duration}",
+        "$type": "duration"
+      },
+      "easing": {
+        "$value": "{motion.morph.easing}",
+        "$type": "cubicBezier"
+      }
+    },
+    "send": {
+      "$description": "The send button: a full circle (owner, Ask redesign), ink, ultramarine on hover, like a primary Button.",
+      "background": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.interactive.default}"
+        },
+        "hover": {
+          "$value": "{color.interactive.hover}"
+        },
+        "disabled": {
+          "$value": "{color.interactive.disabled}"
+        }
+      },
+      "text": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.text.on-interactive}"
+        },
+        "disabled": {
+          "$value": "{color.text.disabled}"
+        }
+      },
+      "min-height": {
+        "$value": "{size.control.min-height.md}",
+        "$type": "dimension",
+        "$description": "Width and height: 44px. The pill's label is as tall, so the pill and the bar are the same height (owner)."
+      },
+      "radius": {
+        "$value": "{radius.control}",
+        "$type": "dimension"
+      }
+    },
+    "trigger": {
+      "$description": "The pill the bar grows out of: the bar's surface with the moon and 'Ask about' + a flipping word (owner, Ask redesign).",
+      "padding-x": {
+        "$value": "{space.control.padding-x.sm}",
+        "$type": "dimension",
+        "$description": "TEMPORARY."
+      },
+      "text": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.text.primary}"
+        },
+        "hover": {
+          "$value": "{color.interactive.hover}"
+        }
+      },
+      "font-weight": {
+        "$value": "{font.weight.body-strong}",
+        "$type": "fontWeight"
+      }
+    },
+    "marker": {
+      "$description": "Square-cornered highlighter block behind each flipping word, like the header name's highlighter (owner) (owner: highlighter backgrounds). Vermilion is left out: neither ink (4.14:1) nor surface text (3.91:1) reaches 4.5:1 on it.",
+      "padding-x": {
+        "$value": "{space.control.padding-y.md}",
+        "$type": "dimension",
+        "$description": "TEMPORARY."
+      }
+    },
+    "marker-1": {
+      "background": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.background.highlight}"
+        }
+      },
+      "text": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.text.primary}"
+        }
+      },
+      "font-family": {
+        "$value": "{font.family.display}",
+        "$type": "fontFamily"
+      },
+      "font-weight": {
+        "$value": "{font.weight.display}",
+        "$type": "fontWeight"
+      }
+    },
+    "marker-2": {
+      "background": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.background.accent}"
+        }
+      },
+      "text": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.interactive.inverse.default}"
+        }
+      },
+      "font-family": {
+        "$value": "{font.family.heading}",
+        "$type": "fontFamily"
+      },
+      "font-weight": {
+        "$value": "{font.weight.heading}",
+        "$type": "fontWeight"
+      }
+    },
+    "marker-3": {
+      "background": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.background.band}"
+        }
+      },
+      "text": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.text.on-band}"
+        }
+      },
+      "font-family": {
+        "$value": "{font.family.body}",
+        "$type": "fontFamily"
+      },
+      "font-weight": {
+        "$value": "{font.weight.body-strong}",
+        "$type": "fontWeight"
+      }
+    },
+    "flip": {
+      "duration": {
+        "$value": "{motion.flip.duration}",
+        "$type": "duration"
+      },
+      "easing": {
+        "$value": "{motion.flip.easing}",
+        "$type": "cubicBezier"
+      },
+      "interval": {
+        "$value": "{motion.flip.interval}",
+        "$type": "duration"
+      }
+    }
+  }
+}

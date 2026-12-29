@@ -41,6 +41,7 @@ export function tailwindNamespace({ path, type }) {
       if (path[0] === "ratio" || has(path, "aspect")) return "aspect"; // aspect-layout-aspect-media
       if (path[0] === "column" || (path[0] === "layout" && has(path, "grid", "span"))) return null; // col-span-(--…); grid columns: tailwindUtilities
       if (has(path, "scale")) return null; // scale-(--…): Tailwind's scale utilities take bare numbers only
+      if (path[0] === "count" || path[0] === "proportion" || has(path, "scallop")) return null; // read only in CSS (calc), e.g. the scalloped Dialog mask
       break;
     case "dimension":
       if (path[0] === "breakpoint") return "breakpoint"; // variant breakpoint-desktop: (literal value, see LITERAL_NAMESPACES)
@@ -51,7 +52,7 @@ export function tailwindNamespace({ path, type }) {
       if (has(path, "border-width", "focus-ring") || (path[0] === "focus" && path[1] === "ring")) return null; // border-(length:--…), outline-(length:--…), outline-offset-(--…)
       if (path[0] === "angle" || has(path, "rotate")) return null; // rotate-(--…): Tailwind's rotate utilities take bare numbers only
       if (path[0] === "percent" || path[0] === "measure" || has(path, "media-width")) return "spacing"; // primitives behind layout.* (left/top/w/max-w)
-      if (path[0] === "space" || path[0] === "size" || path[0] === "layout" || has(path, "padding", "padding-x", "padding-y", "gap", "chips-gap", "min-height", "cell-min-height", "dot-size", "max-width", "offset")) return "spacing";
+      if (path[0] === "space" || path[0] === "size" || path[0] === "layout" || has(path, "padding", "padding-x", "padding-y", "gap", "chips-gap", "min-height", "cell-min-height", "dot-size", "icon-size", "max-width", "height", "offset")) return "spacing";
       break;
   }
   throw new Error(`No Tailwind namespace rule for token ${name} ($type ${type}). Add one in scripts/lib/tailwind.mjs and docs/tokens.md.`);

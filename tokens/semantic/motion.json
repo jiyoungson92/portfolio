@@ -84,6 +84,17 @@
         "$value": "{motion.easing.spring}"
       }
     },
+    "morph": {
+      "$description": "Growing out of an element and shrinking back into it (the Ask dialog and the bar), both ways on the same curve, no overshoot (owner: open and close should feel the same).",
+      "duration": {
+        "$value": "{motion.duration.medium-long}",
+        "$type": "duration"
+      },
+      "easing": {
+        "$value": "{motion.easing.in-out}",
+        "$type": "cubicBezier"
+      }
+    },
     "swap": {
       "$description": "Hero headline swap between reading modes (owner, after 8.5): words leave and arrive one by one like bricks, the shared words slide to their new places. Instant under reduced motion.",
       "duration": {
@@ -114,6 +125,23 @@
         "$type": "number",
         "$value": "{motion.scale.60}",
         "$description": "How small a word gets as it folds away or before it arrives."
+      }
+    },
+    "flip": {
+      "$description": "AskBar's words flipping in turn, looping (owner). Pauses while the pill is hovered or focused, while it is off screen and while the tab is hidden; under reduced motion only the last word shows.",
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.medium-short}",
+        "$description": "One word flipping out and the next flipping in."
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.spring}"
+      },
+      "interval": {
+        "$type": "duration",
+        "$value": "{motion.duration.extra-long}",
+        "$description": "How long each word stays."
       }
     }
   }

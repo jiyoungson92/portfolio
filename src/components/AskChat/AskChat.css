@@ -1,0 +1,13 @@
+/* The thread fades out at its top and bottom edges, so the conversation softly runs under the title and the
+   suggestions instead of being cut by a hard line (owner, Ask redesign). A mask gradient can't be written as a token
+   class. The fade is as tall as the thread's own padding (ask-chat.thread.padding-y), so a message at rest is never
+   faded. Only the colour of a mask matters through its alpha: transparent hides, black shows. */
+@utility mask-ask-chat-thread {
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black var(--ask-chat-thread-padding-y),
+    black calc(100% - var(--ask-chat-thread-padding-y)),
+    transparent
+  );
+}

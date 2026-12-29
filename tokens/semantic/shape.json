@@ -57,6 +57,16 @@
     "logo": {
       "$value": "{size.28}",
       "$description": "Company logo next to an Experience entry (spec v3 §8: 28px)."
+    },
+    "divider": {
+      "ribbon": {
+        "$value": "{size.8}",
+        "$description": "Height of a short ribbon-line accent inside a component, e.g. under the Ask dialog's title (owner: short and thin). TEMPORARY."
+      },
+      "ribbon-max-width": {
+        "$value": "{measure.3-6}",
+        "$description": "Length of that accent at the text size it sits under: about the width of \"Ask me\" in the heading font (owner)."
+      }
     }
   },
   "border-width": {
@@ -88,6 +98,25 @@
     "floating": {
       "$value": "{shadow.md}",
       "$description": "Floating surfaces. Not used by the header pill since spec v3 (no shadow)."
+    }
+  },
+  "scallop": {
+    "$description": "A scalloped edge: a row of overlapping round arches across the edge (owner, Ask redesign).",
+    "count": {
+      "$type": "number",
+      "compact": {
+        "$value": "{count.3}",
+        "$description": "Arches across the edge below breakpoint.desktop."
+      },
+      "wide": {
+        "$value": "{count.3}",
+        "$description": "Arches across the edge from breakpoint.desktop (owner: 3, or 5 if 3 look too big)."
+      }
+    },
+    "bulge": {
+      "$type": "number",
+      "$value": "{proportion.60}",
+      "$description": "Arch radius as a share of one arch's width: over 0.5 the arches overlap into points between them. TEMPORARY."
     }
   }
 }

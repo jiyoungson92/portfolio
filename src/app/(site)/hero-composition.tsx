@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cx } from "@/components/cx";
 import { Shape } from "@/components/Shape";
 import { useReducedMotion } from "./use-reduced-motion";
@@ -59,6 +59,46 @@ function Placed({ slot, children }: { slot: string; children: ReactNode }) {
 const shapeFill = "block w-full h-auto";
 
 /**
+ * Holds the frame at its height while the hero's Ask bar is open (owner: the shapes stay where they are when the bar
+ * opens or closes). The frame takes the hero's height where it isn't square (below breakpoint.desktop, and on narrow
+ * desktops), and the shapes sit in % of it, so the bar's suggestions pushing the hero down would move them.
+ */
+function useHeldWhileAskOpen() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const frame = ref.current;
+    const hero = frame?.closest("section");
+    if (!frame || !hero) return;
+    const open = () => hero.querySelector("[data-expanded]") !== null;
+    let rest = frame.getBoundingClientRect().height;
+    let held = false;
+    // The height at rest, kept up to date (resizes, reading mode) while the bar is closed.
+    const sizes = new ResizeObserver(() => {
+      if (!held) rest = frame.getBoundingClientRect().height;
+    });
+    // React has just opened or closed the bar, before layout: hold at the last height at rest, or let go.
+    const toggles = new MutationObserver(() => {
+      if (open() && !held) {
+        held = true;
+        frame.style.height = `${rest}px`;
+        frame.style.bottom = "auto";
+      } else if (!open() && held) {
+        held = false;
+        frame.style.removeProperty("height");
+        frame.style.removeProperty("bottom");
+      }
+    });
+    sizes.observe(frame);
+    toggles.observe(hero, { subtree: true, attributes: true, attributeFilter: ["data-expanded"] });
+    return () => {
+      sizes.disconnect();
+      toggles.disconnect();
+    };
+  }, []);
+  return ref;
+}
+
+/**
  * The hero shapes (owner, after 8.5). From breakpoint.desktop: one square frame in its grid columns behind the
  * headline, with three shapes of clear weight: a large lemon lake, a medium ultramarine pebble over its lower right
  * edge and the small vermilion sun at its lower left edge. Below breakpoint.desktop: the frame covers the text block
@@ -69,8 +109,9 @@ const shapeFill = "block w-full h-auto";
  * the headline (owner, after 8.5); the Work band covers what falls below the hero.
  */
 export function HeroComposition() {
+  const frame = useHeldWhileAskOpen();
   return (
-    <div className="max-breakpoint-desktop:absolute max-breakpoint-desktop:inset-x-[0] max-breakpoint-desktop:inset-y-[0] breakpoint-desktop:relative breakpoint-desktop:w-full breakpoint-desktop:aspect-square">
+    <div ref={frame} className="max-breakpoint-desktop:absolute max-breakpoint-desktop:inset-x-[0] max-breakpoint-desktop:inset-y-[0] breakpoint-desktop:relative breakpoint-desktop:w-full breakpoint-desktop:aspect-square">
       <Placed slot="left-layout-hero-mobile-lake-left top-layout-hero-mobile-lake-top w-layout-hero-mobile-lake-width max-breakpoint-desktop:max-w-layout-hero-mobile-lake-max-width breakpoint-desktop:left-layout-hero-shape-lake-left breakpoint-desktop:top-layout-hero-shape-lake-top breakpoint-desktop:w-layout-hero-shape-lake-width rotate-(--layout-hero-shape-lake-rotate) origin-top transition-transform duration-(--motion-swap-duration) ease-motion-swap-enter-easing breakpoint-desktop:group-data-[mode=highlights]:scale-(--layout-hero-compact-lake-scale) breakpoint-desktop:group-data-[mode=highlights]:translate-x-layout-hero-compact-lake-shift-x breakpoint-desktop:group-data-[mode=highlights]:-translate-y-layout-hero-compact-lake-shift-y">
         <Shape name="lake" color="color.shape.3" playful className={shapeFill} />
       </Placed>

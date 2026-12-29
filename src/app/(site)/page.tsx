@@ -6,7 +6,7 @@ import { Shape } from "@/components/Shape";
 import { Tag } from "@/components/Tag";
 import { Text } from "@/components/Text";
 import { getAbout, getCaseSummaries, getContact, getHero, getHomeHowIWork, getSideProjects, getWorkIntro, paragraphs, type SideProject } from "@/lib/content";
-import { AskTrigger } from "./ask";
+import { AskInline } from "./ask";
 import { ContactEmail } from "./contact-email";
 import { ContentImageView } from "./content-image";
 import { HandDrawnArrowDown } from "./hero-arrow";
@@ -72,6 +72,13 @@ function SideProjectCards({ projects }: { projects: SideProject[] }) {
 /** The headline word that gets the wavy underline (owner, after 8.5). If a headline doesn't have it, no underline. */
 const UNDERLINED_WORD = "curiosity";
 
+/** Headline words that open Ask about me with a question about them (owner, Ask redesign). Both headlines have all three. */
+const ASK_WORDS = {
+  curiosity: "[placeholder] Where does curiosity show up in your work?",
+  data: "[placeholder] How do you use data in design decisions?",
+  purpose: "[placeholder] What gives your work purpose?",
+};
+
 export default async function Home() {
   const [hero, cases, workIntro, sideProjects, homeHowIWork, about, contact] = await Promise.all([
     getHero(),
@@ -99,6 +106,7 @@ export default async function Home() {
         <HeroSwap
           headlines={{ deep: hero.headline, highlights: hero.highlightsHeadline }}
           underlined={UNDERLINED_WORD}
+          asks={ASK_WORDS}
           above={<HeroSun place="inline" />}
           className={`${container} grid grid-cols-layout-grid-columns gap-layout-card-gap pt-layout-section-gap max-breakpoint-wide:pt-space-stack-lg`}
           textClassName="relative z-10 col-span-(--layout-grid-columns) col-start-1 row-start-1 flex flex-col items-start gap-space-stack-md pointer-events-none [&>*]:pointer-events-auto"
@@ -112,7 +120,9 @@ export default async function Home() {
                 <Text size="lg" tone="secondary" className="max-w-layout-hero-measure max-breakpoint-wide:text-color-text-primary">
                   {hero.supportingLine}
                 </Text>
-                <AskTrigger />
+                {/* The measure is in em: on the supporting line's font size, so the bar ends where the line does. Everything
+                    inside the bar sets its own size. */}
+                <AskInline className="w-full max-w-layout-hero-measure text-font-size-body-lg" />
                 <a
                   href="#work"
                   aria-label="Go to Work"

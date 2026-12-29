@@ -1,0 +1,70 @@
+/* shape="scalloped" (owner, Ask redesign): round arches along the top edge, and the bottom edge too on the desktop
+   modal, instead of rounded corners, the outer arches curving down into the sides. A mask can't be written as a token class, so it lives here, built from the
+   dialog.scallop.* tokens. The arches are a row of circles, one per tile of width --scallop-width: each circle's
+   radius is a share (dialog.scallop.bulge) of that width, so over half the width they overlap into points between
+   them. --scallop-depth is how far those points sit below the arch tops; the surface keeps that much padding so
+   nothing is cut. Only a mask's alpha matters: black shows, transparent hides. */
+
+/* On the <dialog>: the surface (and its colour) moves to the inner box that carries the mask, and the dialog
+   becomes the container whose width the arches divide. */
+@utility dialog-scalloped {
+  container-type: inline-size;
+  background-color: transparent;
+}
+
+/* On the dialog's inner surface. */
+@utility mask-dialog-scalloped {
+  --scallop-count: var(--dialog-scallop-count-compact);
+  /* Like a row of tall capsules overlapping (owner's reference): the outer arches curve down into straight sides.
+     So the circles sit a radius in from each side, and the width holds (count - 1) spacings plus two radii. */
+  --scallop-width: calc(100cqw / (var(--scallop-count) - 1 + 2 * var(--dialog-scallop-bulge)));
+  --scallop-radius: calc(var(--scallop-width) * var(--dialog-scallop-bulge));
+  --scallop-depth: calc(var(--scallop-width) * (var(--dialog-scallop-bulge) - sqrt(var(--dialog-scallop-bulge) * var(--dialog-scallop-bulge) - 0.25)));
+  /* The edge softens over the hairline width, so the arches don't look jagged. */
+  --scallop-edge: calc(var(--scallop-radius) - var(--dialog-border-width));
+  /* The body starts a hairline above the arch row's bottom (and ends one below it), so no seam shows between them. */
+  --scallop-overlap: var(--dialog-border-width);
+  /* Each arch tile holds its whole circle (twice the radius tall), so its own bottom edge is clear: with a tile only
+     as tall as the arches, the browser bled the tile's filled bottom row into its top row as a faint line. The body
+     layer covers the rest of the circle. */
+  --scallop-tile: calc(var(--scallop-radius) * 2);
+  /* The first circle's centre is a radius in from the left: the tiles start half a spacing before it. */
+  --scallop-start: calc(var(--scallop-width) * (var(--dialog-scallop-bulge) - 0.5));
+  padding-top: var(--scallop-depth);
+  /* The outer arches: corners rounded with the arch radius, so they curve into the sides. They also trim the part
+     circles the tiles repeat beyond the ends. */
+  border-top-left-radius: var(--scallop-radius);
+  border-top-right-radius: var(--scallop-radius);
+  /* Bottom sheet: arches on top, the bottom sits on the screen edge. */
+  mask-image:
+    radial-gradient(circle var(--scallop-radius) at center var(--scallop-radius), black var(--scallop-edge), transparent var(--scallop-radius)),
+    linear-gradient(black, black);
+  mask-size:
+    var(--scallop-width) var(--scallop-tile),
+    100% calc(100% - var(--scallop-depth) + var(--scallop-overlap));
+  mask-position:
+    var(--scallop-start) 0,
+    0 calc(var(--scallop-depth) - var(--scallop-overlap));
+  mask-repeat: repeat-x, no-repeat;
+
+  /* Desktop modal: arches on top and at the bottom. */
+  @variant breakpoint-desktop {
+    --scallop-count: var(--dialog-scallop-count-wide);
+    padding-bottom: var(--scallop-depth);
+    border-bottom-left-radius: var(--scallop-radius);
+    border-bottom-right-radius: var(--scallop-radius);
+    mask-image:
+      radial-gradient(circle var(--scallop-radius) at center var(--scallop-radius), black var(--scallop-edge), transparent var(--scallop-radius)),
+      linear-gradient(black, black),
+      radial-gradient(circle var(--scallop-radius) at center var(--scallop-radius), black var(--scallop-edge), transparent var(--scallop-radius));
+    mask-size:
+      var(--scallop-width) var(--scallop-tile),
+      100% calc(100% - var(--scallop-depth) * 2 + var(--scallop-overlap) * 2),
+      var(--scallop-width) var(--scallop-tile);
+    mask-position:
+      var(--scallop-start) 0,
+      0 calc(var(--scallop-depth) - var(--scallop-overlap)),
+      var(--scallop-start) 100%;
+    mask-repeat: repeat-x, no-repeat, repeat-x;
+  }
+}

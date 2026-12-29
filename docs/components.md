@@ -182,19 +182,59 @@ A two-option switch, **Deep dive** (default, first) / **Highlights** (spec v3 §
 | `description` | `string` | | Accessible description |
 | `closeLabel` | `string` | `"Close"` | |
 | `children` | `ReactNode` | | Mark the element to focus on open with `data-autofocus` |
+| `origin` | `HTMLElement \| null \| () => HTMLElement \| null` | | Element it grows out of on open and shrinks back into on close; a function is read at both moments (the AskBar is a bar on open, a pill on close). Focus returns to it when the opener is gone |
+| `fixedHeight` | `boolean` | `false` | Keeps `dialog.height` (640px, capped by the viewport) and lets the content scroll inside; the Ask dialog uses it so only its conversation scrolls |
+| `titleAccent` | `ReactNode` | | Decoration right under the title (4px gap, `dialog.title-accent`), hidden from assistive technology, 8px tall and up to 3.6em of the title size long; the Ask dialog passes a short vermilion ribbon line as long as "Ask me" (owner) |
+| `shape` | `"rounded" \| "scalloped"` | `"rounded"` | `scalloped`: round arches along the top edge, and the bottom edge too on the desktop modal (owner, Ask redesign); on hold for the MVP, the Ask dialog stays rounded (`docs/decisions.md`) |
 
-Native `<dialog>` with `showModal()`. Centered modal with `dialog.scrim` on wide screens, bottom sheet below the breakpoint. Focus returns to the opener on close. No animation.
+Native `<dialog>` with `showModal()`. Centered modal, up to 640px wide (`layout.dialog.max-width`, owner), with `dialog.scrim` on wide screens, bottom sheet below the breakpoint. Focus returns to the opener on close. While open, the page behind doesn't scroll below the breakpoint (touch), and scrolling inside never passes through to the page (`overscroll-behavior: contain`). A 1px hairline border like the header pill and a heading-font title (owner, Ask redesign); the Ask dialog has no description. With `origin` it grows out of that element: the box starts on it, clipped to its size and corners, and moves to its place while the clip opens (`dialog.morph.open` / `close` → `motion.morph`: the same in-out curve both ways, no overshoot); the corner radius starts at the origin's, capped at half its height so a pill doesn't turn the box round; the scrim fades and the content fades in after the box. Never scaled, so the content is never squeezed. Without `origin`, and under reduced motion, no animation. `shape="scalloped"` (owner, Ask redesign): instead of rounded corners, a row of overlapping round arches along the top edge, and the bottom edge too on the desktop modal; the bottom sheet's bottom sits on the screen edge. `dialog.scallop.count.compact` / `wide` arches across (3 and 3; owner: 5 on desktop if 3 look too big), each a circle of `dialog.scallop.bulge` × their spacing, so they meet in points; the outer arches curve down into straight sides, like a row of tall capsules overlapping (owner's reference), and the circles are spaced so that fits the width. A mask (`mask-dialog-scalloped` in `Dialog.css`) on the inner surface draws them; the `<dialog>` itself is see-through (`dialog-scalloped`) and is the container whose width the arches divide. The surface keeps the arch depth as padding so nothing is cut, and has no hairline (a border can't follow a mask).
 
 ## AskChat
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
 | `answer` | `(question: string) => string` | **required** | Canned answers for now (real chat: Step 8.6) |
-| `suggestions` | `string[]` | `[]` | Chips (secondary Buttons); clicking one asks it |
+| `suggestions` | `string[]` | `[]` | Chips (soft white pills on the sand tray, `ask-chat.chip`); clicking one asks it |
 | `initialMessages` | `{ role, text }[]` | `[]` | Stories |
+| `initialDraft` | `string` | `""` | Starts the question field with this text (not sent), caret at the end |
 | `inputLabel` | `string` | `"Your question"` | Visually hidden label |
 
-Enter sends, Shift+Enter adds a line, Enter while an IME is composing never sends. The thread is a polite live region (`role="log"`). The question field carries `data-autofocus`.
+Questions sit on the right in a sand bubble, answers on the left (labels only for screen readers). The thread fades out at its top and bottom edges (`mask-ask-chat-thread` in `AskChat.css`, as tall as `ask-chat.thread.padding-y`), so it runs softly under the title and the suggestions. Suggestions sit just above the composer and stay there. The suggestions and the composer share a sand tray (`ask-chat.tray`: `background.subtle`, container radius, 16px padding; owner, Ask redesign), so the bottom of the dialog reads as one place to ask. The composer is the same pill as AskBar's bar (translucent, hairline, moon, "Ask me anything", round send), so the dialog and the bar read as one. Enter sends, Shift+Enter adds a line, Enter while an IME is composing never sends. The thread is a polite live region (`role="log"`). The question field carries `data-autofocus` and grows with its text (`field-sizing: content`).
+
+## AskBar
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `answer` | `(question: string) => string` | **required** | Canned answers for now (real chat: Step 8.6) |
+| `onAsk` | `(question, bar: HTMLElement) => void` | | Hands each question on instead of answering under the bar; the home page opens the Ask dialog out of `bar` |
+| `suggestions` | `string[]` | `[]` | Chips under the open bar until the first question; clicking one asks it |
+| `label` | `string` | `"Ask about"` | First words of the pill the bar grows out of |
+| `topics` | `string[]` | `["me"]` | Words flipping in turn after the label, on highlighters 1–3 with their typefaces (then repeating); the home page passes Jiyoung, Projects, anything |
+| `placeholder` | `string` | `"Ask me anything"` | |
+| `inputLabel` | `string` | `"Your question"` | Visually hidden label |
+| `defaultExpanded` | `boolean` | `false` | Stories |
+| `initialMessages` | `{ role, text }[]` | `[]` | Stories |
+| `ref` | `Ref<AskBarHandle>` | | `expand(question?)`: opens it from outside with a question in the field (not sent), e.g. the hero words |
+| `className` | `string` | | Layout only; the open bar fills this element's width |
+
+Ask about me in the page flow (owner, Ask redesign): a pill with the moon, "Ask about" and words flipping in turn, each on a square-cornered highlighter block like the header name's, that stretches sideways into a bar, like a search button turning into a search field (`ask-bar.expand` → `motion.morph`: the same clean in-out curve as the dialog, no overshoot; instant under reduced motion). The pill and the bar are the same height (the label is as tall as the 44px send button), so opening only widens it. Each word also has its own typeface: Jiyoung in the display font, Projects in the heading font, anything in the body font, semibold (`marker-N.font-family / font-weight`). The flip (`ask-bar.flip` → `motion.flip`) loops; it pauses while the pill is hovered or focused, off screen or in a hidden tab (WCAG 2.2.2); under reduced motion only the last word shows. The flipping words are `aria-hidden`; visually hidden text gives the button the name "Ask about Jiyoung, Projects or anything". The bar has the header pill's translucent surface, blur and 1px hairline, the `moon` Shape (`color.shape.1`) before the field and a round send button; the focus ring goes around the whole bar (`focus-within`). Without `onAsk`, each question and its answer appear in one card under the bar; with it (the home page) the first question opens the Ask dialog, which grows out of the bar (`Dialog` `origin`), while the bar stays open as it was (owner: nothing changes behind the dialog); closing shrinks the dialog back into the bar and focus returns to where it was. Suggestions show until the first question. Enter sends (never while an IME composes); Escape folds it back and focuses the button; leaving an empty bar folds it back. While it folds back, the send arrow turns half round on the same timing (`ask-bar.expand`), pointing back the way the bar goes (owner). Opening and folding are eased throughout (owner: natural, not sudden): the suggestions slide open and shut under the bar (height and the gap above, so the page below moves with them), the field text fades, and the pill's words fade back in after a fold. The root carries `data-expanded` while open; the home hero holds its shape frame at its resting height meanwhile, so the lake and pebble stay put (owner). Used in the home hero through `AskInline` (`src/app/(site)/ask.tsx`), which also makes the hero words open the bar with their question.
+
+### Color token combinations (`ask-bar.*`)
+
+| Token | Created? | Why |
+| --- | --- | --- |
+| `background`, `border-color` | ✓ | The header pill's `background.translucent` and `border.hairline` |
+| `input.text` / `input.placeholder` | ✓ | `text.primary` / `text.secondary` (6.18:1 on surface) |
+| `chip.background`, `chip.text.default / hover` | ✓ | Sand pill, ink, ultramarine on hover (as AskChat's chips) |
+| `answer.background / border-color / text / label` | ✓ | Surface card with a subtle border, ink text, muted label |
+| `focus-ring.color` | ✓ | `focus.ring` |
+| `trigger.text.default / hover` | ✓ | Ink, ultramarine on hover |
+| `marker-1.background / text` | ✓ | `highlight` (lemon) + ink |
+| `marker-2.background / text` | ✓ | `background.accent` (ultramarine) + `interactive.inverse` (surface) |
+| `marker-3.background / text` | ✓ | `background.band` (viridian) + `text.on-band`, 4.98:1 (rule tightened to text, 4.5:1) |
+| vermilion marker | ✗ | 4.14:1 with ink and 3.91:1 with surface: under 4.5:1 for text |
+| `send.background.default / hover / disabled`, `send.text.default / disabled` | ✓ | As the primary Button: `interactive.*`, `text.on-interactive`, `text.disabled` |
+| `background.hover` / `border-color.hover` | ✗ | The bar itself is not a control; its parts carry the hover looks |
 
 ## Shared icons
 

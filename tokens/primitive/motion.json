@@ -10,6 +10,10 @@
       "short": {
         "$value": "150ms"
       },
+      "medium-short": {
+        "$value": "250ms",
+        "$description": "Between short and medium: the AskBar word flip (owner: a bit faster than medium)."
+      },
       "medium": {
         "$value": "350ms"
       },
@@ -19,6 +23,10 @@
       },
       "long": {
         "$value": "560ms"
+      },
+      "extra-long": {
+        "$value": "1600ms",
+        "$description": "How long one rotating word stays before the next flips in (AskBar). TEMPORARY."
       },
       "ambient": {
         "$value": "40s",
@@ -43,6 +51,15 @@
           1
         ],
         "$description": "Overshooting ease for one springy movement. TEMPORARY."
+      },
+      "in-out": {
+        "$value": [
+          0.45,
+          0,
+          0.2,
+          1
+        ],
+        "$description": "Starts softly and settles: something going back to where it came from."
       },
       "linear": {
         "$value": [

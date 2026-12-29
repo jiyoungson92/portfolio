@@ -9,6 +9,13 @@
       "$value": "{space.control.padding-y.md}",
       "$type": "dimension"
     },
+    "thread": {
+      "padding-y": {
+        "$value": "{space.stack.lg}",
+        "$type": "dimension",
+        "$description": "Room above and below the thread, which its edges fade over, so the conversation softly runs under the title and the suggestions instead of being cut (owner). The fade is as tall."
+      }
+    },
     "message": {
       "$type": "color",
       "question": {
@@ -23,9 +30,6 @@
         "text": {
           "$value": "{color.text.primary}"
         }
-      },
-      "label": {
-        "$value": "{color.text.secondary}"
       },
       "radius": {
         "$value": "{radius.container}",
@@ -43,32 +47,45 @@
     "composer": {
       "$type": "color",
       "background": {
-        "$value": "{color.background.page}"
+        "$value": "{color.background.translucent}"
+      },
+      "backdrop-blur": {
+        "$value": "{blur.translucent}",
+        "$type": "dimension"
       },
       "text": {
         "$value": "{color.text.primary}"
       },
+      "placeholder": {
+        "$value": "{color.text.secondary}"
+      },
       "border": {
-        "$value": "{color.border.strong}"
+        "$value": "{color.border.hairline}"
       },
       "border-width": {
-        "$value": "{border-width.strong}",
-        "$type": "dimension"
+        "$value": "{border-width.default}",
+        "$type": "dimension",
+        "$description": "1px (owner, Ask redesign: lighter than the 1.5px of other fields)."
       },
       "radius": {
-        "$value": "{radius.container}",
+        "$value": "{radius.control}",
         "$type": "dimension"
       },
       "padding": {
-        "$value": "{space.stack.md}",
+        "$value": "{space.control.padding-y.sm}",
         "$type": "dimension"
       },
-      "min-height": {
-        "$value": "{size.control.min-height.md}",
+      "padding-x": {
+        "$value": "{space.control.padding-x.sm}",
         "$type": "dimension"
       },
       "gap": {
         "$value": "{space.control.padding-y.md}",
+        "$type": "dimension"
+      },
+      "$description": "The same pill as AskBar's bar (owner, Ask redesign: the dialog's field and the bar are one link): translucent surface, hairline, moon, round send.",
+      "icon-size": {
+        "$value": "{size.icon.md}",
         "$type": "dimension"
       }
     },
@@ -92,6 +109,84 @@
       },
       "offset": {
         "$value": "{focus.ring.offset}",
+        "$type": "dimension"
+      }
+    },
+    "chip": {
+      "$description": "Suggested question: a soft pill without a border, white on the sand tray (owner, Ask redesign).",
+      "background": {
+        "$value": "{color.background.surface}",
+        "$type": "color"
+      },
+      "text": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.text.primary}"
+        },
+        "hover": {
+          "$value": "{color.interactive.hover}"
+        }
+      },
+      "radius": {
+        "$value": "{radius.control}",
+        "$type": "dimension"
+      },
+      "padding-x": {
+        "$value": "{space.control.padding-x.sm}",
+        "$type": "dimension"
+      },
+      "padding-y": {
+        "$value": "{space.control.padding-y.sm}",
+        "$type": "dimension"
+      },
+      "min-height": {
+        "$value": "{size.control.min-height.compact}",
+        "$type": "dimension"
+      }
+    },
+    "send": {
+      "$type": "color",
+      "$description": "Round send button, as AskBar's (owner).",
+      "background": {
+        "default": {
+          "$value": "{color.interactive.default}"
+        },
+        "hover": {
+          "$value": "{color.interactive.hover}"
+        },
+        "disabled": {
+          "$value": "{color.interactive.disabled}"
+        }
+      },
+      "text": {
+        "default": {
+          "$value": "{color.text.on-interactive}"
+        },
+        "disabled": {
+          "$value": "{color.text.disabled}"
+        }
+      },
+      "min-height": {
+        "$value": "{size.control.min-height.md}",
+        "$type": "dimension"
+      },
+      "radius": {
+        "$value": "{radius.control}",
+        "$type": "dimension"
+      }
+    },
+    "tray": {
+      "$description": "Sand tray behind the suggestions and the field, so the bottom of the dialog reads as one place to ask (owner, Ask redesign).",
+      "background": {
+        "$value": "{color.background.subtle}",
+        "$type": "color"
+      },
+      "radius": {
+        "$value": "{radius.container}",
+        "$type": "dimension"
+      },
+      "padding": {
+        "$value": "{space.stack.md}",
         "$type": "dimension"
       }
     }
