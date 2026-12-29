@@ -193,12 +193,12 @@ Native `<dialog>` with `showModal()`. Centered modal, up to 640px wide (`layout.
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
 | `answer` | `(question: string) => string` | **required** | Canned answers for now (real chat: Step 8.6) |
-| `suggestions` | `string[]` | `[]` | Chips (soft sand pills, `ask-chat.chip`); clicking one asks it |
+| `suggestions` | `string[]` | `[]` | Chips (soft white pills on the sand tray, `ask-chat.chip`); clicking one asks it |
 | `initialMessages` | `{ role, text }[]` | `[]` | Stories |
 | `initialDraft` | `string` | `""` | Starts the question field with this text (not sent), caret at the end |
 | `inputLabel` | `string` | `"Your question"` | Visually hidden label |
 
-Questions sit on the right in a sand bubble, answers on the left (labels only for screen readers). The thread fades out at its top and bottom edges (`mask-ask-chat-thread` in `AskChat.css`, as tall as `ask-chat.thread.padding-y`), so it runs softly under the title and the suggestions. Suggestions sit just above the composer and stay there. A small viridian ribbon line (Pattern `ribbon-line`, `ask-chat.divider.height`, 16px) sits under the dialog title and another above the suggestions (owner, Ask redesign); decorative, hidden from assistive technology. The composer is the same pill as AskBar's bar (translucent, hairline, moon, "Ask me anything", round send), so the dialog and the bar read as one. Enter sends, Shift+Enter adds a line, Enter while an IME is composing never sends. The thread is a polite live region (`role="log"`). The question field carries `data-autofocus` and grows with its text (`field-sizing: content`).
+Questions sit on the right in a sand bubble, answers on the left (labels only for screen readers). The thread fades out at its top and bottom edges (`mask-ask-chat-thread` in `AskChat.css`, as tall as `ask-chat.thread.padding-y`), so it runs softly under the title and the suggestions. Suggestions sit just above the composer and stay there. The suggestions and the composer share a sand tray (`ask-chat.tray`: `background.subtle`, container radius, 16px padding; owner, Ask redesign), so the bottom of the dialog reads as one place to ask. A small viridian ribbon line (Pattern `ribbon-line`, `ask-chat.divider.height`, 16px) sits under the dialog title and another above the suggestions (owner, Ask redesign); decorative, hidden from assistive technology. The composer is the same pill as AskBar's bar (translucent, hairline, moon, "Ask me anything", round send), so the dialog and the bar read as one. Enter sends, Shift+Enter adds a line, Enter while an IME is composing never sends. The thread is a polite live region (`role="log"`). The question field carries `data-autofocus` and grows with its text (`field-sizing: content`).
 
 ## AskBar
 

@@ -113,9 +113,9 @@
       }
     },
     "chip": {
-      "$description": "Suggested question: a soft sand pill without a border, like the current link in the header pill (owner, Ask redesign).",
+      "$description": "Suggested question: a soft pill without a border, white on the sand tray (owner, Ask redesign).",
       "background": {
-        "$value": "{color.background.subtle}",
+        "$value": "{color.background.surface}",
         "$type": "color"
       },
       "text": {
@@ -179,6 +179,21 @@
       "$description": "Ribbon lines under the dialog title and above the suggestions (owner, Ask redesign).",
       "height": {
         "$value": "{size.divider.ribbon}",
+        "$type": "dimension"
+      }
+    },
+    "tray": {
+      "$description": "Sand tray behind the suggestions and the field, so the bottom of the dialog reads as one place to ask (owner, Ask redesign).",
+      "background": {
+        "$value": "{color.background.subtle}",
+        "$type": "color"
+      },
+      "radius": {
+        "$value": "{radius.container}",
+        "$type": "dimension"
+      },
+      "padding": {
+        "$value": "{space.stack.md}",
         "$type": "dimension"
       }
     }

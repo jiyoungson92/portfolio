@@ -127,37 +127,40 @@ export function AskChat({ suggestions = [], answer, initialMessages = [], initia
       </div>
 
       {suggestions.length > 0 ? DIVIDER : null}
-      {suggestions.length > 0 ? (
-        <ul aria-label="Suggested questions" className="flex flex-wrap gap-ask-chat-chips-gap list-none m-[0] p-[0]">
-          {suggestions.map((s) => (
-            <li key={s}>
-              <button type="button" className={CHIP} onClick={() => ask(s)}>
-                {s}
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-      <form className={COMPOSER} onSubmit={onSubmit}>
-        <Shape name="moon" color="color.shape.1" className="flex-none size-ask-chat-composer-icon-size" />
-        <label htmlFor={inputId} className="sr-only">
-          {inputLabel}
-        </label>
-        <textarea
-          ref={inputRef}
-          id={inputId}
-          data-autofocus=""
-          rows={1}
-          value={draft}
-          placeholder="Ask me anything"
-          className={INPUT}
-          onChange={(event) => setDraft(event.target.value)}
-          onKeyDown={onKeyDown}
-        />
-        <button type="submit" aria-label="Send" disabled={!draft.trim()} className={SEND}>
-          <SendIcon />
-        </button>
-      </form>
+      {/* Sand tray behind the suggestions and the field (owner, Ask redesign); the chips are white on it. */}
+      <div className="flex flex-col gap-ask-chat-gap p-ask-chat-tray-padding bg-ask-chat-tray-background rounded-ask-chat-tray-radius">
+        {suggestions.length > 0 ? (
+          <ul aria-label="Suggested questions" className="flex flex-wrap gap-ask-chat-chips-gap list-none m-[0] p-[0]">
+            {suggestions.map((s) => (
+              <li key={s}>
+                <button type="button" className={CHIP} onClick={() => ask(s)}>
+                  {s}
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        <form className={COMPOSER} onSubmit={onSubmit}>
+          <Shape name="moon" color="color.shape.1" className="flex-none size-ask-chat-composer-icon-size" />
+          <label htmlFor={inputId} className="sr-only">
+            {inputLabel}
+          </label>
+          <textarea
+            ref={inputRef}
+            id={inputId}
+            data-autofocus=""
+            rows={1}
+            value={draft}
+            placeholder="Ask me anything"
+            className={INPUT}
+            onChange={(event) => setDraft(event.target.value)}
+            onKeyDown={onKeyDown}
+          />
+          <button type="submit" aria-label="Send" disabled={!draft.trim()} className={SEND}>
+            <SendIcon />
+          </button>
+        </form>
+      </div>
     </div>
   );
 }

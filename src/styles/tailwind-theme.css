@@ -351,6 +351,9 @@
   --spacing-ask-chat-send-min-height: var(--ask-chat-send-min-height);
   --radius-ask-chat-send-radius: var(--ask-chat-send-radius);
   --spacing-ask-chat-divider-height: var(--ask-chat-divider-height);
+  --color-ask-chat-tray-background: var(--ask-chat-tray-background);
+  --radius-ask-chat-tray-radius: var(--ask-chat-tray-radius);
+  --spacing-ask-chat-tray-padding: var(--ask-chat-tray-padding);
   --color-button-primary-background-default: var(--button-primary-background-default);
   --color-button-primary-background-hover: var(--button-primary-background-hover);
   --color-button-primary-background-disabled: var(--button-primary-background-disabled);

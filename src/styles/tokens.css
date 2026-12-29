@@ -403,7 +403,7 @@
   --ask-chat-focus-ring-color: var(--color-focus-ring);
   --ask-chat-focus-ring-width: var(--focus-ring-width);
   --ask-chat-focus-ring-offset: var(--focus-ring-offset);
-  --ask-chat-chip-background: var(--color-background-subtle);
+  --ask-chat-chip-background: var(--color-background-surface);
   --ask-chat-chip-text-default: var(--color-text-primary);
   --ask-chat-chip-text-hover: var(--color-interactive-hover);
   --ask-chat-chip-radius: var(--radius-control);
@@ -418,6 +418,9 @@
   --ask-chat-send-min-height: var(--size-control-min-height-md);
   --ask-chat-send-radius: var(--radius-control);
   --ask-chat-divider-height: var(--size-divider-ribbon);
+  --ask-chat-tray-background: var(--color-background-subtle);
+  --ask-chat-tray-radius: var(--radius-container);
+  --ask-chat-tray-padding: var(--space-stack-md);
   --button-primary-background-default: var(--color-interactive-default);
   --button-primary-background-hover: var(--color-interactive-hover);
   --button-primary-background-disabled: var(--color-interactive-disabled);
