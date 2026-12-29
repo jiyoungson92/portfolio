@@ -264,6 +264,8 @@ export function AskBar({
   const inputId = useId();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const barRef = useRef<HTMLFormElement>(null);
+  // A question was handed on (onAsk): focus has gone to the dialog, so leaving the bar doesn't fold it until focus comes back.
+  const handedOff = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
   // Width of the button when it was pressed: the bar starts and ends there.
   const fromWidth = useRef(0);
@@ -340,10 +342,10 @@ export function AskBar({
     if (!text) return;
     setDraft("");
     if (onAsk && barRef.current) {
-      // Handed on (the home page's dialog grows out of the bar): the bar folds back into its pill meanwhile, and the
-      // dialog shrinks back into the pill when it closes.
+      // Handed on (the home page's dialog grows out of the bar): the bar stays open, as it was, while the dialog is
+      // open (owner: nothing changes behind it), and the dialog shrinks back into it when it closes.
+      handedOff.current = true;
       onAsk(text, barRef.current);
-      collapse(false);
       return;
     }
     setMessages((m) => [...m, { role: "question", text }, { role: "answer", text: answer(text) }]);
@@ -374,12 +376,12 @@ export function AskBar({
 
   function onBlur(event: FocusEvent<HTMLDivElement>) {
     // Leaving an empty bar folds it away; once there is a question or an answer it stays open.
-    if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
+    if (event.currentTarget.contains(event.relatedTarget as Node | null) || handedOff.current) return;
     if (!draft.trim() && messages.length === 0) collapse(false);
   }
 
   return (
-    <div className={cx("flex flex-col items-start gap-ask-bar-stack-gap", className)} onKeyDown={onKeyDown} onBlur={onBlur}>
+    <div className={cx("flex flex-col items-start gap-ask-bar-stack-gap", className)} onKeyDown={onKeyDown} onBlur={onBlur} onFocus={() => (handedOff.current = false)}>
       {expanded ? (
         <form ref={barRef} className={cx(BAR, "w-full")} onSubmit={onSubmit}>
           <Shape name="moon" color="color.shape.1" className="flex-none size-ask-bar-icon-size" />

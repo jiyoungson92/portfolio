@@ -84,6 +84,17 @@
         "$value": "{motion.easing.spring}"
       }
     },
+    "return": {
+      "$description": "Shrinking back into the element something grew out of (the Ask dialog into the bar). No overshoot.",
+      "duration": {
+        "$value": "{motion.duration.medium-long}",
+        "$type": "duration"
+      },
+      "easing": {
+        "$value": "{motion.easing.in-out}",
+        "$type": "cubicBezier"
+      }
+    },
     "swap": {
       "$description": "Hero headline swap between reading modes (owner, after 8.5): words leave and arrive one by one like bricks, the shared words slide to their new places. Instant under reduced motion.",
       "duration": {

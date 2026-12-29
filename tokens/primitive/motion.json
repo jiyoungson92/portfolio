@@ -52,6 +52,15 @@
         ],
         "$description": "Overshooting ease for one springy movement. TEMPORARY."
       },
+      "in-out": {
+        "$value": [
+          0.45,
+          0,
+          0.2,
+          1
+        ],
+        "$description": "Starts softly and settles: something going back to where it came from."
+      },
       "linear": {
         "$value": [
           0,

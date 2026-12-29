@@ -50,12 +50,12 @@
     },
     "title": {
       "font-family": {
-        "$value": "{font.family.display}",
+        "$value": "{font.family.heading}",
         "$type": "fontFamily",
-        "$description": "Display font, like the hero and the header names (owner, Ask redesign)."
+        "$description": "Heading font (owner, Ask redesign)."
       },
       "font-weight": {
-        "$value": "{font.weight.display}",
+        "$value": "{font.weight.heading}",
         "$type": "fontWeight"
       },
       "font-size": {
@@ -69,7 +69,7 @@
       }
     },
     "morph": {
-      "$description": "The dialog grows out of the element it was opened from (owner, Ask redesign: the AskBar after the first question) and shrinks back into it. Instant under reduced motion.",
+      "$description": "The dialog grows out of the element it was opened from (owner, Ask redesign: the AskBar after the first question) and shrinks back into it (motion.return: no overshoot). Instant under reduced motion.",
       "open": {
         "duration": {
           "$value": "{motion.movement.duration}",
@@ -82,11 +82,11 @@
       },
       "close": {
         "duration": {
-          "$value": "{motion.fold.duration}",
+          "$value": "{motion.return.duration}",
           "$type": "duration"
         },
         "easing": {
-          "$value": "{motion.fold.easing}",
+          "$value": "{motion.return.easing}",
           "$type": "cubicBezier"
         }
       }

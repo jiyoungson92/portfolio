@@ -52,7 +52,8 @@ function morph(dialog: HTMLDialogElement, content: HTMLElement | null, from: HTM
   if (duration <= 0) return [];
   const box = getComputedStyle(dialog);
   const corners = [box.borderTopLeftRadius, box.borderTopRightRadius, box.borderBottomRightRadius, box.borderBottomLeftRadius].join(" ");
-  const round = getComputedStyle(from).borderTopLeftRadius;
+  // A pill's radius is huge (9999px): cap it at half its height, or the box turns round long before it is small.
+  const round = `${Math.min(parseFloat(getComputedStyle(from).borderTopLeftRadius) || 0, a.height / 2, a.width / 2)}px`;
   const dx = a.left + a.width / 2 - (b.left + b.width / 2);
   const dy = a.top + a.height / 2 - (b.top + b.height / 2);
   const insetX = Math.max((b.width - a.width) / 2, 0);
@@ -85,7 +86,7 @@ function morph(dialog: HTMLDialogElement, content: HTMLElement | null, from: HTM
 
 // Tailwind classes from tokens/component/dialog.json (docs/tokens.md → Tailwind).
 const BOX = cx(
-  "flex-col max-h-[100%] w-full max-w-[100%] bg-dialog-background text-dialog-text-primary border-solid border-(length:--dialog-border-width) border-dialog-border-color",
+  "flex-col max-h-[100%] w-full max-w-[100%] overflow-hidden bg-dialog-background text-dialog-text-primary border-solid border-(length:--dialog-border-width) border-dialog-border-color",
   "backdrop:bg-dialog-scrim open:flex",
   // Preflight sets margin: 0, so the native centering (margin: auto) is set again here.
   // Mobile: bottom sheet (full width, at the bottom, rounded top). Desktop: centered modal.
@@ -208,7 +209,8 @@ export function Dialog({ open, onClose, title, description, closeLabel = "Close"
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div ref={contentRef} className="flex flex-col flex-1 gap-dialog-gap p-dialog-padding min-h-[0] overflow-y-auto">
+      {/* Fixed height: the content (e.g. AskChat's thread) scrolls itself, so this box doesn't add a second scrollbar. */}
+      <div ref={contentRef} className={cx("flex flex-col flex-1 gap-dialog-gap p-dialog-padding min-h-[0]", fixedHeight ? "overflow-hidden" : "overflow-y-auto")}>
         <div className="flex items-start gap-dialog-gap">
           <div className="flex flex-col flex-1">
             <h2 id={titleId} className="m-[0] font-dialog-title-font-family font-dialog-title-font-weight text-dialog-title-font-size leading-dialog-title-line-height">

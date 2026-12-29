@@ -62,6 +62,7 @@
   --motion-duration-ambient: 40s; /** One slow, continuous loop (spec v3 §3: the hero sun turns once per 40s). */
   --motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
   --motion-easing-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /** Overshooting ease for one springy movement. TEMPORARY. */
+  --motion-easing-in-out: cubic-bezier(0.45, 0, 0.2, 1); /** Starts softly and settles: something going back to where it came from. */
   --motion-easing-linear: cubic-bezier(0, 0, 1, 1); /** Constant speed, for continuous loops. */
   --motion-scale-60: 0.6;
   --motion-scale-120: 1.2;
@@ -181,6 +182,8 @@
   --motion-highlight-easing: var(--motion-easing-standard);
   --motion-movement-duration: var(--motion-duration-medium-long); /** Moving a thing to a new place (reading switch selection). Off under reduced motion. */
   --motion-movement-easing: var(--motion-easing-spring);
+  --motion-return-duration: var(--motion-duration-medium-long);
+  --motion-return-easing: var(--motion-easing-in-out);
   --motion-swap-duration: var(--motion-duration-medium); /** One word arriving, and the shared words sliding. */
   --motion-swap-exit-duration: var(--motion-duration-short); /** One word folding away: quicker than arriving, so the whole swap stays under a second. */
   --motion-swap-stagger: var(--motion-duration-tick); /** Delay between one word and the next. */
@@ -463,14 +466,14 @@
   --dialog-height: var(--layout-dialog-height); /** With fixedHeight: the dialog keeps this height and its content scrolls inside. */
   --dialog-text-primary: var(--color-text-primary);
   --dialog-text-secondary: var(--color-text-secondary);
-  --dialog-title-font-family: var(--font-family-display); /** Display font, like the hero and the header names (owner, Ask redesign). */
-  --dialog-title-font-weight: var(--font-weight-display);
+  --dialog-title-font-family: var(--font-family-heading); /** Heading font (owner, Ask redesign). */
+  --dialog-title-font-weight: var(--font-weight-heading);
   --dialog-title-font-size: var(--font-size-title-lg); /** TEMPORARY. */
   --dialog-title-line-height: var(--font-line-height-title);
   --dialog-morph-open-duration: var(--motion-movement-duration);
   --dialog-morph-open-easing: var(--motion-movement-easing);
-  --dialog-morph-close-duration: var(--motion-fold-duration);
-  --dialog-morph-close-easing: var(--motion-fold-easing);
+  --dialog-morph-close-duration: var(--motion-return-duration);
+  --dialog-morph-close-easing: var(--motion-return-easing);
   --heading-color: var(--color-text-primary);
   --heading-font-family-hero: var(--font-family-display);
   --heading-font-family-page: var(--font-family-heading);
