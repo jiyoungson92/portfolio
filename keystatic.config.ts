@@ -302,7 +302,7 @@ export default config({
           }),
           { label: "What I do", description: "Skills: a plain list on About, quiet label tags on the home page.", itemLabel: (props) => props.fields.label.value },
         ),
-        cv: fields.url({ label: "CV link", description: "Path to the PDF in public/cv/, e.g. /cv/cv-jiyoung-son.pdf. The \"CV (PDF)\" links are hidden until this is set." }),
+        cv: fields.url({ label: "CV link", description: "Path to the PDF in public/cv/, e.g. /cv/cv-jiyoung-son.pdf. \"Download CV\" (under Experience) opens it in a new tab and stays hidden until it is set." }),
         experience: fields.array(
           fields.object({
             role: fields.text({ label: "Role", ...required }),

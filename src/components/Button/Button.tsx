@@ -72,7 +72,7 @@ const VARIANT: Record<ButtonVariant, string> = {
  * Use **text-inverse** only on `color.background.accent` (ultramarine), e.g. "Ask about me" on the hero lake.
  *
  * With **`href`** (link mode) it renders `<a href>` in the same variants and sizes, for a link that should stand out as a
- * button, e.g. "CV (PDF)" opening the CV in a new tab. A link has no disabled state.
+ * button, e.g. "Download CV" opening the CV in a new tab. A link has no disabled state.
  *
  * **Don't use when** the click navigates and should read as running text: use a text link (`<a>` / `next/link`).
  * Don't use link mode for pages inside the site that need client navigation (it is a plain `<a>`, not `next/link`).

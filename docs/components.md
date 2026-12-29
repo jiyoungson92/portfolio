@@ -19,7 +19,7 @@ Import with the alias: `import { Button } from "@/components/Button";`
 
 States: default, hover, focus-visible, disabled (`docs/states.md`); link mode has default, hover and focus-visible. Hover uses `not-disabled:hover:` (`:hover:not(:disabled)`), which also matches links (Tailwind's `enabled:` matches form controls only).
 
-**Link mode in use:** "CV (PDF) ↗" (`src/app/(site)/cv-link.tsx`): secondary, `sm`, new tab; the ↗ is decorative and screen readers hear "(opens in a new tab)" (owner, after 8.5).
+**Link mode in use:** "Download CV ↗" (`src/app/(site)/cv-link.tsx`), only under About → Experience: secondary, `sm`, new tab; the ↗ is decorative and screen readers hear "(opens in a new tab)" (owner, after 8.5).
 
 ### Color token combinations (`button.{variant}.{property}.{state}`)
 

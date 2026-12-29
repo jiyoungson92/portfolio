@@ -54,9 +54,9 @@ export const FocusVisible: Story = { parameters: { pseudo: { focusVisible: true 
 
 /** Link mode: with `href` the Button renders `<a href>` in the same look, e.g. the CV opening in a new tab. No disabled state. */
 export const Link: Story = {
-  args: { variant: "secondary", size: "sm", href: "/cv/cv-jiyoung-son.pdf", target: "_blank", rel: "noopener", children: "CV (PDF)" },
+  args: { variant: "secondary", size: "sm", href: "/cv/cv-jiyoung-son.pdf", target: "_blank", rel: "noopener", children: "Download CV" },
   play: async ({ canvas }) => {
-    const link = canvas.getByRole("link", { name: "CV (PDF)" });
+    const link = canvas.getByRole("link", { name: "Download CV" });
     await expect(link.tagName).toBe("A");
     await expect(link).toHaveAttribute("href", "/cv/cv-jiyoung-son.pdf");
     await expect(canvas.queryByRole("button")).toBeNull();

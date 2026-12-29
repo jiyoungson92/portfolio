@@ -105,11 +105,6 @@ export default async function About() {
                       </a>
                     </Text>
                   </li>
-                  {about.cv && (
-                    <li className="pt-space-stack-xs">
-                      <CvLink href={about.cv} />
-                    </li>
-                  )}
                 </ul>
               </div>
             </>
