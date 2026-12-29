@@ -9,6 +9,7 @@
   --color-warm-200: #ece5d7; /** Derived: paper mixed 5% toward muted */
   --color-warm-300: #dfd6c8; /** Derived: paper mixed 15% toward muted */
   --color-warm-600: #6b5a48; /** muted */
+  --color-warm-800: #4a3d32; /** Warm dark brown between muted and ink (owner, work polish: ink read too black on the inverse tags). */
   --color-warm-900: #1e1a16; /** ink */
   --color-ultramarine-500: #2c3fb8; /** ultramarine (point color) */
   --color-vermilion-500: #e0442c; /** vermilion (point color) */
@@ -151,7 +152,7 @@
   --color-background-accent: var(--color-ultramarine-500); /** Ultramarine surface that inverse controls sit on, e.g. the hero lake (spec v3 §3). */
   --color-background-band: var(--color-viridian-500); /** Full-width colour band at the top of a page, e.g. About (spec v3 §8: one token, viridian for now). Text on it: text.on-band. */
   --color-background-inverse-translucent: var(--color-overlay-72); /** Dark frosted surface over the page, always with blur.translucent behind it: the Work timeline cursor dot and its "Read case" label (owner: negative tone, the case shows through blurred). Text on it: text.on-interactive. TEMPORARY. */
-  --color-background-inverse: var(--color-warm-900); /** Dark solid surface for non-interactive labels, e.g. Tag inverse (owner, work polish: negative tags). Text on it: text.inverse. */
+  --color-background-inverse: var(--color-warm-800); /** Dark solid surface for non-interactive labels, e.g. Tag inverse (owner, work polish: negative tags). Text on it: text.inverse. */
   --color-text-primary: var(--color-warm-900); /** Default text */
   --color-text-secondary: var(--color-warm-600); /** Supporting text */
   --color-text-on-interactive: var(--color-warm-50); /** Text on filled interactive backgrounds */
@@ -632,7 +633,7 @@
   --color-background-accent: var(--color-ultramarine-500);
   --color-background-band: var(--color-viridian-500); /** Full-width colour band at the top of a page, e.g. About (spec v3 §8: one token, viridian for now). Text on it: text.on-band. */
   --color-background-inverse-translucent: var(--color-overlay-72);
-  --color-background-inverse: var(--color-warm-900);
+  --color-background-inverse: var(--color-warm-800);
   --color-text-primary: var(--color-warm-900);
   --color-text-secondary: var(--color-warm-600);
   --color-text-on-interactive: var(--color-warm-50);

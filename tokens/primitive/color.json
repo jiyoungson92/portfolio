@@ -24,6 +24,10 @@
         "$value": "#6b5a48",
         "$description": "muted"
       },
+      "800": {
+        "$value": "#4a3d32",
+        "$description": "Warm dark brown between muted and ink (owner, work polish: ink read too black on the inverse tags)."
+      },
       "900": {
         "$value": "#1e1a16",
         "$description": "ink"

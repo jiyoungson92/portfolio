@@ -6,7 +6,7 @@ export type TagElement = "span" | "li";
 export type TagVariant = "quiet" | "inverse";
 
 export type TagProps = HTMLAttributes<HTMLElement> & {
-  /** Look. quiet: thin subtle border, no fill (quiet). inverse: dark ink fill with light text and a lemon icon (stronger, e.g. facts above a list). Default: "quiet". */
+  /** Look. quiet: thin subtle border, no fill (quiet). inverse: dark warm brown fill with light text and a lemon icon (stronger, e.g. facts above a list). Default: "quiet". */
   variant?: TagVariant;
   /** Optional decorative shape before the label (hidden from assistive technology). Use the small, round shapes: pebble, leaf, sun, moon, drop. */
   shape?: ShapeName;
@@ -32,7 +32,7 @@ const ICON = "size-size-icon-sm";
 
 /**
  * A label with an optional shape icon before it. Variant quiet (default): text in a thin subtle border with
- * no fill. Variant inverse is the negative of it: light text on a dark ink fill, with a lemon icon.
+ * no fill. Variant inverse is the negative of it: light text on a dark warm brown fill, with a lemon icon.
  * Not interactive: no hover, focus or disabled state.
  *
  * **Use when** listing short labels such as skills or topics, e.g. the skills in the home "How I work".

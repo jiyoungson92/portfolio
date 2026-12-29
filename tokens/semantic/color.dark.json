@@ -31,7 +31,7 @@
         "$value": "{color.overlay.72}"
       },
       "inverse": {
-        "$value": "{color.warm.900}"
+        "$value": "{color.warm.800}"
       }
     },
     "text": {

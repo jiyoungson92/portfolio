@@ -39,7 +39,7 @@
         "$description": "Dark frosted surface over the page, always with blur.translucent behind it: the Work timeline cursor dot and its \"Read case\" label (owner: negative tone, the case shows through blurred). Text on it: text.on-interactive. TEMPORARY."
       },
       "inverse": {
-        "$value": "{color.warm.900}",
+        "$value": "{color.warm.800}",
         "$description": "Dark solid surface for non-interactive labels, e.g. Tag inverse (owner, work polish: negative tags). Text on it: text.inverse."
       }
     },

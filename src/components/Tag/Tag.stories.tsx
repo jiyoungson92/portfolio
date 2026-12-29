@@ -30,7 +30,7 @@ export const WithShape: Story = {};
 /** Label only. */
 export const WithoutShape: Story = { args: { shape: undefined } };
 
-/** Variant inverse: light text on a dark ink fill, with a lemon icon. */
+/** Variant inverse: light text on a dark warm brown fill, with a lemon icon. */
 export const Inverse: Story = { args: { variant: "inverse" } };
 
 /** Variant inverse, label only. */

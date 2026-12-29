@@ -46,7 +46,7 @@
       "$value": "{font.line-height.control}"
     },
     "inverse": {
-      "$description": "Variant inverse: ink fill, surface text, the border in the fill color so both variants keep the same size (as Card horizontal).",
+      "$description": "Variant inverse: warm dark brown fill, surface text, the border in the fill color so both variants keep the same size (as Card horizontal).",
       "background": {
         "$type": "color",
         "$value": "{color.background.inverse}"
