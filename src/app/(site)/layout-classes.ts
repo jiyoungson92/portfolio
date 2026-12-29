@@ -48,5 +48,5 @@ export const splitContent = `${splitContentSpan} flex flex-col gap-space-stack-m
  */
 export const timelineLabel =
   "m-[0] font-heading-font-family-section font-heading-font-weight-section text-font-size-timeline-year leading-heading-line-height-display";
-export const timelineRailLine = "absolute inset-y-[0] w-(length:--border-width-default) bg-color-border-subtle";
+export const timelineRailLine = "absolute inset-y-[0] w-(length:--border-width-default) bg-color-border-rail";
 export const timelineDot = "block size-size-marker rounded-radius-control bg-color-text-secondary";

@@ -69,6 +69,10 @@
       "hairline": {
         "$value": "{color.overlay.10}",
         "$description": "1px hairline around the translucent header pill. Decorative: the controls inside carry their own contrast. TEMPORARY."
+      },
+      "rail": {
+        "$value": "{color.overlay.20}",
+        "$description": "The Work timeline rail line, on the sand band (owner, work polish: the rail must be visible). Decorative: the rows carry their own text. TEMPORARY."
       }
     },
     "interactive": {

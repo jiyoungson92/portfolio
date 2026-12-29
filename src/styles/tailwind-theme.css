@@ -18,6 +18,7 @@
   --color-color-lemon-500: var(--color-lemon-500);
   --color-color-viridian-500: var(--color-viridian-500);
   --color-color-overlay-10: var(--color-overlay-10);
+  --color-color-overlay-20: var(--color-overlay-20);
   --color-color-overlay-40: var(--color-overlay-40);
   --color-color-surface-alpha-72: var(--color-surface-alpha-72);
   --color-color-background-page: var(--color-background-page);
@@ -36,6 +37,7 @@
   --color-color-border-strong: var(--color-border-strong);
   --color-color-border-subtle: var(--color-border-subtle);
   --color-color-border-hairline: var(--color-border-hairline);
+  --color-color-border-rail: var(--color-border-rail);
   --color-color-interactive-default: var(--color-interactive-default);
   --color-color-interactive-hover: var(--color-interactive-hover);
   --color-color-interactive-disabled: var(--color-interactive-disabled);
@@ -95,6 +97,7 @@
   --radius-radius-control: var(--radius-control);
   --radius-radius-container: var(--radius-container);
   --radius-radius-logo: var(--radius-logo);
+  --radius-radius-label: var(--radius-label);
   --shadow-shadow-md: var(--shadow-md);
   --shadow-shadow-floating: var(--shadow-floating);
   --spacing-size-8: var(--size-8);
@@ -257,6 +260,8 @@
   --spacing-layout-timeline-year-width: var(--layout-timeline-year-width);
   --spacing-layout-timeline-rail-width: var(--layout-timeline-rail-width);
   --spacing-layout-timeline-sticky-top: var(--layout-timeline-sticky-top);
+  --spacing-layout-timeline-cursor-offset: var(--layout-timeline-cursor-offset);
+  --spacing-layout-timeline-arrow-shift: var(--layout-timeline-arrow-shift);
   --spacing-layout-divider-ribbon-height: var(--layout-divider-ribbon-height);
   --aspect-layout-aspect-media: var(--layout-aspect-media);
   --aspect-layout-aspect-media-feature: var(--layout-aspect-media-feature);

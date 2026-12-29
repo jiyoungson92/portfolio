@@ -1,2 +1,4 @@
-introHighlights: The results of three selected projects.
-introDeepDive: "Every project since 2018. Open one for the full story: the challenge, key decisions and process."
+titleDeepDive: "Deep dive: Projects"
+titleHighlights: "TL;DR: {selected} Selected projects"
+introHighlights: "The short version: what each selected project changed, and by how much. Nothing to open."
+introDeepDive: "Every project since 2018, newest first. Open any of them for the full story: the challenge, the key decisions and the process."

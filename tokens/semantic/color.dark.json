@@ -55,6 +55,9 @@
       },
       "hairline": {
         "$value": "{color.overlay.10}"
+      },
+      "rail": {
+        "$value": "{color.overlay.20}"
       }
     },
     "interactive": {

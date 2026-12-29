@@ -59,6 +59,10 @@
         "$value": "#1e1a1666",
         "$description": "ink at 40%. TEMPORARY."
       },
+      "20": {
+        "$value": "#1e1a1633",
+        "$description": "ink at 20% (the Work timeline rail). TEMPORARY."
+      },
       "10": {
         "$value": "#1e1a161a",
         "$description": "ink at 10% (spec v3: header pill hairline). TEMPORARY."

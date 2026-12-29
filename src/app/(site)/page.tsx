@@ -14,7 +14,7 @@ import { HeroComposition, HeroSun } from "./hero-composition";
 import { HeroSwap } from "./hero-swap";
 import { ModeGate, SideProjectsGate } from "./reading-bits";
 import { cardGridLarge, container, dividedSection, focusRing, plainList, sections, textLink } from "./layout-classes";
-import { WorkIntroText, WorkList } from "./work-bits";
+import { WorkHeader, WorkList } from "./work-bits";
 
 // Home (design/prototype-spec.md §1). Content comes from content/ (docs/content.md).
 // Sections sit in the page container, except the full-width bands (Work's sand background, Contact's ribbon).
@@ -147,12 +147,7 @@ export default async function Home() {
         {/* relative: the band paints over the hero lake where it runs below the hero (Highlights). */}
         <section id="work" aria-labelledby="work-title" className="relative bg-color-background-subtle py-layout-section-gap">
           <div className={`${container} flex flex-col gap-layout-card-gap`}>
-            <div className="flex flex-col gap-space-stack-xs">
-              <Heading id="work-title" level={2} size="section">
-                Work, 2018 to now
-              </Heading>
-              <WorkIntroText intro={workIntro} />
-            </div>
+            <WorkHeader intro={workIntro} cases={cases} />
             <WorkList cases={cases} />
           </div>
         </section>

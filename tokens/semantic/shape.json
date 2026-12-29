@@ -12,6 +12,10 @@
     "logo": {
       "$value": "{radius.sm}",
       "$description": "Corners of a company logo next to an Experience entry (owner, after 8.5: 4px)."
+    },
+    "label": {
+      "$value": "{radius.md}",
+      "$description": "Small floating labels, e.g. the \"Read case\" label beside the mouse pointer on the Work timeline (owner: not a pill button). TEMPORARY."
     }
   },
   "size": {

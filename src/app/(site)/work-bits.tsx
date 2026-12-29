@@ -8,6 +8,7 @@ import { ArrowRightIcon } from "@/components/icons";
 import { Pattern } from "@/components/Pattern";
 import { useReading } from "@/components/ReadingController";
 import { Shape, SHAPE_COLORS } from "@/components/Shape";
+import { Tag } from "@/components/Tag";
 import { Text } from "@/components/Text";
 import type { WorkIntro } from "@/lib/content";
 import { groupByYear, moreWork, type CaseSummary } from "@/lib/work";
@@ -85,17 +86,22 @@ export function Metrics({ metrics }: { metrics: { value: string; label: string }
 function Arrow({ onTitleLine = false }: { onTitleLine?: boolean }) {
   const place = onTitleLine ? `${TITLE_LINE} h-lh` : "";
   return (
-    <span className={`${place} flex-none flex items-center text-color-text-secondary group-hover:text-color-interactive-hover`}>
+    <span
+      className={`${place} flex-none flex items-center text-color-text-secondary group-hover:text-color-interactive-hover transition duration-(--motion-interaction-duration) ease-motion-interaction-easing motion-safe:group-hover:translate-x-layout-timeline-arrow-shift`}
+    >
       <ArrowRightIcon />
     </span>
   );
 }
 
 /**
- * Deep dive hover (owner, after 8.5): over a case link the mouse pointer itself becomes a dark "Read case" pill, in
- * the primary Button look. Mouse only (fine pointer that can hover); touch and keyboard keep the card's own hover and
- * focus ring. One element for the whole list, moved with a unitless matrix() (pixels) so it follows the pointer
- * exactly; it only fades in and out, so nothing changes under prefers-reduced-motion. Decorative: the link carries the name.
+ * Deep dive hover (owner, after 8.5; restyled in the work polish): over a case link a "Read case" label follows the
+ * mouse pointer. The pointer itself stays visible (owner: keep the default cursor); the label sits just below and right
+ * of its tip, a small frosted label in the header pill look (translucent surface and blur, so the case shows through
+ * it, blurred; owner: not a dark pill button). Mouse only (fine pointer that can hover); touch and keyboard keep the
+ * card's own hover and focus ring. One element for the whole list, moved with a unitless matrix() (pixels) so it
+ * follows the pointer exactly; it only fades in and out, so nothing changes under prefers-reduced-motion. Decorative:
+ * the link carries the name.
  */
 function ReadCaseCursor() {
   const ref = useRef<HTMLSpanElement>(null);
@@ -136,9 +142,9 @@ function ReadCaseCursor() {
       ref={ref}
       aria-hidden="true"
       data-show="false"
-      className="fixed left-[0] top-[0] z-20 w-[0] h-[0] flex items-center justify-center pointer-events-none opacity-[0] data-[show=true]:opacity-[100%] transition-opacity duration-(--motion-interaction-duration) ease-motion-interaction-easing"
+      className="fixed left-[0] top-[0] z-20 w-[0] h-[0] pointer-events-none opacity-[0] data-[show=true]:opacity-[100%] transition-opacity duration-(--motion-interaction-duration) ease-motion-interaction-easing"
     >
-      <span className="inline-flex items-center whitespace-nowrap gap-space-control-padding-y-md rounded-button-radius min-h-button-min-height-md py-button-padding-y-md px-button-padding-x-md bg-button-primary-background-default text-button-primary-text-default font-button-font-family font-button-font-weight text-button-font-size-md leading-button-line-height">
+      <span className="absolute left-layout-timeline-cursor-offset top-layout-timeline-cursor-offset inline-flex items-center whitespace-nowrap gap-space-inline-sm rounded-radius-label py-space-control-padding-y-sm px-space-control-padding-x-sm bg-color-background-translucent backdrop-blur-blur-translucent border-solid border-(length:--border-width-default) border-color-border-hairline text-color-text-primary font-text-font-family font-text-font-weight text-text-size-sm leading-text-line-height-sm">
         Read case
         <ArrowRightIcon />
       </span>
@@ -152,10 +158,27 @@ function CaseLink({ c, className, children }: { c: CaseSummary; className?: stri
     <Link
       href={`/work/${c.slug}`}
       data-read-case=""
-      className={`group block no-underline text-color-text-primary rounded-card-radius pointer-fine:cursor-none ${focusRing} ${className ?? ""}`}
+      className={`group block no-underline text-color-text-primary rounded-card-radius ${focusRing} ${className ?? ""}`}
     >
       {children}
     </Link>
+  );
+}
+
+/** A thin rule above a card's closing group (facts, numbers): border.subtle, one stack gap below it. */
+const RULE = "border-t-solid border-t-(length:--border-width-default) border-t-color-border-subtle pt-space-stack-md";
+/** One line of small text: its font size and line height, so `h-lh` matches it. */
+const SMALL_LINE = "text-text-size-sm leading-text-line-height-sm";
+
+/** A labelled fact on a Deep dive card: a small muted label over its value. */
+function Fact({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-space-stack-xs">
+      <dt className={`${SMALL_LINE} font-text-font-family font-text-font-weight text-color-text-secondary`}>{label}</dt>
+      <dd className="m-[0]">
+        <Text as="span">{children}</Text>
+      </dd>
+    </div>
   );
 }
 
@@ -166,8 +189,9 @@ function CaseLink({ c, className, children }: { c: CaseSummary; className?: stri
  * half at 16:10 and the text sits right of it; below it the visual is on top. Text order: title, meta, outcome,
  * context, the numbers, the award. Three text sizes only: the title size (title and numbers), the body size (outcome
  * in ink, context muted) and the small size (meta, number labels, award). No link.
- * Deep dive (case by case): a horizontal card, cover left and a short body right (outcome, role, key decision); the
- * whole card links to the case page, with an arrow.
+ * Deep dive (case by case): a horizontal card, cover left and a short body right: title, meta, the outcome, then under a
+ * thin rule the role and the key decision as small labelled facts (work polish); the whole card links to the case
+ * page, with an arrow. Highlights closes with the numbers and the award (a small sun before it) under the same rule.
  */
 function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep: boolean }) {
   const s = c.summary;
@@ -194,8 +218,10 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
           {s ? (
             <>
               <Text>{s.outcome}</Text>
-              {c.role && <Text tone="secondary">{c.role}</Text>}
-              <Text tone="secondary">Key decision: {s.keyDecision}</Text>
+              <dl className={`m-[0] grid grid-cols-1 breakpoint-desktop:grid-cols-2 gap-space-stack-md ${RULE}`}>
+                {c.role && <Fact label="Role">{c.role}</Fact>}
+                <Fact label="Key decision">{s.keyDecision}</Fact>
+              </dl>
             </>
           ) : (
             <Text tone="secondary">{PROTECTED_LINE}</Text>
@@ -227,11 +253,20 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
             <>
               <Text>{s.outcome}</Text>
               <Text tone="secondary">{s.context}</Text>
-              <Metrics metrics={s.metrics} />
-              {s.award && (
-                <Text tone="secondary" size="sm">
-                  {s.award}
-                </Text>
+              {(s.metrics.length > 0 || s.award) && (
+                <div className={`flex flex-col gap-space-stack-md ${RULE}`}>
+                  <Metrics metrics={s.metrics} />
+                  {s.award && (
+                    <p className="m-[0] flex items-start gap-space-inline-sm">
+                      <span className={`${SMALL_LINE} flex items-center h-lh`} aria-hidden="true">
+                        <Shape name="sun" color="color.shape.2" className="size-size-icon-sm" />
+                      </span>
+                      <Text tone="secondary" size="sm" as="span">
+                        {s.award}
+                      </Text>
+                    </p>
+                  )}
+                </div>
               )}
             </>
           ) : (
@@ -245,13 +280,17 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
 
 /**
  * Any other case, in Deep dive only (owner, 8.3b: Highlights shows the Selected cases alone).
- * A low container (card surface and radius) with the title and the disciplines under it (no period: the
- * timeline already shows the year) that links as a whole to the case page, with an arrow; hover
- * turns the title and arrow to the link hover color. Protected cases link to their public summary page.
+ * An open row on the sand band (work polish: lighter than the Selected cards, so the two kinds read apart), the title
+ * and the disciplines under it (no period: the timeline already shows the year); rows that follow each other are
+ * divided by a hairline (WorkList). The row links as a whole to the case page, with an arrow; on hover it takes the
+ * card surface, and its title and arrow the link hover color. Protected cases link to their public summary page.
  */
 function CaseRow({ c }: { c: CaseSummary }) {
   return (
-    <CaseLink c={c} className="bg-card-background px-card-padding py-space-stack-md">
+    <CaseLink
+      c={c}
+      className="px-card-padding py-space-stack-md hover:bg-card-background transition-colors duration-(--motion-interaction-duration) ease-motion-interaction-easing"
+    >
       <div className="flex items-center gap-space-stack-md">
         <div className="flex-1 min-w-[0] flex flex-col gap-space-stack-xs">
           <Heading level={4} size="item" className="group-hover:text-color-interactive-hover">
@@ -267,10 +306,40 @@ function CaseRow({ c }: { c: CaseSummary }) {
   );
 }
 
-/** Work section intro under the title: one line per reading mode (content/work.yaml). */
-export function WorkIntroText({ intro }: { intro: WorkIntro }) {
+/**
+ * Work section header (owner, work polish): the title names the reading mode ("Deep dive: Projects" /
+ * "TL;DR: 3 Selected projects", content/work.yaml), quiet labels under it (the years covered, the selected cases with
+ * their lemon pebble, and in Deep dive the total), then one intro line per mode.
+ */
+export function WorkHeader({ intro, cases }: { intro: WorkIntro; cases: CaseSummary[] }) {
   const { mode } = useReading();
-  return <Text tone="secondary">{mode === "deep" ? intro.deepDive : intro.highlights}</Text>;
+  const deep = mode === "deep";
+  const selected = cases.filter((c) => c.featuredOrder !== null).length;
+  const total = cases.length;
+  const since = cases.length > 0 ? Math.min(...cases.map((c) => c.timelineYear)) : null;
+  const fill = (t: string) => t.replaceAll("{selected}", String(selected)).replaceAll("{total}", String(total));
+  return (
+    <div className="flex flex-col gap-space-stack-md">
+      <Heading id="work-title" level={2} size="section">
+        {fill(deep ? intro.titleDeepDive : intro.titleHighlights)}
+      </Heading>
+      <ul aria-label="At a glance" className={`${plainList} flex flex-wrap gap-space-inline-sm`}>
+        {since !== null && (
+          <Tag as="li">
+            <span aria-hidden="true">&rsquo;{String(since).slice(-2)} to Present</span>
+            <span className="sr-only">{since} to present</span>
+          </Tag>
+        )}
+        <Tag as="li" shape="pebble">
+          {selected} selected projects
+        </Tag>
+        {deep && <Tag as="li">{total} projects in total</Tag>}
+      </ul>
+      <Text tone="secondary" className="max-w-layout-measure-lead">
+        {deep ? intro.deepDive : intro.highlights}
+      </Text>
+    </div>
+  );
 }
 
 // Timeline (spec v3 §5; owner 8.3b: the year follows the reader).
@@ -291,17 +360,24 @@ const rowKind = (c: CaseSummary): RowKind => (c.featuredOrder !== null ? "select
 // The first line of each kind: its font size and line height, so `h-lh` matches it.
 const LINE: Record<RowKind, string> = { selected: TITLE_LINE, linked: TITLE_LINE };
 // Space above a row's first line: the row's own padding, plus the card or container padding.
+// Linked rows have no padding of their own (work polish): they touch, divided by a hairline, so their first line
+// starts at the row's own padding.
 const LINE_OFFSET: Record<RowKind, string> = {
   selected: "pt-space-stack-lg [&>*]:mt-card-padding",
-  linked: "pt-space-stack-xs [&>*]:mt-space-stack-md",
+  linked: "[&>*]:mt-space-stack-md",
 };
 const ROW_CELL: Record<RowKind, string> = {
   selected: "flex-1 min-w-[0] py-space-stack-xs breakpoint-desktop:py-space-stack-lg",
-  linked: "flex-1 min-w-[0] py-space-stack-xs",
+  linked: "flex-1 min-w-[0]",
 };
+/** Hairline above a linked row that follows another linked row. */
+const ROW_DIVIDER = "border-t-solid border-t-(length:--border-width-default) border-t-color-border-hairline";
+// Markers answer the row's hover (work polish): the dot takes the link hover color, the pebble wiggles (mouse only,
+// none under reduced motion).
 const MARKER: Record<Exclude<RowKind, "selected">, string> = {
-  linked: timelineDot,
+  linked: `${timelineDot} transition-colors duration-(--motion-interaction-duration) ease-motion-interaction-easing group-hover/row:bg-color-interactive-hover`,
 };
+const PEBBLE_MARKER = "size-size-marker-lg transform-fill origin-center motion-safe:group-hover/row:animate-shape-wiggle";
 
 /**
  * Home Work section body: one timeline, newest first, grouped by year ("Now" for current work).
@@ -313,10 +389,14 @@ export function WorkList({ cases: all }: { cases: CaseSummary[] }) {
   const cases = deep ? all : all.filter((c) => c.featuredOrder !== null);
   if (cases.length === 0) return <Text tone="secondary">No cases yet.</Text>;
   let selectedIndex = 0;
+  // Linked rows that follow another linked row (across years too) get a hairline above them.
+  const groups = groupByYear(cases);
+  const ordered = groups.flatMap((g) => g.cases);
+  const divided = new Set(ordered.filter((c, i) => i > 0 && rowKind(c) === "linked" && rowKind(ordered[i - 1]) === "linked").map((c) => c.slug));
   return (
     <div className="flex flex-col gap-layout-card-gap breakpoint-desktop:gap-[0]">
       {deep && <ReadCaseCursor />}
-      {groupByYear(cases).map((group) => {
+      {groups.map((group) => {
         const first = rowKind(group.cases[0]);
         return (
           <div key={group.label} className="flex">
@@ -337,18 +417,18 @@ export function WorkList({ cases: all }: { cases: CaseSummary[] }) {
                 {group.cases.map((c) => {
                   const kind = rowKind(c);
                   return (
-                    <li key={c.slug} className="flex gap-space-stack-md">
+                    <li key={c.slug} className="group/row flex gap-space-stack-md">
                       <div className={`${RAIL_CELL} items-start ${LINE_OFFSET[kind]} ${LINE[kind]}`} aria-hidden="true">
                         <span className={RAIL_LINE} />
                         <span className="relative flex items-center h-lh">
                           {kind === "selected" ? (
-                            <Shape name="pebble" color="color.shape.3" className="size-size-marker-lg" />
+                            <Shape name="pebble" color="color.shape.3" className={PEBBLE_MARKER} />
                           ) : (
                             <span className={MARKER[kind]} />
                           )}
                         </span>
                       </div>
-                      <div className={ROW_CELL[kind]}>
+                      <div className={`${ROW_CELL[kind]} ${divided.has(c.slug) ? ROW_DIVIDER : ""}`}>
                         {kind === "selected" ? <SelectedCard c={c} index={selectedIndex++} deep={deep} /> : <CaseRow c={c} />}
                       </div>
                     </li>

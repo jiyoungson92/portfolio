@@ -15,6 +15,7 @@
   --color-lemon-500: #f2c12e; /** lemon (point color) */
   --color-viridian-500: #1f7a4d; /** viridian (point color) */
   --color-overlay-10: rgba(30, 26, 22, 0.1); /** ink at 10% (spec v3: header pill hairline). TEMPORARY. */
+  --color-overlay-20: rgba(30, 26, 22, 0.2); /** ink at 20% (the Work timeline rail). TEMPORARY. */
   --color-overlay-40: rgba(30, 26, 22, 0.4); /** ink at 40%. TEMPORARY. */
   --color-surface-alpha-72: rgba(251, 247, 240, 0.72); /** surface at 72% (spec v3: header pill, with a backdrop blur). TEMPORARY. */
   --percent-6: 6%;
@@ -156,6 +157,7 @@
   --color-border-strong: var(--color-warm-900); /** Borders of things you can operate (buttons, controller, header pill): ink. Must be at least 3:1 against backgrounds. */
   --color-border-subtle: var(--color-warm-300); /** Structure: section dividers, list and metric rules, card borders */
   --color-border-hairline: var(--color-overlay-10); /** 1px hairline around the translucent header pill. Decorative: the controls inside carry their own contrast. TEMPORARY. */
+  --color-border-rail: var(--color-overlay-20); /** The Work timeline rail line, on the sand band (owner, work polish: the rail must be visible). Decorative: the rows carry their own text. TEMPORARY. */
   --color-interactive-default: var(--color-warm-900); /** Interactive element, resting. Ink: buttons stay ink at rest (docs/tokens.md, color roles). */
   --color-interactive-hover: var(--color-ultramarine-500); /** Interactive element, hovered. Ultramarine. */
   --color-interactive-disabled: var(--color-warm-300); /** Interactive element, disabled */
@@ -200,6 +202,7 @@
   --radius-control: var(--radius-pill); /** Small interactive controls such as buttons: pill (fully rounded ends) */
   --radius-container: var(--radius-lg); /** Large containers such as cards */
   --radius-logo: var(--radius-sm); /** Corners of a company logo next to an Experience entry (owner, after 8.5: 4px). */
+  --radius-label: var(--radius-md); /** Small floating labels, e.g. the "Read case" label beside the mouse pointer on the Work timeline (owner: not a pill button). TEMPORARY. */
   --shadow-floating: var(--shadow-md); /** Floating surfaces. Not used by the header pill since spec v3 (no shadow). */
   --size-control-min-height-sm: var(--size-32); /** Minimum touch target for small controls */
   --size-control-min-height-compact: var(--size-40); /** Items in the header pill on pointer screens (spec v3: 40px). Touch screens use md. TEMPORARY. */
@@ -310,6 +313,8 @@
   --layout-timeline-year-width: var(--size-72); /** Year label column, labels right-aligned. TEMPORARY. */
   --layout-timeline-rail-width: var(--size-32); /** Column the rail line and its markers sit in. TEMPORARY. */
   --layout-timeline-sticky-top: var(--space-24); /** From breakpoint.desktop: how far below the viewport top a year label stops while its year scrolls past (clears the header pill: 16px offset + 48px pill + room). TEMPORARY. */
+  --layout-timeline-cursor-offset: var(--space-4); /** From the mouse pointer's tip to the "Read case" label on the Work timeline, right and down, so the pointer stays visible. TEMPORARY. */
+  --layout-timeline-arrow-shift: var(--space-1); /** How far a case's arrow moves right on hover. TEMPORARY. */
   --layout-divider-ribbon-height: var(--size-72); /** Height of the full-width ribbon band above Contact (spec v3 §9). TEMPORARY. */
   --layout-aspect-media: var(--ratio-16-9); /** Card and case header media without an image of their own (patterns, shape treatments): 16:9. TEMPORARY. */
   --layout-aspect-media-feature: var(--ratio-16-10); /** Featured media stacked on top of a card below breakpoint.desktop (spec v3 §5: Selected cards, 16:10). */
@@ -626,6 +631,7 @@
   --color-border-strong: var(--color-warm-900);
   --color-border-subtle: var(--color-warm-300);
   --color-border-hairline: var(--color-overlay-10);
+  --color-border-rail: var(--color-overlay-20);
   --color-interactive-default: var(--color-warm-900);
   --color-interactive-hover: var(--color-ultramarine-500);
   --color-interactive-disabled: var(--color-warm-300);
