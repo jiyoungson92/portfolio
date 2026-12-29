@@ -151,11 +151,13 @@
   --color-background-accent: var(--color-ultramarine-500); /** Ultramarine surface that inverse controls sit on, e.g. the hero lake (spec v3 §3). */
   --color-background-band: var(--color-viridian-500); /** Full-width colour band at the top of a page, e.g. About (spec v3 §8: one token, viridian for now). Text on it: text.on-band. */
   --color-background-inverse-translucent: var(--color-overlay-72); /** Dark frosted surface over the page, always with blur.translucent behind it: the Work timeline cursor dot and its "Read case" label (owner: negative tone, the case shows through blurred). Text on it: text.on-interactive. TEMPORARY. */
+  --color-background-inverse: var(--color-warm-900); /** Dark solid surface for non-interactive labels, e.g. Tag inverse (owner, work polish: negative tags). Text on it: text.inverse. */
   --color-text-primary: var(--color-warm-900); /** Default text */
   --color-text-secondary: var(--color-warm-600); /** Supporting text */
   --color-text-on-interactive: var(--color-warm-50); /** Text on filled interactive backgrounds */
   --color-text-disabled: var(--color-warm-600); /** Labels of disabled controls */
   --color-text-on-band: var(--color-warm-50); /** Large text on color.background.band (surface color). At least 3:1, so large text only. */
+  --color-text-inverse: var(--color-warm-50); /** Text on color.background.inverse. */
   --color-border-strong: var(--color-warm-900); /** Borders of things you can operate (buttons, controller, header pill): ink. Must be at least 3:1 against backgrounds. */
   --color-border-subtle: var(--color-warm-300); /** Structure: section dividers, list and metric rules, card borders */
   --color-border-hairline: var(--color-overlay-10); /** 1px hairline around the translucent header pill. Decorative: the controls inside carry their own contrast. TEMPORARY. */
@@ -603,6 +605,9 @@
   --tag-font-weight: var(--font-weight-body);
   --tag-font-size: var(--font-size-body-sm);
   --tag-line-height: var(--font-line-height-control);
+  --tag-inverse-background: var(--color-background-inverse);
+  --tag-inverse-text: var(--color-text-inverse);
+  --tag-inverse-border: var(--color-background-inverse);
   --text-font-family: var(--font-family-body);
   --text-font-weight: var(--font-weight-body);
   --text-line-height-xl: var(--font-line-height-lead);
@@ -627,11 +632,13 @@
   --color-background-accent: var(--color-ultramarine-500);
   --color-background-band: var(--color-viridian-500); /** Full-width colour band at the top of a page, e.g. About (spec v3 §8: one token, viridian for now). Text on it: text.on-band. */
   --color-background-inverse-translucent: var(--color-overlay-72);
+  --color-background-inverse: var(--color-warm-900);
   --color-text-primary: var(--color-warm-900);
   --color-text-secondary: var(--color-warm-600);
   --color-text-on-interactive: var(--color-warm-50);
   --color-text-disabled: var(--color-warm-600);
   --color-text-on-band: var(--color-warm-50); /** Large text on color.background.band (surface color). At least 3:1, so large text only. */
+  --color-text-inverse: var(--color-warm-50);
   --color-border-strong: var(--color-warm-900);
   --color-border-subtle: var(--color-warm-300);
   --color-border-hairline: var(--color-overlay-10);

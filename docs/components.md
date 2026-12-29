@@ -77,12 +77,13 @@ Color tokens: no new colors. `horizontal` reuses `card.background` and `card.med
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `shape` | `ShapeName` | none | Decorative shape before the label (`size.icon.sm`, `color.shape.1`, `aria-hidden`). Use the small round shapes: pebble, leaf, sun, moon, drop |
+| `variant` | `"quiet" \| "inverse"` | `"quiet"` | quiet: thin subtle border, no fill. inverse: ink fill, surface text, lemon icon (owner ran `/add-component Tag inverse`) |
+| `shape` | `ShapeName` | none | Decorative shape before the label (`size.icon.sm`, `aria-hidden`; `color.shape.1` on quiet, `color.shape.3` on inverse). Use the small round shapes: pebble, leaf, sun, moon, drop |
 | `as` | `"span" \| "li"` | `"span"` | `li` inside a `<ul>` |
 | `children` | `ReactNode` | | The label |
 | …rest | native props | | `aria-*`, `className` (layout only), `ref` |
 
-A quiet label (spec v3 home "How I work": 1px subtle border, no fill, pill corners). Not interactive: no hover, focus or disabled state, never a filter or link. Used for the skills on the home page (`about.whatIDo`).
+A label with pill corners. Variant quiet (spec v3 home "How I work": 1px subtle border, no fill): the skills on the home page (`about.whatIDo`). Variant inverse is its negative (ink fill, surface text, lemon icon): the facts under the home Work title. Not interactive: no hover, focus or disabled state, never a filter or link.
 
 ### Color token combinations (`tag.*`)
 
@@ -90,9 +91,12 @@ A quiet label (spec v3 home "How I work": 1px subtle border, no fill, pill corne
 | --- | --- | --- |
 | `border-color` | ✓ | `border.subtle` (structure, not something you operate: spec §10) |
 | `text-color` | ✓ | `text.primary` |
-| `background` | ✗ | No fill (`bg-transparent`) |
+| `background` | ✗ | Quiet has no fill (`bg-transparent`) |
+| `inverse.background` | ✓ | `background.inverse` (ink) |
+| `inverse.text` | ✓ | `text.inverse` (surface); contrast rule `text-inverse` |
+| `inverse.border` | ✓ | `background.inverse`: the border takes the fill color so both variants keep the same size |
 | `*.hover` / `*.disabled` | ✗ | Not interactive, so no states |
-| icon color | ✗ | The icon is a `Shape`; its color comes from `shape.color.1` |
+| icon color | ✗ | The icon is a `Shape`; its color comes from `shape.color.1` (quiet) or `shape.color.3` (inverse), set in the component |
 
 ## Shape
 

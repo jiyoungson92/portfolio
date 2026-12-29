@@ -37,6 +37,10 @@
       "inverse-translucent": {
         "$value": "{color.overlay.72}",
         "$description": "Dark frosted surface over the page, always with blur.translucent behind it: the Work timeline cursor dot and its \"Read case\" label (owner: negative tone, the case shows through blurred). Text on it: text.on-interactive. TEMPORARY."
+      },
+      "inverse": {
+        "$value": "{color.warm.900}",
+        "$description": "Dark solid surface for non-interactive labels, e.g. Tag inverse (owner, work polish: negative tags). Text on it: text.inverse."
       }
     },
     "text": {
@@ -59,6 +63,10 @@
       "on-band": {
         "$value": "{color.warm.50}",
         "$description": "Large text on color.background.band (surface color). At least 3:1, so large text only."
+      },
+      "inverse": {
+        "$value": "{color.warm.50}",
+        "$description": "Text on color.background.inverse."
       }
     },
     "border": {

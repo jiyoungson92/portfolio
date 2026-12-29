@@ -31,11 +31,13 @@
   --color-color-background-accent: var(--color-background-accent);
   --color-color-background-band: var(--color-background-band);
   --color-color-background-inverse-translucent: var(--color-background-inverse-translucent);
+  --color-color-background-inverse: var(--color-background-inverse);
   --color-color-text-primary: var(--color-text-primary);
   --color-color-text-secondary: var(--color-text-secondary);
   --color-color-text-on-interactive: var(--color-text-on-interactive);
   --color-color-text-disabled: var(--color-text-disabled);
   --color-color-text-on-band: var(--color-text-on-band);
+  --color-color-text-inverse: var(--color-text-inverse);
   --color-color-border-strong: var(--color-border-strong);
   --color-color-border-subtle: var(--color-border-subtle);
   --color-color-border-hairline: var(--color-border-hairline);
@@ -508,6 +510,9 @@
   --font-weight-tag-font-weight: var(--tag-font-weight);
   --text-tag-font-size: var(--tag-font-size);
   --leading-tag-line-height: var(--tag-line-height);
+  --color-tag-inverse-background: var(--tag-inverse-background);
+  --color-tag-inverse-text: var(--tag-inverse-text);
+  --color-tag-inverse-border: var(--tag-inverse-border);
   --font-text-font-family: var(--text-font-family);
   --font-weight-text-font-weight: var(--text-font-weight);
   --leading-text-line-height-xl: var(--text-line-height-xl);
