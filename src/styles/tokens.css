@@ -239,31 +239,21 @@
   --layout-card-media-width: var(--percent-40); /** Share of a horizontal card taken by its media, from breakpoint.desktop (owner, 8.3b: 40%). */
   --layout-panel-max-width: var(--size-480); /** Floating panels and dialogs on wide screens (reading controller, Ask). TEMPORARY. */
   --layout-grid-columns: var(--column-12); /** Columns of the page grid (from breakpoint.desktop up) */
-  --layout-hero-span-text: var(--column-7); /** Hero text columns */
-  --layout-hero-span-media: var(--column-5); /** Hero composition columns */
-  --layout-hero-frame-max-width: var(--size-560); /** The hero composition is one square frame up to this width (spec v3 §3) */
-  --layout-hero-shape-lake-left: var(--percent-26);
-  --layout-hero-shape-lake-top: var(--percent-26);
+  --layout-hero-span-text: var(--column-7); /** Unused since the hero recomposition (owner, after 8.5): the headline spans the full grid. Kept because the Figma Library has it; remove at the next Figma sync. */
+  --layout-hero-span-media: var(--column-7); /** Hero composition columns, from breakpoint.desktop: the right side of the grid, behind the headline (owner, after 8.5) */
+  --layout-hero-frame-max-width: var(--size-560); /** Below breakpoint.desktop the square composition frame is at most this wide; from breakpoint.desktop it fills its columns (owner, after 8.5) */
+  --layout-hero-shape-lake-left: var(--percent-12);
+  --layout-hero-shape-lake-top: var(--percent-3-8);
   --layout-hero-shape-lake-width: var(--percent-78);
   --layout-hero-shape-lake-rotate: var(--angle-0);
-  --layout-hero-shape-moon-left: var(--percent-9);
-  --layout-hero-shape-moon-top: var(--percent-52);
-  --layout-hero-shape-moon-width: var(--percent-28);
-  --layout-hero-shape-moon-rotate: var(--angle-24);
-  --layout-hero-shape-sun-left: var(--percent-27);
-  --layout-hero-shape-sun-top: var(--percent-20);
-  --layout-hero-shape-sun-width: var(--percent-27);
+  --layout-hero-shape-sun-left: var(--percent-3-8);
+  --layout-hero-shape-sun-top: var(--percent-66);
+  --layout-hero-shape-sun-width: var(--percent-20);
   --layout-hero-shape-sun-rotate: var(--angle-12);
-  --layout-hero-shape-pebble-left: var(--percent-80);
-  --layout-hero-shape-pebble-top: var(--percent-6);
-  --layout-hero-shape-pebble-width: var(--percent-12);
+  --layout-hero-shape-pebble-left: var(--percent-65);
+  --layout-hero-shape-pebble-top: var(--percent-52);
+  --layout-hero-shape-pebble-width: var(--percent-28);
   --layout-hero-shape-pebble-rotate: var(--angle-neg-12);
-  --layout-hero-shape-fragment-left: var(--percent-8);
-  --layout-hero-shape-fragment-top: var(--percent-88);
-  --layout-hero-shape-fragment-width: var(--percent-3-8);
-  --layout-hero-shape-fragment-rotate: var(--angle-20);
-  --layout-hero-ask-left: var(--percent-66);
-  --layout-hero-ask-top: var(--percent-65);
   --layout-band-height: var(--size-fluid-300-480); /** Band height: ~300px on a phone, 480px on wide screens (spec: 340 → 480, mobile ~300). TEMPORARY. */
   --layout-band-portrait-width: var(--size-fluid-120-280); /** Pebble-shaped portrait on the band's right. TEMPORARY. */
   --layout-split-span-heading: var(--column-4); /** Heading columns */

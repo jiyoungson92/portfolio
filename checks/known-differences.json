@@ -959,50 +959,6 @@
       "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
     },
     {
-      "id": "v3b-semantic-layout-hero-shape-moon-left",
-      "match": {
-        "type": "variable-code-only",
-        "collection": "Semantic",
-        "variable": "layout/hero/shape/moon/left"
-      },
-      "code": "Semantic variable layout/hero/shape/moon/left (new in 8.3b)",
-      "figma": "Not created yet",
-      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
-    },
-    {
-      "id": "v3b-semantic-layout-hero-shape-moon-top",
-      "match": {
-        "type": "variable-code-only",
-        "collection": "Semantic",
-        "variable": "layout/hero/shape/moon/top"
-      },
-      "code": "Semantic variable layout/hero/shape/moon/top (new in 8.3b)",
-      "figma": "Not created yet",
-      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
-    },
-    {
-      "id": "v3b-semantic-layout-hero-shape-moon-width",
-      "match": {
-        "type": "variable-code-only",
-        "collection": "Semantic",
-        "variable": "layout/hero/shape/moon/width"
-      },
-      "code": "Semantic variable layout/hero/shape/moon/width (new in 8.3b)",
-      "figma": "Not created yet",
-      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
-    },
-    {
-      "id": "v3b-semantic-layout-hero-shape-moon-rotate",
-      "match": {
-        "type": "variable-code-only",
-        "collection": "Semantic",
-        "variable": "layout/hero/shape/moon/rotate"
-      },
-      "code": "Semantic variable layout/hero/shape/moon/rotate (new in 8.3b)",
-      "figma": "Not created yet",
-      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
-    },
-    {
       "id": "v3b-semantic-layout-hero-shape-sun-left",
       "match": {
         "type": "variable-code-only",
@@ -1087,50 +1043,6 @@
         "variable": "layout/hero/shape/pebble/rotate"
       },
       "code": "Semantic variable layout/hero/shape/pebble/rotate (new in 8.3b)",
-      "figma": "Not created yet",
-      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
-    },
-    {
-      "id": "v3b-semantic-layout-hero-shape-fragment-left",
-      "match": {
-        "type": "variable-code-only",
-        "collection": "Semantic",
-        "variable": "layout/hero/shape/fragment/left"
-      },
-      "code": "Semantic variable layout/hero/shape/fragment/left (new in 8.3b)",
-      "figma": "Not created yet",
-      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
-    },
-    {
-      "id": "v3b-semantic-layout-hero-shape-fragment-top",
-      "match": {
-        "type": "variable-code-only",
-        "collection": "Semantic",
-        "variable": "layout/hero/shape/fragment/top"
-      },
-      "code": "Semantic variable layout/hero/shape/fragment/top (new in 8.3b)",
-      "figma": "Not created yet",
-      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
-    },
-    {
-      "id": "v3b-semantic-layout-hero-shape-fragment-width",
-      "match": {
-        "type": "variable-code-only",
-        "collection": "Semantic",
-        "variable": "layout/hero/shape/fragment/width"
-      },
-      "code": "Semantic variable layout/hero/shape/fragment/width (new in 8.3b)",
-      "figma": "Not created yet",
-      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
-    },
-    {
-      "id": "v3b-semantic-layout-hero-shape-fragment-rotate",
-      "match": {
-        "type": "variable-code-only",
-        "collection": "Semantic",
-        "variable": "layout/hero/shape/fragment/rotate"
-      },
-      "code": "Semantic variable layout/hero/shape/fragment/rotate (new in 8.3b)",
       "figma": "Not created yet",
       "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
     },
@@ -1340,28 +1252,6 @@
         "variable": "color/focus/ring-inverse"
       },
       "code": "Semantic variable color/focus/ring-inverse (new in 8.3b)",
-      "figma": "Not created yet",
-      "reason": "Step 8.3b (Button text-inverse, hero Ask on the lake): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
-    },
-    {
-      "id": "v3b-semantic-layout-hero-ask-left",
-      "match": {
-        "type": "variable-code-only",
-        "collection": "Semantic",
-        "variable": "layout/hero/ask/left"
-      },
-      "code": "Semantic variable layout/hero/ask/left (new in 8.3b)",
-      "figma": "Not created yet",
-      "reason": "Step 8.3b (Button text-inverse, hero Ask on the lake): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
-    },
-    {
-      "id": "v3b-semantic-layout-hero-ask-top",
-      "match": {
-        "type": "variable-code-only",
-        "collection": "Semantic",
-        "variable": "layout/hero/ask/top"
-      },
-      "code": "Semantic variable layout/hero/ask/top (new in 8.3b)",
       "figma": "Not created yet",
       "reason": "Step 8.3b (Button text-inverse, hero Ask on the lake): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
     },
@@ -1823,6 +1713,17 @@
       "code": "Button.rel (link mode, new after 8.5)",
       "figma": "Not represented",
       "reason": "After Step 8.5 (owner: /add-component Button link, for the CV button): link mode renders the same look on an <a>; code changed first and the Figma Library is synced in a later step (no Figma MCP calls). In Figma a link button may stay the same component with no extra property."
+    },
+    {
+      "id": "home-hero-span-media",
+      "match": {
+        "type": "variable-value",
+        "collection": "Semantic",
+        "variable": "layout/hero/span/media"
+      },
+      "code": "layout.hero.span.media = {column.7} (the composition behind the full-width headline)",
+      "figma": "alias column/5",
+      "reason": "Hero recomposition (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
     }
   ]
 }

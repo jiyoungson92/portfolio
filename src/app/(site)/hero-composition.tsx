@@ -5,7 +5,7 @@ import { cx } from "@/components/cx";
 import { Shape } from "@/components/Shape";
 import { useReducedMotion } from "./use-reduced-motion";
 
-// Hero shape composition (design/prototype-spec.md §3). One square frame; every shape is placed and sized in % of
+// Hero shape composition (design/prototype-spec.md §3, recomposed by the owner after 8.5). One square frame; every shape is placed and sized in % of
 // the frame width (layout.hero.shape.* tokens), so the whole composition scales as one unit.
 // Decorative shapes wiggle on hover (mouse only). The sun turns slowly and is a real button that pauses and plays it
 // (WCAG 2.2.2); under prefers-reduced-motion it starts paused.
@@ -47,28 +47,21 @@ function Placed({ slot, children }: { slot: string; children: ReactNode }) {
 
 const shapeFill = "block w-full h-auto";
 
-/** The hero composition. `children` sit on the lake, centered on layout.hero.ask (the Ask about me button). */
-export function HeroComposition({ children }: { children?: ReactNode }) {
+/**
+ * The hero composition: three shapes with clear weight (owner, after 8.5): a large lemon lake, a medium ultramarine
+ * pebble on its lower right edge and the small vermilion sun at its lower left edge. Below breakpoint.desktop the
+ * frame is at most layout.hero.frame.max-width; from it the frame fills its grid columns behind the headline.
+ */
+export function HeroComposition() {
   return (
-    <div className="relative w-full max-w-layout-hero-frame-max-width aspect-square">
+    <div className="relative w-full max-breakpoint-desktop:max-w-layout-hero-frame-max-width aspect-square">
       <Placed slot="left-layout-hero-shape-lake-left top-layout-hero-shape-lake-top w-layout-hero-shape-lake-width rotate-(--layout-hero-shape-lake-rotate)">
-        <Shape name="lake" color="color.shape.1" playful className={shapeFill} />
+        <Shape name="lake" color="color.shape.3" playful className={shapeFill} />
       </Placed>
-      <Placed slot="left-layout-hero-shape-moon-left top-layout-hero-shape-moon-top w-layout-hero-shape-moon-width rotate-(--layout-hero-shape-moon-rotate)">
-        <Shape name="moon" color="color.shape.4" playful className={shapeFill} />
+      <Placed slot="left-layout-hero-shape-pebble-left top-layout-hero-shape-pebble-top w-layout-hero-shape-pebble-width rotate-(--layout-hero-shape-pebble-rotate)">
+        <Shape name="pebble" color="color.shape.1" playful className={shapeFill} />
       </Placed>
       <Sun />
-      <Placed slot="left-layout-hero-shape-pebble-left top-layout-hero-shape-pebble-top w-layout-hero-shape-pebble-width rotate-(--layout-hero-shape-pebble-rotate)">
-        <Shape name="pebble" color="color.shape.3" playful className={shapeFill} />
-      </Placed>
-      <Placed slot="left-layout-hero-shape-fragment-left top-layout-hero-shape-fragment-top w-layout-hero-shape-fragment-width rotate-(--layout-hero-shape-fragment-rotate)">
-        {/* The spec's fragment is ink, which Shape doesn't offer (color.shape.* only): ultramarine until it does (gaps.md). */}
-        <Shape name="fragment-1" color="color.shape.1" playful className={shapeFill} />
-      </Placed>
-      {/* On the lake, centered on its point (a zero-size box lets the button overflow it evenly). */}
-      {children ? (
-        <div className="absolute left-layout-hero-ask-left top-layout-hero-ask-top w-[0] h-[0] flex items-center justify-center">{children}</div>
-      ) : null}
     </div>
   );
 }

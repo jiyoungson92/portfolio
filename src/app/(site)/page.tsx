@@ -5,13 +5,14 @@ import { Pattern } from "@/components/Pattern";
 import { Shape } from "@/components/Shape";
 import { Tag } from "@/components/Tag";
 import { Text } from "@/components/Text";
+import { ArrowDownIcon } from "@/components/icons";
 import { getAbout, getCaseSummaries, getContact, getHero, getHomeHowIWork, getSideProjects, getWorkIntro, paragraphs, type SideProject } from "@/lib/content";
 import { AskTrigger } from "./ask";
 import { ContactEmail } from "./contact-email";
 import { ContentImageView } from "./content-image";
 import { HeroComposition } from "./hero-composition";
 import { ModeGate, SideProjectsGate } from "./reading-bits";
-import { cardGridLarge, container, dividedSection, plainList, sections, textLink } from "./layout-classes";
+import { cardGridLarge, container, dividedSection, focusRing, plainList, sections, textLink } from "./layout-classes";
 import { WorkIntroText, WorkList } from "./work-bits";
 
 // Home (design/prototype-spec.md §1). Content comes from content/ (docs/content.md).
@@ -82,20 +83,29 @@ export default async function Home() {
   return (
     <main>
       <div className={sections}>
-        <section aria-labelledby="hero-title" className={`${container} grid grid-cols-layout-grid-columns gap-layout-card-gap items-center pt-layout-section-gap`}>
-          <div className="col-span-(--layout-grid-columns) breakpoint-desktop:col-span-(--layout-hero-span-text) flex flex-col gap-space-stack-md">
-            <Text tone="secondary">{hero.eyebrow}</Text>
+        {/* Hero (owner, after 8.5): the headline across the full width, the supporting line, Ask about me and the
+            arrow to Work under it on the left; from breakpoint.desktop the shapes sit in the same grid row on the right,
+            behind the text. The text column lets clicks through to the sun button except on its own content.
+            No eyebrow on screen (owner); content/hero.yaml keeps the value. */}
+        <section aria-labelledby="hero-title" className={`${container} grid grid-cols-layout-grid-columns gap-layout-card-gap pt-layout-section-gap`}>
+          <div className="relative z-10 col-span-(--layout-grid-columns) breakpoint-desktop:col-start-1 breakpoint-desktop:row-start-1 flex flex-col items-start gap-space-stack-md pointer-events-none [&>*]:pointer-events-auto">
             <Heading id="hero-title" level={1} size="hero">
               {hero.headline}
             </Heading>
-            <Text size="lg" className="max-w-layout-measure-lead">
+            <Text size="lg" tone="secondary" className="max-w-layout-measure-lead">
               {hero.supportingLine}
             </Text>
+            <AskTrigger />
+            <a
+              href="#work"
+              aria-label="Go to Work"
+              className={`flex items-center justify-center size-size-control-min-height-md rounded-radius-control text-color-text-secondary hover:text-color-interactive-hover ${focusRing}`}
+            >
+              <ArrowDownIcon />
+            </a>
           </div>
-          <div className="col-span-(--layout-grid-columns) breakpoint-desktop:col-span-(--layout-hero-span-media) flex flex-col items-center gap-space-stack-md">
-            <HeroComposition>
-              <AskTrigger inverse />
-            </HeroComposition>
+          <div className="col-span-(--layout-grid-columns) breakpoint-desktop:col-span-(--layout-hero-span-media) breakpoint-desktop:-col-end-1 breakpoint-desktop:row-start-1 flex justify-center">
+            <HeroComposition />
           </div>
         </section>
 

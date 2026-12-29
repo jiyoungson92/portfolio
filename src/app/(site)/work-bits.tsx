@@ -91,6 +91,26 @@ function Arrow({ onTitleLine = false }: { onTitleLine?: boolean }) {
   );
 }
 
+/**
+ * Deep dive hover (owner, after 8.5): a "Read case" pill fades in over the cover while the card link is hovered or has
+ * keyboard focus. It wears the primary Button look but is not a button: the whole card is already the link (a button
+ * inside a link is invalid), so the pill is decorative and hidden from assistive technology. Fades only (no movement),
+ * so it stays under prefers-reduced-motion.
+ */
+function ReadCasePill() {
+  return (
+    <span
+      aria-hidden="true"
+      className="absolute inset-x-[0] inset-y-[0] flex items-center justify-center pointer-events-none opacity-[0] group-hover:opacity-[100%] group-focus-visible:opacity-[100%] transition-opacity duration-(--motion-interaction-duration) ease-motion-interaction-easing"
+    >
+      <span className="inline-flex items-center gap-space-control-padding-y-md rounded-button-radius min-h-button-min-height-md py-button-padding-y-md px-button-padding-x-md bg-button-primary-background-default text-button-primary-text-default font-button-font-family font-button-font-weight text-button-font-size-md leading-button-line-height">
+        Read case
+        <ArrowRightIcon />
+      </span>
+    </span>
+  );
+}
+
 /** A whole card or row as one link to the case page (Deep dive). Protected cases link to their public summary page. */
 function CaseLink({ c, className, children }: { c: CaseSummary; className?: string; children: ReactNode }) {
   return (
@@ -120,7 +140,17 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
   if (deep) {
     return (
       <CaseLink c={c}>
-        <Card as="div" variant="horizontal" media={<CaseMedia c={c} index={index} fill />}>
+        <Card
+          as="div"
+          variant="horizontal"
+          media={
+            // The Card media slot sizes its direct child; this wrapper passes that on to the cover.
+            <div className="relative [&>*]:w-full [&>*]:h-full [&>img]:object-cover">
+              <CaseMedia c={c} index={index} fill />
+              <ReadCasePill />
+            </div>
+          }
+        >
           <div className="flex items-start justify-between gap-space-stack-md">
             <Heading level={4} size="item" className="group-hover:text-color-interactive-hover">
               {c.title}

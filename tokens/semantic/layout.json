@@ -68,29 +68,29 @@
         "text": {
           "$type": "number",
           "$value": "{column.7}",
-          "$description": "Hero text columns"
+          "$description": "Unused since the hero recomposition (owner, after 8.5): the headline spans the full grid. Kept because the Figma Library has it; remove at the next Figma sync."
         },
         "media": {
           "$type": "number",
-          "$value": "{column.5}",
-          "$description": "Hero composition columns"
+          "$value": "{column.7}",
+          "$description": "Hero composition columns, from breakpoint.desktop: the right side of the grid, behind the headline (owner, after 8.5)"
         }
       },
       "frame": {
         "max-width": {
           "$value": "{size.560}",
-          "$description": "The hero composition is one square frame up to this width (spec v3 §3)"
+          "$description": "Below breakpoint.desktop the square composition frame is at most this wide; from breakpoint.desktop it fills its columns (owner, after 8.5)"
         }
       },
       "shape": {
-        "$description": "Hero shapes, placed and sized in % of the frame width so the composition scales as one unit (spec v3 §3 table).",
+        "$description": "Hero shapes, placed and sized in % of the frame width so the composition scales as one unit. Three shapes with clear strong / medium / weak weight (owner, after 8.5).",
         "lake": {
-          "$description": "Strong",
+          "$description": "Strong: the large lemon form behind the headline",
           "left": {
-            "$value": "{percent.26}"
+            "$value": "{percent.12}"
           },
           "top": {
-            "$value": "{percent.26}"
+            "$value": "{percent.3-8}"
           },
           "width": {
             "$value": "{percent.78}"
@@ -99,10 +99,25 @@
             "$value": "{angle.0}"
           }
         },
-        "moon": {
-          "$description": "Medium",
+        "sun": {
+          "$description": "Weak: the small vermilion sun at the lake's lower left edge",
           "left": {
-            "$value": "{percent.9}"
+            "$value": "{percent.3-8}"
+          },
+          "top": {
+            "$value": "{percent.66}"
+          },
+          "width": {
+            "$value": "{percent.20}"
+          },
+          "rotate": {
+            "$value": "{angle.12}"
+          }
+        },
+        "pebble": {
+          "$description": "Medium: the ultramarine pebble on the lake's lower right edge",
+          "left": {
+            "$value": "{percent.65}"
           },
           "top": {
             "$value": "{percent.52}"
@@ -111,62 +126,8 @@
             "$value": "{percent.28}"
           },
           "rotate": {
-            "$value": "{angle.24}"
-          }
-        },
-        "sun": {
-          "$description": "Focal: touches the lake edge",
-          "left": {
-            "$value": "{percent.27}"
-          },
-          "top": {
-            "$value": "{percent.20}"
-          },
-          "width": {
-            "$value": "{percent.27}"
-          },
-          "rotate": {
-            "$value": "{angle.12}"
-          }
-        },
-        "pebble": {
-          "$description": "Weak",
-          "left": {
-            "$value": "{percent.80}"
-          },
-          "top": {
-            "$value": "{percent.6}"
-          },
-          "width": {
-            "$value": "{percent.12}"
-          },
-          "rotate": {
             "$value": "{angle.neg-12}"
           }
-        },
-        "fragment": {
-          "$description": "Weakest",
-          "left": {
-            "$value": "{percent.8}"
-          },
-          "top": {
-            "$value": "{percent.88}"
-          },
-          "width": {
-            "$value": "{percent.3-8}"
-          },
-          "rotate": {
-            "$value": "{angle.20}"
-          }
-        }
-      },
-      "ask": {
-        "$description": "Center point of the Ask about me button on the lake, in % of the frame (spec v3 §3: about 66% / 65%).",
-        "left": {
-          "$value": "{percent.66}"
-        },
-        "top": {
-          "$value": "{percent.65}"
         }
       }
     },
