@@ -44,11 +44,11 @@ const SEND =
 const INPUT =
   "flex-1 min-w-[0] field-sizing-content resize-none bg-transparent text-ask-chat-composer-text placeholder:text-ask-chat-composer-placeholder text-ask-chat-font-size-md outline-none";
 
-// A small ribbon line (Pattern ribbon-line) under the dialog title (owner, Ask redesign; the one above the suggestions
+// A short, thin ribbon line (Pattern ribbon-line) under the dialog title, an accent rather than a rule (owner, Ask redesign; the one above the suggestions
 // went once the sand tray marked that edge).
 // Decorative, so hidden from assistive technology; viridian, like the line that ends a case story (owner: not the moon's ultramarine).
 const DIVIDER = (
-  <div aria-hidden="true" className="flex-none h-ask-chat-divider-height">
+  <div aria-hidden="true" className="flex-none w-full max-w-ask-chat-divider-max-width h-ask-chat-divider-height">
     <Pattern motif="ribbon-line" foreground="color.shape.4" background="none" seed={3} />
   </div>
 );

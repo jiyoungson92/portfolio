@@ -209,7 +209,8 @@
   --size-marker: var(--size-8); /** Small dot marking a position, e.g. timeline rows. TEMPORARY. */
   --size-marker-lg: var(--size-20); /** Larger marker for milestones, e.g. the lemon pebble of a Selected case on the timeline. TEMPORARY. */
   --size-logo: var(--size-28); /** Company logo next to an Experience entry (spec v3 §8: 28px). */
-  --size-divider-ribbon: var(--size-16); /** Height of a small ribbon-line divider inside a component, e.g. between the Ask dialog's parts (owner, Ask redesign). TEMPORARY. */
+  --size-divider-ribbon: var(--size-8); /** Height of a short ribbon-line accent inside a component, e.g. under the Ask dialog's title (owner: short and thin). TEMPORARY. */
+  --size-divider-ribbon-max-width: var(--size-72); /** Length of that accent. TEMPORARY. */
   --border-width-default: var(--border-width-1); /** Default border */
   --border-width-strong: var(--border-width-1-5); /** Borders of things you can operate (with color.border.strong) */
   --space-control-padding-x-sm: var(--space-3); /** Horizontal padding inside small controls */
@@ -418,6 +419,7 @@
   --ask-chat-send-min-height: var(--size-control-min-height-md);
   --ask-chat-send-radius: var(--radius-control);
   --ask-chat-divider-height: var(--size-divider-ribbon);
+  --ask-chat-divider-max-width: var(--size-divider-ribbon-max-width);
   --ask-chat-tray-background: var(--color-background-subtle);
   --ask-chat-tray-radius: var(--radius-container);
   --ask-chat-tray-padding: var(--space-stack-md);

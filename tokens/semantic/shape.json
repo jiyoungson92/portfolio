@@ -60,8 +60,12 @@
     },
     "divider": {
       "ribbon": {
-        "$value": "{size.16}",
-        "$description": "Height of a small ribbon-line divider inside a component, e.g. between the Ask dialog's parts (owner, Ask redesign). TEMPORARY."
+        "$value": "{size.8}",
+        "$description": "Height of a short ribbon-line accent inside a component, e.g. under the Ask dialog's title (owner: short and thin). TEMPORARY."
+      },
+      "ribbon-max-width": {
+        "$value": "{size.72}",
+        "$description": "Length of that accent. TEMPORARY."
       }
     }
   },

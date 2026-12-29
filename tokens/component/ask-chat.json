@@ -176,9 +176,13 @@
       }
     },
     "divider": {
-      "$description": "Ribbon line under the dialog title (owner, Ask redesign).",
+      "$description": "A short, thin ribbon line under the dialog title, an accent rather than a full-width rule (owner, Ask redesign).",
       "height": {
         "$value": "{size.divider.ribbon}",
+        "$type": "dimension"
+      },
+      "max-width": {
+        "$value": "{size.divider.ribbon-max-width}",
         "$type": "dimension"
       }
     },
