@@ -90,6 +90,22 @@
           "$type": "cubicBezier"
         }
       }
+    },
+    "scallop": {
+      "$description": "shape=\"scalloped\": round arches along the top edge (and the bottom on the desktop modal) instead of rounded corners (owner, Ask redesign).",
+      "count": {
+        "$type": "number",
+        "compact": {
+          "$value": "{scallop.count.compact}"
+        },
+        "wide": {
+          "$value": "{scallop.count.wide}"
+        }
+      },
+      "bulge": {
+        "$type": "number",
+        "$value": "{scallop.bulge}"
+      }
     }
   }
 }

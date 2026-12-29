@@ -3,16 +3,16 @@ import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { Button } from "../Button";
 import { Text } from "../Text";
-import { Dialog } from "./Dialog";
+import { Dialog, type DialogShape } from "./Dialog";
 
-type Args = { title: string; description?: string; startOpen?: boolean };
+type Args = { title: string; description?: string; startOpen?: boolean; shape?: DialogShape };
 
-function Demo({ title, description, startOpen = false }: Args) {
+function Demo({ title, description, startOpen = false, shape }: Args) {
   const [open, setOpen] = useState(startOpen);
   return (
     <>
       <Button onClick={() => setOpen(true)}>Open dialog</Button>
-      <Dialog open={open} onClose={() => setOpen(false)} title={title} description={description}>
+      <Dialog open={open} onClose={() => setOpen(false)} title={title} description={description} shape={shape}>
         <Text>Dialog content goes here.</Text>
         <Button variant="secondary" data-autofocus="">
           First action
@@ -25,8 +25,9 @@ function Demo({ title, description, startOpen = false }: Args) {
 const meta = {
   title: "Components/Dialog",
   component: Dialog,
-  args: { open: false, onClose: () => {}, title: "Dialog title", description: "One line that explains the dialog." },
-  render: (args) => <Demo title={args.title} description={args.description} />,
+  args: { open: false, onClose: () => {}, title: "Dialog title", description: "One line that explains the dialog.", shape: "rounded" },
+  argTypes: { shape: { control: "inline-radio", options: ["rounded", "scalloped"] } },
+  render: (args) => <Demo title={args.title} description={args.description} shape={args.shape} />,
 } satisfies Meta<typeof Dialog>;
 
 export default meta;
@@ -63,13 +64,13 @@ export const CloseButton: Story = {
 };
 
 /** Open on load (for the look). Below breakpoint.desktop it is a bottom sheet. */
-function FromOrigin({ title, description }: Args) {
+function FromOrigin({ title, description, shape }: Args) {
   const [open, setOpen] = useState(false);
   const [origin, setOrigin] = useState<HTMLElement | null>(null);
   return (
     <>
       <Button onClick={(e) => (setOrigin(e.currentTarget), setOpen(true))}>Open dialog</Button>
-      <Dialog open={open} origin={origin} onClose={() => setOpen(false)} title={title} description={description}>
+      <Dialog open={open} origin={origin} onClose={() => setOpen(false)} title={title} description={description} shape={shape}>
         <Text>Dialog content goes here.</Text>
       </Dialog>
     </>
@@ -88,10 +89,38 @@ export const GrowsFromOrigin: Story = {
   },
 };
 
-export const Open: Story = { render: (args) => <Demo title={args.title} description={args.description} startOpen /> };
+export const Open: Story = { render: (args) => <Demo title={args.title} description={args.description} shape={args.shape} startOpen /> };
 
 /** Bottom sheet on a phone-sized viewport. */
 export const MobileSheet: Story = {
-  render: (args) => <Demo title={args.title} description={args.description} startOpen />,
+  render: (args) => <Demo title={args.title} description={args.description} shape={args.shape} startOpen />,
   globals: { viewport: { value: "mobile1", isRotated: false } },
+};
+
+/** shape="scalloped": round arches along the top and bottom edges of the modal (the Ask dialog). */
+export const Scalloped: Story = {
+  args: { shape: "scalloped" },
+  render: (args) => <Demo title={args.title} description={args.description} shape={args.shape} startOpen />,
+};
+
+/** shape="scalloped" below breakpoint.desktop: a bottom sheet with arches along its top edge only. */
+export const ScallopedMobileSheet: Story = {
+  args: { shape: "scalloped" },
+  render: (args) => <Demo title={args.title} description={args.description} shape={args.shape} startOpen />,
+  globals: { viewport: { value: "mobile1", isRotated: false } },
+};
+
+/** shape="scalloped" with `origin`: grows out of the button; keyboard and Escape work as for the rounded shape. */
+export const ScallopedFromOrigin: Story = {
+  args: { shape: "scalloped" },
+  render: (args) => <FromOrigin title={args.title} description={args.description} shape={args.shape} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Open dialog" }));
+    const dialog = await within(document.body).findByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await expect(within(dialog).getByRole("button", { name: "Close" })).toHaveFocus();
+    // Focus returning after the shrink is covered by FocusAndEscape (the shrink waits on the animation clock).
+    await userEvent.keyboard("{Escape}");
+  },
 };

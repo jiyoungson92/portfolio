@@ -95,5 +95,22 @@
     "16-10": {
       "$value": "16 / 10"
     }
+  },
+  "count": {
+    "$type": "number",
+    "$description": "Counts of repeated parts, e.g. the arches of a scalloped edge.",
+    "3": {
+      "$value": 3
+    },
+    "5": {
+      "$value": 5
+    }
+  },
+  "proportion": {
+    "$type": "number",
+    "$description": "Plain multipliers of another measure. Key = the hundredths.",
+    "60": {
+      "$value": 0.6
+    }
   }
 }

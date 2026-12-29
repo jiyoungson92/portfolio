@@ -23,7 +23,12 @@ export type DialogProps = {
   origin?: DialogOrigin;
   /** Keep one height (`dialog.height`, capped by the viewport) however much content there is, e.g. a conversation that scrolls inside. Default: false (as tall as its content). */
   fixedHeight?: boolean;
+  /** Outline of the box. `rounded`: rounded corners (the bottom sheet's top corners). `scalloped`: round arches along the top edge, and the bottom edge too on the desktop modal (owner, Ask redesign). Default: "rounded". */
+  shape?: DialogShape;
 };
+
+/** Outline of the dialog box. */
+export type DialogShape = "rounded" | "scalloped";
 
 /** The element a dialog grows out of, or a function read on open and again on close, for an origin that changes meanwhile (the AskBar folds back into its pill while the dialog is open). */
 export type DialogOrigin = HTMLElement | null | (() => HTMLElement | null);
@@ -86,13 +91,25 @@ function morph(dialog: HTMLDialogElement, content: HTMLElement | null, from: HTM
 
 // Tailwind classes from tokens/component/dialog.json (docs/tokens.md → Tailwind).
 const BOX = cx(
-  "flex-col max-h-[100%] w-full max-w-[100%] overflow-hidden overscroll-contain bg-dialog-background text-dialog-text-primary border-solid border-(length:--dialog-border-width) border-dialog-border-color",
+  "flex-col max-h-[100%] w-full max-w-[100%] overflow-hidden overscroll-contain text-dialog-text-primary",
   "backdrop:bg-dialog-scrim open:flex",
   // Preflight sets margin: 0, so the native centering (margin: auto) is set again here.
-  // Mobile: bottom sheet (full width, at the bottom, rounded top). Desktop: centered modal.
-  "mx-auto mt-auto mb-[0] border-b-[0] rounded-t-dialog-radius",
-  "breakpoint-desktop:my-auto breakpoint-desktop:max-w-dialog-max-width breakpoint-desktop:border-b-(length:--dialog-border-width) breakpoint-desktop:rounded-dialog-radius",
+  // Mobile: bottom sheet (full width, at the bottom). Desktop: centered modal.
+  "mx-auto mt-auto mb-[0] breakpoint-desktop:my-auto breakpoint-desktop:max-w-dialog-max-width",
 );
+// The outline per shape. Rounded: the surface, hairline and corners are on the dialog itself (rounded top on the
+// sheet). Scalloped: the dialog is see-through and the inner surface carries the arches (Dialog.css); no hairline,
+// since a border can't follow a mask.
+const SHAPE: Record<DialogShape, { box: string; surface: string }> = {
+  rounded: {
+    box: "bg-dialog-background border-solid border-(length:--dialog-border-width) border-dialog-border-color border-b-[0] rounded-t-dialog-radius breakpoint-desktop:border-b-(length:--dialog-border-width) breakpoint-desktop:rounded-dialog-radius",
+    surface: "",
+  },
+  scalloped: {
+    box: "dialog-scalloped",
+    surface: "bg-dialog-background mask-dialog-scalloped",
+  },
+};
 // While open, the page behind doesn't scroll on touch screens (a drag on the sheet moved the page). Only below the
 // breakpoint, where scrollbars float over the page: hiding a desktop scrollbar would shift the layout.
 const PAGE_LOCK = "max-breakpoint-desktop:overflow-hidden";
@@ -116,7 +133,7 @@ const CLOSE =
  *
  * @import import { Dialog } from "@/components/Dialog";
  */
-export function Dialog({ open, onClose, title, description, closeLabel = "Close", children, className, origin, fixedHeight = false }: DialogProps) {
+export function Dialog({ open, onClose, title, description, closeLabel = "Close", children, className, origin, fixedHeight = false, shape = "rounded" }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -199,7 +216,7 @@ export function Dialog({ open, onClose, title, description, closeLabel = "Close"
       ref={ref}
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
-      className={cx(BOX, fixedHeight && "h-dialog-height", className)}
+      className={cx(BOX, SHAPE[shape].box, fixedHeight && "h-dialog-height", className)}
       onKeyDown={(event) => {
         // Escape is handled here (not only by the native cancel), so it behaves the same for every keyboard source.
         if (event.key === "Escape") {
@@ -217,24 +234,26 @@ export function Dialog({ open, onClose, title, description, closeLabel = "Close"
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      {/* Fixed height: the content (e.g. AskChat's thread) scrolls itself, so this box doesn't add a second scrollbar. */}
-      <div ref={contentRef} className={cx("flex flex-col flex-1 gap-dialog-gap p-dialog-padding min-h-[0]", fixedHeight ? "overflow-hidden" : "overflow-y-auto overscroll-contain")}>
-        <div className="flex items-start gap-dialog-gap">
-          <div className="flex flex-col flex-1">
-            <h2 id={titleId} className="m-[0] font-dialog-title-font-family font-dialog-title-font-weight text-dialog-title-font-size leading-dialog-title-line-height">
-              {title}
-            </h2>
-            {description ? (
-              <p id={descriptionId} className="m-[0] text-font-size-body-sm text-dialog-text-secondary">
-                {description}
-              </p>
-            ) : null}
+      <div className={cx("flex flex-col flex-1 min-h-[0]", SHAPE[shape].surface)}>
+        {/* Fixed height: the content (e.g. AskChat's thread) scrolls itself, so this box doesn't add a second scrollbar. */}
+        <div ref={contentRef} className={cx("flex flex-col flex-1 gap-dialog-gap p-dialog-padding min-h-[0]", fixedHeight ? "overflow-hidden" : "overflow-y-auto overscroll-contain")}>
+          <div className="flex items-start gap-dialog-gap">
+            <div className="flex flex-col flex-1">
+              <h2 id={titleId} className="m-[0] font-dialog-title-font-family font-dialog-title-font-weight text-dialog-title-font-size leading-dialog-title-line-height">
+                {title}
+              </h2>
+              {description ? (
+                <p id={descriptionId} className="m-[0] text-font-size-body-sm text-dialog-text-secondary">
+                  {description}
+                </p>
+              ) : null}
+            </div>
+            <button type="button" className={CLOSE} aria-label={closeLabel} onClick={onClose}>
+              <CloseIcon />
+            </button>
           </div>
-          <button type="button" className={CLOSE} aria-label={closeLabel} onClick={onClose}>
-            <CloseIcon />
-          </button>
+          {children}
         </div>
-        {children}
       </div>
     </dialog>
   );

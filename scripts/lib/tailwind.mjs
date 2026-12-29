@@ -41,6 +41,7 @@ export function tailwindNamespace({ path, type }) {
       if (path[0] === "ratio" || has(path, "aspect")) return "aspect"; // aspect-layout-aspect-media
       if (path[0] === "column" || (path[0] === "layout" && has(path, "grid", "span"))) return null; // col-span-(--…); grid columns: tailwindUtilities
       if (has(path, "scale")) return null; // scale-(--…): Tailwind's scale utilities take bare numbers only
+      if (path[0] === "count" || path[0] === "proportion" || has(path, "scallop")) return null; // read only in CSS (calc), e.g. the scalloped Dialog mask
       break;
     case "dimension":
       if (path[0] === "breakpoint") return "breakpoint"; // variant breakpoint-desktop: (literal value, see LITERAL_NAMESPACES)

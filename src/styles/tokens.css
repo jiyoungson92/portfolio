@@ -44,6 +44,9 @@
   --measure-40: 40em;
   --ratio-16-9: 16 / 9;
   --ratio-16-10: 16 / 10;
+  --count-3: 3;
+  --count-5: 5;
+  --proportion-60: 0.6;
   --blur-16: 16px; /** spec v3: header pill backdrop blur. */
   --breakpoint-768: 768px;
   --breakpoint-1200: 1200px;
@@ -309,6 +312,9 @@
   --layout-aspect-media-feature: var(--ratio-16-10); /** Featured media stacked on top of a card below breakpoint.desktop (spec v3 §5: Selected cards, 16:10). */
   --focus-ring-width: var(--border-width-2); /** Focus ring thickness */
   --focus-ring-offset: var(--border-width-2); /** Gap between element and focus ring */
+  --scallop-count-compact: var(--count-3); /** Arches across the edge below breakpoint.desktop. */
+  --scallop-count-wide: var(--count-3); /** Arches across the edge from breakpoint.desktop (owner: 3, or 5 if 3 look too big). */
+  --scallop-bulge: var(--proportion-60); /** Arch radius as a share of one arch's width: over 0.5 the arches overlap into points between them. TEMPORARY. */
   --ask-bar-background: var(--color-background-translucent); /** The header pill's surface (owner: like the top nav). */
   --ask-bar-backdrop-blur: var(--blur-translucent);
   --ask-bar-border-color: var(--color-border-hairline); /** 1px hairline like the header pill. The field is still recognisable by its placeholder, moon and send button. TEMPORARY. */
@@ -475,6 +481,9 @@
   --dialog-morph-open-easing: var(--motion-morph-easing);
   --dialog-morph-close-duration: var(--motion-morph-duration);
   --dialog-morph-close-easing: var(--motion-morph-easing);
+  --dialog-scallop-count-compact: var(--scallop-count-compact);
+  --dialog-scallop-count-wide: var(--scallop-count-wide);
+  --dialog-scallop-bulge: var(--scallop-bulge);
   --heading-color: var(--color-text-primary);
   --heading-font-family-hero: var(--font-family-display);
   --heading-font-family-page: var(--font-family-heading);
