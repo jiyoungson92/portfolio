@@ -176,7 +176,7 @@
       }
     },
     "divider": {
-      "$description": "Ribbon lines under the dialog title and above the suggestions (owner, Ask redesign).",
+      "$description": "Ribbon line under the dialog title (owner, Ask redesign).",
       "height": {
         "$value": "{size.divider.ribbon}",
         "$type": "dimension"

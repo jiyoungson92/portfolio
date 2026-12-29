@@ -44,7 +44,8 @@ const SEND =
 const INPUT =
   "flex-1 min-w-[0] field-sizing-content resize-none bg-transparent text-ask-chat-composer-text placeholder:text-ask-chat-composer-placeholder text-ask-chat-font-size-md outline-none";
 
-// A small ribbon line (Pattern ribbon-line) under the dialog title and above the suggestions (owner, Ask redesign).
+// A small ribbon line (Pattern ribbon-line) under the dialog title (owner, Ask redesign; the one above the suggestions
+// went once the sand tray marked that edge).
 // Decorative, so hidden from assistive technology; viridian, like the line that ends a case story (owner: not the moon's ultramarine).
 const DIVIDER = (
   <div aria-hidden="true" className="flex-none h-ask-chat-divider-height">
@@ -126,7 +127,6 @@ export function AskChat({ suggestions = [], answer, initialMessages = [], initia
         ))}
       </div>
 
-      {suggestions.length > 0 ? DIVIDER : null}
       {/* Sand tray behind the suggestions and the field (owner, Ask redesign); the chips are white on it. */}
       <div className="flex flex-col gap-ask-chat-gap p-ask-chat-tray-padding bg-ask-chat-tray-background rounded-ask-chat-tray-radius">
         {suggestions.length > 0 ? (
