@@ -109,7 +109,7 @@ Results, then the full story (Deep dive). In Highlights, a hint offers "Take the
 
 ## 4. Reading controller
 
-- One switch in the header pill: **Highlights** (default) / **Deep dive**, `role="radiogroup"` with two radio buttons.
+- One switch in the header pill: **Deep dive** (default, first) / **Highlights** (owner, after 8.5: order and default swapped), `role="radiogroup"` with two radio buttons.
   State persists across pages.
 - Highlights (owner, 8.3b: a one-pager to skim; it looks detailed and holds a bit more on the page): Selected cards
   are full width, and one card fits a laptop screen (about 1440 × 900) without scrolling (owner, 8.4b). Desktop: one
@@ -181,6 +181,10 @@ the current-employer case uses a generic title without the product name.
 Laundry machine KPI trees (Strategy, 2025) · Ordering tomorrow's meal for homecare users (UX/UI, 2025) ·
 Music learning at home and on the go (Strategy, 2025). Media: tone-on-tone pebble check, lemon ribbon
 stripes, moon on viridian.
+
+After Step 8.5 (owner): 6 projects, newest year first (jiyoung.work portfolio, FinViz AI, Milo, then the three
+above), up to 3 cards a row, in Deep dive only. Highlights shows just the projects marked "Show in Highlights"
+(the 3 AI projects) as the same cards. Case page "More work": 3 cards to a row at most. About has no side projects list.
 
 ## 8. About page (/about), redesigned Dec 2026
 

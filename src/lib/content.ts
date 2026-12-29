@@ -206,6 +206,10 @@ export type SideProject = {
   link: string | null;
   media: "pebble-check" | "ribbon" | "moon";
   image: ContentImage;
+  /** Short status shown as a Tag, e.g. "Live". */
+  status: string | null;
+  /** Listed on the home page in Highlights too (owner, after 8.5). */
+  highlight: boolean;
 };
 
 export async function getSideProjects(): Promise<SideProject[]> {
@@ -219,7 +223,8 @@ async function getSideProjectsCached(version: string): Promise<SideProject[]> {
   const all = await reader().collections.sideProjects.all();
   return Promise.all(
     all
-    .toSorted((a, b) => a.entry.order - b.entry.order)
+    // Latest first (owner, after 8.5): newest year first, then the editor's order within a year.
+    .toSorted((a, b) => b.entry.year - a.entry.year || a.entry.order - b.entry.order)
     .map(async ({ slug, entry }) => ({
       slug,
       title: entry.title,
@@ -229,6 +234,8 @@ async function getSideProjectsCached(version: string): Promise<SideProject[]> {
       link: entry.link,
       media: entry.media,
       image: await image(entry.image),
+      status: entry.status || null,
+      highlight: entry.highlight,
     })),
   );
 }

@@ -204,7 +204,7 @@ export default config({
       format: { data: "yaml" },
       schema: {
         title: fields.slug({ name: { label: "Title", ...required } }),
-        order: fields.integer({ label: "Order", description: "1 = first card.", validation: { isRequired: true, min: 1 } }),
+        order: fields.integer({ label: "Order", description: "Order within a year: cards show the newest year first, then 1, 2, 3…", validation: { isRequired: true, min: 1 } }),
         year: fields.integer({ label: "Year", validation: { isRequired: true } }),
         category: fields.text({ label: "Category", description: "Shown next to the year, e.g. Strategy or UX/UI.", ...required }),
         description: fields.text({ label: "Description", multiline: true, ...required }),
@@ -220,6 +220,14 @@ export default config({
           defaultValue: "pebble-check",
         }),
         image: imageWithAlt("Image", "side-projects"),
+        status: fields.text({
+          label: "Status",
+          description: "Optional. A short status shown as a tag, e.g. Live or Concept, Maven course 2025.",
+        }),
+        highlight: fields.checkbox({
+          label: "Show in Highlights",
+          description: "Also list this project on the home page in Highlights (name, one line, status). Deep dive shows every project as a card.",
+        }),
       },
     }),
   },
@@ -294,7 +302,7 @@ export default config({
           }),
           { label: "What I do", description: "Skills: a plain list on About, quiet label tags on the home page.", itemLabel: (props) => props.fields.label.value },
         ),
-        cv: fields.url({ label: "CV link", description: "\"CV\" and \"View my CV\" are hidden until this is set." }),
+        cv: fields.url({ label: "CV link", description: "Path to the PDF in public/cv/, e.g. /cv/cv-jiyoung-son.pdf. \"Download CV\" (under Experience) opens it in a new tab and stays hidden until it is set." }),
         experience: fields.array(
           fields.object({
             role: fields.text({ label: "Role", ...required }),
@@ -303,7 +311,7 @@ export default config({
             dates: fields.text({ label: "Dates", description: "Display text, e.g. Dec 2025 – Current.", ...required }),
             logo: fields.image({
               label: "Company logo",
-              description: "Optional. Shown at 28px; its alt text is the company name. Until it exists, a placeholder with the initial.",
+              description: "Optional. Shown at 28px next to the company name, so it is decorative (empty alt). SVG, or PNG/WebP at 56px. Until it exists, a placeholder with the initial.",
               directory: "public/images/logos",
               publicPath: "/images/logos/",
             }),

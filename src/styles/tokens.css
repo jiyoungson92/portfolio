@@ -173,6 +173,7 @@
   --motion-movement-easing: var(--motion-easing-spring);
   --radius-control: var(--radius-pill); /** Small interactive controls such as buttons: pill (fully rounded ends) */
   --radius-container: var(--radius-lg); /** Large containers such as cards */
+  --radius-logo: var(--radius-sm); /** Corners of a company logo next to an Experience entry (owner, after 8.5: 4px). */
   --shadow-floating: var(--shadow-md); /** Floating surfaces. Not used by the header pill since spec v3 (no shadow). */
   --size-control-min-height-sm: var(--size-32); /** Minimum touch target for small controls */
   --size-control-min-height-compact: var(--size-40); /** Items in the header pill on pointer screens (spec v3: 40px). Touch screens use md. TEMPORARY. */

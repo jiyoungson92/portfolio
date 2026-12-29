@@ -5,6 +5,7 @@ import { Shape } from "@/components/Shape";
 import { Text } from "@/components/Text";
 import { getAbout, getContact, getHowIWork, paragraphs, type ExperienceEntry } from "@/lib/content";
 import { ContactEmail } from "../contact-email";
+import { CvLink } from "../cv-link";
 import { ContentImageView } from "../content-image";
 import { container, dividedSection, plainList, sections, split, splitContent, splitHeading, textLink } from "../layout-classes";
 
@@ -34,12 +35,12 @@ function SplitSection({ id, title, first = false, aside, children }: { id: strin
   );
 }
 
-/** Company logo at 28px; until the owner's file exists, the company's initial in a neutral circle (decorative). */
+/** Company logo at 28px, decorative next to the company name (alt=""); until the file exists, the initial in a neutral circle. */
 function Logo({ entry }: { entry: ExperienceEntry }) {
   if (entry.logo) {
     // Plain <img>: content images have no stored dimensions yet (gaps.md).
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={entry.logo} alt={entry.company} className="block flex-none size-size-logo object-contain" />;
+    return <img src={entry.logo} alt="" className="block flex-none size-size-logo rounded-radius-logo object-contain" />;
   }
   return (
     <span aria-hidden="true" className="flex flex-none items-center justify-center size-size-logo rounded-radius-control bg-color-background-subtle">
@@ -47,15 +48,6 @@ function Logo({ entry }: { entry: ExperienceEntry }) {
         {entry.company.charAt(0)}
       </Text>
     </span>
-  );
-}
-
-function CvLink({ href, children }: { href: string | null; children: string }) {
-  if (!href) return null; // Hidden until the CV link is set in the editor (gaps.md).
-  return (
-    <a href={href} className={`self-start ${textLink}`}>
-      {children}
-    </a>
   );
 }
 
@@ -113,13 +105,6 @@ export default async function About() {
                       </a>
                     </Text>
                   </li>
-                  {about.cv && (
-                    <li>
-                      <Text as="span">
-                        <CvLink href={about.cv}>CV</CvLink>
-                      </Text>
-                    </li>
-                  )}
                 </ul>
               </div>
             </>
@@ -154,9 +139,7 @@ export default async function About() {
           id="experience-title"
           title="Experience"
           aside={
-            <Text as="span">
-              <CvLink href={about.cv}>View my CV</CvLink>
-            </Text>
+            <CvLink href={about.cv} className="self-start" />
           }
         >
           <ul className={`${plainList} flex flex-col`}>

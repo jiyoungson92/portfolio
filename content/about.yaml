@@ -33,43 +33,43 @@ whatIDo:
     shape: leaf
   - label: Design to code with AI
     shape: sun
-cv: null
+cv: /cv/cv-jiyoung-son.pdf
 experience:
   - role: Senior Digital Product Designer
     company: KONE
     city: Espoo
     dates: Dec 2025 – Current
-    logo: null
+    logo: /images/logos/kone.webp
   - role: Lead Designer
     company: Foundation Clinic
     city: Helsinki
     dates: Oct – Nov 2025
-    logo: null
+    logo: /images/logos/foundation-clinic.webp
   - role: Senior Designer, Experience Design
     company: Nordkapp
     city: Helsinki
     dates: Jun 2022 – Jul 2025
-    logo: null
+    logo: /images/logos/nordkapp.svg
   - role: Product Designer
     company: Nordkapp
     city: Helsinki
     dates: Aug 2021 – Jun 2022
-    logo: null
+    logo: /images/logos/nordkapp.svg
   - role: UX Designer
     company: HERE Technologies
     city: Tampere
     dates: Jan – Aug 2021
-    logo: null
+    logo: /images/logos/here.webp
   - role: Designer
     company: Finnair
     city: Vantaa
     dates: Sep 2018 – Dec 2020
-    logo: null
+    logo: /images/logos/finnair.webp
   - role: Design Trainee
     company: KONE
     city: Espoo
     dates: May – Aug 2018
-    logo: null
+    logo: /images/logos/kone.webp
 outsideWork:
   - text: >-
       I started playing tennis to connect with my dad, who has played for over 40 years. Now it's one of my
@@ -92,5 +92,5 @@ outsideWork:
       image: null
       alt: '[placeholder] Learning Finnish'
 portrait:
-  image: null
-  alt: '[placeholder] Portrait'
+  image: /images/about/portrait.webp
+  alt: Portrait of Jiyoung Son

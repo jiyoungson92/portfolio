@@ -23,11 +23,11 @@ const OPTION_TEXT: Record<"selected" | "default", string> = {
   default: "text-reading-controller-option-text-default hover:text-reading-controller-option-text-hover",
 };
 // The sand pill is half the switch wide and moves between the halves (both options get the same width).
-const INDICATOR_POSITION: Record<ReadingMode, string> = { highlights: "left-[0]", deep: "left-1/2" };
+const INDICATOR_POSITION: Record<ReadingMode, string> = { deep: "left-[0]", highlights: "left-1/2" };
 
 /**
- * The reading switch: one control, shared by every page, with two options, **Highlights** (the case
- * summaries on the home cards) and **Deep dive** (short cards that link to the full case pages).
+ * The reading switch: one control, shared by every page, with two options, **Deep dive** (short cards that
+ * link to the full case pages; first and the default) and **Highlights** (the case summaries on the home cards).
  * A radio group: Tab reaches the selected option, the arrow keys move and select. The selected option
  * sits on a sand pill that slides between the two (no movement under reduced motion).
  *

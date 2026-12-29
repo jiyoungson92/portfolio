@@ -9,10 +9,16 @@ export type ButtonProps = ComponentPropsWithRef<"button"> & {
   variant?: ButtonVariant;
   /** Size and minimum touch target: md = 44px, sm = 32px. Default: "md". */
   size?: ButtonSize;
-  /** Native button type. Default: "button", so it never submits a form by accident. */
+  /** Native button type. Default: "button", so it never submits a form by accident. Ignored in link mode. */
   type?: "button" | "submit" | "reset";
-  /** Native disabled state. Disabled buttons are skipped by Tab. Default: false. */
+  /** Native disabled state. Disabled buttons are skipped by Tab. Default: false. Ignored in link mode: a link has no disabled state. */
   disabled?: boolean;
+  /** Link mode: with an `href` the Button renders a link (`<a href>`) with the same look, e.g. a CV that opens in a new tab. */
+  href?: string;
+  /** Link mode only: where the link opens, e.g. "_blank" for a new tab (pair it with `rel="noopener"`). */
+  target?: string;
+  /** Link mode only: the link relation, e.g. "noopener". */
+  rel?: string;
 };
 
 // Tailwind classes from tokens/component/button.json (docs/tokens.md → Tailwind).
@@ -40,23 +46,23 @@ const SIZE: Record<ButtonSize, string> = {
 const VARIANT: Record<ButtonVariant, string> = {
   primary:
     "bg-button-primary-background-default border-button-primary-background-default text-button-primary-text-default " +
-    "enabled:hover:bg-button-primary-background-hover enabled:hover:border-button-primary-background-hover " +
+    "not-disabled:hover:bg-button-primary-background-hover not-disabled:hover:border-button-primary-background-hover " +
     "disabled:bg-button-primary-background-disabled disabled:border-button-primary-background-disabled disabled:text-button-primary-text-disabled",
   secondary:
     "bg-button-secondary-background-default border-button-secondary-border-default text-button-secondary-text-default " +
-    "enabled:hover:bg-button-secondary-background-hover enabled:hover:border-button-secondary-border-hover enabled:hover:text-button-secondary-text-hover " +
+    "not-disabled:hover:bg-button-secondary-background-hover not-disabled:hover:border-button-secondary-border-hover not-disabled:hover:text-button-secondary-text-hover " +
     "disabled:border-button-secondary-border-disabled disabled:text-button-secondary-text-disabled",
   // Text: no fill or visible border (the transparent border keeps the size of the other variants), underlined label.
   text:
     "bg-transparent border-transparent underline text-button-text-text-default " +
-    "enabled:hover:text-button-text-text-hover disabled:text-button-text-text-disabled",
+    "not-disabled:hover:text-button-text-text-hover disabled:text-button-text-text-disabled",
   // Text on dark surfaces (color.background.accent, e.g. the hero lake): surface label, lemon on hover. No disabled look (owner, 8.3b).
   "text-inverse":
-    "bg-transparent border-transparent underline text-button-text-inverse-text-default enabled:hover:text-button-text-inverse-text-hover",
+    "bg-transparent border-transparent underline text-button-text-inverse-text-default not-disabled:hover:text-button-text-inverse-text-hover",
 };
 
 /**
- * A native `<button>` that triggers an action on the current page.
+ * A native `<button>` that triggers an action on the current page, or, with `href`, a link (`<a>`) with the same look.
  * Variants: **primary** (filled), **secondary** (outlined), **text** (underlined label, no fill or border) and
  * **text-inverse** (the text button on a dark accent surface: surface label, lemon on hover, surface focus ring).
  * Sizes: **md** (min 44px) and **sm** (min 32px).
@@ -65,7 +71,11 @@ const VARIANT: Record<ButtonVariant, string> = {
  * Use **text** for a quiet action inside running content, e.g. "Ask about me" at the end of a case.
  * Use **text-inverse** only on `color.background.accent` (ultramarine), e.g. "Ask about me" on the hero lake.
  *
- * **Don't use when** the click navigates to another page or URL. Use a link (`<a>` / `next/link`) instead.
+ * With **`href`** (link mode) it renders `<a href>` in the same variants and sizes, for a link that should stand out as a
+ * button, e.g. "Download CV" opening the CV in a new tab. A link has no disabled state.
+ *
+ * **Don't use when** the click navigates and should read as running text: use a text link (`<a>` / `next/link`).
+ * Don't use link mode for pages inside the site that need client navigation (it is a plain `<a>`, not `next/link`).
  * Don't use `sm` for main touch targets on mobile; `md` meets the 44px minimum.
  * Don't use **text-inverse** on light backgrounds (its label would fail contrast) or for an action that can be disabled (it has no disabled look).
  *
@@ -74,18 +84,11 @@ const VARIANT: Record<ButtonVariant, string> = {
  *
  * @import import { Button } from "@/components/Button";
  */
-export function Button({
-  variant = "primary",
-  size = "md",
-  type = "button",
-  className,
-  ...rest
-}: ButtonProps) {
-  return (
-    <button
-      type={type}
-      className={cx(BASE, FOCUS_RING[variant], SIZE[size], VARIANT[variant], className)}
-      {...rest}
-    />
-  );
+export function Button({ variant = "primary", size = "md", type = "button", disabled, href, target, rel, className, ...rest }: ButtonProps) {
+  const classes = cx(BASE, FOCUS_RING[variant], SIZE[size], VARIANT[variant], className);
+  if (href !== undefined) {
+    // Link mode: the same look on an <a>. Button-only props (type, disabled) are dropped; the rest are shared attributes.
+    return <a href={href} target={target} rel={rel} className={classes} {...(rest as ComponentPropsWithRef<"a">)} />;
+  }
+  return <button type={type} disabled={disabled} className={classes} {...rest} />;
 }

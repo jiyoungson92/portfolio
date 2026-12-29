@@ -13,7 +13,7 @@ import type { WorkIntro } from "@/lib/content";
 import { groupByYear, moreWork, type CaseSummary } from "@/lib/work";
 import { HighlightVisual } from "./case-visuals";
 import { ContentImageView } from "./content-image";
-import { cardGridSmall, focusRing, plainList, textLink, timelineDot, timelineLabel, timelineRailLine } from "./layout-classes";
+import { cardGridLarge, focusRing, plainList, textLink, timelineDot, timelineLabel, timelineRailLine } from "./layout-classes";
 
 // Work lists that follow the reading switch (design/prototype-spec.md §4–5).
 // One timeline with every case; Selected cases are large cards inside it, the others thin rows.
@@ -299,12 +299,12 @@ export function WorkList({ cases: all }: { cases: CaseSummary[] }) {
   );
 }
 
-/** Case page "More work": 3 other cases, featured first. Titles link to public case pages. */
+/** Case page "More work": 3 other cases, featured first, 3 to a row at most (owner, after 8.5). Titles link to public case pages. */
 export function MoreWork({ cases, currentSlug }: { cases: CaseSummary[]; currentSlug: string }) {
   const shown = moreWork(cases, currentSlug);
   if (shown.length === 0) return <Text tone="secondary">More cases are on the way.</Text>;
   return (
-    <ul className={`${cardGridSmall} ${plainList}`}>
+    <ul className={`${cardGridLarge} ${plainList}`}>
       {shown.map((c, i) => (
         <Card as="li" key={c.slug} media={<CaseMedia c={c} index={i + 1} />}>
           <CaseTitle c={c} level={3} linked />

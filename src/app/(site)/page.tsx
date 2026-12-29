@@ -10,7 +10,8 @@ import { AskTrigger } from "./ask";
 import { ContactEmail } from "./contact-email";
 import { ContentImageView } from "./content-image";
 import { HeroComposition } from "./hero-composition";
-import { cardGridSmall, container, dividedSection, plainList, sections, textLink } from "./layout-classes";
+import { ModeGate, SideProjectsGate } from "./reading-bits";
+import { cardGridLarge, container, dividedSection, plainList, sections, textLink } from "./layout-classes";
 import { WorkIntroText, WorkList } from "./work-bits";
 
 // Home (design/prototype-spec.md §1). Content comes from content/ (docs/content.md).
@@ -38,6 +39,34 @@ function SideMedia({ project, index }: { project: SideProject; index: number }) 
   );
 }
 
+/** Side project cards: shape or image, title, "category, year", description and status tag. */
+function SideProjectCards({ projects }: { projects: SideProject[] }) {
+  return (
+    <ul className={`${cardGridLarge} ${plainList}`}>
+      {projects.map((p, i) => (
+        <Card as="li" key={p.slug} media={<SideMedia project={p} index={i} />}>
+          <Heading level={3} size="small">
+            {p.link ? (
+              <a href={p.link} className={textLink}>
+                {p.title}
+              </a>
+            ) : (
+              p.title
+            )}
+          </Heading>
+          <Text tone="secondary" size="sm">
+            {p.category}, {p.year}
+          </Text>
+          {paragraphs(p.description).map((t) => (
+            <Text key={t}>{t}</Text>
+          ))}
+          {p.status && <Tag className="self-start">{p.status}</Tag>}
+        </Card>
+      ))}
+    </ul>
+  );
+}
+
 export default async function Home() {
   const [hero, cases, workIntro, sideProjects, homeHowIWork, about, contact] = await Promise.all([
     getHero(),
@@ -48,6 +77,7 @@ export default async function Home() {
     getAbout(),
     getContact(),
   ]);
+  const highlighted = sideProjects.filter((p) => p.highlight);
 
   return (
     <main>
@@ -81,34 +111,23 @@ export default async function Home() {
           </div>
         </section>
 
-        <section id="side-projects" aria-labelledby="side-title" className={container}>
-          <div className="flex flex-col gap-layout-card-gap">
-            <Heading id="side-title" level={2} size="section">
-              Side projects
-            </Heading>
-            <ul className={`${cardGridSmall} ${plainList}`}>
-              {sideProjects.map((p, i) => (
-                <Card as="li" key={p.slug} media={<SideMedia project={p} index={i} />}>
-                  <Heading level={3} size="small">
-                    {p.link ? (
-                      <a href={p.link} className={textLink}>
-                        {p.title}
-                      </a>
-                    ) : (
-                      p.title
-                    )}
-                  </Heading>
-                  <Text tone="secondary" size="sm">
-                    {p.category}, {p.year}
-                  </Text>
-                  {paragraphs(p.description).map((t) => (
-                    <Text key={t}>{t}</Text>
-                  ))}
-                </Card>
-              ))}
-            </ul>
-          </div>
-        </section>
+        {/* Side projects (owner, after 8.5): cards, 3 to a row at most. Deep dive shows every project;
+            Highlights, the brief one-pager, only the ones marked "Show in Highlights". */}
+        <SideProjectsGate highlighted={highlighted.length > 0}>
+          <section id="side-projects" aria-labelledby="side-title" className={container}>
+            <div className="flex flex-col gap-layout-card-gap">
+              <Heading id="side-title" level={2} size="section">
+                Side projects
+              </Heading>
+              <ModeGate mode="deep">
+                <SideProjectCards projects={sideProjects} />
+              </ModeGate>
+              <ModeGate mode="highlights">
+                <SideProjectCards projects={highlighted} />
+              </ModeGate>
+            </div>
+          </section>
+        </SideProjectsGate>
 
         <section id="how-i-work" aria-labelledby="how-title" className={`${container} ${dividedSection}`}>
           <div className="flex flex-col gap-layout-card-gap">

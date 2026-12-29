@@ -1772,6 +1772,57 @@
       "code": "Semantic variable font/letter-spacing/caps (new after 8.4b)",
       "figma": "Not created yet",
       "reason": "After Step 8.4b (owner: letter spacing for small labels in capitals): code changed first; the Figma Library is synced in a later step (no Figma MCP calls)."
+    },
+    {
+      "id": "v5-reading-controller-order",
+      "compared": false,
+      "code": "ReadingController: Deep dive first and selected by default, Highlights second",
+      "figma": "Highlights first and selected, Deep dive second",
+      "reason": "After Step 8.5 (owner: Deep dive first and default): code changed first; the Figma Library is synced in a later step (no Figma MCP calls). Remove when the Figma ReadingController and SiteHeader examples are updated."
+    },
+    {
+      "id": "v5-semantic-radius-logo",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "radius/logo"
+      },
+      "code": "Semantic variable radius/logo (new after 8.5)",
+      "figma": "Not created yet",
+      "reason": "After Step 8.5 (owner: 4px corners on the company logos): code changed first; the Figma Library is synced in a later step (no Figma MCP calls). Remove when the variable exists in Figma."
+    },
+    {
+      "id": "v5-button-link-href",
+      "match": {
+        "type": "prop-code-only",
+        "component": "Button",
+        "prop": "href"
+      },
+      "code": "Button.href (link mode, new after 8.5)",
+      "figma": "Not represented",
+      "reason": "After Step 8.5 (owner: /add-component Button link, for the CV button): link mode renders the same look on an <a>; code changed first and the Figma Library is synced in a later step (no Figma MCP calls). In Figma a link button may stay the same component with no extra property."
+    },
+    {
+      "id": "v5-button-link-target",
+      "match": {
+        "type": "prop-code-only",
+        "component": "Button",
+        "prop": "target"
+      },
+      "code": "Button.target (link mode, new after 8.5)",
+      "figma": "Not represented",
+      "reason": "After Step 8.5 (owner: /add-component Button link, for the CV button): link mode renders the same look on an <a>; code changed first and the Figma Library is synced in a later step (no Figma MCP calls). In Figma a link button may stay the same component with no extra property."
+    },
+    {
+      "id": "v5-button-link-rel",
+      "match": {
+        "type": "prop-code-only",
+        "component": "Button",
+        "prop": "rel"
+      },
+      "code": "Button.rel (link mode, new after 8.5)",
+      "figma": "Not represented",
+      "reason": "After Step 8.5 (owner: /add-component Button link, for the CV button): link mode renders the same look on an <a>; code changed first and the Figma Library is synced in a later step (no Figma MCP calls). In Figma a link button may stay the same component with no extra property."
     }
   ]
 }

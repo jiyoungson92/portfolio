@@ -1,0 +1,14 @@
+title: Milo
+order: 3
+year: 2025
+category: Concept
+description: >-
+  An AI personal coach that combines your workout plans, classes and sports events with health data from your own
+  device, like heart-rate variability (HRV), into daily advice and planning through an LLM.
+link: null
+media: pebble-check
+image:
+  image: null
+  alt: '[placeholder] Milo image'
+status: Concept, Maven course 2025
+highlight: true
