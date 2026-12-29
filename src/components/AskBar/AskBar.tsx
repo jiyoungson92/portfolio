@@ -124,6 +124,23 @@ function flipTiming() {
   };
 }
 
+/**
+ * Slides an element open or shut under the bar (its height, and the stack gap above it) while it fades, so the page
+ * below moves with it instead of jumping (owner: natural, not sudden). Returns the animation.
+ */
+function slide(el: HTMLElement, open: boolean, duration: number, easing: string) {
+  const height = el.getBoundingClientRect().height;
+  const gap = parseFloat(getComputedStyle(el.parentElement ?? el).rowGap) || 0;
+  const shut = { height: "0", marginTop: `${-gap}px`, opacity: 0, overflow: "hidden" };
+  const full = { height: `${height}px`, marginTop: "0", opacity: 1, overflow: "hidden" };
+  return el.animate(open ? [shut, full] : [full, shut], { duration, easing, fill: open ? "none" : "forwards" });
+}
+
+/** Fades the element in (true) or out, over `duration`. */
+function fade(el: HTMLElement | null | undefined, show: boolean, duration: number, easing: string) {
+  return el?.animate({ opacity: show ? [0, 1] : [1, 0] }, { duration, easing, fill: show ? "none" : "forwards" });
+}
+
 /** "a", "a or b", "a, b or c": the button's accessible name lists every word. */
 function spoken(words: string[]) {
   return words.length < 2 ? (words[0] ?? "") : `${words.slice(0, -1).join(", ")} or ${words[words.length - 1]}`;
@@ -265,6 +282,9 @@ export function AskBar({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const barRef = useRef<HTMLFormElement>(null);
   const sendIconRef = useRef<HTMLSpanElement>(null);
+  const chipsRef = useRef<HTMLUListElement>(null);
+  // The pill comes back from a fold: its content fades in instead of appearing at once.
+  const unfolded = useRef(false);
   const turning = useRef<Animation | null>(null);
   // A question was handed on (onAsk): focus has gone to the dialog, so leaving the bar doesn't fold it until focus comes back.
   const handedOff = useRef(false);
@@ -318,8 +338,14 @@ export function AskBar({
     // The send arrow turns half round while the bar shrinks, pointing back the way it goes (owner, Ask redesign).
     turning.current?.cancel();
     turning.current = sendIconRef.current?.animate([{ transform: "none" }, { transform: "rotate(0.5turn)" }], { duration, easing, fill: "forwards" }) ?? null;
+    // The suggestions slide shut and the field's text fades, so only the pill's surface is left to become the pill.
+    const extras = [chipsRef.current && slide(chipsRef.current, false, duration, easing), fade(inputRef.current, false, duration / 2, easing)];
+    shrink.addEventListener("cancel", () => extras.forEach((x) => x?.cancel()));
     collapsing.current = true;
-    shrink.finished.then(done, () => {});
+    shrink.finished.then(() => {
+      unfolded.current = true;
+      done();
+    }, () => {});
   }
 
   // Opening: focus the field, caret after any question, and stretch from the button's width to the bar's.
@@ -334,6 +360,17 @@ export function AskBar({
     const { duration, easing } = expandTiming();
     const to = bar.getBoundingClientRect().width;
     running.current = bar.animate([{ width: `${fromWidth.current}px` }, { width: `${to}px` }], { duration, easing });
+    // The suggestions slide open under it and the field's text fades in, instead of appearing at once.
+    if (chipsRef.current) slide(chipsRef.current, true, duration, easing);
+    fade(inputRef.current, true, duration, easing);
+  }, [expanded]);
+
+  // Back to the pill after a fold: its words fade in over the second half of the fold's timing.
+  useLayoutEffect(() => {
+    if (expanded || !unfolded.current) return;
+    unfolded.current = false;
+    const { duration, easing } = expandTiming();
+    triggerRef.current?.querySelectorAll<HTMLElement>(":scope > :not(svg)").forEach((el) => fade(el, true, duration / 2, easing));
   }, [expanded]);
 
   // Closed with Escape: focus goes back to the button.
@@ -388,7 +425,8 @@ export function AskBar({
   }
 
   return (
-    <div className={cx("flex flex-col items-start gap-ask-bar-stack-gap", className)} onKeyDown={onKeyDown} onBlur={onBlur} onFocus={() => (handedOff.current = false)}>
+    // data-expanded: the page can tell the bar is open (the home hero holds its shapes still meanwhile).
+    <div data-expanded={expanded || undefined} className={cx("flex flex-col items-start gap-ask-bar-stack-gap", className)} onKeyDown={onKeyDown} onBlur={onBlur} onFocus={() => (handedOff.current = false)}>
       {expanded ? (
         <form ref={barRef} className={cx(BAR, "w-full")} onSubmit={onSubmit}>
           <Shape name="moon" color="color.shape.1" className="flex-none size-ask-bar-icon-size" />
@@ -426,7 +464,7 @@ export function AskBar({
       )}
 
       {expanded && messages.length === 0 && suggestions.length > 0 ? (
-        <ul aria-label="Suggested questions" className="flex flex-wrap gap-ask-bar-gap list-none m-[0] p-[0]">
+        <ul ref={chipsRef} aria-label="Suggested questions" className="flex flex-wrap gap-ask-bar-gap list-none m-[0] p-[0]">
           {suggestions.map((s) => (
             <li key={s}>
               <button type="button" className={CHIP} onClick={() => ask(s)}>
