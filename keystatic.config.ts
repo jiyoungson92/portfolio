@@ -325,7 +325,7 @@ export default config({
           }),
           { label: "Outside of work", description: "4 cards (2 × 2).", itemLabel: (props) => props.fields.text.value.slice(0, 40) },
         ),
-        portrait: imageWithAlt("Portrait", "about", "Cut to a pebble on the top band (Shape image mode), cropped to fill and centered. A lemon pebble until it is set."),
+        portrait: imageWithAlt("Portrait", "about", "Pebble-shaped on the top band."),
       },
     }),
   },

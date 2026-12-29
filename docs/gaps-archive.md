@@ -9,7 +9,6 @@ Resolved items and past check results moved out of `gaps.md` (Step 5). Open ques
 | CV link (8.3c) | Owner (8.5): the CV PDF is in `public/cv/cv-jiyoung-son.pdf` (text-based, no phone or address) and `about.cv` points to it. |
 | Side projects order (after 8.5) | Owner: jiyoung.work portfolio, FinViz AI, Milo, Laundry machine KPI trees, Ordering tomorrow's meal, Music learning (order 1–6; newest year first). "This portfolio" renamed "jiyoung.work portfolio". |
 | Logo visual height (8.5) | Owner (after 8.5): the logos are fine; the Foundation Clinic mark is shrunk to 40px inside its 56px white tile, and every logo gets 4px corners (new `radius.logo` → `radius.sm`). |
-| About portrait mask (8.3c) | Owner (after 8.5): `/add-component Shape image`; the portrait is the photo cut to the pebble on the band. |
 | CV as a button (8.5) | Owner (after 8.5): `/add-component Button link`; "CV (PDF) ↗" is a secondary `sm` Button in link mode, new tab. |
 | Company logos (8.3c) | Owner (8.5): logos in `public/images/logos/` (Nordkapp SVG; the others 56px WebP, 2× the 28px slot). Decorative next to the company name: `alt=""`. |
 

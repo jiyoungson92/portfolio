@@ -8,7 +8,7 @@ The shape language: abstract, nature-inspired cut-paper forms used as decoration
 - One silhouette per shape. Each shape must read at **16px** and at **400px** (see the `Sizes` and `Large` stories).
 - **Ribbon only at 24px height or more.** It is wide (320 × 100), so at 16px it reads as a thin line; there is no separate small version.
 - **Flat color only.** No outlines, no shadows. Colors come only from the `color.shape.*` tokens (via the `shape.color.*` component tokens); the SVG fill is `currentColor`.
-- **Decorative only.** Shapes and patterns are always `aria-hidden` and never carry meaning on their own. Put meaning in text. The one exception is Shape's image mode (a photo cut to a shape, e.g. the About portrait): the photo is content, so it is an image with alt text (owner, after 8.5).
+- **Decorative only.** Shapes and patterns are always `aria-hidden` and never carry meaning on their own. Put meaning in text.
 
 ## Composition rules
 

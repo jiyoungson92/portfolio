@@ -1823,17 +1823,6 @@
       "code": "Button.rel (link mode, new after 8.5)",
       "figma": "Not represented",
       "reason": "After Step 8.5 (owner: /add-component Button link, for the CV button): link mode renders the same look on an <a>; code changed first and the Figma Library is synced in a later step (no Figma MCP calls). In Figma a link button may stay the same component with no extra property."
-    },
-    {
-      "id": "v5-shape-image-prop",
-      "match": {
-        "type": "prop-code-only",
-        "component": "Shape",
-        "prop": "image"
-      },
-      "code": "Shape.image (image mode: a photo clipped to the shape, new after 8.5)",
-      "figma": "Not represented",
-      "reason": "After Step 8.5 (owner: /add-component Shape image, for the About portrait): code changed first; the Figma Library is synced in a later step (no Figma MCP calls). In Figma a photo fill on the shape vector would match it."
     }
   ]
 }
