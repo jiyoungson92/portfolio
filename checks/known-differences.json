@@ -1724,6 +1724,39 @@
       "code": "layout.hero.span.media = {column.7} (the composition behind the full-width headline)",
       "figma": "alias column/5",
       "reason": "Hero recomposition (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "id": "home-measure-26",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "measure/26"
+      },
+      "code": "Primitive variable measure/26 (26em, new)",
+      "figma": "Not created yet",
+      "reason": "Hero follow-up (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "id": "home-layout-hero-measure",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/measure"
+      },
+      "code": "Semantic variable layout/hero/measure (new)",
+      "figma": "Not created yet",
+      "reason": "Hero follow-up (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "id": "home-size-icon-lg",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "size/icon/lg"
+      },
+      "code": "Semantic variable size/icon/lg (new)",
+      "figma": "Not created yet",
+      "reason": "Hero follow-up (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
     }
   ]
 }

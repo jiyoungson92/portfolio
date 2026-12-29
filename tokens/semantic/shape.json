@@ -40,6 +40,10 @@
       "md": {
         "$value": "{size.20}",
         "$description": "Small inline icons (close, send, chat). TEMPORARY."
+      },
+      "lg": {
+        "$value": "{size.40}",
+        "$description": "A large hand-drawn icon that is a control's only content, e.g. the hero arrow to Work. TEMPORARY."
       }
     },
     "marker": {

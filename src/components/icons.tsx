@@ -60,15 +60,6 @@ export function ArrowRightIcon(props: IconProps) {
   );
 }
 
-/** Arrow down: "jump further down this page", e.g. the hero link to the Work section. */
-export function ArrowDownIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <path d="M10 4v12M5 11l5 5 5-5" />
-    </Icon>
-  );
-}
-
 /** Chat bubble. */
 export function ChatIcon(props: IconProps) {
   return (

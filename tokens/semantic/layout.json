@@ -87,13 +87,13 @@
         "lake": {
           "$description": "Strong: the large lemon form behind the headline",
           "left": {
-            "$value": "{percent.12}"
+            "$value": "{percent.6}"
           },
           "top": {
             "$value": "{percent.3-8}"
           },
           "width": {
-            "$value": "{percent.78}"
+            "$value": "{percent.88}"
           },
           "rotate": {
             "$value": "{angle.0}"
@@ -117,10 +117,10 @@
         "pebble": {
           "$description": "Medium: the ultramarine pebble on the lake's lower right edge",
           "left": {
-            "$value": "{percent.65}"
+            "$value": "{percent.66}"
           },
           "top": {
-            "$value": "{percent.52}"
+            "$value": "{percent.66}"
           },
           "width": {
             "$value": "{percent.28}"
@@ -129,6 +129,10 @@
             "$value": "{angle.neg-12}"
           }
         }
+      },
+      "measure": {
+        "$value": "{measure.26}",
+        "$description": "Widest the hero supporting line gets: narrower than a lead paragraph, so it reads as a short column under the headline (owner, after 8.5)"
       }
     },
     "band": {

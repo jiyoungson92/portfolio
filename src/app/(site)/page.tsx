@@ -5,11 +5,11 @@ import { Pattern } from "@/components/Pattern";
 import { Shape } from "@/components/Shape";
 import { Tag } from "@/components/Tag";
 import { Text } from "@/components/Text";
-import { ArrowDownIcon } from "@/components/icons";
 import { getAbout, getCaseSummaries, getContact, getHero, getHomeHowIWork, getSideProjects, getWorkIntro, paragraphs, type SideProject } from "@/lib/content";
 import { AskTrigger } from "./ask";
 import { ContactEmail } from "./contact-email";
 import { ContentImageView } from "./content-image";
+import { HandDrawnArrowDown } from "./hero-arrow";
 import { HeroComposition } from "./hero-composition";
 import { ModeGate, SideProjectsGate } from "./reading-bits";
 import { cardGridLarge, container, dividedSection, focusRing, plainList, sections, textLink } from "./layout-classes";
@@ -92,16 +92,16 @@ export default async function Home() {
             <Heading id="hero-title" level={1} size="hero">
               {hero.headline}
             </Heading>
-            <Text size="lg" tone="secondary" className="max-w-layout-measure-lead">
+            <Text size="lg" tone="secondary" className="max-w-layout-hero-measure">
               {hero.supportingLine}
             </Text>
             <AskTrigger />
             <a
               href="#work"
               aria-label="Go to Work"
-              className={`flex items-center justify-center size-size-control-min-height-md rounded-radius-control text-color-text-secondary hover:text-color-interactive-hover ${focusRing}`}
+              className={`flex items-center justify-center min-w-size-control-min-height-md min-h-size-control-min-height-md rounded-radius-control text-shape-color-2 hover:text-color-interactive-hover transition-colors duration-(--motion-interaction-duration) ease-motion-interaction-easing ${focusRing}`}
             >
-              <ArrowDownIcon />
+              <HandDrawnArrowDown />
             </a>
           </div>
           <div className="col-span-(--layout-grid-columns) breakpoint-desktop:col-span-(--layout-hero-span-media) breakpoint-desktop:-col-end-1 breakpoint-desktop:row-start-1 flex justify-center">

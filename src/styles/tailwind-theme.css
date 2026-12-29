@@ -64,6 +64,7 @@
   --spacing-percent-80: var(--percent-80);
   --spacing-percent-88: var(--percent-88);
   --spacing-percent-3-8: var(--percent-3-8);
+  --spacing-measure-26: var(--measure-26);
   --spacing-measure-34: var(--measure-34);
   --spacing-measure-40: var(--measure-40);
   --aspect-ratio-16-9: var(--ratio-16-9);
@@ -109,6 +110,7 @@
   --spacing-size-control-min-height-md: var(--size-control-min-height-md);
   --spacing-size-icon-sm: var(--size-icon-sm);
   --spacing-size-icon-md: var(--size-icon-md);
+  --spacing-size-icon-lg: var(--size-icon-lg);
   --spacing-size-marker: var(--size-marker);
   --spacing-size-marker-lg: var(--size-marker-lg);
   --spacing-size-logo: var(--size-logo);
@@ -220,6 +222,7 @@
   --spacing-layout-hero-shape-pebble-left: var(--layout-hero-shape-pebble-left);
   --spacing-layout-hero-shape-pebble-top: var(--layout-hero-shape-pebble-top);
   --spacing-layout-hero-shape-pebble-width: var(--layout-hero-shape-pebble-width);
+  --spacing-layout-hero-measure: var(--layout-hero-measure);
   --spacing-layout-band-height: var(--layout-band-height);
   --spacing-layout-band-portrait-width: var(--layout-band-portrait-width);
   --spacing-layout-split-sticky-top: var(--layout-split-sticky-top);

@@ -38,6 +38,7 @@
   --angle-20: 20deg;
   --angle-24: 24deg;
   --angle-neg-12: -12deg;
+  --measure-26: 26em;
   --measure-34: 34em;
   --measure-40: 40em;
   --ratio-16-9: 16 / 9;
@@ -180,6 +181,7 @@
   --size-control-min-height-md: var(--size-44); /** Minimum touch target for medium controls */
   --size-icon-sm: var(--size-16); /** Icons beside a small label, e.g. the shape in a Tag. TEMPORARY. */
   --size-icon-md: var(--size-20); /** Small inline icons (close, send, chat). TEMPORARY. */
+  --size-icon-lg: var(--size-40); /** A large hand-drawn icon that is a control's only content, e.g. the hero arrow to Work. TEMPORARY. */
   --size-marker: var(--size-8); /** Small dot marking a position, e.g. timeline rows. TEMPORARY. */
   --size-marker-lg: var(--size-20); /** Larger marker for milestones, e.g. the lemon pebble of a Selected case on the timeline. TEMPORARY. */
   --size-logo: var(--size-28); /** Company logo next to an Experience entry (spec v3 §8: 28px). */
@@ -242,18 +244,19 @@
   --layout-hero-span-text: var(--column-7); /** Unused since the hero recomposition (owner, after 8.5): the headline spans the full grid. Kept because the Figma Library has it; remove at the next Figma sync. */
   --layout-hero-span-media: var(--column-7); /** Hero composition columns, from breakpoint.desktop: the right side of the grid, behind the headline (owner, after 8.5) */
   --layout-hero-frame-max-width: var(--size-560); /** Below breakpoint.desktop the square composition frame is at most this wide; from breakpoint.desktop it fills its columns (owner, after 8.5) */
-  --layout-hero-shape-lake-left: var(--percent-12);
+  --layout-hero-shape-lake-left: var(--percent-6);
   --layout-hero-shape-lake-top: var(--percent-3-8);
-  --layout-hero-shape-lake-width: var(--percent-78);
+  --layout-hero-shape-lake-width: var(--percent-88);
   --layout-hero-shape-lake-rotate: var(--angle-0);
   --layout-hero-shape-sun-left: var(--percent-3-8);
   --layout-hero-shape-sun-top: var(--percent-66);
   --layout-hero-shape-sun-width: var(--percent-20);
   --layout-hero-shape-sun-rotate: var(--angle-12);
-  --layout-hero-shape-pebble-left: var(--percent-65);
-  --layout-hero-shape-pebble-top: var(--percent-52);
+  --layout-hero-shape-pebble-left: var(--percent-66);
+  --layout-hero-shape-pebble-top: var(--percent-66);
   --layout-hero-shape-pebble-width: var(--percent-28);
   --layout-hero-shape-pebble-rotate: var(--angle-neg-12);
+  --layout-hero-measure: var(--measure-26); /** Widest the hero supporting line gets: narrower than a lead paragraph, so it reads as a short column under the headline (owner, after 8.5) */
   --layout-band-height: var(--size-fluid-300-480); /** Band height: ~300px on a phone, 480px on wide screens (spec: 340 → 480, mobile ~300). TEMPORARY. */
   --layout-band-portrait-width: var(--size-fluid-120-280); /** Pebble-shaped portrait on the band's right. TEMPORARY. */
   --layout-split-span-heading: var(--column-4); /** Heading columns */
