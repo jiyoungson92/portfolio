@@ -76,12 +76,6 @@
           "$description": "Hero composition columns, from breakpoint.desktop: the right side of the grid, behind the headline (owner, after 8.5)"
         }
       },
-      "frame": {
-        "max-width": {
-          "$value": "{size.560}",
-          "$description": "Below breakpoint.desktop the square composition frame is at most this wide; from breakpoint.desktop it fills its columns (owner, after 8.5)"
-        }
-      },
       "shape": {
         "$description": "Hero shapes, placed and sized in % of the frame width so the composition scales as one unit. Three shapes with clear strong / medium / weak weight (owner, after 8.5).",
         "lake": {
@@ -138,6 +132,26 @@
         "height": {
           "$value": "{size.20}",
           "$description": "Height of the wavy ribbon line (Pattern ribbon-line) under one headline word (owner, after 8.5). TEMPORARY."
+        }
+      },
+      "mobile": {
+        "$description": "Below breakpoint.desktop (owner, after 8.5): only the lake, large behind the text, placed in % of the text block (left and width of its width, top of its height) so it takes no space of its own; the sun sits small above the headline.",
+        "lake": {
+          "left": {
+            "$value": "{percent.12}"
+          },
+          "top": {
+            "$value": "{percent.6}"
+          },
+          "width": {
+            "$value": "{percent.140}"
+          }
+        },
+        "sun": {
+          "width": {
+            "$value": "{size.44}",
+            "$description": "The sun above the headline; also its touch target (it is the pause button). TEMPORARY."
+          }
         }
       }
     },

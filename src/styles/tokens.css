@@ -32,6 +32,7 @@
   --percent-78: 78%;
   --percent-80: 80%;
   --percent-88: 88%;
+  --percent-140: 140%;
   --percent-3-8: 3.8%;
   --angle-0: 0deg;
   --angle-12: 12deg;
@@ -243,7 +244,6 @@
   --layout-grid-columns: var(--column-12); /** Columns of the page grid (from breakpoint.desktop up) */
   --layout-hero-span-text: var(--column-7); /** Unused since the hero recomposition (owner, after 8.5): the headline spans the full grid. Kept because the Figma Library has it; remove at the next Figma sync. */
   --layout-hero-span-media: var(--column-7); /** Hero composition columns, from breakpoint.desktop: the right side of the grid, behind the headline (owner, after 8.5) */
-  --layout-hero-frame-max-width: var(--size-560); /** Below breakpoint.desktop the square composition frame is at most this wide; from breakpoint.desktop it fills its columns (owner, after 8.5) */
   --layout-hero-shape-lake-left: var(--percent-6);
   --layout-hero-shape-lake-top: var(--percent-3-8);
   --layout-hero-shape-lake-width: var(--percent-88);
@@ -258,6 +258,10 @@
   --layout-hero-shape-pebble-rotate: var(--angle-neg-12);
   --layout-hero-measure: var(--measure-26); /** Widest the hero supporting line gets: narrower than a lead paragraph, so it reads as a short column under the headline (owner, after 8.5) */
   --layout-hero-underline-height: var(--size-20); /** Height of the wavy ribbon line (Pattern ribbon-line) under one headline word (owner, after 8.5). TEMPORARY. */
+  --layout-hero-mobile-lake-left: var(--percent-12);
+  --layout-hero-mobile-lake-top: var(--percent-6);
+  --layout-hero-mobile-lake-width: var(--percent-140);
+  --layout-hero-mobile-sun-width: var(--size-44); /** The sun above the headline; also its touch target (it is the pause button). TEMPORARY. */
   --layout-band-height: var(--size-fluid-300-480); /** Band height: ~300px on a phone, 480px on wide screens (spec: 340 → 480, mobile ~300). TEMPORARY. */
   --layout-band-portrait-width: var(--size-fluid-120-280); /** Pebble-shaped portrait on the band's right. TEMPORARY. */
   --layout-split-span-heading: var(--column-4); /** Heading columns */

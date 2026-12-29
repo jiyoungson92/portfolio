@@ -904,17 +904,6 @@
       "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
     },
     {
-      "id": "v3b-semantic-layout-hero-frame-max-width",
-      "match": {
-        "type": "variable-code-only",
-        "collection": "Semantic",
-        "variable": "layout/hero/frame/max-width"
-      },
-      "code": "Semantic variable layout/hero/frame/max-width (new in 8.3b)",
-      "figma": "Not created yet",
-      "reason": "Step 8.3b (home page visual design): code changed first; the Figma Library is synced in a later step (no Figma MCP calls in 8.3b)."
-    },
-    {
       "id": "v3b-semantic-layout-hero-shape-lake-left",
       "match": {
         "type": "variable-code-only",
@@ -1766,6 +1755,61 @@
         "variable": "layout/hero/underline/height"
       },
       "code": "Semantic variable layout/hero/underline/height (new)",
+      "figma": "Not created yet",
+      "reason": "Hero follow-up (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "id": "home-layout-hero-mobile-lake-left",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/mobile/lake/left"
+      },
+      "code": "Semantic variable layout/hero/mobile/lake/left (new)",
+      "figma": "Not created yet",
+      "reason": "Hero follow-up (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "id": "home-layout-hero-mobile-lake-top",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/mobile/lake/top"
+      },
+      "code": "Semantic variable layout/hero/mobile/lake/top (new)",
+      "figma": "Not created yet",
+      "reason": "Hero follow-up (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "id": "home-layout-hero-mobile-lake-width",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/mobile/lake/width"
+      },
+      "code": "Semantic variable layout/hero/mobile/lake/width (new)",
+      "figma": "Not created yet",
+      "reason": "Hero follow-up (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "id": "home-layout-hero-mobile-sun-width",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/mobile/sun/width"
+      },
+      "code": "Semantic variable layout/hero/mobile/sun/width (new)",
+      "figma": "Not created yet",
+      "reason": "Hero follow-up (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "id": "home-percent-140",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "percent/140"
+      },
+      "code": "Primitive variable percent/140 (new: the mobile hero lake, wider than its text block)",
       "figma": "Not created yet",
       "reason": "Hero follow-up (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
     }

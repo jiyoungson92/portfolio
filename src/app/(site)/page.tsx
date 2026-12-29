@@ -10,7 +10,7 @@ import { AskTrigger } from "./ask";
 import { ContactEmail } from "./contact-email";
 import { ContentImageView } from "./content-image";
 import { HandDrawnArrowDown } from "./hero-arrow";
-import { HeroComposition } from "./hero-composition";
+import { HeroComposition, HeroSun } from "./hero-composition";
 import { ModeGate, SideProjectsGate } from "./reading-bits";
 import { cardGridLarge, container, dividedSection, focusRing, plainList, sections, textLink } from "./layout-classes";
 import { WorkIntroText, WorkList } from "./work-bits";
@@ -112,13 +112,16 @@ export default async function Home() {
             arrow to Work under it on the left; from breakpoint.desktop the shapes sit in the same grid row on the right,
             behind the text. The text column lets clicks through to the sun button except on its own content.
             No eyebrow on screen (owner); content/hero.yaml keeps the value. */}
-        <section aria-labelledby="hero-title" className={`${container} grid grid-cols-layout-grid-columns gap-layout-card-gap pt-layout-section-gap`}>
-          <div className="relative z-10 col-span-(--layout-grid-columns) breakpoint-desktop:col-start-1 breakpoint-desktop:row-start-1 flex flex-col items-start gap-space-stack-md pointer-events-none [&>*]:pointer-events-auto">
+        <section aria-labelledby="hero-title" className={`${container} grid grid-cols-layout-grid-columns gap-layout-card-gap pt-layout-section-gap overflow-x-clip`}>
+          <div className="relative z-10 col-span-(--layout-grid-columns) col-start-1 row-start-1 flex flex-col items-start gap-space-stack-md pointer-events-none [&>*]:pointer-events-auto">
+            <HeroSun place="inline" />
             {/* A little more room under the headline than between the items below it (owner, after 8.5). */}
             <Heading id="hero-title" level={1} size="hero" className="mb-space-stack-md">
               <HeroHeadline text={hero.headline} />
             </Heading>
-            <Text size="lg" tone="secondary" className="max-w-layout-hero-measure">
+            {/* Below breakpoint.desktop the lake sits behind this text, where the muted tone falls under 4.5:1 (3.91:1 on lemon),
+                so it takes the primary text color there. */}
+            <Text size="lg" tone="secondary" className="max-w-layout-hero-measure max-breakpoint-desktop:text-color-text-primary">
               {hero.supportingLine}
             </Text>
             <AskTrigger />
@@ -130,7 +133,7 @@ export default async function Home() {
               <HandDrawnArrowDown />
             </a>
           </div>
-          <div className="col-span-(--layout-grid-columns) breakpoint-desktop:col-span-(--layout-hero-span-media) breakpoint-desktop:-col-end-1 breakpoint-desktop:row-start-1 flex justify-center">
+          <div className="relative col-span-(--layout-grid-columns) max-breakpoint-desktop:col-start-1 breakpoint-desktop:col-span-(--layout-hero-span-media) breakpoint-desktop:-col-end-1 row-start-1 flex justify-center">
             <HeroComposition />
           </div>
         </section>

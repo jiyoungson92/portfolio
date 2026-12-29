@@ -10,8 +10,19 @@ import { useReducedMotion } from "./use-reduced-motion";
 // Decorative shapes wiggle on hover (mouse only). The sun turns slowly and is a real button that pauses and plays it
 // (WCAG 2.2.2); under prefers-reduced-motion it starts paused.
 
-/** The slowly turning sun: a toggle button. Until the user presses it, it follows prefers-reduced-motion. */
-function Sun() {
+/** Where the sun sits: in the desktop frame, or inline above the headline below breakpoint.desktop. */
+const SUN_PLACE = {
+  frame:
+    "absolute max-breakpoint-desktop:hidden left-layout-hero-shape-sun-left top-layout-hero-shape-sun-top w-layout-hero-shape-sun-width rotate-(--layout-hero-shape-sun-rotate)",
+  inline: "breakpoint-desktop:hidden w-layout-hero-mobile-sun-width",
+} as const;
+
+/**
+ * The slowly turning sun: a toggle button. Until the user presses it, it follows prefers-reduced-motion.
+ * Two are rendered (in the desktop frame and above the mobile headline) and only one is ever displayed, so assistive
+ * technology meets one button.
+ */
+export function HeroSun({ place }: { place: keyof typeof SUN_PLACE }) {
   const reduced = useReducedMotion();
   const [choice, setChoice] = useState<boolean | null>(null); // null: no choice yet
   const playing = choice ?? !reduced;
@@ -21,8 +32,8 @@ function Sun() {
       aria-label={playing ? "Pause the sun animation" : "Play the sun animation"}
       onClick={() => setChoice(!playing)}
       className={cx(
-        "absolute block left-layout-hero-shape-sun-left top-layout-hero-shape-sun-top w-layout-hero-shape-sun-width rotate-(--layout-hero-shape-sun-rotate)",
-        "p-[0] cursor-pointer rounded-radius-control",
+        "block p-[0] cursor-pointer rounded-radius-control",
+        SUN_PLACE[place],
         "outline-color-focus-ring focus-visible:outline-solid focus-visible:outline-(length:--focus-ring-width) focus-visible:outline-offset-(--focus-ring-offset)",
       )}
     >
@@ -48,20 +59,22 @@ function Placed({ slot, children }: { slot: string; children: ReactNode }) {
 const shapeFill = "block w-full h-auto";
 
 /**
- * The hero composition: three shapes with clear weight (owner, after 8.5): a large lemon lake, a medium ultramarine
- * pebble on its lower right edge and the small vermilion sun at its lower left edge. Below breakpoint.desktop the
- * frame is at most layout.hero.frame.max-width; from it the frame fills its grid columns behind the headline.
+ * The hero shapes (owner, after 8.5). From breakpoint.desktop: one square frame in its grid columns behind the
+ * headline, with three shapes of clear weight: a large lemon lake, a medium ultramarine pebble over its lower right
+ * edge and the small vermilion sun at its lower left edge. Below breakpoint.desktop: the frame covers the text block
+ * (it takes no space of its own) and holds only the lake, large behind the text; the sun is inline above the
+ * headline (`HeroSun place="inline"`) and the pebble is not shown.
  */
 export function HeroComposition() {
   return (
-    <div className="relative w-full max-breakpoint-desktop:max-w-layout-hero-frame-max-width aspect-square">
-      <Placed slot="left-layout-hero-shape-lake-left top-layout-hero-shape-lake-top w-layout-hero-shape-lake-width rotate-(--layout-hero-shape-lake-rotate)">
+    <div className="max-breakpoint-desktop:absolute max-breakpoint-desktop:inset-x-[0] max-breakpoint-desktop:inset-y-[0] breakpoint-desktop:relative breakpoint-desktop:w-full breakpoint-desktop:aspect-square">
+      <Placed slot="left-layout-hero-mobile-lake-left top-layout-hero-mobile-lake-top w-layout-hero-mobile-lake-width breakpoint-desktop:left-layout-hero-shape-lake-left breakpoint-desktop:top-layout-hero-shape-lake-top breakpoint-desktop:w-layout-hero-shape-lake-width rotate-(--layout-hero-shape-lake-rotate)">
         <Shape name="lake" color="color.shape.3" playful className={shapeFill} />
       </Placed>
-      <Placed slot="left-layout-hero-shape-pebble-left top-layout-hero-shape-pebble-top w-layout-hero-shape-pebble-width rotate-(--layout-hero-shape-pebble-rotate)">
+      <Placed slot="max-breakpoint-desktop:hidden left-layout-hero-shape-pebble-left top-layout-hero-shape-pebble-top w-layout-hero-shape-pebble-width rotate-(--layout-hero-shape-pebble-rotate)">
         <Shape name="pebble" color="color.shape.1" playful className={shapeFill} />
       </Placed>
-      <Sun />
+      <HeroSun place="frame" />
     </div>
   );
 }
