@@ -85,7 +85,7 @@ function HeroHeadline({ text }: { text: string }) {
       <span className="relative inline-block">
         {UNDERLINED_WORD}
         <span aria-hidden="true" className="absolute inset-x-[0] top-full h-layout-hero-underline-height motion-safe:animate-hero-underline">
-          <Pattern motif="ribbon-line" foreground="color.shape.1" seed={5} />
+          <Pattern motif="ribbon-line" foreground="color.shape.1" background="none" seed={5} />
         </span>
       </span>
       {text.slice(end)}

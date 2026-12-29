@@ -115,7 +115,7 @@ Decorative seeded pattern that fills its container. Rules: `docs/shapes.md`.
 | --- | --- | --- | --- |
 | `motif` | `"ribbon" \| "pebble" \| "ribbon-line"` | **required** | One motif per pattern. `ribbon-line` (owner, 8.4a): one continuous wavy stripe for a thin band of fixed height; a wider container shows more of the wave, never a stretched one |
 | `foreground` | shape color or `"color.background.page"` | `"color.shape.1"` | Motif color |
-| `background` | shape color or `"color.background.page"` | `"color.background.page"` | Paper by default |
+| `background` | shape color, `"color.background.page"` or `"none"` | `"color.background.page"` | Paper by default. `"none"` (owner, after 8.5): no background, only the motif is drawn, so the surface behind it shows through (the hero underline over the lake) |
 | `seed` | `number` | `1` | Same seed → same pattern |
 | `playful` | `boolean` | `false` | Each pebble wiggles on hover; off under reduced motion |
 

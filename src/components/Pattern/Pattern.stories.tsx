@@ -1,8 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { expect } from "storybook/test";
 import { SHAPE_COLORS } from "../Shape/colors";
 import { Pattern } from "./Pattern";
 
 const COLORS = [...SHAPE_COLORS, "color.background.page"] as const;
+const BACKGROUNDS = [...COLORS, "none"] as const;
 
 // Frame heights are multiples of a spacing token: no class until layout tokens exist (docs/decisions.md).
 
@@ -13,7 +15,7 @@ const meta = {
   argTypes: {
     motif: { control: "inline-radio", options: ["ribbon", "pebble", "ribbon-line"] },
     foreground: { control: "select", options: COLORS },
-    background: { control: "select", options: COLORS },
+    background: { control: "select", options: BACKGROUNDS },
     seed: { control: { type: "number", min: 1, step: 1 } },
   },
   render: (args) => (
@@ -53,6 +55,26 @@ export const RibbonLine: Story = {
       ))}
     </div>
   ),
+};
+
+/**
+ * No background (`background="none"`): only the wave is drawn, so the surface behind it shows through. Here a ribbon
+ * line in ultramarine over a lemon surface, as under the hero headline word over the lake.
+ */
+export const RibbonLineNoBackground: Story = {
+  args: { motif: "ribbon-line", foreground: "color.shape.1", background: "none", seed: 5 },
+  render: (args) => (
+    <div className="p-space-6 bg-shape-color-3">
+      <div className="w-size-320 h-size-20">
+        <Pattern {...args} />
+      </div>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const svg = canvasElement.querySelector("svg");
+    await expect(svg).not.toBeNull();
+    await expect(svg?.querySelector("rect")).toBeNull();
+  },
 };
 
 /** Ribbon line in every shape color, and a different seed for each. */
