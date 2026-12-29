@@ -46,10 +46,10 @@ const INPUT =
 
 // A short, thin ribbon line (Pattern ribbon-line) under the dialog title, an accent rather than a rule (owner, Ask redesign; the one above the suggestions
 // went once the sand tray marked that edge).
-// Decorative, so hidden from assistive technology; viridian, like the line that ends a case story (owner: not the moon's ultramarine).
+// Decorative, so hidden from assistive technology; vermilion (owner), like the hero sun.
 const DIVIDER = (
   <div aria-hidden="true" className="flex-none w-full max-w-ask-chat-divider-max-width h-ask-chat-divider-height">
-    <Pattern motif="ribbon-line" foreground="color.shape.4" background="none" seed={3} />
+    <Pattern motif="ribbon-line" foreground="color.shape.2" background="none" seed={3} />
   </div>
 );
 
