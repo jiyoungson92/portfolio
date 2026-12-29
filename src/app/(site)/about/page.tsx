@@ -106,10 +106,8 @@ export default async function About() {
                     </Text>
                   </li>
                   {about.cv && (
-                    <li>
-                      <Text as="span">
-                        <CvLink href={about.cv} />
-                      </Text>
+                    <li className="pt-space-stack-xs">
+                      <CvLink href={about.cv} />
                     </li>
                   )}
                 </ul>
@@ -146,9 +144,7 @@ export default async function About() {
           id="experience-title"
           title="Experience"
           aside={
-            <Text as="span">
-              <CvLink href={about.cv} className="self-start" />
-            </Text>
+            <CvLink href={about.cv} className="self-start" />
           }
         >
           <ul className={`${plainList} flex flex-col`}>

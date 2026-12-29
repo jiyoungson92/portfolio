@@ -176,9 +176,7 @@ export default async function Home() {
                 </a>
               </Text>
               {about.cv && (
-                <Text size="lg" as="span">
-                  <CvLink href={about.cv} />
-                </Text>
+                <CvLink href={about.cv} className="self-center" />
               )}
             </div>
           </div>

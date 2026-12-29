@@ -11,11 +11,15 @@ Import with the alias: `import { Button } from "@/components/Button";`
 | --- | --- | --- | --- |
 | `variant` | `"primary" \| "secondary" \| "text" \| "text-inverse"` | `"primary"` | Filled / outlined / underlined label without fill or visible border / the same text button on a dark accent surface (`color.background.accent`, e.g. the hero lake): surface label, lemon on hover, surface focus ring, no disabled look |
 | `size` | `"sm" \| "md"` | `"md"` | Touch target: md by default, sm for dense layouts (minimum heights: `docs/accessibility.md`) |
-| `type` | `"button" \| "submit" \| "reset"` | `"button"` | Never submits a form by accident |
-| `disabled` | `boolean` | `false` | Native attribute |
+| `type` | `"button" \| "submit" \| "reset"` | `"button"` | Never submits a form by accident. Ignored in link mode |
+| `disabled` | `boolean` | `false` | Native attribute. Ignored in link mode (a link has no disabled state) |
+| `href` | `string` | — | **Link mode** (owner, after 8.5): renders `<a href>` with the same variant and size look, e.g. the CV PDF. A plain `<a>`, not `next/link` |
+| `target`, `rel` | `string` | — | Link mode only, e.g. `target="_blank" rel="noopener"` for a new tab |
 | …rest | native `<button>` props | | `onClick`, `aria-*`, `className` (layout only), `ref` |
 
-States: default, hover, focus-visible, disabled (`docs/states.md`).
+States: default, hover, focus-visible, disabled (`docs/states.md`); link mode has default, hover and focus-visible. Hover uses `not-disabled:hover:` (`:hover:not(:disabled)`), which also matches links (Tailwind's `enabled:` matches form controls only).
+
+**Link mode in use:** "CV (PDF) ↗" (`src/app/(site)/cv-link.tsx`): secondary, `sm`, new tab; the ↗ is decorative and screen readers hear "(opens in a new tab)" (owner, after 8.5).
 
 ### Color token combinations (`button.{variant}.{property}.{state}`)
 
