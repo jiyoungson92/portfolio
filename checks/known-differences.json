@@ -1757,6 +1757,17 @@
       "code": "Semantic variable size/icon/lg (new)",
       "figma": "Not created yet",
       "reason": "Hero follow-up (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
+    },
+    {
+      "id": "home-layout-hero-underline-height",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/hero/underline/height"
+      },
+      "code": "Semantic variable layout/hero/underline/height (new)",
+      "figma": "Not created yet",
+      "reason": "Hero follow-up (owner, after 8.5): code changed first; the Figma Library is synced in a later step (Figma MCP budget)."
     }
   ]
 }

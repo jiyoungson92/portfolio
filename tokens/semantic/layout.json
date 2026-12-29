@@ -133,6 +133,12 @@
       "measure": {
         "$value": "{measure.26}",
         "$description": "Widest the hero supporting line gets: narrower than a lead paragraph, so it reads as a short column under the headline (owner, after 8.5)"
+      },
+      "underline": {
+        "height": {
+          "$value": "{size.20}",
+          "$description": "Height of the wavy ribbon line (Pattern ribbon-line) under one headline word (owner, after 8.5). TEMPORARY."
+        }
       }
     },
     "band": {

@@ -68,6 +68,31 @@ function SideProjectCards({ projects }: { projects: SideProject[] }) {
   );
 }
 
+/** The headline word that gets the wavy underline (owner, after 8.5). If the headline no longer has it, no underline. */
+const UNDERLINED_WORD = "complicated";
+
+/**
+ * The hero headline with a wavy ultramarine ribbon line (Pattern ribbon-line) under one word. The line reveals from
+ * the left once on load (motion-safe only) and is hidden from assistive technology, so the heading reads as plain text.
+ */
+function HeroHeadline({ text }: { text: string }) {
+  const at = text.indexOf(UNDERLINED_WORD);
+  if (at < 0) return text;
+  const end = at + UNDERLINED_WORD.length;
+  return (
+    <>
+      {text.slice(0, at)}
+      <span className="relative inline-block">
+        {UNDERLINED_WORD}
+        <span aria-hidden="true" className="absolute inset-x-[0] top-full h-layout-hero-underline-height motion-safe:animate-hero-underline">
+          <Pattern motif="ribbon-line" foreground="color.shape.1" seed={5} />
+        </span>
+      </span>
+      {text.slice(end)}
+    </>
+  );
+}
+
 export default async function Home() {
   const [hero, cases, workIntro, sideProjects, homeHowIWork, about, contact] = await Promise.all([
     getHero(),
@@ -90,7 +115,7 @@ export default async function Home() {
         <section aria-labelledby="hero-title" className={`${container} grid grid-cols-layout-grid-columns gap-layout-card-gap pt-layout-section-gap`}>
           <div className="relative z-10 col-span-(--layout-grid-columns) breakpoint-desktop:col-start-1 breakpoint-desktop:row-start-1 flex flex-col items-start gap-space-stack-md pointer-events-none [&>*]:pointer-events-auto">
             <Heading id="hero-title" level={1} size="hero">
-              {hero.headline}
+              <HeroHeadline text={hero.headline} />
             </Heading>
             <Text size="lg" tone="secondary" className="max-w-layout-hero-measure">
               {hero.supportingLine}

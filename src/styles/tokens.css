@@ -257,6 +257,7 @@
   --layout-hero-shape-pebble-width: var(--percent-28);
   --layout-hero-shape-pebble-rotate: var(--angle-neg-12);
   --layout-hero-measure: var(--measure-26); /** Widest the hero supporting line gets: narrower than a lead paragraph, so it reads as a short column under the headline (owner, after 8.5) */
+  --layout-hero-underline-height: var(--size-20); /** Height of the wavy ribbon line (Pattern ribbon-line) under one headline word (owner, after 8.5). TEMPORARY. */
   --layout-band-height: var(--size-fluid-300-480); /** Band height: ~300px on a phone, 480px on wide screens (spec: 340 → 480, mobile ~300). TEMPORARY. */
   --layout-band-portrait-width: var(--size-fluid-120-280); /** Pebble-shaped portrait on the band's right. TEMPORARY. */
   --layout-split-span-heading: var(--column-4); /** Heading columns */

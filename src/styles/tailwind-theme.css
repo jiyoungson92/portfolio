@@ -223,6 +223,7 @@
   --spacing-layout-hero-shape-pebble-top: var(--layout-hero-shape-pebble-top);
   --spacing-layout-hero-shape-pebble-width: var(--layout-hero-shape-pebble-width);
   --spacing-layout-hero-measure: var(--layout-hero-measure);
+  --spacing-layout-hero-underline-height: var(--layout-hero-underline-height);
   --spacing-layout-band-height: var(--layout-band-height);
   --spacing-layout-band-portrait-width: var(--layout-band-portrait-width);
   --spacing-layout-split-sticky-top: var(--layout-split-sticky-top);
