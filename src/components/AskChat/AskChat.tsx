@@ -127,8 +127,7 @@ export function AskChat({ suggestions = [], answer, initialMessages = [], initia
           ))}
         </ul>
       ) : null}
-      {/* data-morph-anchor: the dialog grows out of and shrinks onto this field, which looks like the AskBar. */}
-      <form data-morph-anchor="" className={COMPOSER} onSubmit={onSubmit}>
+      <form className={COMPOSER} onSubmit={onSubmit}>
         <Shape name="moon" color="color.shape.1" className="flex-none size-ask-chat-composer-icon-size" />
         <label htmlFor={inputId} className="sr-only">
           {inputLabel}
@@ -145,10 +144,7 @@ export function AskChat({ suggestions = [], answer, initialMessages = [], initia
           onKeyDown={onKeyDown}
         />
         <button type="submit" aria-label="Send" disabled={!draft.trim()} className={SEND}>
-          {/* data-morph-turn: Dialog turns it half round as the dialog shrinks back into where it came from. */}
-          <span data-morph-turn="" className="inline-flex">
-            <SendIcon />
-          </span>
+          <SendIcon />
         </button>
       </form>
     </div>

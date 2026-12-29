@@ -264,6 +264,8 @@ export function AskBar({
   const inputId = useId();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const barRef = useRef<HTMLFormElement>(null);
+  const sendIconRef = useRef<HTMLSpanElement>(null);
+  const turning = useRef<Animation | null>(null);
   // A question was handed on (onAsk): focus has gone to the dialog, so leaving the bar doesn't fold it until focus comes back.
   const handedOff = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -280,6 +282,8 @@ export function AskBar({
       // Asked to open while folding away (focus left for a headline word): stay open.
       running.current?.cancel();
       running.current = null;
+      turning.current?.cancel(); // The arrow turns back to point forward.
+      turning.current = null;
       collapsing.current = false;
     }
     if (!expanded) {
@@ -311,6 +315,9 @@ export function AskBar({
     running.current?.cancel();
     const shrink = bar.animate([{ width: `${bar.getBoundingClientRect().width}px` }, { width: `${fromWidth.current}px` }], { duration, easing, fill: "forwards" });
     running.current = shrink;
+    // The send arrow turns half round while the bar shrinks, pointing back the way it goes (owner, Ask redesign).
+    turning.current?.cancel();
+    turning.current = sendIconRef.current?.animate([{ transform: "none" }, { transform: "rotate(0.5turn)" }], { duration, easing, fill: "forwards" }) ?? null;
     collapsing.current = true;
     shrink.finished.then(done, () => {});
   }
@@ -401,7 +408,10 @@ export function AskBar({
             onKeyDown={onInputKeyDown}
           />
           <button type="submit" aria-label="Send" disabled={!draft.trim()} className={SEND}>
-            <SendIcon />
+            {/* Turns half round as the bar folds back into the pill (owner, Ask redesign). */}
+            <span ref={sendIconRef} className="inline-flex">
+              <SendIcon />
+            </span>
           </button>
         </form>
       ) : (
