@@ -22,20 +22,20 @@ visibility:
       image: /images/cases/sokos/cover.webp
       alt: "The renewed sokoshotels.fi front page on a laptop and a phone: \"Welcome, are you planning a trip?\" above the hotel search"
     summary:
-      outcome: The renewed sokoshotels.fi became Sokos Hotels' key sales channel, with 24% more bookings.
+      outcome: The renewed sokoshotels.fi became Sokos Hotels' key sales channel, with 20% more revenue.
       context: Sokoshotels.fi has long been the main sales hub for nearly 50 hotels, but its platform was out of date. As the sole UX/UI designer, I worked with the product team from vision to launch and beyond.
       metrics:
-        - value: +24%
-          label: bookings
-          description: More bookings through the renewed site
         - value: +20%
           label: revenue
           description: Revenue from the website, compared to 2023 with the old site
+        - value: +16%
+          label: rooms sold
+          description: Rooms sold compared to 2023 with the old site, raising the hotels' occupancy rate
         - value: +40%
           label: conversion rate
           description: Conversion rate on the new site
         - value: 4.5/5
-          label: customer effort score
+          label: ease of booking (customer rating)
           description: Customers found the information they needed to make a reservation
       award: Finalist, Grand One 2025, Best User Experience (Paras Käyttökokemus)
       keyDecision: Complex flows folded into one booking flow
