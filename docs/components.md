@@ -183,18 +183,47 @@ A two-option switch, **Deep dive** (default, first) / **Highlights** (spec v3 §
 | `closeLabel` | `string` | `"Close"` | |
 | `children` | `ReactNode` | | Mark the element to focus on open with `data-autofocus` |
 
-Native `<dialog>` with `showModal()`. Centered modal with `dialog.scrim` on wide screens, bottom sheet below the breakpoint. Focus returns to the opener on close. No animation.
+Native `<dialog>` with `showModal()`. Centered modal with `dialog.scrim` on wide screens, bottom sheet below the breakpoint. Focus returns to the opener on close. A 1px hairline border like the header pill and a display-font title (owner, Ask redesign). No animation.
 
 ## AskChat
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
 | `answer` | `(question: string) => string` | **required** | Canned answers for now (real chat: Step 8.6) |
-| `suggestions` | `string[]` | `[]` | Chips (secondary Buttons); clicking one asks it |
+| `suggestions` | `string[]` | `[]` | Chips (soft sand pills, `ask-chat.chip`); clicking one asks it |
 | `initialMessages` | `{ role, text }[]` | `[]` | Stories |
+| `initialDraft` | `string` | `""` | Starts the question field with this text (not sent), caret at the end |
 | `inputLabel` | `string` | `"Your question"` | Visually hidden label |
 
-Enter sends, Shift+Enter adds a line, Enter while an IME is composing never sends. The thread is a polite live region (`role="log"`). The question field carries `data-autofocus`.
+Enter sends, Shift+Enter adds a line, Enter while an IME is composing never sends. The thread is a polite live region (`role="log"`). The question field carries `data-autofocus` and grows with its text (`field-sizing: content`).
+
+## AskBar
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `answer` | `(question: string) => string` | **required** | Canned answers for now (real chat: Step 8.6) |
+| `suggestions` | `string[]` | `[]` | Chips under the open bar until the first question; clicking one asks it |
+| `label` | `ReactNode` | `"Ask about me"` | The text button the bar grows out of |
+| `placeholder` | `string` | `"Ask me anything"` | |
+| `inputLabel` | `string` | `"Your question"` | Visually hidden label |
+| `defaultExpanded` | `boolean` | `false` | Stories |
+| `initialMessages` | `{ role, text }[]` | `[]` | Stories |
+| `ref` | `Ref<AskBarHandle>` | | `expand(question?)`: opens it from outside with a question in the field (not sent), e.g. the hero words |
+| `className` | `string` | | Layout only; the open bar fills this element's width |
+
+Ask about me in the page flow (owner, Ask redesign): a `text` Button that stretches sideways into a bar, like a search button turning into a search field (`ask-bar.expand` → `motion.movement`, instant under reduced motion). The bar has the header pill's translucent surface, blur and 1px hairline, a `moon` Shape (`color.shape.1`) before the field and a primary send button; the focus ring goes around the whole bar (`focus-within`). Each question and its answer appear in one card under the bar and push the page down; suggestions show until the first question. Enter sends (never while an IME composes); Escape folds it back and focuses the button; leaving an empty bar folds it back. Used in the home hero through `AskInline` (`src/app/(site)/ask.tsx`), which also makes every `openAsk` on that page (the hero words) open the bar instead of the dialog.
+
+### Color token combinations (`ask-bar.*`)
+
+| Token | Created? | Why |
+| --- | --- | --- |
+| `background`, `border-color` | ✓ | The header pill's `background.translucent` and `border.hairline` |
+| `input.text` / `input.placeholder` | ✓ | `text.primary` / `text.secondary` (6.18:1 on surface) |
+| `chip.background`, `chip.text.default / hover` | ✓ | Sand pill, ink, ultramarine on hover (as AskChat's chips) |
+| `answer.background / border-color / text / label` | ✓ | Surface card with a subtle border, ink text, muted label |
+| `focus-ring.color` | ✓ | `focus.ring` |
+| `*.disabled` | ✗ | Nothing in the bar has its own disabled look; the send button is a Button |
+| `background.hover` / `border-color.hover` | ✗ | The bar itself is not a control; its parts carry the hover looks |
 
 ## Shared icons
 

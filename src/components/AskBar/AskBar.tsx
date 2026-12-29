@@ -1,0 +1,269 @@
+"use client";
+
+import { useEffect, useId, useImperativeHandle, useLayoutEffect, useRef, useState, type FocusEvent, type FormEvent, type KeyboardEvent, type ReactNode, type Ref } from "react";
+import type { AskMessage } from "../AskChat";
+import { Button } from "../Button";
+import { cx } from "../cx";
+import { ChatIcon, SendIcon } from "../icons";
+import { Shape } from "../Shape";
+
+/** Opens the bar from outside, e.g. a headline word that asks about itself. */
+export type AskBarHandle = {
+  /** Stretches the button into the bar (if it isn't open yet), puts `question` in the field (not sent) and focuses it. */
+  expand: (question?: string) => void;
+};
+
+export type AskBarProps = {
+  /** Returns the answer to a question. Canned answers for now; the real chat is Step 8.6. */
+  answer: (question: string) => string;
+  /** Suggested questions shown as chips under the open bar until the first question. Clicking one asks it. */
+  suggestions?: string[];
+  /** Label of the button the bar grows out of. Default: "Ask about me". */
+  label?: ReactNode;
+  /** Placeholder of the question field. Default: "Ask me anything". */
+  placeholder?: string;
+  /** Visually hidden label of the question field. Default: "Your question". */
+  inputLabel?: string;
+  /** Start open (stories). Default: false. */
+  defaultExpanded?: boolean;
+  /** Messages to start with (stories). Default: none. */
+  initialMessages?: AskMessage[];
+  /** `expand()` for opening it from outside. */
+  ref?: Ref<AskBarHandle>;
+  /** Extra classes (layout only). The open bar fills this element's width. */
+  className?: string;
+};
+
+// Tailwind classes from tokens/component/ask-bar.json (docs/tokens.md → Tailwind).
+const FOCUS =
+  "outline-ask-bar-focus-ring-color focus-visible:outline-solid focus-visible:outline-(length:--ask-bar-focus-ring-width) focus-visible:outline-offset-(--ask-bar-focus-ring-offset)";
+const BAR = cx(
+  "flex items-center gap-ask-bar-gap p-ask-bar-padding ps-ask-bar-padding-x rounded-ask-bar-radius overflow-hidden",
+  "bg-ask-bar-background backdrop-blur-ask-bar-backdrop-blur border-solid border-(length:--ask-bar-border-width) border-ask-bar-border-color",
+  "outline-ask-bar-focus-ring-color focus-within:outline-solid focus-within:outline-(length:--ask-bar-focus-ring-width) focus-within:outline-offset-(--ask-bar-focus-ring-offset)",
+);
+const INPUT =
+  "flex-1 min-w-[0] bg-transparent text-ask-bar-input-text placeholder:text-ask-bar-input-placeholder text-ask-bar-input-font-size outline-none";
+const CHIP = cx(
+  FOCUS,
+  "inline-flex items-center m-[0] min-h-ask-bar-chip-min-height px-ask-bar-chip-padding-x py-ask-bar-chip-padding-y rounded-ask-bar-chip-radius cursor-pointer text-left",
+  "bg-ask-bar-chip-background text-ask-bar-chip-text-default hover:text-ask-bar-chip-text-hover text-ask-bar-chip-font-size",
+  "transition-colors duration-(--motion-interaction-duration) ease-motion-interaction-easing",
+);
+const ANSWER =
+  "flex flex-col gap-ask-bar-answer-gap w-full m-[0] p-ask-bar-answer-padding rounded-ask-bar-answer-radius bg-ask-bar-answer-background border-solid border-(length:--ask-bar-border-width) border-ask-bar-answer-border-color text-ask-bar-answer-text text-ask-bar-answer-font-size-md";
+const LABEL = "text-ask-bar-answer-font-size-sm text-ask-bar-answer-label";
+
+/** Groups the thread into question + answer pairs: one card each. */
+function pairs(messages: AskMessage[]): [AskMessage | undefined, AskMessage | undefined][] {
+  const out: [AskMessage | undefined, AskMessage | undefined][] = [];
+  for (const m of messages) {
+    if (m.role === "question" || out.length === 0) out.push(m.role === "question" ? [m, undefined] : [undefined, m]);
+    else out[out.length - 1][1] = m;
+  }
+  return out;
+}
+
+const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/** Motion values from the tokens (ask-bar.expand.*), read when the bar starts to move. */
+function expandTiming() {
+  const style = getComputedStyle(document.documentElement);
+  const raw = style.getPropertyValue("--ask-bar-expand-duration").trim();
+  const duration = raw.endsWith("ms") ? parseFloat(raw) : parseFloat(raw) * 1000;
+  return { duration: Number.isFinite(duration) ? duration : 0, easing: style.getPropertyValue("--ask-bar-expand-easing").trim() || "ease" };
+}
+
+/**
+ * Ask about me, in the page: a text button that stretches sideways into an input bar, like a search button
+ * turning into a search field. The bar has the header pill's translucent look, a moon before the field and a
+ * send button. Suggested questions sit under it until the first question; each answer appears in a card under
+ * the bar and pushes the page down. Enter sends (never while an input method is composing). Escape folds it
+ * back into the button, and so does leaving it while it's empty. Under reduced motion it opens and closes
+ * instantly. New answers are announced politely to screen readers.
+ *
+ * **Use when** a page offers Ask about me in its own flow, such as the home hero.
+ *
+ * **Don't use when** Ask must open on top of the page from anywhere (use `AskChat` in a `Dialog`).
+ *
+ * @import import { AskBar } from "@/components/AskBar";
+ */
+export function AskBar({
+  answer,
+  suggestions = [],
+  label = "Ask about me",
+  placeholder = "Ask me anything",
+  inputLabel = "Your question",
+  defaultExpanded = false,
+  initialMessages = [],
+  ref,
+  className,
+}: AskBarProps) {
+  const [expanded, setExpanded] = useState(defaultExpanded);
+  const [messages, setMessages] = useState<AskMessage[]>(initialMessages);
+  const [draft, setDraft] = useState("");
+  const inputId = useId();
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const barRef = useRef<HTMLFormElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  // Width of the button when it was pressed: the bar starts and ends there.
+  const fromWidth = useRef(0);
+  const opening = useRef(false);
+  const focusTrigger = useRef(false);
+  const running = useRef<Animation | null>(null);
+  const collapsing = useRef(false);
+
+  function expand(question?: string) {
+    if (question !== undefined) setDraft(question);
+    if (collapsing.current) {
+      // Asked to open while folding away (focus left for a headline word): stay open.
+      running.current?.cancel();
+      running.current = null;
+      collapsing.current = false;
+    }
+    if (!expanded) {
+      fromWidth.current = triggerRef.current?.getBoundingClientRect().width ?? 0;
+      opening.current = true;
+      setExpanded(true);
+    } else {
+      const input = inputRef.current;
+      input?.focus();
+      // After React has put the question in the field.
+      requestAnimationFrame(() => input?.setSelectionRange(input.value.length, input.value.length));
+    }
+  }
+  useImperativeHandle(ref, () => ({ expand }));
+
+  /** Folds back into the button. `refocus`: give focus back to the button (Escape), not when focus left on its own. */
+  function collapse(refocus: boolean) {
+    const bar = barRef.current;
+    const done = () => {
+      running.current = null;
+      collapsing.current = false;
+      focusTrigger.current = refocus;
+      setExpanded(false);
+      setMessages([]);
+      setDraft("");
+    };
+    if (!bar || reducedMotion() || !fromWidth.current) return done();
+    const { duration, easing } = expandTiming();
+    running.current?.cancel();
+    const shrink = bar.animate([{ width: `${bar.getBoundingClientRect().width}px` }, { width: `${fromWidth.current}px` }], { duration, easing, fill: "forwards" });
+    running.current = shrink;
+    collapsing.current = true;
+    shrink.finished.then(done, () => {});
+  }
+
+  // Opening: focus the field, caret after any question, and stretch from the button's width to the bar's.
+  useLayoutEffect(() => {
+    if (!expanded || !opening.current) return;
+    opening.current = false;
+    const input = inputRef.current;
+    input?.focus();
+    input?.setSelectionRange(input.value.length, input.value.length);
+    const bar = barRef.current;
+    if (!bar || reducedMotion() || !fromWidth.current) return;
+    const { duration, easing } = expandTiming();
+    const to = bar.getBoundingClientRect().width;
+    running.current = bar.animate([{ width: `${fromWidth.current}px` }, { width: `${to}px` }], { duration, easing });
+  }, [expanded]);
+
+  // Closed with Escape: focus goes back to the button.
+  useEffect(() => {
+    if (!expanded && focusTrigger.current) {
+      focusTrigger.current = false;
+      triggerRef.current?.focus();
+    }
+  }, [expanded]);
+
+  function ask(question: string) {
+    const text = question.trim();
+    if (!text) return;
+    setMessages((m) => [...m, { role: "question", text }, { role: "answer", text: answer(text) }]);
+    setDraft("");
+    inputRef.current?.focus();
+  }
+
+  function onSubmit(event: FormEvent) {
+    event.preventDefault();
+    ask(draft);
+  }
+
+  function onInputKeyDown(event: KeyboardEvent<HTMLInputElement>) {
+    // isComposing (and keyCode 229 in older Safari) means an IME is still building the text: Enter confirms it, never sends.
+    if (event.key === "Enter" && (event.nativeEvent.isComposing || event.keyCode === 229)) event.preventDefault();
+  }
+
+  function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key === "Escape" && expanded) {
+      event.preventDefault();
+      collapse(true);
+    }
+  }
+
+  function onBlur(event: FocusEvent<HTMLDivElement>) {
+    // Leaving an empty bar folds it away; once there is a question or an answer it stays open.
+    if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
+    if (!draft.trim() && messages.length === 0) collapse(false);
+  }
+
+  return (
+    <div className={cx("flex flex-col items-start gap-ask-bar-stack-gap", className)} onKeyDown={onKeyDown} onBlur={onBlur}>
+      {expanded ? (
+        <form ref={barRef} className={cx(BAR, "w-full")} onSubmit={onSubmit}>
+          <Shape name="moon" color="color.shape.1" className="flex-none size-ask-bar-icon-size" />
+          <label htmlFor={inputId} className="sr-only">
+            {inputLabel}
+          </label>
+          <input
+            ref={inputRef}
+            id={inputId}
+            type="text"
+            autoComplete="off"
+            enterKeyHint="send"
+            value={draft}
+            placeholder={placeholder}
+            className={INPUT}
+            onChange={(event) => setDraft(event.target.value)}
+            onKeyDown={onInputKeyDown}
+          />
+          <Button type="submit" variant="primary" size="md" aria-label="Send" disabled={!draft.trim()} className="flex-none">
+            <SendIcon />
+          </Button>
+        </form>
+      ) : (
+        <Button ref={triggerRef} variant="text" onClick={() => expand()} className="gap-space-control-padding-y-md whitespace-nowrap">
+          <ChatIcon />
+          {label}
+        </Button>
+      )}
+
+      {expanded && messages.length === 0 && suggestions.length > 0 ? (
+        <ul aria-label="Suggested questions" className="flex flex-wrap gap-ask-bar-gap list-none m-[0] p-[0]">
+          {suggestions.map((s) => (
+            <li key={s}>
+              <button type="button" className={CHIP} onClick={() => ask(s)}>
+                {s}
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
+      {expanded ? (
+        // Always there while open, so screen readers already know the live region when the first answer arrives.
+        <div role="log" aria-live="polite" aria-label="Conversation" className="flex flex-col gap-ask-bar-stack-gap w-full">
+          {pairs(messages).map(([question, reply], i) => (
+            <div key={i} className={ANSWER}>
+              <p className="flex flex-col m-[0]">
+                <span className={LABEL}>You asked</span>
+                <span className="whitespace-pre-wrap">{question?.text}</span>
+              </p>
+              {reply ? <p className="m-[0] whitespace-pre-wrap">{reply.text}</p> : null}
+            </div>
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}

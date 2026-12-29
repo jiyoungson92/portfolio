@@ -4,7 +4,7 @@
  */
 
 /* Tailwind theme: tokens only (docs/tokens.md → Tailwind). Class = utility + token name, e.g. bg-color-background-page. */
-/* No theme namespace in Tailwind, use the variable shorthand: --angle-0, --angle-12, --angle-20, --angle-24, --angle-neg-12, --column-4, --column-5, --column-7, --column-8, --column-12, --motion-duration-tick, --motion-duration-short, --motion-duration-medium, --motion-duration-medium-long, --motion-duration-long, --motion-duration-ambient, --motion-scale-60, --motion-scale-120, --motion-interaction-duration, --motion-playful-wiggle-duration, --motion-playful-spin-duration, --motion-playful-rotate-duration, --motion-fold-duration, --motion-fold-scale, --motion-highlight-duration, --motion-movement-duration, --motion-swap-duration, --motion-swap-exit-duration, --motion-swap-stagger, --motion-swap-scale, --border-width-1, --border-width-2, --border-width-1-5, --border-width-default, --border-width-strong, --layout-grid-columns, --layout-hero-span-text, --layout-hero-span-media, --layout-hero-shape-lake-rotate, --layout-hero-shape-sun-rotate, --layout-hero-shape-pebble-rotate, --layout-hero-compact-lake-scale, --layout-split-span-heading, --layout-split-span-content, --focus-ring-width, --focus-ring-offset, --ask-chat-composer-border-width, --ask-chat-focus-ring-width, --ask-chat-focus-ring-offset, --button-border-width, --button-focus-ring-width, --button-focus-ring-offset, --button-transition-duration, --card-border-width, --dialog-border-width, --reading-controller-focus-ring-width, --reading-controller-focus-ring-offset, --reading-controller-transition-duration, --reading-controller-slide-transition-duration, --shape-wiggle-duration, --shape-spin-duration, --shape-rotate-duration, --site-header-border-width, --site-header-divider-border-width, --site-header-focus-ring-width, --site-header-focus-ring-offset, --site-header-transition-duration, --site-header-fold-duration, --site-header-fold-scale, --site-header-highlight-transition-duration, --site-header-menu-duration, --tag-border-width */
+/* No theme namespace in Tailwind, use the variable shorthand: --angle-0, --angle-12, --angle-20, --angle-24, --angle-neg-12, --column-4, --column-5, --column-7, --column-8, --column-12, --motion-duration-tick, --motion-duration-short, --motion-duration-medium, --motion-duration-medium-long, --motion-duration-long, --motion-duration-ambient, --motion-scale-60, --motion-scale-120, --motion-interaction-duration, --motion-playful-wiggle-duration, --motion-playful-spin-duration, --motion-playful-rotate-duration, --motion-fold-duration, --motion-fold-scale, --motion-highlight-duration, --motion-movement-duration, --motion-swap-duration, --motion-swap-exit-duration, --motion-swap-stagger, --motion-swap-scale, --border-width-1, --border-width-2, --border-width-1-5, --border-width-default, --border-width-strong, --layout-grid-columns, --layout-hero-span-text, --layout-hero-span-media, --layout-hero-shape-lake-rotate, --layout-hero-shape-sun-rotate, --layout-hero-shape-pebble-rotate, --layout-hero-compact-lake-scale, --layout-split-span-heading, --layout-split-span-content, --focus-ring-width, --focus-ring-offset, --ask-bar-border-width, --ask-bar-focus-ring-width, --ask-bar-focus-ring-offset, --ask-bar-expand-duration, --ask-chat-composer-border-width, --ask-chat-focus-ring-width, --ask-chat-focus-ring-offset, --button-border-width, --button-focus-ring-width, --button-focus-ring-offset, --button-transition-duration, --card-border-width, --dialog-border-width, --reading-controller-focus-ring-width, --reading-controller-focus-ring-offset, --reading-controller-transition-duration, --reading-controller-slide-transition-duration, --shape-wiggle-duration, --shape-spin-duration, --shape-rotate-duration, --site-header-border-width, --site-header-divider-border-width, --site-header-focus-ring-width, --site-header-focus-ring-offset, --site-header-transition-duration, --site-header-fold-duration, --site-header-fold-scale, --site-header-highlight-transition-duration, --site-header-menu-duration, --tag-border-width */
 @theme inline {
   --*: initial;
   --color-color-warm-50: var(--color-warm-50);
@@ -251,6 +251,37 @@
   --spacing-layout-divider-ribbon-height: var(--layout-divider-ribbon-height);
   --aspect-layout-aspect-media: var(--layout-aspect-media);
   --aspect-layout-aspect-media-feature: var(--layout-aspect-media-feature);
+  --color-ask-bar-background: var(--ask-bar-background);
+  --blur-ask-bar-backdrop-blur: var(--ask-bar-backdrop-blur);
+  --color-ask-bar-border-color: var(--ask-bar-border-color);
+  --radius-ask-bar-radius: var(--ask-bar-radius);
+  --spacing-ask-bar-padding: var(--ask-bar-padding);
+  --spacing-ask-bar-padding-x: var(--ask-bar-padding-x);
+  --spacing-ask-bar-gap: var(--ask-bar-gap);
+  --spacing-ask-bar-icon-size: var(--ask-bar-icon-size);
+  --spacing-ask-bar-stack-gap: var(--ask-bar-stack-gap);
+  --color-ask-bar-input-text: var(--ask-bar-input-text);
+  --color-ask-bar-input-placeholder: var(--ask-bar-input-placeholder);
+  --text-ask-bar-input-font-size: var(--ask-bar-input-font-size);
+  --color-ask-bar-chip-background: var(--ask-bar-chip-background);
+  --color-ask-bar-chip-text-default: var(--ask-bar-chip-text-default);
+  --color-ask-bar-chip-text-hover: var(--ask-bar-chip-text-hover);
+  --radius-ask-bar-chip-radius: var(--ask-bar-chip-radius);
+  --spacing-ask-bar-chip-padding-x: var(--ask-bar-chip-padding-x);
+  --spacing-ask-bar-chip-padding-y: var(--ask-bar-chip-padding-y);
+  --spacing-ask-bar-chip-min-height: var(--ask-bar-chip-min-height);
+  --text-ask-bar-chip-font-size: var(--ask-bar-chip-font-size);
+  --color-ask-bar-answer-background: var(--ask-bar-answer-background);
+  --color-ask-bar-answer-border-color: var(--ask-bar-answer-border-color);
+  --radius-ask-bar-answer-radius: var(--ask-bar-answer-radius);
+  --spacing-ask-bar-answer-padding: var(--ask-bar-answer-padding);
+  --spacing-ask-bar-answer-gap: var(--ask-bar-answer-gap);
+  --color-ask-bar-answer-text: var(--ask-bar-answer-text);
+  --color-ask-bar-answer-label: var(--ask-bar-answer-label);
+  --text-ask-bar-answer-font-size-md: var(--ask-bar-answer-font-size-md);
+  --text-ask-bar-answer-font-size-sm: var(--ask-bar-answer-font-size-sm);
+  --color-ask-bar-focus-ring-color: var(--ask-bar-focus-ring-color);
+  --ease-ask-bar-expand-easing: var(--ask-bar-expand-easing);
   --spacing-ask-chat-gap: var(--ask-chat-gap);
   --spacing-ask-chat-chips-gap: var(--ask-chat-chips-gap);
   --color-ask-chat-message-question-background: var(--ask-chat-message-question-background);
@@ -270,6 +301,13 @@
   --text-ask-chat-font-size-md: var(--ask-chat-font-size-md);
   --text-ask-chat-font-size-sm: var(--ask-chat-font-size-sm);
   --color-ask-chat-focus-ring-color: var(--ask-chat-focus-ring-color);
+  --color-ask-chat-chip-background: var(--ask-chat-chip-background);
+  --color-ask-chat-chip-text-default: var(--ask-chat-chip-text-default);
+  --color-ask-chat-chip-text-hover: var(--ask-chat-chip-text-hover);
+  --radius-ask-chat-chip-radius: var(--ask-chat-chip-radius);
+  --spacing-ask-chat-chip-padding-x: var(--ask-chat-chip-padding-x);
+  --spacing-ask-chat-chip-padding-y: var(--ask-chat-chip-padding-y);
+  --spacing-ask-chat-chip-min-height: var(--ask-chat-chip-min-height);
   --color-button-primary-background-default: var(--button-primary-background-default);
   --color-button-primary-background-hover: var(--button-primary-background-hover);
   --color-button-primary-background-disabled: var(--button-primary-background-disabled);
@@ -320,6 +358,10 @@
   --spacing-dialog-max-width: var(--dialog-max-width);
   --color-dialog-text-primary: var(--dialog-text-primary);
   --color-dialog-text-secondary: var(--dialog-text-secondary);
+  --font-dialog-title-font-family: var(--dialog-title-font-family);
+  --font-weight-dialog-title-font-weight: var(--dialog-title-font-weight);
+  --text-dialog-title-font-size: var(--dialog-title-font-size);
+  --leading-dialog-title-line-height: var(--dialog-title-line-height);
   --color-heading-color: var(--heading-color);
   --font-heading-font-family-hero: var(--heading-font-family-hero);
   --font-heading-font-family-page: var(--heading-font-family-page);

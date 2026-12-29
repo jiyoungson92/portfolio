@@ -10,11 +10,12 @@
       "$type": "color"
     },
     "border-color": {
-      "$value": "{color.border.strong}",
-      "$type": "color"
+      "$value": "{color.border.hairline}",
+      "$type": "color",
+      "$description": "1px hairline like the header pill (owner, Ask redesign: the black border felt heavy). Decorative: the scrim separates the dialog from the page."
     },
     "border-width": {
-      "$value": "{border-width.strong}",
+      "$value": "{border-width.default}",
       "$type": "dimension"
     },
     "radius": {
@@ -40,6 +41,26 @@
       },
       "secondary": {
         "$value": "{color.text.secondary}"
+      }
+    },
+    "title": {
+      "font-family": {
+        "$value": "{font.family.display}",
+        "$type": "fontFamily",
+        "$description": "Display font, like the hero and the header names (owner, Ask redesign)."
+      },
+      "font-weight": {
+        "$value": "{font.weight.display}",
+        "$type": "fontWeight"
+      },
+      "font-size": {
+        "$value": "{font.size.title.lg}",
+        "$type": "dimension",
+        "$description": "TEMPORARY."
+      },
+      "line-height": {
+        "$value": "{font.line-height.title}",
+        "$type": "number"
       }
     }
   }

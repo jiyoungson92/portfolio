@@ -4,6 +4,8 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode }
 import { Heading } from "@/components/Heading";
 import { Pattern } from "@/components/Pattern";
 import { useReading, type ReadingMode } from "@/components/ReadingController";
+import { useOpenAsk } from "./ask";
+import { focusRing } from "./layout-classes";
 
 // Hero headline swap between reading modes (owner, after 8.5). Deep dive shows the long headline, Highlights a short
 // one. Switching modes rebuilds the headline like a brick wall: the words that leave fold away one by one from the
@@ -58,9 +60,43 @@ function swapTiming() {
   };
 }
 
-/** One word. The underlined word carries the wavy ribbon line (Pattern ribbon-line), hidden from assistive technology. */
-function Tile({ word, underlined, register }: { word: Word; underlined: string; register: (key: string, el: HTMLSpanElement | null) => void }) {
-  const at = underlined ? word.text.indexOf(underlined) : -1;
+// A headline word that opens Ask (owner, Ask redesign): it turns ultramarine and wiggles like a shape on hover, and
+// Ask opens with a question about it in the field. The wiggle is off under reduced motion.
+const ASK_WORD = `relative inline-block cursor-pointer rounded-radius-control hover:text-color-interactive-hover motion-safe:hover:animate-shape-wiggle transition-colors duration-(--motion-interaction-duration) ease-motion-interaction-easing ${focusRing}`;
+
+/**
+ * One word. The underlined word carries the wavy ribbon line (Pattern ribbon-line), hidden from assistive technology.
+ * A word in `asks` is a button that opens Ask with its question.
+ */
+function Tile({
+  word,
+  underlined,
+  asks,
+  register,
+}: {
+  word: Word;
+  underlined: string;
+  asks: Record<string, string>;
+  register: (key: string, el: HTMLSpanElement | null) => void;
+}) {
+  const openAsk = useOpenAsk();
+  const askWord = Object.keys(asks).find((k) => word.text.includes(k));
+  const core = askWord ?? (underlined && word.text.includes(underlined) ? underlined : "");
+  const at = core ? word.text.indexOf(core) : -1;
+  const inner = (
+    <>
+      {core}
+      {core === underlined ? (
+        // Right under the word and behind the letters, so where it meets the next line the letters stay on top.
+        <span
+          aria-hidden="true"
+          className="absolute -z-10 inset-x-[0] top-full -translate-y-layout-hero-underline-offset h-layout-hero-underline-height motion-safe:animate-hero-underline"
+        >
+          <Pattern motif="ribbon-line" foreground="color.shape.1" background="none" seed={5} />
+        </span>
+      ) : null}
+    </>
+  );
   return (
     <span ref={(el) => register(word.key, el)} className="relative inline-block">
       {at < 0 ? (
@@ -68,17 +104,19 @@ function Tile({ word, underlined, register }: { word: Word; underlined: string; 
       ) : (
         <>
           {word.text.slice(0, at)}
-          <span className="relative inline-block">
-            {underlined}
-            {/* Right under the word and behind the letters, so where it meets the next line the letters stay on top. */}
-            <span
-              aria-hidden="true"
-              className="absolute -z-10 inset-x-[0] top-full -translate-y-layout-hero-underline-offset h-layout-hero-underline-height motion-safe:animate-hero-underline"
+          {askWord ? (
+            <button
+              type="button"
+              title={`Ask about ${askWord}`}
+              className={ASK_WORD}
+              onClick={() => openAsk({ question: asks[askWord] })}
             >
-              <Pattern motif="ribbon-line" foreground="color.shape.1" background="none" seed={5} />
-            </span>
-          </span>
-          {word.text.slice(at + underlined.length)}
+              {inner}
+            </button>
+          ) : (
+            <span className="relative inline-block">{inner}</span>
+          )}
+          {word.text.slice(at + core.length)}
         </>
       )}
     </span>
@@ -90,6 +128,8 @@ export type HeroSwapProps = {
   headlines: Record<ReadingMode, string>;
   /** The word that gets the wavy underline (only its first occurrence in a headline). */
   underlined: string;
+  /** Headline words that open Ask, each with the question it puts in the field. Default: none. */
+  asks?: Record<string, string>;
   /** What follows the headline in each mode; it fades out before the swap and in after it. */
   extras: Record<ReadingMode, ReactNode>;
   /** Shown above the headline (the inline sun). */
@@ -105,7 +145,7 @@ export type HeroSwapProps = {
  * The hero section. It carries `data-mode` (the mode it shows, which lags the reading mode while the words leave),
  * so its parts can style themselves with `group-data-[mode=highlights]:`.
  */
-export function HeroSwap({ headlines, underlined, extras, above, shapes, className, textClassName, shapesClassName }: HeroSwapProps) {
+export function HeroSwap({ headlines, underlined, asks = {}, extras, above, shapes, className, textClassName, shapesClassName }: HeroSwapProps) {
   const { mode } = useReading();
   const [shown, setShown] = useState<ReadingMode>(mode);
   const words = useMemo(() => pairWords(headlines.deep, headlines.highlights), [headlines.deep, headlines.highlights]);
@@ -221,7 +261,7 @@ export function HeroSwap({ headlines, underlined, extras, above, shapes, classNa
           {words[shown].map((w, i) => (
             <span key={w.key}>
               {i > 0 && " "}
-              <Tile word={w} underlined={underlined} register={register} />
+              <Tile word={w} underlined={underlined} asks={asks} register={register} />
             </span>
           ))}
         </Heading>

@@ -2,7 +2,6 @@
 
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { cx } from "../cx";
-import { Heading } from "../Heading";
 import { CloseIcon } from "../icons";
 
 export type DialogProps = {
@@ -112,9 +111,9 @@ export function Dialog({ open, onClose, title, description, closeLabel = "Close"
       <div className="flex flex-col gap-dialog-gap p-dialog-padding min-h-[0] overflow-y-auto">
         <div className="flex items-start gap-dialog-gap">
           <div className="flex flex-col flex-1">
-            <Heading id={titleId} level={2} size="item">
+            <h2 id={titleId} className="m-[0] font-dialog-title-font-family font-dialog-title-font-weight text-dialog-title-font-size leading-dialog-title-line-height">
               {title}
-            </Heading>
+            </h2>
             {description ? (
               <p id={descriptionId} className="m-[0] text-font-size-body-sm text-dialog-text-secondary">
                 {description}

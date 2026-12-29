@@ -22,7 +22,7 @@
 
 - Components use their component tokens (e.g. `button.transition.*`), which reference `motion.interaction.*`.
 - Controls only transition color-type properties (Tailwind `transition-colors`: `background-color`, `border-color`, `color`, …). Movement exists only in the decorative `playful` shapes, the reading switch's sliding selection, the header name fold (scale) and the highlighter (width), and it is turned off under reduced motion (`docs/accessibility.md`): there the fold and the highlighter only fade.
-- Opening and closing dialogs (Ask) has no animation (temporary, `gaps.md`). The mobile Menu pill widens into a row of links while the reading pill narrows and fades away (`site-header.menu.duration` / `easing` → `motion.movement`, owner 8.3b after the iOS 26 tab bar); instant under reduced motion.
+- Opening and closing dialogs has no animation (temporary, `gaps.md`). AskBar: the "Ask about me" button stretches sideways into the bar and folds back (`ask-bar.expand` → `motion.movement`, as the mobile Menu pill; owner, Ask redesign); instant under reduced motion. The headline words that open Ask wiggle on hover like the shapes (`motion.playful.wiggle`), not under reduced motion. The mobile Menu pill widens into a row of links while the reading pill narrows and fades away (`site-header.menu.duration` / `easing` → `motion.movement`, owner 8.3b after the iOS 26 tab bar); instant under reduced motion.
 
 ## Reduced motion
 

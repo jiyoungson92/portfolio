@@ -298,6 +298,41 @@
   --layout-aspect-media-feature: var(--ratio-16-10); /** Featured media stacked on top of a card below breakpoint.desktop (spec v3 §5: Selected cards, 16:10). */
   --focus-ring-width: var(--border-width-2); /** Focus ring thickness */
   --focus-ring-offset: var(--border-width-2); /** Gap between element and focus ring */
+  --ask-bar-background: var(--color-background-translucent); /** The header pill's surface (owner: like the top nav). */
+  --ask-bar-backdrop-blur: var(--blur-translucent);
+  --ask-bar-border-color: var(--color-border-hairline); /** 1px hairline like the header pill. The field is still recognisable by its placeholder, moon and send button. TEMPORARY. */
+  --ask-bar-border-width: var(--border-width-default);
+  --ask-bar-radius: var(--radius-control);
+  --ask-bar-padding: var(--space-control-padding-y-sm); /** Inner padding of the bar: 4px, like the header pill. */
+  --ask-bar-padding-x: var(--space-control-padding-x-sm); /** Room before the moon. TEMPORARY. */
+  --ask-bar-gap: var(--space-control-padding-y-md);
+  --ask-bar-icon-size: var(--size-icon-md);
+  --ask-bar-stack-gap: var(--space-stack-md); /** Space between the bar, the suggestions and the answers. */
+  --ask-bar-input-text: var(--color-text-primary);
+  --ask-bar-input-placeholder: var(--color-text-secondary);
+  --ask-bar-input-font-size: var(--font-size-body-md);
+  --ask-bar-chip-background: var(--color-background-subtle);
+  --ask-bar-chip-text-default: var(--color-text-primary);
+  --ask-bar-chip-text-hover: var(--color-interactive-hover);
+  --ask-bar-chip-radius: var(--radius-control);
+  --ask-bar-chip-padding-x: var(--space-control-padding-x-sm);
+  --ask-bar-chip-padding-y: var(--space-control-padding-y-sm);
+  --ask-bar-chip-min-height: var(--size-control-min-height-compact);
+  --ask-bar-chip-font-size: var(--font-size-body-sm);
+  --ask-bar-answer-background: var(--color-background-surface); /** The answer card under the bar. */
+  --ask-bar-answer-border-color: var(--color-border-subtle);
+  --ask-bar-answer-radius: var(--radius-container);
+  --ask-bar-answer-padding: var(--space-stack-md);
+  --ask-bar-answer-gap: var(--space-stack-md);
+  --ask-bar-answer-text: var(--color-text-primary);
+  --ask-bar-answer-label: var(--color-text-secondary);
+  --ask-bar-answer-font-size-md: var(--font-size-body-md);
+  --ask-bar-answer-font-size-sm: var(--font-size-body-sm);
+  --ask-bar-focus-ring-color: var(--color-focus-ring);
+  --ask-bar-focus-ring-width: var(--focus-ring-width);
+  --ask-bar-focus-ring-offset: var(--focus-ring-offset);
+  --ask-bar-expand-duration: var(--motion-movement-duration);
+  --ask-bar-expand-easing: var(--motion-movement-easing);
   --ask-chat-gap: var(--space-container-padding);
   --ask-chat-chips-gap: var(--space-control-padding-y-md);
   --ask-chat-message-question-background: var(--color-background-subtle);
@@ -310,7 +345,7 @@
   --ask-chat-composer-background: var(--color-background-page);
   --ask-chat-composer-text: var(--color-text-primary);
   --ask-chat-composer-border: var(--color-border-strong);
-  --ask-chat-composer-border-width: var(--border-width-strong);
+  --ask-chat-composer-border-width: var(--border-width-default); /** 1px (owner, Ask redesign: lighter than the 1.5px of other fields). */
   --ask-chat-composer-radius: var(--radius-container);
   --ask-chat-composer-padding: var(--space-stack-md);
   --ask-chat-composer-min-height: var(--size-control-min-height-md);
@@ -320,6 +355,13 @@
   --ask-chat-focus-ring-color: var(--color-focus-ring);
   --ask-chat-focus-ring-width: var(--focus-ring-width);
   --ask-chat-focus-ring-offset: var(--focus-ring-offset);
+  --ask-chat-chip-background: var(--color-background-subtle);
+  --ask-chat-chip-text-default: var(--color-text-primary);
+  --ask-chat-chip-text-hover: var(--color-interactive-hover);
+  --ask-chat-chip-radius: var(--radius-control);
+  --ask-chat-chip-padding-x: var(--space-control-padding-x-sm);
+  --ask-chat-chip-padding-y: var(--space-control-padding-y-sm);
+  --ask-chat-chip-min-height: var(--size-control-min-height-compact);
   --button-primary-background-default: var(--color-interactive-default);
   --button-primary-background-hover: var(--color-interactive-hover);
   --button-primary-background-disabled: var(--color-interactive-disabled);
@@ -368,14 +410,18 @@
   --card-horizontal-media-aspect: var(--layout-aspect-media-feature);
   --dialog-background: var(--color-background-surface);
   --dialog-scrim: var(--color-background-scrim);
-  --dialog-border-color: var(--color-border-strong);
-  --dialog-border-width: var(--border-width-strong);
+  --dialog-border-color: var(--color-border-hairline); /** 1px hairline like the header pill (owner, Ask redesign: the black border felt heavy). Decorative: the scrim separates the dialog from the page. */
+  --dialog-border-width: var(--border-width-default);
   --dialog-radius: var(--radius-container);
   --dialog-padding: var(--space-container-padding);
   --dialog-gap: var(--space-stack-md);
   --dialog-max-width: var(--layout-panel-max-width);
   --dialog-text-primary: var(--color-text-primary);
   --dialog-text-secondary: var(--color-text-secondary);
+  --dialog-title-font-family: var(--font-family-display); /** Display font, like the hero and the header names (owner, Ask redesign). */
+  --dialog-title-font-weight: var(--font-weight-display);
+  --dialog-title-font-size: var(--font-size-title-lg); /** TEMPORARY. */
+  --dialog-title-line-height: var(--font-line-height-title);
   --heading-color: var(--color-text-primary);
   --heading-font-family-hero: var(--font-family-display);
   --heading-font-family-page: var(--font-family-heading);

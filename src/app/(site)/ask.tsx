@@ -1,37 +1,80 @@
 "use client";
 
-import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { AskBar, type AskBarHandle } from "@/components/AskBar";
 import { AskChat } from "@/components/AskChat";
 import { Button } from "@/components/Button";
 import { Dialog } from "@/components/Dialog";
 import { ChatIcon } from "@/components/icons";
 
-// Ask about me (design/prototype-spec.md §7). Never inline: entry points open one dialog.
+// Ask about me (design/prototype-spec.md §7). On the home page it is inline (owner, Ask redesign): "Ask about me"
+// stretches into a bar in the hero (AskInline). Elsewhere entry points open one dialog.
 // Answers are canned placeholders; the real chat is Step 8.6.
 const SUGGESTIONS = ["[placeholder] Suggested question 1", "[placeholder] Suggested question 2", "[placeholder] Suggested question 3"];
 const answer = () => "[placeholder] Canned answer. Real answers come in Step 8.6.";
 
-const AskContext = createContext<(() => void) | null>(null);
+/** How Ask opens: a question to put in the field (not sent). */
+export type AskOpenOptions = { question?: string };
+type OpenAsk = (options?: AskOpenOptions) => void;
+
+/** `register`: the page's inline bar announces itself (null when it leaves), so `openAsk` opens it instead of the dialog. */
+type AskContextValue = { openAsk: OpenAsk; register: (handle: AskBarHandle | null) => void };
+const AskContext = createContext<AskContextValue | null>(null);
+
+/** Opens Ask: the page's inline bar if it has one, otherwise the dialog. Outside `AskProvider` it does nothing. */
+export function useOpenAsk(): OpenAsk {
+  return useContext(AskContext)?.openAsk ?? (() => {});
+}
 
 /** Provides `openAsk` and renders the one Ask dialog. In the root layout. */
 export function AskProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
-  const openAsk = useMemo(() => () => setOpen(true), []);
+  const [question, setQuestion] = useState("");
+  // A new conversation each time it opens.
+  const [session, setSession] = useState(0);
+  const inline = useRef<AskBarHandle | null>(null);
+  const value = useMemo<AskContextValue>(
+    () => ({
+      register: (handle) => {
+        inline.current = handle;
+      },
+      openAsk: ({ question = "" } = {}) => {
+        if (inline.current) return inline.current.expand(question);
+        setQuestion(question);
+        setSession((n) => n + 1);
+        setOpen(true);
+      },
+    }),
+    [],
+  );
   return (
-    <AskContext.Provider value={openAsk}>
+    <AskContext.Provider value={value}>
       {children}
       <Dialog open={open} onClose={() => setOpen(false)} title="Ask about me" description="Answers come only from this portfolio and my CV.">
-        {open ? <AskChat suggestions={SUGGESTIONS} answer={answer} /> : null}
+        {open ? <AskChat key={session} suggestions={SUGGESTIONS} answer={answer} initialDraft={question} /> : null}
       </Dialog>
     </AskContext.Provider>
   );
 }
 
+/** Ask about me in the page flow (AskBar). While it is on the page, every `openAsk` (e.g. the hero words) opens it. */
+export function AskInline({ className }: { className?: string }) {
+  const register = useContext(AskContext)?.register;
+  const bar = useRef<AskBarHandle>(null);
+  useEffect(() => {
+    if (!register) return;
+    // A stable handle that always calls the bar's latest expand.
+    register({ expand: (question) => bar.current?.expand(question) });
+    return () => register(null);
+  }, [register]);
+  return <AskBar ref={bar} suggestions={SUGGESTIONS} answer={answer} className={className} />;
+}
+
 /** A text button that opens the Ask dialog. `inverse`: on the hero lake (Button `text-inverse`). */
 export function AskTrigger({ children = "Ask about me", inverse = false }: { children?: ReactNode; inverse?: boolean }) {
-  const openAsk = useContext(AskContext);
+  const openAsk = useOpenAsk();
   return (
-    <Button variant={inverse ? "text-inverse" : "text"} onClick={() => openAsk?.()} className="gap-space-control-padding-y-md whitespace-nowrap">
+    <Button variant={inverse ? "text-inverse" : "text"} onClick={() => openAsk()} className="gap-space-control-padding-y-md whitespace-nowrap">
       <ChatIcon />
       {children}
     </Button>

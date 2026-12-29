@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { Button } from "../Button";
 import { cx } from "../cx";
 import { SendIcon } from "../icons";
@@ -14,6 +14,8 @@ export type AskChatProps = {
   answer: (question: string) => string;
   /** Messages to start with (stories). Default: none. */
   initialMessages?: AskMessage[];
+  /** Text to start the question field with, e.g. a question picked elsewhere on the page. It is not sent. Default: empty. */
+  initialDraft?: string;
   /** Label of the question field. Default: "Your question". */
   inputLabel?: string;
   /** Extra classes (layout only). */
@@ -27,8 +29,13 @@ const COMPOSER =
   "flex items-end gap-ask-chat-composer-gap p-ask-chat-composer-padding bg-ask-chat-composer-background border-solid " +
   "border-(length:--ask-chat-composer-border-width) border-ask-chat-composer-border rounded-ask-chat-composer-radius " +
   "focus-within:outline-solid focus-within:outline-(length:--ask-chat-focus-ring-width) focus-within:outline-offset-(--ask-chat-focus-ring-offset) outline-ask-chat-focus-ring-color";
+const CHIP =
+  "inline-flex items-center m-[0] min-h-ask-chat-chip-min-height px-ask-chat-chip-padding-x py-ask-chat-chip-padding-y rounded-ask-chat-chip-radius cursor-pointer " +
+  "bg-ask-chat-chip-background text-ask-chat-chip-text-default hover:text-ask-chat-chip-text-hover text-ask-chat-font-size-sm text-left " +
+  "transition-colors duration-(--motion-interaction-duration) ease-motion-interaction-easing " +
+  "outline-ask-chat-focus-ring-color focus-visible:outline-solid focus-visible:outline-(length:--ask-chat-focus-ring-width) focus-visible:outline-offset-(--ask-chat-focus-ring-offset)";
 const INPUT =
-  "flex-1 min-h-ask-chat-composer-min-height resize-none bg-transparent text-ask-chat-composer-text text-ask-chat-font-size-md outline-none";
+  "flex-1 min-h-ask-chat-composer-min-height field-sizing-content resize-none bg-transparent text-ask-chat-composer-text text-ask-chat-font-size-md outline-none";
 
 /**
  * The Ask about me conversation: suggested questions, the thread and a composer. Sits inside a
@@ -43,11 +50,17 @@ const INPUT =
  *
  * @import import { AskChat } from "@/components/AskChat";
  */
-export function AskChat({ suggestions = [], answer, initialMessages = [], inputLabel = "Your question", className }: AskChatProps) {
+export function AskChat({ suggestions = [], answer, initialMessages = [], initialDraft = "", inputLabel = "Your question", className }: AskChatProps) {
   const [messages, setMessages] = useState<AskMessage[]>(initialMessages);
-  const [draft, setDraft] = useState("");
+  const [draft, setDraft] = useState(initialDraft);
   const inputId = useId();
   const inputRef = useRef<HTMLTextAreaElement>(null);
+
+  // A starting question: put the caret after it, so the visitor can edit or just press Enter.
+  useEffect(() => {
+    const input = inputRef.current;
+    if (input && initialDraft) input.setSelectionRange(initialDraft.length, initialDraft.length);
+  }, [initialDraft]);
 
   function ask(question: string) {
     const text = question.trim();
@@ -75,9 +88,9 @@ export function AskChat({ suggestions = [], answer, initialMessages = [], inputL
         <ul aria-label="Suggested questions" className="flex flex-wrap gap-ask-chat-chips-gap list-none m-[0] p-[0]">
           {suggestions.map((s) => (
             <li key={s}>
-              <Button variant="secondary" size="md" onClick={() => ask(s)}>
+              <button type="button" className={CHIP} onClick={() => ask(s)}>
                 {s}
-              </Button>
+              </button>
             </li>
           ))}
         </ul>
