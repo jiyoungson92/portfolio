@@ -3,6 +3,7 @@ import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
 import { Button } from "../Button";
 import { Text } from "../Text";
+import { Pattern } from "../Pattern";
 import { Dialog, type DialogShape } from "./Dialog";
 
 type Args = { title: string; description?: string; startOpen?: boolean; shape?: DialogShape };
@@ -122,5 +123,29 @@ export const ScallopedFromOrigin: Story = {
     await expect(within(dialog).getByRole("button", { name: "Close" })).toHaveFocus();
     // Focus returning after the shrink is covered by FocusAndEscape (the shrink waits on the animation clock).
     await userEvent.keyboard("{Escape}");
+  },
+};
+
+/** With `titleAccent`: a short decoration right under the title, as the Ask dialog's vermilion ribbon line. */
+export const TitleAccent: Story = {
+  render: (args) => {
+    function WithAccent() {
+      const [open, setOpen] = useState(true);
+      return (
+        <>
+          <Button onClick={() => setOpen(true)}>Open dialog</Button>
+          <Dialog
+            open={open}
+            onClose={() => setOpen(false)}
+            title="Ask me anything"
+            titleAccent={<Pattern motif="ribbon-line" foreground="color.shape.2" background="none" seed={3} />}
+            shape={args.shape}
+          >
+            <Text>Dialog content goes here.</Text>
+          </Dialog>
+        </>
+      );
+    }
+    return <WithAccent />;
   },
 };

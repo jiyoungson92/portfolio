@@ -75,7 +75,10 @@
   },
   "measure": {
     "$type": "dimension",
-    "$description": "Line lengths in em, so they follow the text size.",
+    "$description": "Lengths in em, so they follow the text size: line lengths, and short accents sized to a word.",
+    "3-6": {
+      "$value": "3.6em"
+    },
     "26": {
       "$value": "26em"
     },

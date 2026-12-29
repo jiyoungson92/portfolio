@@ -2,7 +2,6 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { cx } from "../cx";
-import { Pattern } from "../Pattern";
 import { Shape } from "../Shape";
 import { SendIcon } from "../icons";
 
@@ -43,15 +42,6 @@ const SEND =
   "outline-ask-chat-focus-ring-color focus-visible:outline-solid focus-visible:outline-(length:--ask-chat-focus-ring-width) focus-visible:outline-offset-(--ask-chat-focus-ring-offset)";
 const INPUT =
   "flex-1 min-w-[0] field-sizing-content resize-none bg-transparent text-ask-chat-composer-text placeholder:text-ask-chat-composer-placeholder text-ask-chat-font-size-md outline-none";
-
-// A short, thin ribbon line (Pattern ribbon-line) under the dialog title, an accent rather than a rule (owner, Ask redesign; the one above the suggestions
-// went once the sand tray marked that edge).
-// Decorative, so hidden from assistive technology; vermilion (owner), like the hero sun.
-const DIVIDER = (
-  <div aria-hidden="true" className="flex-none w-full max-w-ask-chat-divider-max-width h-ask-chat-divider-height">
-    <Pattern motif="ribbon-line" foreground="color.shape.2" background="none" seed={3} />
-  </div>
-);
 
 /**
  * The Ask about me conversation: the thread (questions right, answers left), suggested questions just above the
@@ -108,7 +98,6 @@ export function AskChat({ suggestions = [], answer, initialMessages = [], initia
 
   return (
     <div className={cx("flex flex-col flex-1 min-h-[0] gap-ask-chat-gap", className)}>
-      {DIVIDER}
       {/* Fills the room above the suggestions and the composer; in a fixed-height dialog only this part scrolls. */}
       <div ref={logRef} role="log" aria-live="polite" aria-label="Conversation" className="flex flex-col flex-1 min-h-[0] overflow-y-auto overscroll-contain gap-ask-chat-message-gap py-ask-chat-thread-padding-y mask-ask-chat-thread">
         {messages.map((m, i) => (

@@ -68,6 +68,21 @@
         "$type": "number"
       }
     },
+    "title-accent": {
+      "$description": "Optional accent right under the title (titleAccent), e.g. the Ask dialog's short vermilion ribbon line (owner, Ask redesign). Its length is in em of the title size.",
+      "gap": {
+        "$value": "{space.stack.xs}",
+        "$type": "dimension"
+      },
+      "height": {
+        "$value": "{size.divider.ribbon}",
+        "$type": "dimension"
+      },
+      "max-width": {
+        "$value": "{size.divider.ribbon-max-width}",
+        "$type": "dimension"
+      }
+    },
     "morph": {
       "$description": "The dialog grows out of the element it was opened from (the AskBar, the case page's button) and shrinks back into it, on the same curve both ways (motion.morph). Instant under reduced motion.",
       "open": {

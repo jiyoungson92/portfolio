@@ -23,6 +23,8 @@ export type DialogProps = {
   origin?: DialogOrigin;
   /** Keep one height (`dialog.height`, capped by the viewport) however much content there is, e.g. a conversation that scrolls inside. Default: false (as tall as its content). */
   fixedHeight?: boolean;
+  /** Decoration right under the title, hidden from assistive technology, e.g. a short ribbon line (the Ask dialog). Its box is `dialog.title-accent.height` tall and up to `max-width` long, in em of the title size. Default: none. */
+  titleAccent?: ReactNode;
   /** Outline of the box. `rounded`: rounded corners (the bottom sheet's top corners). `scalloped`: round arches along the top edge, and the bottom edge too on the desktop modal (owner, Ask redesign). Default: "rounded". */
   shape?: DialogShape;
 };
@@ -133,7 +135,7 @@ const CLOSE =
  *
  * @import import { Dialog } from "@/components/Dialog";
  */
-export function Dialog({ open, onClose, title, description, closeLabel = "Close", children, className, origin, fixedHeight = false, shape = "rounded" }: DialogProps) {
+export function Dialog({ open, onClose, title, description, closeLabel = "Close", children, className, origin, fixedHeight = false, shape = "rounded", titleAccent }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -242,6 +244,11 @@ export function Dialog({ open, onClose, title, description, closeLabel = "Close"
               <h2 id={titleId} className="m-[0] font-dialog-title-font-family font-dialog-title-font-weight text-dialog-title-font-size leading-dialog-title-line-height">
                 {title}
               </h2>
+              {titleAccent ? (
+                <div aria-hidden="true" className="mt-dialog-title-accent-gap w-full h-dialog-title-accent-height text-dialog-title-font-size max-w-dialog-title-accent-max-width">
+                  {titleAccent}
+                </div>
+              ) : null}
               {description ? (
                 <p id={descriptionId} className="m-[0] text-font-size-body-sm text-dialog-text-secondary">
                   {description}

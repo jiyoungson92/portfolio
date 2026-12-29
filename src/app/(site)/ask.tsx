@@ -5,6 +5,7 @@ import { AskBar, type AskBarHandle } from "@/components/AskBar";
 import { AskChat, type AskMessage } from "@/components/AskChat";
 import { Button } from "@/components/Button";
 import { Dialog, type DialogOrigin } from "@/components/Dialog";
+import { Pattern } from "@/components/Pattern";
 import { ChatIcon } from "@/components/icons";
 
 // Ask about me (design/prototype-spec.md §7). On the home page it is inline (owner, Ask redesign): an "Ask about …"
@@ -57,7 +58,15 @@ export function AskProvider({ children }: { children: ReactNode }) {
   return (
     <AskContext.Provider value={value}>
       {children}
-      <Dialog open={open} origin={origin} fixedHeight onClose={() => setOpen(false)} title="Ask me anything">
+      <Dialog
+        open={open}
+        origin={origin}
+        fixedHeight
+        onClose={() => setOpen(false)}
+        title="Ask me anything"
+        // A short vermilion ribbon line right under "Ask me" (owner, Ask redesign).
+        titleAccent={<Pattern motif="ribbon-line" foreground="color.shape.2" background="none" seed={3} />}
+      >
         {/* Mounted from the first open on, so it shrinks away with the dialog; a new conversation each time. */}
         {session > 0 ? (
           <AskChat key={session} suggestions={SUGGESTIONS} answer={answer} initialDraft={question} initialMessages={messages} />

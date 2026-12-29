@@ -64,8 +64,8 @@
         "$description": "Height of a short ribbon-line accent inside a component, e.g. under the Ask dialog's title (owner: short and thin). TEMPORARY."
       },
       "ribbon-max-width": {
-        "$value": "{size.72}",
-        "$description": "Length of that accent. TEMPORARY."
+        "$value": "{measure.3-6}",
+        "$description": "Length of that accent at the text size it sits under: about the width of \"Ask me\" in the heading font (owner)."
       }
     }
   },
