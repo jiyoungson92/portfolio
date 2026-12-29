@@ -161,6 +161,124 @@
         "$value": "{motion.movement.easing}",
         "$type": "cubicBezier"
       }
+    },
+    "send": {
+      "$description": "The send button: a full circle (owner, Ask redesign), ink, ultramarine on hover, like a primary Button.",
+      "background": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.interactive.default}"
+        },
+        "hover": {
+          "$value": "{color.interactive.hover}"
+        },
+        "disabled": {
+          "$value": "{color.interactive.disabled}"
+        }
+      },
+      "text": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.text.on-interactive}"
+        },
+        "disabled": {
+          "$value": "{color.text.disabled}"
+        }
+      },
+      "min-height": {
+        "$value": "{size.control.min-height.md}",
+        "$type": "dimension",
+        "$description": "Width and height: 44px. The pill's label is as tall, so the pill and the bar are the same height (owner)."
+      },
+      "radius": {
+        "$value": "{radius.control}",
+        "$type": "dimension"
+      }
+    },
+    "trigger": {
+      "$description": "The pill the bar grows out of: the bar's surface with the moon and 'Ask about' + a flipping word (owner, Ask redesign).",
+      "padding-x": {
+        "$value": "{space.control.padding-x.sm}",
+        "$type": "dimension",
+        "$description": "TEMPORARY."
+      },
+      "text": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.text.primary}"
+        },
+        "hover": {
+          "$value": "{color.interactive.hover}"
+        }
+      },
+      "font-weight": {
+        "$value": "{font.weight.body-strong}",
+        "$type": "fontWeight"
+      }
+    },
+    "marker": {
+      "$description": "Square-cornered highlighter block behind each flipping word, like the header name's highlighter (owner) (owner: highlighter backgrounds). Vermilion is left out: neither ink (4.14:1) nor surface text (3.91:1) reaches 4.5:1 on it.",
+      "padding-x": {
+        "$value": "{space.control.padding-y.md}",
+        "$type": "dimension",
+        "$description": "TEMPORARY."
+      }
+    },
+    "marker-1": {
+      "background": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.background.highlight}"
+        }
+      },
+      "text": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.text.primary}"
+        }
+      }
+    },
+    "marker-2": {
+      "background": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.background.accent}"
+        }
+      },
+      "text": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.interactive.inverse.default}"
+        }
+      }
+    },
+    "marker-3": {
+      "background": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.background.band}"
+        }
+      },
+      "text": {
+        "$type": "color",
+        "default": {
+          "$value": "{color.text.on-band}"
+        }
+      }
+    },
+    "flip": {
+      "duration": {
+        "$value": "{motion.flip.duration}",
+        "$type": "duration"
+      },
+      "easing": {
+        "$value": "{motion.flip.easing}",
+        "$type": "cubicBezier"
+      },
+      "interval": {
+        "$value": "{motion.flip.interval}",
+        "$type": "duration"
+      }
     }
   }
 }

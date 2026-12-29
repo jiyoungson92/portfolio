@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useId, useImperativeHandle, useLayoutEffect, useRef, useState, type FocusEvent, type FormEvent, type KeyboardEvent, type ReactNode, type Ref } from "react";
+import { useEffect, useId, useImperativeHandle, useLayoutEffect, useRef, useState, useSyncExternalStore, type FocusEvent, type FormEvent, type KeyboardEvent, type Ref } from "react";
 import type { AskMessage } from "../AskChat";
-import { Button } from "../Button";
 import { cx } from "../cx";
-import { ChatIcon, SendIcon } from "../icons";
+import { SendIcon } from "../icons";
 import { Shape } from "../Shape";
 
 /** Opens the bar from outside, e.g. a headline word that asks about itself. */
@@ -18,8 +17,10 @@ export type AskBarProps = {
   answer: (question: string) => string;
   /** Suggested questions shown as chips under the open bar until the first question. Clicking one asks it. */
   suggestions?: string[];
-  /** Label of the button the bar grows out of. Default: "Ask about me". */
-  label?: ReactNode;
+  /** First words of the button the bar grows out of. Default: "Ask about". */
+  label?: string;
+  /** Words that flip in turn after the label, each on its own highlighter color (up to three colors, then they repeat). One round, ending on the last word; it replays on hover. Default: ["me"]. */
+  topics?: string[];
   /** Placeholder of the question field. Default: "Ask me anything". */
   placeholder?: string;
   /** Visually hidden label of the question field. Default: "Your question". */
@@ -41,6 +42,30 @@ const BAR = cx(
   "flex items-center gap-ask-bar-gap p-ask-bar-padding ps-ask-bar-padding-x rounded-ask-bar-radius overflow-hidden",
   "bg-ask-bar-background backdrop-blur-ask-bar-backdrop-blur border-solid border-(length:--ask-bar-border-width) border-ask-bar-border-color",
   "outline-ask-bar-focus-ring-color focus-within:outline-solid focus-within:outline-(length:--ask-bar-focus-ring-width) focus-within:outline-offset-(--ask-bar-focus-ring-offset)",
+);
+// The pill the bar grows out of: the bar's own surface, so opening only changes its width and content.
+const TRIGGER = cx(
+  FOCUS,
+  "group inline-flex items-center gap-ask-bar-gap p-ask-bar-padding ps-ask-bar-padding-x pe-ask-bar-trigger-padding-x rounded-ask-bar-radius cursor-pointer whitespace-nowrap",
+  "bg-ask-bar-background backdrop-blur-ask-bar-backdrop-blur border-solid border-(length:--ask-bar-border-width) border-ask-bar-border-color",
+  "font-ask-bar-trigger-font-weight text-ask-bar-input-font-size text-ask-bar-trigger-text-default hover:text-ask-bar-trigger-text-hover",
+  "transition-colors duration-(--motion-interaction-duration) ease-motion-interaction-easing",
+);
+// A square-cornered highlighter block, like the one under the header name.
+const MARKER = "col-start-1 row-start-1 justify-self-start px-ask-bar-marker-padding-x";
+// One highlighter per word, in turn (owner: highlighter backgrounds). Each pair passes 4.5:1.
+const MARKERS = [
+  "bg-ask-bar-marker-1-background-default text-ask-bar-marker-1-text-default",
+  "bg-ask-bar-marker-2-background-default text-ask-bar-marker-2-text-default",
+  "bg-ask-bar-marker-3-background-default text-ask-bar-marker-3-text-default",
+];
+// The send button: a full circle (owner, Ask redesign).
+const SEND = cx(
+  FOCUS,
+  "inline-flex flex-none items-center justify-center size-ask-bar-send-min-height rounded-ask-bar-send-radius cursor-pointer disabled:cursor-not-allowed",
+  "bg-ask-bar-send-background-default text-ask-bar-send-text-default not-disabled:hover:bg-ask-bar-send-background-hover",
+  "disabled:bg-ask-bar-send-background-disabled disabled:text-ask-bar-send-text-disabled",
+  "transition-colors duration-(--motion-interaction-duration) ease-motion-interaction-easing",
 );
 const INPUT =
   "flex-1 min-w-[0] bg-transparent text-ask-bar-input-text placeholder:text-ask-bar-input-placeholder text-ask-bar-input-font-size outline-none";
@@ -64,19 +89,140 @@ function pairs(messages: AskMessage[]): [AskMessage | undefined, AskMessage | un
   return out;
 }
 
-const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+const reducedMotion = () => window.matchMedia(REDUCED_MOTION).matches;
+function subscribeReducedMotion(onChange: () => void) {
+  const query = window.matchMedia(REDUCED_MOTION);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+/** A duration token in ms ("450ms" or ".45s"). */
+function ms(style: CSSStyleDeclaration, name: string) {
+  const raw = style.getPropertyValue(name).trim();
+  const value = raw.endsWith("ms") ? parseFloat(raw) : parseFloat(raw) * 1000;
+  return Number.isFinite(value) ? value : 0;
+}
 
 /** Motion values from the tokens (ask-bar.expand.*), read when the bar starts to move. */
 function expandTiming() {
   const style = getComputedStyle(document.documentElement);
-  const raw = style.getPropertyValue("--ask-bar-expand-duration").trim();
-  const duration = raw.endsWith("ms") ? parseFloat(raw) : parseFloat(raw) * 1000;
-  return { duration: Number.isFinite(duration) ? duration : 0, easing: style.getPropertyValue("--ask-bar-expand-easing").trim() || "ease" };
+  return { duration: ms(style, "--ask-bar-expand-duration"), easing: style.getPropertyValue("--ask-bar-expand-easing").trim() || "ease" };
+}
+
+/** Motion values from the tokens (ask-bar.flip.*). */
+function flipTiming() {
+  const style = getComputedStyle(document.documentElement);
+  return {
+    duration: ms(style, "--ask-bar-flip-duration"),
+    interval: ms(style, "--ask-bar-flip-interval"),
+    easing: style.getPropertyValue("--ask-bar-flip-easing").trim() || "ease",
+  };
+}
+
+/** "a", "a or b", "a, b or c": the button's accessible name lists every word. */
+function spoken(words: string[]) {
+  return words.length < 2 ? (words[0] ?? "") : `${words.slice(0, -1).join(", ")} or ${words[words.length - 1]}`;
 }
 
 /**
- * Ask about me, in the page: a text button that stretches sideways into an input bar, like a search button
- * turning into a search field. The bar has the header pill's translucent look, a moon before the field and a
+ * The words after the label, flipping in turn like a split-flap sign: one round, ending on the last word, replayed
+ * on hover. All words sit in one grid cell, so the pill keeps the width of the longest. Under reduced motion only
+ * the last word shows. Hidden from assistive technology: the button's name lists every word.
+ */
+function FlipWords({ topics }: { topics: string[] }) {
+  const [step, setStep] = useState(0);
+  const reduced = useSyncExternalStore(subscribeReducedMotion, reducedMotion, () => false);
+  const shown = reduced ? topics.length - 1 : step;
+  const words = useRef<(HTMLSpanElement | null)[]>([]);
+  const timers = useRef<number[]>([]);
+  const animate = useRef(false);
+  const root = useRef<HTMLSpanElement>(null);
+
+  const stop = () => {
+    timers.current.forEach((t) => window.clearTimeout(t));
+    timers.current = [];
+  };
+
+  // One round from the current word: each word stays `interval`, then folds shut (scaleY to 0) and the next one opens.
+  const schedule = () => {
+    stop();
+    if (topics.length < 2 || reducedMotion()) return;
+    const { duration, interval } = flipTiming();
+    for (let i = 1; i < topics.length; i++) {
+      timers.current.push(
+        window.setTimeout(() => {
+          const leaving = words.current[i - 1];
+          const shut = leaving?.animate([{ transform: "none" }, { transform: "scaleY(0)" }], { duration: duration / 3, easing: "ease-in", fill: "forwards" });
+          const next = () => {
+            shut?.cancel();
+            animate.current = true;
+            setStep(i);
+            if (i === topics.length - 1) timers.current = [];
+          };
+          if (shut) shut.finished.then(next, () => {});
+          else next();
+        }, interval * i),
+      );
+    }
+  };
+
+  useEffect(() => {
+    schedule();
+    return stop;
+    // Replays only when the words change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [topics.join("|")]);
+
+  // Hover after the round has ended: start again from the first word.
+  const replay = () => {
+    if (reduced || timers.current.length > 0 || step !== topics.length - 1) return;
+    animate.current = true;
+    setStep(0);
+    schedule();
+  };
+
+  // Hovering anywhere on the button (the parent) replays it.
+  const replayRef = useRef(replay);
+  useEffect(() => {
+    replayRef.current = replay;
+  });
+  useEffect(() => {
+    const target = root.current?.parentElement;
+    if (!target) return;
+    const onEnter = () => replayRef.current();
+    target.addEventListener("pointerenter", onEnter);
+    return () => target.removeEventListener("pointerenter", onEnter);
+  }, []);
+
+  // The new word opens with a small spring.
+  useLayoutEffect(() => {
+    if (!animate.current) return;
+    animate.current = false;
+    const { duration, easing } = flipTiming();
+    words.current[shown]?.animate([{ transform: "scaleY(0)" }, { transform: "none" }], { duration, easing });
+  }, [shown]);
+
+  return (
+    <span ref={root} aria-hidden="true" className="inline-grid">
+      {topics.map((t, i) => (
+        <span
+          key={t}
+          ref={(el) => {
+            words.current[i] = el;
+          }}
+          className={cx(MARKER, MARKERS[i % MARKERS.length], i === shown ? "visible" : "invisible")}
+        >
+          {t}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/**
+ * Ask about me, in the page: a pill button ("Ask about" + words flipping in turn on highlighter colors) that
+ * stretches sideways into an input bar, like a search button turning into a search field. The bar has the header pill's translucent look, a moon before the field and a
  * send button. Suggested questions sit under it until the first question; each answer appears in a card under
  * the bar and pushes the page down. Enter sends (never while an input method is composing). Escape folds it
  * back into the button, and so does leaving it while it's empty. Under reduced motion it opens and closes
@@ -91,7 +237,8 @@ function expandTiming() {
 export function AskBar({
   answer,
   suggestions = [],
-  label = "Ask about me",
+  label = "Ask about",
+  topics = ["me"],
   placeholder = "Ask me anything",
   inputLabel = "Your question",
   defaultExpanded = false,
@@ -190,8 +337,13 @@ export function AskBar({
   }
 
   function onInputKeyDown(event: KeyboardEvent<HTMLInputElement>) {
-    // isComposing (and keyCode 229 in older Safari) means an IME is still building the text: Enter confirms it, never sends.
-    if (event.key === "Enter" && (event.nativeEvent.isComposing || event.keyCode === 229)) event.preventDefault();
+    if (event.key !== "Enter") return;
+    // Enter sends here (not through the form's implicit submit, which skips a send button that is still disabled
+    // from the last render). isComposing (and keyCode 229 in older Safari) means an IME is still building the text:
+    // Enter confirms it, never sends.
+    event.preventDefault();
+    if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+    ask(event.currentTarget.value);
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -227,15 +379,19 @@ export function AskBar({
             onChange={(event) => setDraft(event.target.value)}
             onKeyDown={onInputKeyDown}
           />
-          <Button type="submit" variant="primary" size="md" aria-label="Send" disabled={!draft.trim()} className="flex-none">
+          <button type="submit" aria-label="Send" disabled={!draft.trim()} className={SEND}>
             <SendIcon />
-          </Button>
+          </button>
         </form>
       ) : (
-        <Button ref={triggerRef} variant="text" onClick={() => expand()} className="gap-space-control-padding-y-md whitespace-nowrap">
-          <ChatIcon />
-          {label}
-        </Button>
+        <button ref={triggerRef} type="button" onClick={() => expand()} className={TRIGGER}>
+          <Shape name="moon" color="color.shape.1" className="flex-none size-ask-bar-icon-size" />
+          {/* As tall as the bar's send button, so the pill and the bar are the same height and opening only widens it. */}
+          <span className="inline-flex items-center min-h-ask-bar-send-min-height">{label}</span>
+          <FlipWords topics={topics} />
+          {/* The name lists every word; the flipping words are hidden from assistive technology. */}
+          <span className="sr-only">{` ${spoken(topics)}`}</span>
+        </button>
       )}
 
       {expanded && messages.length === 0 && suggestions.length > 0 ? (

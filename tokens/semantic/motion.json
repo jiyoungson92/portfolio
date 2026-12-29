@@ -115,6 +115,23 @@
         "$value": "{motion.scale.60}",
         "$description": "How small a word gets as it folds away or before it arrives."
       }
+    },
+    "flip": {
+      "$description": "Words flipping in turn inside one place (AskBar's 'Ask about …', owner, Ask redesign). Stops after one round (WCAG 2.2.2: under 5s), replays on hover. Off under reduced motion.",
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.medium}",
+        "$description": "One word flipping out and the next flipping in."
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.spring}"
+      },
+      "interval": {
+        "$type": "duration",
+        "$value": "{motion.duration.extra-long}",
+        "$description": "How long each word stays."
+      }
     }
   }
 }

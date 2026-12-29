@@ -23,10 +23,13 @@ function ExpandFromOutside(props: AskBarProps) {
   );
 }
 
+const TOPICS = ["Jiyoung", "Projects", "anything"];
+const NAME = "Ask about Jiyoung, Projects or anything";
+
 const meta = {
   title: "Components/AskBar",
   component: AskBar,
-  args: { suggestions: SUGGESTIONS, answer: fn(answer) },
+  args: { topics: TOPICS, suggestions: SUGGESTIONS, answer: fn(answer) },
   decorators: [
     (Story) => (
       // The open bar fills its container: here the hero's supporting-line width.
@@ -40,8 +43,20 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-/** At rest: the "Ask about me" text button. */
+/** At rest: the pill with the moon, "Ask about" and the words flipping in turn on their highlighters (one round, ending on the last; hover replays it). */
 export const Collapsed: Story = {};
+
+/** One word only: no flipping. */
+export const SingleTopic: Story = { args: { topics: ["me"] } };
+
+/** The flip runs one round and stops on the last word. */
+export const FlipRound: Story = {
+  play: async ({ canvasElement }) => {
+    const words = () => [...canvasElement.querySelectorAll("button [aria-hidden] > span")].map((el) => el.classList.contains("visible"));
+    await expect(words()).toEqual([true, false, false]);
+    await waitFor(() => expect(words()).toEqual([false, false, true]), { timeout: 6000 });
+  },
+};
 
 /** Open, empty: the bar with the moon, the field and the send button, and the suggested questions under it. */
 export const Expanded: Story = { args: { defaultExpanded: true } };
@@ -52,7 +67,7 @@ export const WithThread: Story = { args: { defaultExpanded: true, initialMessage
 /** Clicking the button stretches it into the bar and focuses the field. */
 export const ClickToExpand: Story = {
   play: async ({ canvas }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Ask about me" }));
+    await userEvent.click(canvas.getByRole("button", { name: NAME }));
     const input = await canvas.findByRole("textbox", { name: "Your question" });
     await waitFor(() => expect(input).toHaveFocus());
     await expect(canvas.getByRole("list", { name: "Suggested questions" })).toBeInTheDocument();
@@ -88,7 +103,7 @@ export const EscapeCollapses: Story = {
   play: async ({ canvas }) => {
     await userEvent.click(canvas.getByRole("textbox", { name: "Your question" }));
     await userEvent.keyboard("{Escape}");
-    const button = await canvas.findByRole("button", { name: "Ask about me" });
+    const button = await canvas.findByRole("button", { name: NAME });
     await waitFor(() => expect(button).toHaveFocus());
     await expect(canvas.queryByRole("log")).toBeNull();
   },
@@ -130,7 +145,7 @@ export const AllStates: Story = {
         <div key={state} className="flex flex-col gap-space-2">
           <span className="text-color-text-secondary">Button · {state}</span>
           <div id={`trigger-${state}`}>
-            <AskBar answer={args.answer} />
+            <AskBar answer={args.answer} topics={TOPICS} />
           </div>
         </div>
       ))}

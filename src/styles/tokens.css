@@ -57,6 +57,7 @@
   --motion-duration-medium: 0.35s;
   --motion-duration-medium-long: 0.45s; /** Owner's choice for the reading-controller puck (Step 8.1). */
   --motion-duration-long: 0.56s;
+  --motion-duration-extra-long: 1.6s; /** How long one rotating word stays before the next flips in (AskBar). TEMPORARY. */
   --motion-duration-ambient: 40s; /** One slow, continuous loop (spec v3 §3: the hero sun turns once per 40s). */
   --motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
   --motion-easing-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /** Overshooting ease for one springy movement. TEMPORARY. */
@@ -184,6 +185,9 @@
   --motion-swap-exit-easing: var(--motion-easing-standard);
   --motion-swap-enter-easing: var(--motion-easing-spring); /** A small overshoot, so each word clicks into place. */
   --motion-swap-scale: var(--motion-scale-60); /** How small a word gets as it folds away or before it arrives. */
+  --motion-flip-duration: var(--motion-duration-medium); /** One word flipping out and the next flipping in. */
+  --motion-flip-easing: var(--motion-easing-spring);
+  --motion-flip-interval: var(--motion-duration-extra-long); /** How long each word stays. */
   --radius-control: var(--radius-pill); /** Small interactive controls such as buttons: pill (fully rounded ends) */
   --radius-container: var(--radius-lg); /** Large containers such as cards */
   --radius-logo: var(--radius-sm); /** Corners of a company logo next to an Experience entry (owner, after 8.5: 4px). */
@@ -333,6 +337,27 @@
   --ask-bar-focus-ring-offset: var(--focus-ring-offset);
   --ask-bar-expand-duration: var(--motion-movement-duration);
   --ask-bar-expand-easing: var(--motion-movement-easing);
+  --ask-bar-send-background-default: var(--color-interactive-default);
+  --ask-bar-send-background-hover: var(--color-interactive-hover);
+  --ask-bar-send-background-disabled: var(--color-interactive-disabled);
+  --ask-bar-send-text-default: var(--color-text-on-interactive);
+  --ask-bar-send-text-disabled: var(--color-text-disabled);
+  --ask-bar-send-min-height: var(--size-control-min-height-md); /** Width and height: 44px. The pill's label is as tall, so the pill and the bar are the same height (owner). */
+  --ask-bar-send-radius: var(--radius-control);
+  --ask-bar-trigger-padding-x: var(--space-control-padding-x-sm); /** TEMPORARY. */
+  --ask-bar-trigger-text-default: var(--color-text-primary);
+  --ask-bar-trigger-text-hover: var(--color-interactive-hover);
+  --ask-bar-trigger-font-weight: var(--font-weight-body-strong);
+  --ask-bar-marker-padding-x: var(--space-control-padding-y-md); /** TEMPORARY. */
+  --ask-bar-marker-1-background-default: var(--color-background-highlight);
+  --ask-bar-marker-1-text-default: var(--color-text-primary);
+  --ask-bar-marker-2-background-default: var(--color-background-accent);
+  --ask-bar-marker-2-text-default: var(--color-interactive-inverse-default);
+  --ask-bar-marker-3-background-default: var(--color-background-band);
+  --ask-bar-marker-3-text-default: var(--color-text-on-band);
+  --ask-bar-flip-duration: var(--motion-flip-duration);
+  --ask-bar-flip-easing: var(--motion-flip-easing);
+  --ask-bar-flip-interval: var(--motion-flip-interval);
   --ask-chat-gap: var(--space-container-padding);
   --ask-chat-chips-gap: var(--space-control-padding-y-md);
   --ask-chat-message-question-background: var(--color-background-subtle);

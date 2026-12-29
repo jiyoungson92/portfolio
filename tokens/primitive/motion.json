@@ -20,6 +20,10 @@
       "long": {
         "$value": "560ms"
       },
+      "extra-long": {
+        "$value": "1600ms",
+        "$description": "How long one rotating word stays before the next flips in (AskBar). TEMPORARY."
+      },
       "ambient": {
         "$value": "40s",
         "$description": "One slow, continuous loop (spec v3 §3: the hero sun turns once per 40s)."

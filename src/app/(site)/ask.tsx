@@ -7,9 +7,11 @@ import { Button } from "@/components/Button";
 import { Dialog } from "@/components/Dialog";
 import { ChatIcon } from "@/components/icons";
 
-// Ask about me (design/prototype-spec.md §7). On the home page it is inline (owner, Ask redesign): "Ask about me"
-// stretches into a bar in the hero (AskInline). Elsewhere entry points open one dialog.
+// Ask about me (design/prototype-spec.md §7). On the home page it is inline (owner, Ask redesign): an "Ask about …"
+// pill stretches into a bar in the hero (AskInline). Elsewhere entry points open one dialog.
 // Answers are canned placeholders; the real chat is Step 8.6.
+/** The words that flip after "Ask about" on the home page's button (owner, Ask redesign). */
+const TOPICS = ["Jiyoung", "Projects", "anything"];
 const SUGGESTIONS = ["[placeholder] Suggested question 1", "[placeholder] Suggested question 2", "[placeholder] Suggested question 3"];
 const answer = () => "[placeholder] Canned answer. Real answers come in Step 8.6.";
 
@@ -67,7 +69,7 @@ export function AskInline({ className }: { className?: string }) {
     register({ expand: (question) => bar.current?.expand(question) });
     return () => register(null);
   }, [register]);
-  return <AskBar ref={bar} suggestions={SUGGESTIONS} answer={answer} className={className} />;
+  return <AskBar ref={bar} topics={TOPICS} suggestions={SUGGESTIONS} answer={answer} className={className} />;
 }
 
 /** A text button that opens the Ask dialog. `inverse`: on the hero lake (Button `text-inverse`). */
