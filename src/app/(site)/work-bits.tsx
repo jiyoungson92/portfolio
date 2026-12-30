@@ -238,7 +238,7 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
  * breakpoint.wide (owner, work polish; was breakpoint.desktop) the one visual (the "Show in Highlights" block, else the cover or its pattern) fills the left
  * half at 16:10 and the text sits right of it; below it the visual is on top. Text (owner, work polish): title, meta,
  * the client and role side by side, the context in ink; under a thin rule the features in one line each and the numbers
- * (label above number). No link.
+ * (label above number), then the award with a small sun. No link.
  * Deep dive (case by case): a horizontal card, cover left and a short body right (owner, work polish): title, meta,
  * the outcome with its key numbers written in (no role: owner, work polish). The whole card links to the case page,
  * with an arrow.
@@ -302,10 +302,21 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
                 </dl>
               )}
               <Text>{s.context}</Text>
-              {(s.features.length > 0 || s.metrics.length > 0) && (
+              {(s.features.length > 0 || s.metrics.length > 0 || s.award) && (
                 <div className={`flex flex-col gap-space-stack-md ${RULE}`}>
                   <Features slug={c.slug} features={s.features} />
                   <Metrics metrics={s.metrics} />
+                  {s.award && (
+                    // The award closes the card, a small sun before it (owner, work polish: back on the card).
+                    <p className="m-[0] flex items-start gap-space-inline-sm">
+                      <span className={`${SMALL_LINE} flex items-center h-lh`} aria-hidden="true">
+                        <Shape name="sun" color="color.shape.2" className="size-size-icon-sm" />
+                      </span>
+                      <Text tone="secondary" size="sm" as="span">
+                        {s.award}
+                      </Text>
+                    </p>
+                  )}
                 </div>
               )}
             </>
