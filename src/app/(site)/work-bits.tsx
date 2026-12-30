@@ -14,11 +14,11 @@ import { Text } from "@/components/Text";
 import type { WorkIntro } from "@/lib/content";
 import { groupByYear, moreWork, type CaseSummary } from "@/lib/work";
 import { HighlightVisual } from "./case-visuals";
-import { HandDrawnArrowUp } from "./hero-arrow";
+import { HandRail } from "./hand-rail";
 import { PointerCursor } from "./pointer-cursor";
 import { swapTiming } from "./swap-timing";
 import { ContentImageView } from "./content-image";
-import { cardGridLarge, focusRing, plainList, textLink, timelineDot, timelineLabel, timelineRailLine } from "./layout-classes";
+import { cardGridLarge, focusRing, plainList, textLink, timelineDot, timelineLabel } from "./layout-classes";
 
 // Work lists that follow the reading switch (design/prototype-spec.md §4–5).
 // One timeline with every case; Selected cases are large cards inside it, the others thin rows.
@@ -427,14 +427,13 @@ export function WorkHeader({ intro, cases }: { intro: WorkIntro; cases: CaseSumm
 // From breakpoint.desktop: each year is a group of [year column | rail | rows]. The year label sits on its group's
 // first line and scrolls with it (owner, work polish: a label that followed the reader made a year read as one long
 // project, since cases are grouped by the year they ended).
-// The rail is one continuous line: each row draws its own piece edge to edge, and rows and groups have no gaps.
+// The rail is one hand-drawn line behind the whole list (HandRail, owner work polish), so rows and groups have no gaps.
 // Markers and the label sit on the first line of a row's title (`h-lh` is one line of the item title: the cells carry
 // the title's font size and line height); in a Selected row that line is inside the card, below its padding.
 // Below breakpoint.desktop (owner, 8.3b): no year column and no rail, just the year as a small heading above its rows.
 const TITLE_LINE = "text-heading-size-item leading-heading-line-height-title";
 const YEAR_COLUMN = "hidden breakpoint-desktop:block flex-none w-layout-timeline-year-width";
 const RAIL_CELL = "relative hidden breakpoint-desktop:flex flex-none w-layout-timeline-rail-width justify-center";
-const RAIL_LINE = timelineRailLine;
 const YEAR_LABEL = `${timelineLabel} text-color-text-secondary`;
 // Row kinds: Selected cards, and the other cases as linked containers (Deep dive only).
 type RowKind = "selected" | "linked";
@@ -443,7 +442,7 @@ const rowKind = (c: CaseSummary): RowKind => (c.featuredOrder !== null ? "select
 const LINE: Record<RowKind, string> = { selected: TITLE_LINE, linked: TITLE_LINE };
 // Space above a row's first line: the row's own padding, plus the card or container padding.
 // Split in two (work polish): the row's padding goes on the cell, the card or container padding on the marker or label
-// alone, so the rail line (absolute, full height) is never pushed down and the rail runs unbroken.
+// alone.
 const LINE_PAD: Record<RowKind, string> = {
   selected: "pt-space-stack-md",
   linked: "pt-space-stack-xs",
@@ -673,17 +672,15 @@ export function WorkList({ cases: all }: { cases: CaseSummary[] }) {
     <div
       ref={listRef}
       data-cursor-area=""
-      className="flex flex-col gap-layout-card-gap breakpoint-desktop:gap-[0] data-[cursor-ready=true]:cursor-none data-[cursor-ready=true]:[&_*]:cursor-none"
+      className="relative flex flex-col gap-layout-card-gap breakpoint-desktop:gap-[0] data-[cursor-ready=true]:cursor-none data-[cursor-ready=true]:[&_*]:cursor-none"
     >
       {/* The timeline cursor (owner, work polish): a dot over the timeline, "Read case →" over a case link. */}
       <PointerCursor dot />
-      {/* The rail starts with a hand-drawn arrow up, towards now (owner, work polish: a bare line looked stark); in the
-          hero arrow's hand and vermilion. Desktop only, like the rail. Decorative. */}
-      <div className="hidden breakpoint-desktop:flex" aria-hidden="true">
+      {/* The rail: one hand-drawn line through the whole list (owner, work polish: a ruled line looked stark), in the
+          hero arrow's stroke, in ultramarine (color.shape.1, like the hero word's hand-drawn line; owner: not red), in the rail column, under the markers. Desktop only, like the rail. Decorative. */}
+      <div className="absolute inset-y-[0] left-[0] hidden breakpoint-desktop:flex pointer-events-none" aria-hidden="true">
         <div className={YEAR_COLUMN} />
-        <div className={`${RAIL_CELL} text-shape-color-2`}>
-          <HandDrawnArrowUp />
-        </div>
+        <HandRail className="flex-none w-layout-timeline-rail-width h-full text-shape-color-1" />
       </div>
       {groups.map((group) => {
         const first = rowKind(group.cases[0]);
@@ -710,7 +707,6 @@ export function WorkList({ cases: all }: { cases: CaseSummary[] }) {
                   return (
                     <li key={c.slug} data-swap-key={c.slug} className="group/row flex gap-space-stack-md">
                       <div className={`${RAIL_CELL} items-start ${LINE_PAD[kind]} ${LINE[kind]}`} aria-hidden="true">
-                        <span className={RAIL_LINE} />
                         <span className={`relative flex items-center h-lh ${LINE_GAP[kind]}`}>
                           {kind === "selected" ? (
                             <Shape name="pebble" color="color.shape.3" className={PEBBLE_MARKER} />
@@ -736,7 +732,6 @@ export function WorkList({ cases: all }: { cases: CaseSummary[] }) {
         <div data-swap-key={MORE_KEY} className="flex">
           <div className={YEAR_COLUMN} />
           <div className={`${RAIL_CELL} items-center`} aria-hidden="true">
-            <span className={RAIL_LINE} />
             <span className={`relative ${timelineDot}`} />
           </div>
           <div className="flex-1 min-w-[0] breakpoint-desktop:pl-space-stack-md breakpoint-desktop:py-space-stack-md">
