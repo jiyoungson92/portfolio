@@ -79,8 +79,8 @@ export function Metrics({ metrics }: { metrics: { value: string; label: string }
     <ul className={`${plainList} grid grid-cols-2 breakpoint-desktop:grid-cols-4 gap-space-stack-md`}>
       {metrics.map((m) => (
         <li key={`${m.value}-${m.label}`} className="flex flex-col">
-          {/* Label above the number, like the case page (owner, work polish). */}
-          <Text tone="secondary" size="sm">
+          {/* Label above the number, like the case page, with a capital first letter (owner, work polish). */}
+          <Text tone="secondary" size="sm" className="first-letter:uppercase">
             {m.label}
           </Text>
           <p className={FIGURE}>{m.value}</p>
@@ -197,19 +197,26 @@ const RULE = "border-t-solid border-t-(length:--border-width-default) border-t-c
 const SMALL_LINE = "text-text-size-sm leading-text-line-height-sm";
 
 /** The features in one line each, numbered like the case page's feature labels (01, 02, 03). */
-function Features({ features }: { features: string[] }) {
+function Features({ slug, features }: { slug: string; features: string[] }) {
   if (features.length === 0) return null;
+  const labelId = `${slug}-solution`;
   return (
-    <ol className={`${plainList} flex flex-col gap-space-stack-xs`}>
-      {features.map((f, i) => (
-        <li key={f} className="flex items-baseline gap-space-inline-sm">
-          <span className={`${SMALL_LINE} flex-none font-text-font-family font-text-font-weight text-color-text-secondary`} aria-hidden="true">
-            {String(i + 1).padStart(2, "0")}
-          </span>
-          <Text as="span">{f}</Text>
-        </li>
-      ))}
-    </ol>
+    <div className="flex flex-col gap-space-stack-xs">
+      {/* The case page's section label for its features (mine; work polish), in the fact label style. */}
+      <Text id={labelId} tone="secondary" size="sm">
+        Solution
+      </Text>
+      <ol aria-labelledby={labelId} className={`${plainList} flex flex-col gap-space-stack-xs`}>
+        {features.map((f, i) => (
+          <li key={f} className="flex items-baseline gap-space-inline-sm">
+            <span className={`${SMALL_LINE} flex-none font-text-font-family font-text-font-weight text-color-text-secondary`} aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <Text as="span">{f}</Text>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
@@ -297,7 +304,7 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
               <Text>{s.context}</Text>
               {(s.features.length > 0 || s.metrics.length > 0) && (
                 <div className={`flex flex-col gap-space-stack-md ${RULE}`}>
-                  <Features features={s.features} />
+                  <Features slug={c.slug} features={s.features} />
                   <Metrics metrics={s.metrics} />
                 </div>
               )}
