@@ -102,8 +102,12 @@ export function PointerCursor({ dot = false }: { dot?: boolean }) {
           className={`relative flex-none size-size-cursor rounded-radius-control bg-shape-color-2 ${fade} group-data-[state=label]/cursor:opacity-[100%]`}
         >
           <span
-            className={`absolute -z-1 -left-space-inline-sm top-1/2 -translate-y-1/2 inline-flex items-center whitespace-nowrap gap-space-inline-sm rounded-radius-label py-space-control-padding-y-sm pl-space-inline-sm pr-space-control-padding-x-sm ${frosted} text-color-text-on-interactive font-text-font-family font-text-font-weight text-text-size-sm leading-text-line-height-sm tracking-font-letter-spacing-body origin-left transition duration-(--motion-interaction-duration) ease-motion-interaction-easing opacity-[0] motion-safe:scale-x-(--motion-fold-scale) group-data-[state=label]/cursor:opacity-[100%] group-data-[state=label]/cursor:scale-x-[100%]`}
+            className={`absolute -z-1 -left-space-inline-sm top-1/2 -translate-y-1/2 inline-flex items-center whitespace-nowrap gap-space-inline-sm rounded-radius-label py-space-control-padding-y-sm pl-space-inline-sm pr-space-control-padding-x-sm text-color-text-on-interactive font-text-font-family font-text-font-weight text-text-size-sm leading-text-line-height-sm tracking-font-letter-spacing-body ${fade} group-data-[state=label]/cursor:opacity-[100%]`}
           >
+            {/* Only the background opens out of the dot (the text would slide under the dot if the whole label scaled). */}
+            <span
+              className={`absolute inset-[0] -z-1 rounded-radius-label ${frosted} origin-left transition duration-(--motion-interaction-duration) ease-motion-interaction-easing motion-safe:scale-x-(--motion-fold-scale) motion-safe:group-data-[state=label]/cursor:scale-x-[100%]`}
+            />
             {/* Room for the head, which is drawn over this spot. */}
             <span className="flex-none size-size-cursor" />
             <span ref={textRef} />
