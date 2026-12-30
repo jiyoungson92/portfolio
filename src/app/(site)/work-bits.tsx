@@ -72,7 +72,7 @@ function CaseMedia({ c, index, fill = false }: { c: CaseSummary; index: number; 
 const FIGURE =
   "m-[0] text-heading-color font-heading-font-family-item font-heading-font-weight-item tracking-heading-letter-spacing-item text-heading-size-item leading-heading-line-height-title";
 
-/** Up to 4 numbers: a 2 × 2 grid below breakpoint.desktop, one row of 4 from it (spec v3 §5). */
+/** Up to 4 numbers in a 2 × 2 grid at every width (owner, work polish; was one row of 4 from breakpoint.desktop). */
 /** The label of a number, with a * when the number is an estimate (the note follows the numbers; owner, work polish). */
 export function MetricLabel({ label, estimated }: { label: string; estimated: boolean }) {
   return (
@@ -102,7 +102,7 @@ export function Metrics({ metrics }: { metrics: { value: string; label: string; 
   if (metrics.length === 0) return null;
   return (
     <div className="flex flex-col gap-space-stack-xs">
-      <ul className={`${plainList} grid grid-cols-2 breakpoint-desktop:grid-cols-4 gap-space-stack-md`}>
+      <ul className={`${plainList} grid grid-cols-2 gap-space-stack-md`}>
         {metrics.map((m) => (
           <li key={`${m.value}-${m.label}`} className="flex flex-col justify-between">
             {/* Label above the number in caps, like the case page (owner, work polish). A label that wraps to two lines
