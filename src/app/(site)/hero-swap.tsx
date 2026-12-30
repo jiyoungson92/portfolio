@@ -6,6 +6,7 @@ import { Pattern } from "@/components/Pattern";
 import { useReading, type ReadingMode } from "@/components/ReadingController";
 import { useOpenAsk } from "./ask";
 import { focusRing } from "./layout-classes";
+import { PointerCursor } from "./pointer-cursor";
 
 // Hero headline swap between reading modes (owner, after 8.5). Deep dive shows the long headline, Highlights a short
 // one. Switching modes rebuilds the headline like a brick wall: the words that leave fold away one by one from the
@@ -72,11 +73,14 @@ function Tile({
   word,
   underlined,
   asks,
+  arrow,
   register,
 }: {
   word: Word;
   underlined: string;
   asks: Record<string, string>;
+  /** The down arrow in the ask word's cursor label: Deep dive only (owner, work polish: not needed in TL;DR). */
+  arrow: boolean;
   register: (key: string, el: HTMLSpanElement | null) => void;
 }) {
   const openAsk = useOpenAsk();
@@ -105,11 +109,14 @@ function Tile({
         <>
           {word.text.slice(0, at)}
           {askWord ? (
-            // No bubble (owner, work polish: it covered the underline); the hover (ultramarine and a wiggle) says it
-            // is pressable, and the accessible name says what it does.
+            // No bubble (owner, work polish: it covered the underline): over the word the pointer becomes an
+            // "Ask about …" label like the timeline's "Read case" (PointerCursor), with a down arrow in Deep dive only.
+            // The accessible name says the same.
             <button
               type="button"
               aria-label={`Ask about ${askWord}`}
+              data-cursor-label={`Ask about ${askWord}`}
+              data-cursor-icon={arrow ? "down" : undefined}
               className={ASK_WORD}
               onClick={() => openAsk({ question: asks[askWord] })}
             >
@@ -255,7 +262,16 @@ export function HeroSwap({ headlines, underlined, asks = {}, extras, above, shap
   }, [shown, words]);
 
   return (
-    <section ref={sectionRef} aria-labelledby="hero-title" data-mode={shown} className={`group ${className}`}>
+    // data-cursor-area: over an ask word the pointer becomes its label (PointerCursor); only there the native pointer
+    // is hidden, once the cursor is ready (mouse only).
+    <section
+      ref={sectionRef}
+      aria-labelledby="hero-title"
+      data-mode={shown}
+      data-cursor-area=""
+      className={`group data-[cursor-ready=true]:[&_[data-cursor-label]]:cursor-none ${className}`}
+    >
+      <PointerCursor />
       <div className={textClassName}>
         {above}
         {/* A little more room under the headline than between the items below it (owner, after 8.5). */}
@@ -263,7 +279,7 @@ export function HeroSwap({ headlines, underlined, asks = {}, extras, above, shap
           {words[shown].map((w, i) => (
             <span key={w.key}>
               {i > 0 && " "}
-              <Tile word={w} underlined={underlined} asks={asks} register={register} />
+              <Tile word={w} underlined={underlined} asks={asks} arrow={shown === "deep"} register={register} />
             </span>
           ))}
         </Heading>

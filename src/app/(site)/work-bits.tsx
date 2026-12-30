@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Card } from "@/components/Card";
 import { Heading, type HeadingLevel } from "@/components/Heading";
 import { ArrowRightIcon } from "@/components/icons";
@@ -13,6 +13,7 @@ import { Text } from "@/components/Text";
 import type { WorkIntro } from "@/lib/content";
 import { groupByYear, moreWork, type CaseSummary } from "@/lib/work";
 import { HighlightVisual } from "./case-visuals";
+import { PointerCursor } from "./pointer-cursor";
 import { ContentImageView } from "./content-image";
 import { cardGridLarge, focusRing, plainList, textLink, timelineDot, timelineLabel, timelineRailLine } from "./layout-classes";
 
@@ -134,85 +135,13 @@ function Arrow({ onTitleLine = false }: { onTitleLine?: boolean }) {
   );
 }
 
-/**
- * Timeline cursor (owner, work polish). Over the timeline the mouse pointer becomes a small round dot in a dark frosted
- * tone (ink at 72% with blur, so what is under it shows through, blurred); over a case link (Deep dive) the dot gives
- * way to a "Read case" label in the same tone, just below and right of the pointer. Mouse only (fine pointer that can
- * hover): the native pointer is hidden only inside the timeline and only once this has mounted, so without JavaScript,
- * on touch and for keyboard users nothing changes. One element for the whole list, moved with a unitless matrix()
- * (pixels) so it follows the pointer exactly; it only fades, so nothing changes under prefers-reduced-motion.
- * Decorative: the link carries the name.
- */
-function TimelineCursor() {
-  const ref = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    // The timeline it sits in (its DOM parent; on screen it is fixed to the viewport).
-    const zone = el?.closest<HTMLElement>("[data-cursor-area]");
-    if (!el || !zone) return;
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const ready = () => {
-      zone.dataset.cursorReady = fine.matches ? "true" : "false";
-    };
-    ready();
-    fine.addEventListener("change", ready);
-    let x = 0;
-    let y = 0;
-    let mouse = false;
-    const update = () => {
-      const under = mouse && fine.matches ? document.elementFromPoint(x, y) : null;
-      const inZone = !!under && zone.contains(under);
-      el.dataset.state = !inZone ? "off" : under.closest("[data-read-case]") ? "label" : "dot";
-      el.style.transform = `matrix(1, 0, 0, 1, ${x}, ${y})`;
-    };
-    const onMove = (e: PointerEvent) => {
-      mouse = e.pointerType === "mouse";
-      x = e.clientX;
-      y = e.clientY;
-      update();
-    };
-    // Scrolling moves the page under a still pointer: check again what is under it.
-    const onScroll = () => update();
-    const onLeave = () => {
-      el.dataset.state = "off";
-    };
-    document.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("scroll", onScroll, { passive: true });
-    document.documentElement.addEventListener("pointerleave", onLeave);
-    return () => {
-      fine.removeEventListener("change", ready);
-      delete zone.dataset.cursorReady;
-      document.removeEventListener("pointermove", onMove);
-      window.removeEventListener("scroll", onScroll);
-      document.documentElement.removeEventListener("pointerleave", onLeave);
-    };
-  }, []);
-  const fade = "transition-opacity duration-(--motion-interaction-duration) ease-motion-interaction-easing opacity-[0]";
-  const frosted = "bg-color-background-inverse-translucent backdrop-blur-blur-translucent";
-  return (
-    <span
-      ref={ref}
-      aria-hidden="true"
-      data-state="off"
-      className="group/cursor fixed left-[0] top-[0] z-20 w-[0] h-[0] flex items-center justify-center pointer-events-none"
-    >
-      <span className={`flex-none size-size-cursor rounded-radius-control ${frosted} ${fade} group-data-[state=dot]/cursor:opacity-[100%]`} />
-      <span
-        className={`absolute left-layout-timeline-cursor-offset top-layout-timeline-cursor-offset inline-flex items-center whitespace-nowrap gap-space-inline-sm rounded-radius-label py-space-control-padding-y-sm px-space-control-padding-x-sm ${frosted} text-color-text-on-interactive font-text-font-family font-text-font-weight text-text-size-sm leading-text-line-height-sm ${fade} group-data-[state=label]/cursor:opacity-[100%]`}
-      >
-        Read case
-        <ArrowRightIcon />
-      </span>
-    </span>
-  );
-}
-
 /** A whole card or row as one link to the case page (Deep dive). Protected cases link to their public summary page. */
 function CaseLink({ c, className, children }: { c: CaseSummary; className?: string; children: ReactNode }) {
   return (
     <Link
       href={`/work/${c.slug}`}
-      data-read-case=""
+      data-cursor-label="Read case"
+      data-cursor-icon="right"
       className={`group block no-underline text-color-text-primary rounded-card-radius ${focusRing} ${className ?? ""}`}
     >
       {children}
@@ -279,8 +208,8 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
  * breakpoint.wide (owner, work polish; was breakpoint.desktop) the one visual (the "Show in Highlights" block, else the cover or its pattern) fills the left
  * half at 16:10 and the text sits right of it; below it the visual is on top. Text (owner, work polish): title, meta,
  * the client and role side by side, the context in ink; under a thin rule the solution and the features in one line
- * each; the numbers (label above number), then the award with a small sun. From breakpoint.wide the client and role
- * sit under the visual on the left, the numbers and award under the solution on the right. No link.
+ * each; the numbers (label above number), then the award with a small sun. From breakpoint.wide the client, role and
+ * award sit under the visual on the left, the numbers under the solution on the right. No link.
  * Deep dive (case by case): a horizontal card, cover left and a short body right (owner, work polish): title, meta,
  * the outcome with its key numbers written in (no role: owner, work polish). The whole card links to the case page,
  * with an arrow.
@@ -318,27 +247,28 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
   }
   const visual = c.visuals[0];
   // Card horizontal without its media slot: the same borderless surface as before; the two columns are laid out here.
-  // From breakpoint.wide (owner, work polish): left the visual, then client and role; right the title, the context, the
-  // solution, then the numbers and the award. Below it one column in reading order: the two column wrappers are
-  // `display: contents` there and `order` interleaves their parts (visual, title, facts, context, solution, numbers).
+  // From breakpoint.wide (owner, work polish): left the visual, client and role, then the award; right the title, the
+  // context, the solution, then the numbers. Below it one column in reading order: the two column wrappers are
+  // `display: contents` there and `order` interleaves their parts (visual, title, facts, context, solution, numbers,
+  // award).
   // The text column comes first in the HTML, so assistive technology meets the title first; from breakpoint.wide the
   // columns are placed with col-start / row-start.
-  const numbers = s && (s.metrics.length > 0 || s.award) && (
+  const numbers = s && s.metrics.length > 0 && (
     // Under a thin rule, so the numbers stand apart from the features above (owner, work polish).
-    <div className={`order-6 flex flex-col gap-space-stack-md ${RULE}`}>
+    <div className={`order-6 ${RULE}`}>
       <Metrics metrics={s.metrics} />
-      {s.award && (
-        // The award closes the numbers, a small sun before it (owner, work polish: back on the card).
-        <p className="m-[0] flex items-start gap-space-inline-sm">
-          <span className={`${SMALL_LINE} flex items-center h-lh`} aria-hidden="true">
-            <Shape name="sun" color="color.shape.2" className="size-size-icon-sm" />
-          </span>
-          <Text tone="secondary" size="sm" as="span">
-            {s.award}
-          </Text>
-        </p>
-      )}
     </div>
+  );
+  // The award, a small sun before it (owner, work polish: back on the card; bottom left from breakpoint.wide).
+  const award = s?.award && (
+    <p className="order-7 m-[0] flex items-start gap-space-inline-sm">
+      <span className={`${SMALL_LINE} flex items-center h-lh`} aria-hidden="true">
+        <Shape name="sun" color="color.shape.2" className="size-size-icon-sm" />
+      </span>
+      <Text tone="secondary" size="sm" as="span">
+        {s.award}
+      </Text>
+    </p>
   );
   const column = "contents breakpoint-wide:flex breakpoint-wide:flex-col breakpoint-wide:gap-card-gap breakpoint-wide:min-w-[0] breakpoint-wide:row-start-1";
   return (
@@ -382,6 +312,7 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
               {c.role && <Fact label="Role">{c.role}</Fact>}
             </dl>
           )}
+          {award}
         </div>
       </div>
     </Card>
@@ -511,7 +442,8 @@ export function WorkList({ cases: all }: { cases: CaseSummary[] }) {
       data-cursor-area=""
       className="flex flex-col gap-layout-card-gap breakpoint-desktop:gap-[0] data-[cursor-ready=true]:cursor-none data-[cursor-ready=true]:[&_*]:cursor-none"
     >
-      <TimelineCursor />
+      {/* The timeline cursor (owner, work polish): a dot over the timeline, "Read case →" over a case link. */}
+      <PointerCursor dot />
       {groups.map((group) => {
         const first = rowKind(group.cases[0]);
         return (
