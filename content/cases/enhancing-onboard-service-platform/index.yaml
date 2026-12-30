@@ -25,9 +25,11 @@ visibility:
       context: On an A350 long-haul flight, about 280 Economy passengers are served by 4 to 6 of the 7 to 9 cabin crew. Juggling payments, terminals and other tasks left crew only a few minutes per passenger.
       metrics:
         - value: +20%
-          label: onboard shopping sales (estimated)
+          label: onboard shopping sales
           description: ""
+          estimated: true
       award: "Red Dot Award: Brands & Communication Design 2019"
+      solution: "This service platform ecosystem integrates crew smartphones (SkyControl, formerly the Crew App), onboard seatback screens (IFE), and the passengers' device-based WiFi portal (Nordic Sky) for scalability and efficiency."
       features:
         - New and past orders in one view, with an alert for each new order
         - Partial refunds of paid items in a few taps

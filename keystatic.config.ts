@@ -171,6 +171,10 @@ export default config({
                       value: fields.text({ label: "Value", ...required }),
                       label: fields.text({ label: "Label", ...required }),
                       description: fields.text({ label: "Description", description: "Case page only.", multiline: true }),
+                      estimated: fields.checkbox({
+                        label: "Estimated",
+                        description: "Marks the label with * and adds a \"* Estimated\" note under the numbers.",
+                      }),
                     }),
                     {
                       label: "Results (metrics)",
@@ -180,6 +184,11 @@ export default config({
                     },
                   ),
                   award: fields.text({ label: "Award", description: "One line, e.g. Red Dot Award: Brands & Communication Design 2019." }),
+                  solution: fields.text({
+                    label: "Solution in one sentence",
+                    description: "The solution as a whole, from the case page's Solution section. Highlights card, above the features.",
+                    multiline: true,
+                  }),
                   features: fields.array(fields.text({ label: "Feature", ...required }), {
                     label: "Features in one line each",
                     description: "Up to 3, in the order of the case page's features. Highlights card only.",

@@ -73,6 +73,7 @@ function summaryGroup(summary: PublicCase["summary"]): CaseSummaryGroup {
     context: summary.context,
     metrics: summary.metrics.map((m) => ({ ...m })),
     award: summary.award || null,
+    solution: summary.solution || null,
     features: [...summary.features],
   };
 }

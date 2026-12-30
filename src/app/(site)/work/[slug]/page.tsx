@@ -25,7 +25,7 @@ import {
 } from "../../layout-classes";
 import { MarkdocSections } from "../../markdoc";
 import { DeepDiveHint, ModeGate } from "../../reading-bits";
-import { CAPS_LABEL, MoreWork } from "../../work-bits";
+import { CAPS_LABEL, EstimatedNote, MetricLabel, MoreWork } from "../../work-bits";
 
 // Case page (design/prototype-spec.md §1, §4, §8 grid). Public cases from content/cases (docs/content.md).
 // Top: back link, cover, title, context, facts. Highlights then shows the outcome, the 4 numbers and the award, and
@@ -292,7 +292,9 @@ function ImpactContent({
             >
               {/* Label above the number (owner, 8.4b), in the facts' label style (small capitals, muted); one heading. */}
               <h3 className="m-[0] flex flex-col gap-space-stack-xs">
-                <span className={CAPS_LABEL}>{m.label}</span>{" "}
+                <span className={CAPS_LABEL}>
+                  <MetricLabel label={m.label} estimated={m.estimated} />
+                </span>{" "}
                 <span className={METRIC_VALUE}>{m.value}</span>
               </h3>
               {m.description && (
@@ -304,6 +306,7 @@ function ImpactContent({
           ))}
         </ul>
       )}
+      <EstimatedNote metrics={metrics} />
       {!inBody && award && <Text>{award}</Text>}
     </>
   );

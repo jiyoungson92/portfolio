@@ -73,19 +73,49 @@ const FIGURE =
   "m-[0] text-heading-color font-heading-font-family-item font-heading-font-weight-item tracking-heading-letter-spacing-item text-heading-size-item leading-heading-line-height-title";
 
 /** Up to 4 numbers: a 2 × 2 grid below breakpoint.desktop, one row of 4 from it (spec v3 §5). */
-export function Metrics({ metrics }: { metrics: { value: string; label: string }[] }) {
+/** The label of a number, with a * when the number is an estimate (the note follows the numbers; owner, work polish). */
+export function MetricLabel({ label, estimated }: { label: string; estimated: boolean }) {
+  return (
+    <>
+      {label}
+      {estimated && (
+        <>
+          <span aria-hidden="true">*</span>
+          <span className="sr-only"> (estimated)</span>
+        </>
+      )}
+    </>
+  );
+}
+
+/** "* Estimated" under the numbers when one of them is an estimate (owner, work polish). */
+export function EstimatedNote({ metrics }: { metrics: { estimated: boolean }[] }) {
+  if (!metrics.some((m) => m.estimated)) return null;
+  return (
+    <Text tone="secondary" size="sm" aria-hidden="true">
+      * Estimated
+    </Text>
+  );
+}
+
+export function Metrics({ metrics }: { metrics: { value: string; label: string; estimated: boolean }[] }) {
   if (metrics.length === 0) return null;
   return (
-    <ul className={`${plainList} grid grid-cols-2 breakpoint-desktop:grid-cols-4 gap-space-stack-md`}>
-      {metrics.map((m) => (
-        <li key={`${m.value}-${m.label}`} className="flex flex-col justify-between">
-          {/* Label above the number in caps, like the case page (owner, work polish). A label that wraps to two lines
-              keeps the numbers of the row on one line (the number sits at the bottom). */}
-          <p className={`m-[0] ${CAPS_LABEL}`}>{m.label}</p>
-          <p className={FIGURE}>{m.value}</p>
-        </li>
-      ))}
-    </ul>
+    <div className="flex flex-col gap-space-stack-xs">
+      <ul className={`${plainList} grid grid-cols-2 breakpoint-desktop:grid-cols-4 gap-space-stack-md`}>
+        {metrics.map((m) => (
+          <li key={`${m.value}-${m.label}`} className="flex flex-col justify-between">
+            {/* Label above the number in caps, like the case page (owner, work polish). A label that wraps to two lines
+                keeps the numbers of the row on one line (the number sits at the bottom). */}
+            <p className={`m-[0] ${CAPS_LABEL}`}>
+              <MetricLabel label={m.label} estimated={m.estimated} />
+            </p>
+            <p className={FIGURE}>{m.value}</p>
+          </li>
+        ))}
+      </ul>
+      <EstimatedNote metrics={metrics} />
+    </div>
   );
 }
 
@@ -204,15 +234,17 @@ export const CAPS_LABEL =
 const SMALL_LINE = "text-text-size-sm leading-text-line-height-sm";
 
 /** The features in one line each, numbered like the case page's feature labels (01, 02, 03). */
-function Features({ slug, features }: { slug: string; features: string[] }) {
-  if (features.length === 0) return null;
+function Features({ slug, solution, features }: { slug: string; solution: string | null; features: string[] }) {
+  if (features.length === 0 && !solution) return null;
   const labelId = `${slug}-solution`;
   return (
     <div className="flex flex-col gap-space-stack-xs">
-      {/* The case page's section label for its features (mine; work polish), in the caps label style. */}
+      {/* The case page's section label for its features (owner, work polish), in the caps label style, then one
+          sentence on the solution as a whole. */}
       <p id={labelId} className={`m-[0] ${CAPS_LABEL}`}>
         Solution
       </p>
+      {solution && <Text>{solution}</Text>}
       <ol aria-labelledby={labelId} className={`${plainList} flex flex-col gap-space-stack-xs`}>
         {features.map((f, i) => (
           <li key={f} className="flex items-baseline gap-space-inline-sm">
@@ -309,9 +341,9 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
                 </dl>
               )}
               <Text>{s.context}</Text>
-              {(s.features.length > 0 || s.metrics.length > 0 || s.award) && (
+              {(s.solution || s.features.length > 0 || s.metrics.length > 0 || s.award) && (
                 <div className={`flex flex-col gap-space-stack-md ${RULE}`}>
-                  <Features slug={c.slug} features={s.features} />
+                  <Features slug={c.slug} solution={s.solution} features={s.features} />
                   <Metrics metrics={s.metrics} />
                   {s.award && (
                     // The award closes the card, a small sun before it (owner, work polish: back on the card).
