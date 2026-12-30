@@ -9,7 +9,7 @@ export type CardProps = HTMLAttributes<HTMLElement> & {
   media?: ReactNode;
   /**
    * Layout. stacked: media on top, with a border. horizontal: media left (40%) and body right from breakpoint.wide,
-   * media on top at 16:10 below it; a 1px hairline border. Default: "stacked".
+   * media on top at 16:9 below it; a 1px hairline border. Default: "stacked".
    */
   variant?: CardVariant;
   /** Rendered element. Default: "div". */
@@ -26,7 +26,7 @@ const VARIANT: Record<CardVariant, string> = {
   horizontal: "border-card-horizontal-border-color bg-clip-padding breakpoint-wide:flex-row",
 };
 const MEDIA_BASE = "bg-card-media-background [&>:is(img,svg,video)]:block [&>:is(img,svg,video)]:w-full";
-// Stacked: the media keeps its own height. Horizontal: a 16:10 box on top, then a 40% column the full height of the
+// Stacked: the media keeps its own height. Horizontal: a 16:9 box on top (the covers' ratio), then a 40% column the full height of the
 // card; whatever is inside fills it (images are cropped to cover).
 const MEDIA: Record<CardVariant, string> = {
   stacked: "[&>:is(img,svg,video)]:h-auto",
@@ -41,7 +41,7 @@ const BODY_VARIANT: Record<CardVariant, string> = { stacked: "", horizontal: "fl
  * A static container with a surface background, border, rounded corners and inner padding.
  * An optional `media` area sits edge to edge at the top.
  * Variant **horizontal**: media on the left (40%) and the body on the right from `breakpoint.wide`, stacked below it
- * (media 16:10 on top; owner, work polish: on tablet and small laptop widths the 40% column made the image small);
+ * (media 16:9 on top; owner, work polish: on tablet and small laptop widths the 40% column made the image small);
  * a 1px hairline border, like the header pill.
  *
  * **Use when** grouping related content into one visual unit, e.g. a project preview.

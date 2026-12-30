@@ -43,7 +43,8 @@
       "media": {
         "aspect": {
           "$type": "number",
-          "$value": "{layout.aspect.media-feature}"
+          "$description": "The stacked media box (below breakpoint.wide): 16:9, the covers' own ratio, so the cover fills it without bands (owner, work polish; was 16:10).",
+          "$value": "{layout.aspect.media}"
         }
       }
     }

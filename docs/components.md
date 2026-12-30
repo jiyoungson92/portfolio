@@ -65,7 +65,7 @@ Default size per level: 1 → `page`, 2 → `section`, 3 → `item`, 4–6 → `
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
 | `media` | `ReactNode` | none | Optional image area, edge to edge: at the top (stacked), or on the left from `breakpoint.wide` (horizontal; owner, work polish: was `breakpoint.desktop`) |
-| `variant` | `"stacked" \| "horizontal"` | `"stacked"` | stacked: media on top, subtle border. horizontal (Selected cases): media left at 40% (`card.horizontal.media-width`) filling the card's height, body right; below `breakpoint.wide` stacked with the media at 16:10 (`card.horizontal.media.aspect`); a 1px hairline border (`card.horizontal.border-color` = `border.hairline`, owner: the transparent border showed the white card around the media) and no shadow |
+| `variant` | `"stacked" \| "horizontal"` | `"stacked"` | stacked: media on top, subtle border. horizontal (Selected cases): media left at 40% (`card.horizontal.media-width`) filling the card's height, body right; below `breakpoint.wide` stacked with the media at 16:9, the covers' ratio (`card.horizontal.media.aspect`); a 1px hairline border (`card.horizontal.border-color` = `border.hairline`, owner: the transparent border showed the white card around the media) and no shadow |
 | `as` | `"div" \| "article" \| "section" \| "li"` | `"div"` | Pick the element that fits the meaning |
 | `children` | `ReactNode` | | Goes in the padded body |
 
