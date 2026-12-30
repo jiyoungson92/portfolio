@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { Heading, type HeadingLevel } from "@/components/Heading";
 import { ArrowRightIcon } from "@/components/icons";
@@ -465,6 +466,9 @@ const MARKER: Record<Exclude<RowKind, "selected">, string> = {
 };
 const PEBBLE_MARKER = "size-size-marker-lg transform-fill origin-center motion-safe:group-hover/row:animate-shape-wiggle";
 
+/** The swap key of the TL;DR closing row that points to Deep dive. */
+const MORE_KEY = "more";
+
 /** The cases each reading mode shows: Highlights the Selected cases only (owner, 8.3b), Deep dive every case. */
 const casesFor = (all: CaseSummary[], mode: ReadingMode) => (mode === "deep" ? all : all.filter((c) => c.featuredOrder !== null));
 
@@ -476,6 +480,7 @@ function swapKeys(all: CaseSummary[], mode: ReadingMode) {
     keys.add(`year-m:${g.label}`);
     for (const c of g.cases) keys.add(c.slug);
   }
+  if (mode === "highlights") keys.add(MORE_KEY);
   return keys;
 }
 
@@ -518,7 +523,10 @@ type Snapshot = {
  * content, focus order and accessible names switch as before.
  */
 export function WorkList({ cases: all }: { cases: CaseSummary[] }) {
-  const { mode } = useReading();
+  const { mode, setMode } = useReading();
+  // Set when the TL;DR closing row's button switches to Deep dive: the button goes away, so focus moves to the first
+  // case that comes in. From the keyboard that case is also scrolled into view; after a click the screen stays put.
+  const focusArriving = useRef<"keyboard" | "pointer" | null>(null);
   const [shown, setShown] = useState<ReadingMode>(mode);
   const listRef = useRef<HTMLDivElement>(null);
   const running = useRef<Animation[]>([]);
@@ -642,6 +650,16 @@ export function WorkList({ cases: all }: { cases: CaseSummary[] }) {
     running.current = animations;
   }, [shown]);
 
+  useEffect(() => {
+    if (!focusArriving.current || shown !== "deep" || !listRef.current) return;
+    const how = focusArriving.current;
+    focusArriving.current = null;
+    const first = Array.from(listRef.current.querySelectorAll<HTMLElement>("li[data-swap-key]")).find((li) => !keysFor.highlights.has(li.dataset.swapKey ?? ""));
+    const link = first?.querySelector<HTMLElement>("a");
+    link?.focus({ preventScroll: true });
+    if (how === "keyboard") link?.scrollIntoView({ block: "center" });
+  }, [shown, keysFor]);
+
   const deep = shown === "deep";
   const cases = casesFor(all, shown);
   if (cases.length === 0) return <Text tone="secondary">No cases yet.</Text>;
@@ -703,6 +721,32 @@ export function WorkList({ cases: all }: { cases: CaseSummary[] }) {
           </div>
         );
       })}
+      {!deep && all.length > cases.length && (
+        // TL;DR closing row (owner, work polish): the timeline goes on into Deep dive. A quiet outlined band on the
+        // rail, after the last Selected card; its button switches the reading mode (the same as the header switch).
+        <div data-swap-key={MORE_KEY} className="flex">
+          <div className={YEAR_COLUMN} />
+          <div className={`${RAIL_CELL} items-center`} aria-hidden="true">
+            <span className={RAIL_LINE} />
+            <span className={`relative ${timelineDot}`} />
+          </div>
+          <div className="flex-1 min-w-[0] breakpoint-desktop:pl-space-stack-md breakpoint-desktop:py-space-stack-md">
+            <div className="flex flex-col items-start gap-space-stack-md breakpoint-desktop:flex-row breakpoint-desktop:items-center breakpoint-desktop:justify-between rounded-card-radius border-solid border-(length:--border-width-default) border-color-border-hairline px-card-padding py-space-stack-md">
+              <Text tone="secondary">Want to see more cases and the full story of each?</Text>
+              <Button
+                variant="secondary"
+                onClick={(e) => {
+                  // detail is 0 for a press from the keyboard (Enter or Space), the click count otherwise.
+                  focusArriving.current = e.detail === 0 ? "keyboard" : "pointer";
+                  setMode("deep");
+                }}
+              >
+                View Deep dive
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
