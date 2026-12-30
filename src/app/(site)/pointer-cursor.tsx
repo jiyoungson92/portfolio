@@ -87,11 +87,11 @@ export function PointerCursor({ dot = false }: { dot?: boolean }) {
   const fixed = "fixed left-[0] top-[0] z-40 w-[0] h-[0] pointer-events-none";
   return (
     <span ref={ref} aria-hidden="true" data-state="off" data-icon="none" className="group/cursor contents">
-      {/* The dot: a negative of what is under it (owner, like the earlier portfolio): a light disc in difference blend,
-          so the page turns dark and ink turns light inside it. Grows over something clickable. */}
+      {/* The dot: a negative of what is under it (owner, like the earlier portfolio): a disc in difference blend whose color
+          (background.cursor) makes the page show vermilion inside it (owner), and ink teal. Grows over something clickable. */}
       <span ref={dotRef} className={`${fixed} flex items-center justify-center mix-blend-difference`}>
         <span
-          className={`flex-none size-size-cursor rounded-radius-control bg-color-background-surface opacity-[0] transition duration-(--motion-interaction-duration) ease-motion-interaction-easing group-data-[state=dot]/cursor:opacity-[100%] group-data-[state=hover]/cursor:opacity-[100%] motion-safe:group-data-[state=hover]/cursor:scale-(--motion-cursor-scale)`}
+          className={`flex-none size-size-cursor rounded-radius-control bg-color-background-cursor opacity-[0] transition duration-(--motion-interaction-duration) ease-motion-interaction-easing group-data-[state=dot]/cursor:opacity-[100%] group-data-[state=hover]/cursor:opacity-[100%] motion-safe:group-data-[state=hover]/cursor:scale-(--motion-cursor-scale)`}
         />
       </span>
       <span ref={labelRef} className={fixed}>

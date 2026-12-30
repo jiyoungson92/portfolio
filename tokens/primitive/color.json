@@ -61,6 +61,12 @@
         "$description": "viridian (point color)"
       }
     },
+    "teal": {
+      "500": {
+        "$value": "#13a8b3",
+        "$description": "Not a palette color: the page color (warm.100) minus vermilion.500, so in difference blend it shows vermilion on the page (the cursor dot)."
+      }
+    },
     "overlay": {
       "88": {
         "$value": "#1e1a16e0",

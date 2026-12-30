@@ -42,6 +42,10 @@
         "$value": "{color.overlay.88}",
         "$description": "Hover of the dark frosted surface when it is a control, e.g. Button overlay (owner). Text on it: text.on-interactive. TEMPORARY."
       },
+      "cursor": {
+        "$value": "{color.teal.500}",
+        "$description": "The site's cursor dot, always in difference blend (owner: a negative that is vermilion on the page): it shows vermilion on the page, teal on ink, other colors over shapes. Decorative: never seen as its own color. TEMPORARY."
+      },
       "label": {
         "$value": "{color.warm.100}",
         "$description": "Soft fill of a non-interactive label, e.g. Tag soft (owner, work polish: warm neutral). Text on it: text.label. TEMPORARY."

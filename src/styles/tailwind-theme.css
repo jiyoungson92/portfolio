@@ -19,6 +19,7 @@
   --color-color-vermilion-500: var(--color-vermilion-500);
   --color-color-lemon-500: var(--color-lemon-500);
   --color-color-viridian-500: var(--color-viridian-500);
+  --color-color-teal-500: var(--color-teal-500);
   --color-color-overlay-10: var(--color-overlay-10);
   --color-color-overlay-20: var(--color-overlay-20);
   --color-color-overlay-40: var(--color-overlay-40);
@@ -35,6 +36,7 @@
   --color-color-background-band: var(--color-background-band);
   --color-color-background-inverse-translucent: var(--color-background-inverse-translucent);
   --color-color-background-inverse-translucent-hover: var(--color-background-inverse-translucent-hover);
+  --color-color-background-cursor: var(--color-background-cursor);
   --color-color-background-label: var(--color-background-label);
   --color-color-text-primary: var(--color-text-primary);
   --color-color-text-secondary: var(--color-text-secondary);

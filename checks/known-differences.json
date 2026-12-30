@@ -2630,6 +2630,28 @@
       "code": "Semantic variable motion/cursor/scale (cursor dot over clickables)",
       "figma": "Not created yet",
       "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-primitive-color-teal-500",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "color/teal/500"
+      },
+      "code": "Primitive variable color/teal/500 (cursor dot negative)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-semantic-background-cursor",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "color/background/cursor"
+      },
+      "code": "Semantic variable color/background/cursor",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
     }
   ]
 }

@@ -16,6 +16,7 @@
   --color-vermilion-500: #e0442c; /** vermilion (point color) */
   --color-lemon-500: #f2c12e; /** lemon (point color) */
   --color-viridian-500: #1f7a4d; /** viridian (point color) */
+  --color-teal-500: #13a8b3; /** Not a palette color: the page color (warm.100) minus vermilion.500, so in difference blend it shows vermilion on the page (the cursor dot). */
   --color-overlay-10: rgba(30, 26, 22, 0.1); /** ink at 10% (spec v3: header pill hairline). TEMPORARY. */
   --color-overlay-20: rgba(30, 26, 22, 0.2); /** ink at 20% (the Work timeline rail). TEMPORARY. */
   --color-overlay-40: rgba(30, 26, 22, 0.4); /** ink at 40%. TEMPORARY. */
@@ -157,6 +158,7 @@
   --color-background-band: var(--color-viridian-500); /** Full-width colour band at the top of a page, e.g. About (spec v3 §8: one token, viridian for now). Text on it: text.on-band. */
   --color-background-inverse-translucent: var(--color-overlay-72); /** Dark frosted surface over the page, always with blur.translucent behind it: the Work timeline cursor dot and its "Read case" label (owner: negative tone, the case shows through blurred). Text on it: text.on-interactive. TEMPORARY. */
   --color-background-inverse-translucent-hover: var(--color-overlay-88); /** Hover of the dark frosted surface when it is a control, e.g. Button overlay (owner). Text on it: text.on-interactive. TEMPORARY. */
+  --color-background-cursor: var(--color-teal-500); /** The site's cursor dot, always in difference blend (owner: a negative that is vermilion on the page): it shows vermilion on the page, teal on ink, other colors over shapes. Decorative: never seen as its own color. TEMPORARY. */
   --color-background-label: var(--color-warm-100); /** Soft fill of a non-interactive label, e.g. Tag soft (owner, work polish: warm neutral). Text on it: text.label. TEMPORARY. */
   --color-text-primary: var(--color-warm-900); /** Default text */
   --color-text-secondary: var(--color-warm-600); /** Supporting text */
@@ -675,6 +677,7 @@
   --color-background-band: var(--color-viridian-500); /** Full-width colour band at the top of a page, e.g. About (spec v3 §8: one token, viridian for now). Text on it: text.on-band. */
   --color-background-inverse-translucent: var(--color-overlay-72);
   --color-background-inverse-translucent-hover: var(--color-overlay-88);
+  --color-background-cursor: var(--color-teal-500); /** The site's cursor dot, always in difference blend (owner: a negative that is vermilion on the page): it shows vermilion on the page, teal on ink, other colors over shapes. Decorative: never seen as its own color. TEMPORARY. */
   --color-background-label: var(--color-warm-100);
   --color-text-primary: var(--color-warm-900);
   --color-text-secondary: var(--color-warm-600);

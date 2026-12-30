@@ -33,6 +33,10 @@
       "inverse-translucent-hover": {
         "$value": "{color.overlay.88}"
       },
+      "cursor": {
+        "$value": "{color.teal.500}",
+        "$description": "The site's cursor dot, always in difference blend (owner: a negative that is vermilion on the page): it shows vermilion on the page, teal on ink, other colors over shapes. Decorative: never seen as its own color. TEMPORARY."
+      },
       "label": {
         "$value": "{color.warm.100}"
       }
