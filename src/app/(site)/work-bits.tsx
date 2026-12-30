@@ -195,7 +195,24 @@ const RULE = "border-t-solid border-t-(length:--border-width-default) border-t-c
 /** One line of small text: its font size and line height, so `h-lh` matches it. */
 const SMALL_LINE = "text-text-size-sm leading-text-line-height-sm";
 
-/** A labelled fact on a Deep dive card: a small muted label over its value. */
+/** The features in one line each, numbered like the case page's feature labels (01, 02, 03). */
+function Features({ features }: { features: string[] }) {
+  if (features.length === 0) return null;
+  return (
+    <ol className={`${plainList} flex flex-col gap-space-stack-xs`}>
+      {features.map((f, i) => (
+        <li key={f} className="flex items-baseline gap-space-inline-sm">
+          <span className={`${SMALL_LINE} flex-none font-text-font-family font-text-font-weight text-color-text-secondary`} aria-hidden="true">
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <Text as="span">{f}</Text>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** A labelled fact on a case card: a small muted label over its value. */
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-space-stack-xs">
@@ -211,12 +228,11 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
  * A Selected case (owner, 8.3b).
  * Highlights (the one-pager to skim; owner, 8.4b): a full-width card that fits one laptop screen. From
  * breakpoint.desktop the one visual (the "Show in Highlights" block, else the cover or its pattern) fills the left
- * half at 16:10 and the text sits right of it; below it the visual is on top. Text order: title, meta, outcome,
- * context, the numbers, the award. Three text sizes only: the title size (title and numbers), the body size (outcome
- * in ink, context muted) and the small size (meta, number labels, award). No link.
- * Deep dive (case by case): a horizontal card, cover left and a short body right: title, meta, the outcome, then under a
- * thin rule the role and the key decision as small labelled facts (work polish); the whole card links to the case
- * page, with an arrow. Highlights closes with the numbers and the award (a small sun before it) under the same rule.
+ * half at 16:10 and the text sits right of it; below it the visual is on top. Text (owner, work polish): title, meta,
+ * the client, the context; under a thin rule the features in one line each and the numbers; then the role. No link.
+ * Deep dive (case by case): a horizontal card, cover left and a short body right (owner, work polish): title, meta,
+ * the outcome with its key numbers written in, then under a thin rule the role. The whole card links to the case page,
+ * with an arrow.
  */
 function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep: boolean }) {
   const s = c.summary;
@@ -243,10 +259,11 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
           {s ? (
             <>
               <Text>{s.outcome}</Text>
-              <dl className={`m-[0] grid grid-cols-1 breakpoint-desktop:grid-cols-2 gap-space-stack-md ${RULE}`}>
-                {c.role && <Fact label="Role">{c.role}</Fact>}
-                <Fact label="Key decision">{s.keyDecision}</Fact>
-              </dl>
+              {c.role && (
+                <dl className={`m-[0] ${RULE}`}>
+                  <Fact label="Role">{c.role}</Fact>
+                </dl>
+              )}
             </>
           ) : (
             <Text tone="secondary">{PROTECTED_LINE}</Text>
@@ -276,22 +293,22 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
           </div>
           {s ? (
             <>
-              <Text>{s.outcome}</Text>
+              {c.client && (
+                <dl className="m-[0]">
+                  <Fact label="Client">{c.client}</Fact>
+                </dl>
+              )}
               <Text tone="secondary">{s.context}</Text>
-              {(s.metrics.length > 0 || s.award) && (
+              {(s.features.length > 0 || s.metrics.length > 0) && (
                 <div className={`flex flex-col gap-space-stack-md ${RULE}`}>
+                  <Features features={s.features} />
                   <Metrics metrics={s.metrics} />
-                  {s.award && (
-                    <p className="m-[0] flex items-start gap-space-inline-sm">
-                      <span className={`${SMALL_LINE} flex items-center h-lh`} aria-hidden="true">
-                        <Shape name="sun" color="color.shape.2" className="size-size-icon-sm" />
-                      </span>
-                      <Text tone="secondary" size="sm" as="span">
-                        {s.award}
-                      </Text>
-                    </p>
-                  )}
                 </div>
+              )}
+              {c.role && (
+                <dl className={`m-[0] ${RULE}`}>
+                  <Fact label="Role">{c.role}</Fact>
+                </dl>
               )}
             </>
           ) : (

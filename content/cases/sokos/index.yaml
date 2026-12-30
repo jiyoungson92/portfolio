@@ -22,7 +22,7 @@ visibility:
       image: /images/cases/sokos/cover.webp
       alt: "The renewed sokoshotels.fi front page on a laptop and a phone: \"Welcome, are you planning a trip?\" above the hotel search"
     summary:
-      outcome: The renewed sokoshotels.fi became Sokos Hotels' key sales channel, with 20% more revenue.
+      outcome: "The renewed sokoshotels.fi became Sokos Hotels' key sales channel: 20% more revenue, 16% more rooms sold and a 40% higher conversion rate."
       context: Sokoshotels.fi has long been the main sales hub for nearly 50 hotels, but its platform was out of date. As the sole UX/UI designer, I worked with the product team from vision to launch and beyond.
       metrics:
         - value: +20%
@@ -38,4 +38,7 @@ visibility:
           label: ease of booking
           description: Customers found the information they needed to make a reservation
       award: Finalist, Grand One 2025, Best User Experience (Paras Käyttökokemus)
-      keyDecision: Complex flows folded into one booking flow
+      features:
+        - Complex bookings, from several rooms to reward nights, folded into one basic flow
+        - Modular pages that the nearly 50 hotels fill through the CMS
+        - A local design library, built with the S Group design system team

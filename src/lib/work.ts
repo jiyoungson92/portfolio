@@ -8,8 +8,8 @@ export type CaseSummaryGroup = {
   /** Up to 4. `description` is shown on the case page only. */
   metrics: { value: string; label: string; description: string }[];
   award: string | null;
-  /** One line for the Deep dive card. */
-  keyDecision: string;
+  /** Up to 3 one-line summaries of the case's features, for the Highlights card (owner, work polish). */
+  features: string[];
 };
 
 /**
@@ -38,6 +38,8 @@ export type CaseSummary = {
   isProtected: boolean;
   /** Public cases only (null for protected). */
   role: string | null;
+  /** Public cases only (null for protected). Shown on the Highlights card. */
+  client: string | null;
   summary: CaseSummaryGroup | null;
   /** The Highlights visual: the body image or video block marked "Show in Highlights" (one at most; public cases only). */
   visuals: CaseVisual[];

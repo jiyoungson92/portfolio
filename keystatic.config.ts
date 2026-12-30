@@ -180,9 +180,18 @@ export default config({
                     },
                   ),
                   award: fields.text({ label: "Award", description: "One line, e.g. Red Dot Award: Brands & Communication Design 2019." }),
-                  keyDecision: fields.text({ label: "Key decision", description: "One line for the Deep dive card.", ...required }),
+                  features: fields.array(fields.text({ label: "Feature", ...required }), {
+                    label: "Features in one line each",
+                    description: "Up to 3, in the order of the case page's features. Highlights card only.",
+                    itemLabel: (props) => props.value,
+                    validation: { length: { max: 3 } },
+                  }),
                 },
-                { label: "Summary", description: "Highlights: the home card. Deep dive: outcome and key decision on the card; all of it at the top of the case page." },
+                {
+                  label: "Summary",
+                  description:
+                    "Deep dive card: the outcome (write the key numbers into it) and the role. Highlights card: client, context, features, numbers and role. The top of the case page uses outcome, context, numbers and award.",
+                },
               ),
             }),
           },

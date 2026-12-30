@@ -73,7 +73,7 @@ function summaryGroup(summary: PublicCase["summary"]): CaseSummaryGroup {
     context: summary.context,
     metrics: summary.metrics.map((m) => ({ ...m })),
     award: summary.award || null,
-    keyDecision: summary.keyDecision,
+    features: [...summary.features],
   };
 }
 
@@ -89,6 +89,7 @@ async function summarise(slug: string, entry: CaseEntry): Promise<CaseSummary> {
     featuredOrder: entry.featured.discriminant ? entry.featured.value.order : null,
     isProtected: pub === null,
     role: pub?.role ?? null,
+    client: pub?.client ?? null,
     summary: pub ? summaryGroup(pub.summary) : null,
     cover: pub ? await image(pub.cover) : null,
     visuals: pub ? highlightsOf(await renderTree(entry.body)) : [],
