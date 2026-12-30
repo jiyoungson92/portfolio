@@ -78,11 +78,10 @@ export function Metrics({ metrics }: { metrics: { value: string; label: string }
   return (
     <ul className={`${plainList} grid grid-cols-2 breakpoint-desktop:grid-cols-4 gap-space-stack-md`}>
       {metrics.map((m) => (
-        <li key={`${m.value}-${m.label}`} className="flex flex-col">
-          {/* Label above the number, like the case page, with a capital first letter (owner, work polish). */}
-          <Text tone="secondary" size="sm" className="first-letter:uppercase">
-            {m.label}
-          </Text>
+        <li key={`${m.value}-${m.label}`} className="flex flex-col justify-between">
+          {/* Label above the number in caps, like the case page (owner, work polish). A label that wraps to two lines
+              keeps the numbers of the row on one line (the number sits at the bottom). */}
+          <p className={`m-[0] ${CAPS_LABEL}`}>{m.label}</p>
           <p className={FIGURE}>{m.value}</p>
         </li>
       ))}
@@ -193,6 +192,14 @@ function CaseLink({ c, className, children }: { c: CaseSummary; className?: stri
 
 /** A thin rule above a card's closing group (facts, numbers): the header pill's hairline (owner), one stack gap below it. */
 const RULE = "border-t-solid border-t-(length:--border-width-default) border-t-color-border-hairline pt-space-stack-md";
+/**
+ * Small capital labels for facts and numbers, on the case page and the TL;DR card (owner, 8.4b; card: work polish):
+ * Text sm's font, size and muted color, in capitals, semibold (font.weight.body-strong, like the header pill) and opened
+ * up with font.letter-spacing.caps. Text has no weight option, so the classes are set here.
+ */
+export const CAPS_LABEL =
+  "font-text-font-family font-font-weight-body-strong text-text-size-sm leading-text-line-height-sm text-color-text-secondary uppercase tracking-font-letter-spacing-caps";
+
 /** One line of small text: its font size and line height, so `h-lh` matches it. */
 const SMALL_LINE = "text-text-size-sm leading-text-line-height-sm";
 
@@ -202,10 +209,10 @@ function Features({ slug, features }: { slug: string; features: string[] }) {
   const labelId = `${slug}-solution`;
   return (
     <div className="flex flex-col gap-space-stack-xs">
-      {/* The case page's section label for its features (mine; work polish), in the fact label style. */}
-      <Text id={labelId} tone="secondary" size="sm">
+      {/* The case page's section label for its features (mine; work polish), in the caps label style. */}
+      <p id={labelId} className={`m-[0] ${CAPS_LABEL}`}>
         Solution
-      </Text>
+      </p>
       <ol aria-labelledby={labelId} className={`${plainList} flex flex-col gap-space-stack-xs`}>
         {features.map((f, i) => (
           <li key={f} className="flex items-baseline gap-space-inline-sm">
@@ -224,7 +231,7 @@ function Features({ slug, features }: { slug: string; features: string[] }) {
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex flex-col gap-space-stack-xs">
-      <dt className={`${SMALL_LINE} font-text-font-family font-text-font-weight text-color-text-secondary`}>{label}</dt>
+      <dt className={CAPS_LABEL}>{label}</dt>
       <dd className="m-[0]">
         <Text as="span">{children}</Text>
       </dd>
