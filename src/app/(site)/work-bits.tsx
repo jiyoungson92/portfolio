@@ -330,16 +330,16 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
 
 /**
  * Any other case, in Deep dive only (owner, 8.3b: Highlights shows the Selected cases alone).
- * An open row on the sand band (work polish: lighter than the Selected cards, so the two kinds read apart), the title
- * and the disciplines under it (no period: the timeline already shows the year); rows that follow each other are
- * divided by a hairline (WorkList). The row links as a whole to the case page, with an arrow; on hover it takes the
- * card surface, and its title and arrow the link hover color. Protected cases link to their public summary page.
+ * A small card (owner, work polish: an open row on the sand band read as plain text): the card surface and hairline of
+ * the Selected cards, low, with the title and the disciplines under it (no period: the timeline already shows the
+ * year); 8px between cards (WorkList). The card links as a whole to the case page, with an arrow; on hover its border,
+ * title and arrow take the link hover color. Protected cases link to their public summary page.
  */
 function CaseRow({ c }: { c: CaseSummary }) {
   return (
     <CaseLink
       c={c}
-      className="px-card-padding py-space-stack-md hover:bg-card-background transition-colors duration-(--motion-interaction-duration) ease-motion-interaction-easing"
+      className="px-card-padding py-space-stack-md bg-card-background bg-clip-padding border-solid border-(length:--card-border-width) border-card-horizontal-border-color hover:border-color-interactive-hover transition-colors duration-(--motion-interaction-duration) ease-motion-interaction-easing"
     >
       <div className="flex items-center gap-space-stack-md">
         <div className="flex-1 min-w-[0] flex flex-col gap-space-stack-xs">
@@ -451,14 +451,12 @@ const LINE_GAP: Record<RowKind, string> = {
   selected: "mt-card-padding",
   linked: "mt-space-stack-md",
 };
-// Linked rows keep a small padding (work polish): their hover surface stops short of the hairline dividers. Selected
-// cards: 12px above and below from breakpoint.desktop, so 24px between two cards (owner, work polish; was 48px).
+// Linked rows: 4px above and below, so 8px between two small cards (owner, work polish). Selected cards: 12px above and
+// below from breakpoint.desktop, so 24px between two cards (owner, work polish; was 48px).
 const ROW_CELL: Record<RowKind, string> = {
   selected: "flex-1 min-w-[0] py-space-stack-xs breakpoint-desktop:py-space-stack-md",
   linked: "flex-1 min-w-[0] py-space-stack-xs",
 };
-/** Hairline above a linked row that follows another linked row. */
-const ROW_DIVIDER = "border-t-solid border-t-(length:--border-width-default) border-t-color-border-hairline";
 // Markers answer the row's hover (work polish): the dot takes the link hover color, the pebble wiggles (mouse only,
 // none under reduced motion).
 // The dots are ultramarine like the hand-drawn rail they sit on (owner, work polish: grey dots got lost on it); on hover
@@ -667,10 +665,7 @@ export function WorkList({ cases: all }: { cases: CaseSummary[] }) {
   const cases = casesFor(all, shown);
   if (cases.length === 0) return <Text tone="secondary">No cases yet.</Text>;
   let selectedIndex = 0;
-  // Linked rows that follow another linked row (across years too) get a hairline above them.
   const groups = groupByYear(cases);
-  const ordered = groups.flatMap((g) => g.cases);
-  const divided = new Set(ordered.filter((c, i) => i > 0 && rowKind(c) === "linked" && rowKind(ordered[i - 1]) === "linked").map((c) => c.slug));
   return (
     <div
       ref={listRef}
@@ -718,7 +713,7 @@ export function WorkList({ cases: all }: { cases: CaseSummary[] }) {
                           )}
                         </span>
                       </div>
-                      <div className={`${ROW_CELL[kind]} ${divided.has(c.slug) ? ROW_DIVIDER : ""}`}>
+                      <div className={ROW_CELL[kind]}>
                         {kind === "selected" ? <SelectedCard c={c} index={selectedIndex++} deep={deep} /> : <CaseRow c={c} />}
                       </div>
                     </li>
