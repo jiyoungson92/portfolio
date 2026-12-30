@@ -231,7 +231,7 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
  * half at 16:10 and the text sits right of it; below it the visual is on top. Text (owner, work polish): title, meta,
  * the client, the context; under a thin rule the features in one line each and the numbers; then the role. No link.
  * Deep dive (case by case): a horizontal card, cover left and a short body right (owner, work polish): title, meta,
- * the outcome with its key numbers written in, then under a thin rule the role. The whole card links to the case page,
+ * the outcome with its key numbers written in (no role: owner, work polish). The whole card links to the case page,
  * with an arrow.
  */
 function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep: boolean }) {
@@ -257,14 +257,7 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
           </div>
           {meta}
           {s ? (
-            <>
-              <Text>{s.outcome}</Text>
-              {c.role && (
-                <dl className={`m-[0] ${RULE}`}>
-                  <Fact label="Role">{c.role}</Fact>
-                </dl>
-              )}
-            </>
+            <Text>{s.outcome}</Text>
           ) : (
             <Text tone="secondary">{PROTECTED_LINE}</Text>
           )}

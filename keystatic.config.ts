@@ -190,7 +190,7 @@ export default config({
                 {
                   label: "Summary",
                   description:
-                    "Deep dive card: the outcome (write the key numbers into it) and the role. Highlights card: client, context, features, numbers and role. The top of the case page uses outcome, context, numbers and award.",
+                    "Deep dive card: the outcome (write the key numbers into it). Highlights card: client, context, features, numbers and role. The top of the case page uses outcome, context, numbers and award.",
                 },
               ),
             }),
