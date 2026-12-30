@@ -6,7 +6,6 @@ import { Pattern } from "@/components/Pattern";
 import { useReading, type ReadingMode } from "@/components/ReadingController";
 import { useOpenAsk } from "./ask";
 import { focusRing } from "./layout-classes";
-import { PointerCursor } from "./pointer-cursor";
 import { swapTiming } from "./swap-timing";
 
 // Hero headline swap between reading modes (owner, after 8.5). Deep dive shows the long headline, Highlights a short
@@ -245,16 +244,8 @@ export function HeroSwap({ headlines, underlined, asks = {}, extras, above, shap
   }, [shown, words]);
 
   return (
-    // data-cursor-area: over an ask word the pointer becomes its label (PointerCursor); only there the native pointer
-    // is hidden, once the cursor is ready (mouse only).
-    <section
-      ref={sectionRef}
-      aria-labelledby="hero-title"
-      data-mode={shown}
-      data-cursor-area=""
-      className={`group data-[cursor-ready=true]:[&_[data-cursor-label]]:cursor-none ${className}`}
-    >
-      <PointerCursor />
+    // Over an ask word the site's pointer cursor becomes its label (PointerCursor in AppShell, data-cursor-label).
+    <section ref={sectionRef} aria-labelledby="hero-title" data-mode={shown} className={`group ${className}`}>
       <div className={textClassName}>
         {above}
         {/* A little more room under the headline than between the items below it (owner, after 8.5). */}

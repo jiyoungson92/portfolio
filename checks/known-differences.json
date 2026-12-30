@@ -2553,6 +2553,28 @@
       "code": "Semantic variable layout/timeline/pebble (Selected case pebble, 28px)",
       "figma": "Not created yet",
       "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-component-card-linked-border-color-hover",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Component",
+        "variable": "card/linked/border-color/hover"
+      },
+      "code": "Component variable card/linked/border-color/hover (Card linked)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-card-linked-prop",
+      "match": {
+        "type": "prop-code-only",
+        "component": "Card",
+        "prop": "linked"
+      },
+      "code": "linked prop: border in the link hover color on the hover of the link around the card",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
     }
   ]
 }

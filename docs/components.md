@@ -73,11 +73,12 @@ Default size per level: 1 → `page`, 2 → `section`, 3 → `item`, 4–6 → `
 | `media` | `ReactNode` | none | Optional image area, edge to edge: at the top (stacked), or on the left from `breakpoint.wide` (horizontal; owner, work polish: was `breakpoint.desktop`) |
 | `variant` | `"stacked" \| "horizontal"` | `"stacked"` | stacked: media on top, subtle border. horizontal (Selected cases): media left at 40% (`card.horizontal.media-width`) filling the card's height, body right; below `breakpoint.wide` stacked with the media at 16:9, the covers' ratio (`card.horizontal.media.aspect`); a 1px hairline border (`card.horizontal.border-color` = `border.hairline`, owner: the transparent border showed the white card around the media) and no shadow |
 | `as` | `"div" \| "article" \| "section" \| "li"` | `"div"` | Pick the element that fits the meaning |
+| `linked` | `boolean` | `false` | The card sits inside a link that is the whole card (the link wraps it, is named by its text and draws the focus ring). On the link's hover the border takes the link hover color (`card.linked.border-color.hover` → `color.interactive.hover`), fading with `motion.interaction` (owner ran `/add-component Card hover`) |
 | `children` | `ReactNode` | | Goes in the padded body |
 
-Static container only. A fully clickable card is a deferred decision (`docs/decisions.md`).
+A static container; for a whole card as a link, wrap it in the link and set `linked`. A link mode on `Card` itself is still a deferred decision (`docs/decisions.md`).
 
-Color tokens: `horizontal` reuses `card.background` and `card.media.background`, and has its own `card.horizontal.border-color` (`border.hairline`; spec v3 §5 said no border, replaced by the owner in the work polish).
+Color tokens: `linked` adds one state, `card.linked.border-color.hover` (`color.interactive.hover`, the link hover color; on both variants; no default or disabled token: the resting border is the variant's own, and a card link has no disabled state). `horizontal` reuses `card.background` and `card.media.background`, and has its own `card.horizontal.border-color` (`border.hairline`; spec v3 §5 said no border, replaced by the owner in the work polish).
 
 ## Tag
 

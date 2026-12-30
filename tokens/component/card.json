@@ -30,6 +30,15 @@
         "$value": "{color.background.subtle}"
       }
     },
+    "linked": {
+      "$description": "A card inside a link that is the whole card (prop linked; owner ran /add-component Card hover): on the link's hover the border takes the link hover color, like the title and arrow inside.",
+      "border-color": {
+        "hover": {
+          "$type": "color",
+          "$value": "{color.interactive.hover}"
+        }
+      }
+    },
     "horizontal": {
       "$description": "Variant horizontal (spec v3 §5, Selected cases): media left, body right from breakpoint.wide (owner, work polish; was breakpoint.desktop); stacked below it. A 1px hairline border like the header pill (owner, work polish: the transparent border let the white card show around the media), no shadow.",
       "border-color": {

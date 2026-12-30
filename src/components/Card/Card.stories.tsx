@@ -16,6 +16,7 @@ const meta = {
   argTypes: {
     variant: { control: "inline-radio", options: ["stacked", "horizontal"] },
     as: { control: "inline-radio", options: ["div", "article", "section", "li"] },
+    linked: { control: "boolean" },
     media: { control: false },
   },
   render: (args) => (
@@ -68,6 +69,52 @@ export const AllVariants: Story = {
             </Heading>
             <Text tone="secondary">Card body text.</Text>
           </Card>
+        )),
+      )}
+    </div>
+  ),
+};
+
+// A link around the whole card, as on the Work timeline: block, no underline, rounded like the card, with the focus ring.
+const CARD_LINK =
+  "group block no-underline text-color-text-primary rounded-card-radius outline-color-focus-ring focus-visible:outline-solid focus-visible:outline-(length:--focus-ring-width) focus-visible:outline-offset-(--focus-ring-offset)";
+
+/** linked: the card inside a link that is the whole card. On the link's hover the border takes the link hover color. */
+export const Linked: Story = {
+  args: { variant: "horizontal", media: <MediaPlaceholder />, linked: true },
+  render: (args) => (
+    <a href="#linked" className={CARD_LINK}>
+      <Card {...args}>
+        <Heading level={3} size="item" className="group-hover:text-color-interactive-hover">
+          Featured project
+        </Heading>
+        <Text tone="secondary">2023 to 2025 · Research, concept, UX/UI</Text>
+      </Card>
+    </a>
+  ),
+};
+
+/** Linked, hover forced with the pseudo-states addon: the border (and here the title) in the link hover color. */
+export const LinkedHover: Story = { ...Linked, parameters: { pseudo: { hover: true } } };
+
+/** Linked, focus forced: the link draws the focus ring around the card. */
+export const LinkedFocusVisible: Story = { ...Linked, parameters: { pseudo: { focusVisible: true } } };
+
+/** Linked, both variants: default, hover and focus. */
+export const LinkedAllStates: Story = {
+  parameters: { controls: { disable: true }, pseudo: { hover: ["#hover-stacked", "#hover-horizontal"], focusVisible: ["#focus-stacked", "#focus-horizontal"] } },
+  render: () => (
+    <div className="flex flex-col gap-space-6">
+      {(["stacked", "horizontal"] as const).flatMap((variant) =>
+        (["default", "hover", "focus"] as const).map((state) => (
+          <a key={`${variant}-${state}`} id={state === "default" ? undefined : `${state}-${variant}`} href="#linked" className={CARD_LINK}>
+            <Card variant={variant} linked media={<MediaPlaceholder />}>
+              <Heading level={3} size="item" className="group-hover:text-color-interactive-hover">
+                {variant}, {state}
+              </Heading>
+              <Text tone="secondary">Card body text.</Text>
+            </Card>
+          </a>
         )),
       )}
     </div>

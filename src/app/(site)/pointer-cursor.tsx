@@ -8,7 +8,8 @@ import { ArrowDownIcon, ArrowRightIcon } from "@/components/icons";
  * blurred. Place it inside an element marked `data-cursor-area`. Over an element in that area marked
  * `data-cursor-label="…"` the pointer becomes that label, just below and right of the pointer, with an arrow when the
  * element also has `data-cursor-icon="right" | "down"`. With `dot`, the pointer is a small round dot everywhere else in
- * the area (the Work timeline); without it the native pointer stays there (the hero).
+ * the area (the whole site: AppShell); without it the native pointer stays there. Text fields and the modal dialog
+ * always keep the native pointer.
  *
  * Mouse only (fine pointer that can hover): the area gets `data-cursor-ready="true"` once this has mounted, and the area
  * hides the native pointer with that (`cursor-none` classes on the area), so without JavaScript, on touch and for
@@ -36,7 +37,9 @@ export function PointerCursor({ dot = false }: { dot?: boolean }) {
     let mouse = false;
     const update = () => {
       const under = mouse && fine.matches ? document.elementFromPoint(x, y) : null;
-      const inZone = !!under && zone.contains(under);
+      // Text fields and the modal dialog (drawn in the top layer, above this cursor) keep the native pointer.
+      const native = !!under?.closest("dialog, input, textarea, select");
+      const inZone = !!under && zone.contains(under) && !native;
       const target = inZone ? under.closest<HTMLElement>("[data-cursor-label]") : null;
       if (target) {
         text.textContent = target.dataset.cursorLabel ?? "";
@@ -75,7 +78,7 @@ export function PointerCursor({ dot = false }: { dot?: boolean }) {
       aria-hidden="true"
       data-state="off"
       data-icon="none"
-      className="group/cursor fixed left-[0] top-[0] z-20 w-[0] h-[0] flex items-center justify-center pointer-events-none"
+      className="group/cursor fixed left-[0] top-[0] z-40 w-[0] h-[0] flex items-center justify-center pointer-events-none"
     >
       <span className={`flex-none size-size-cursor rounded-radius-control ${frosted} ${fade} group-data-[state=dot]/cursor:opacity-[100%]`} />
       <span

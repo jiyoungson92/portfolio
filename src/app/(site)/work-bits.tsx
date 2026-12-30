@@ -15,7 +15,6 @@ import type { WorkIntro } from "@/lib/content";
 import { groupByYear, moreWork, type CaseSummary } from "@/lib/work";
 import { HighlightVisual } from "./case-visuals";
 import { HandRail } from "./hand-rail";
-import { PointerCursor } from "./pointer-cursor";
 import { swapTiming } from "./swap-timing";
 import { ContentImageView } from "./content-image";
 import { cardGridLarge, focusRing, plainList, textLink, timelineLabel } from "./layout-classes";
@@ -230,6 +229,7 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
         <Card
           as="div"
           variant="horizontal"
+          linked
           data-swap-card=""
           media={<CaseMedia c={c} index={index} fill />}
         >
@@ -332,14 +332,14 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
  * Any other case, in Deep dive only (owner, 8.3b: Highlights shows the Selected cases alone).
  * A small card (owner, work polish: an open row on the sand band read as plain text): the card surface and hairline of
  * the Selected cards, low, with the title and the disciplines under it (no period: the timeline already shows the
- * year); 8px between cards (WorkList). The card links as a whole to the case page, with an arrow; on hover its border,
- * title and arrow take the link hover color. Protected cases link to their public summary page.
+ * year); 8px between cards (WorkList). The card links as a whole to the case page, with an arrow; on hover its border
+ * (card.linked.border-color.hover, like Card linked), title and arrow take the link hover color. Protected cases link to their public summary page.
  */
 function CaseRow({ c }: { c: CaseSummary }) {
   return (
     <CaseLink
       c={c}
-      className="px-card-padding py-space-stack-md bg-card-background bg-clip-padding border-solid border-(length:--card-border-width) border-card-horizontal-border-color hover:border-color-interactive-hover transition-colors duration-(--motion-interaction-duration) ease-motion-interaction-easing"
+      className="px-card-padding py-space-stack-md bg-card-background bg-clip-padding border-solid border-(length:--card-border-width) border-card-horizontal-border-color hover:border-card-linked-border-color-hover transition-colors duration-(--motion-interaction-duration) ease-motion-interaction-easing"
     >
       <div className="flex items-center gap-space-stack-md">
         <div className="flex-1 min-w-[0] flex flex-col gap-space-stack-xs">
@@ -669,11 +669,8 @@ export function WorkList({ cases: all }: { cases: CaseSummary[] }) {
   return (
     <div
       ref={listRef}
-      data-cursor-area=""
-      className="relative flex flex-col gap-layout-card-gap breakpoint-desktop:gap-[0] data-[cursor-ready=true]:cursor-none data-[cursor-ready=true]:[&_*]:cursor-none"
+      className="relative flex flex-col gap-layout-card-gap breakpoint-desktop:gap-[0]"
     >
-      {/* The timeline cursor (owner, work polish): a dot over the timeline, "Read case →" over a case link. */}
-      <PointerCursor dot />
       {/* The rail: one hand-drawn line through the whole list (owner, work polish: a ruled line looked stark), in the
           hero arrow's stroke, in ultramarine (color.shape.1, like the hero word's hand-drawn line; owner: not red), in the rail column, under the markers. Desktop only, like the rail. Decorative. */}
       <div className="absolute inset-y-[0] left-[0] hidden breakpoint-desktop:flex pointer-events-none" aria-hidden="true">

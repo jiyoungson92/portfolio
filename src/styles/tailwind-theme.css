@@ -419,6 +419,7 @@
   --spacing-card-padding: var(--card-padding);
   --spacing-card-gap: var(--card-gap);
   --color-card-media-background: var(--card-media-background);
+  --color-card-linked-border-color-hover: var(--card-linked-border-color-hover);
   --color-card-horizontal-border-color: var(--card-horizontal-border-color);
   --spacing-card-horizontal-media-width: var(--card-horizontal-media-width);
   --aspect-card-horizontal-media-aspect: var(--card-horizontal-media-aspect);

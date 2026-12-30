@@ -493,6 +493,7 @@
   --card-padding: var(--space-container-padding);
   --card-gap: var(--space-stack-md);
   --card-media-background: var(--color-background-subtle);
+  --card-linked-border-color-hover: var(--color-interactive-hover);
   --card-horizontal-border-color: var(--color-border-hairline);
   --card-horizontal-media-width: var(--layout-card-media-width);
   --card-horizontal-media-aspect: var(--layout-aspect-media); /** The stacked media box (below breakpoint.wide): 16:9, the covers' own ratio, so the cover fills it without bands (owner, work polish; was 16:10). */

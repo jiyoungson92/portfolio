@@ -14,6 +14,11 @@ export type CardProps = HTMLAttributes<HTMLElement> & {
   variant?: CardVariant;
   /** Rendered element. Default: "div". */
   as?: CardElement;
+  /**
+   * The card sits inside a link that is the whole card (the link wraps the card and carries the focus ring): on the
+   * link's hover the border takes the link hover color. Default: false.
+   */
+  linked?: boolean;
   ref?: Ref<HTMLElement & HTMLDivElement & HTMLLIElement>;
 };
 
@@ -25,6 +30,9 @@ const VARIANT: Record<CardVariant, string> = {
   stacked: "border-card-border-color",
   horizontal: "border-card-horizontal-border-color bg-clip-padding breakpoint-wide:flex-row",
 };
+// Linked: the border answers the hover of the link around the card (`in-[a:hover]:`), fading like other color changes.
+const LINKED =
+  "transition-colors duration-(--motion-interaction-duration) ease-motion-interaction-easing in-[a:hover]:border-card-linked-border-color-hover";
 const MEDIA_BASE = "bg-card-media-background [&>:is(img,svg,video)]:block [&>:is(img,svg,video)]:w-full";
 // Stacked: the media keeps its own height. Horizontal: a 16:9 box on top (the covers' ratio), then a 40% column the full height of the
 // card; whatever is inside fills it (images are cropped to cover).
@@ -48,15 +56,18 @@ const BODY_VARIANT: Record<CardVariant, string> = { stacked: "", horizontal: "fl
  * Use `as` to pick the right element (`article` for standalone content, `li` inside a list).
  * Use **horizontal** for a featured item in a single-column list, e.g. a Selected case on the Work timeline.
  *
- * **Don't use when** the whole card must be clickable (not supported yet, see `docs/decisions.md`),
- * or you only want spacing or a background (use layout CSS instead).
+ * When the whole card is a link, wrap the card in the link (the link is named by the card's text and draws the focus
+ * ring) and set **linked**: its border then takes the link hover color on hover.
+ *
+ * **Don't use when** you only want spacing or a background (use layout CSS instead), or when the card holds other links
+ * or buttons and should be a link too (nested interactive elements).
  * Don't use **horizontal** in a multi-column card grid: the 40% media gets too narrow.
  *
  * @import import { Card } from "@/components/Card";
  */
-export function Card({ media, variant = "stacked", as: Tag = "div", className, children, ...rest }: CardProps) {
+export function Card({ media, variant = "stacked", as: Tag = "div", linked = false, className, children, ...rest }: CardProps) {
   return (
-    <Tag className={cx(CARD, VARIANT[variant], className)} {...rest}>
+    <Tag className={cx(CARD, VARIANT[variant], linked && LINKED, className)} {...rest}>
       {media ? <div className={cx(MEDIA_BASE, MEDIA[variant])}>{media}</div> : null}
       <div className={cx(BODY, BODY_VARIANT[variant])}>{children}</div>
     </Tag>
