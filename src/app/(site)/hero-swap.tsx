@@ -2,10 +2,8 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Heading } from "@/components/Heading";
-import { ArrowDownIcon } from "@/components/icons";
 import { Pattern } from "@/components/Pattern";
 import { useReading, type ReadingMode } from "@/components/ReadingController";
-import { Tooltip } from "@/components/Tooltip";
 import { useOpenAsk } from "./ask";
 import { focusRing } from "./layout-classes";
 
@@ -74,14 +72,11 @@ function Tile({
   word,
   underlined,
   asks,
-  arrow,
   register,
 }: {
   word: Word;
   underlined: string;
   asks: Record<string, string>;
-  /** The down arrow in the ask word's tooltip: Deep dive only (owner, work polish: not needed in TL;DR). */
-  arrow: boolean;
   register: (key: string, el: HTMLSpanElement | null) => void;
 }) {
   const openAsk = useOpenAsk();
@@ -110,13 +105,16 @@ function Tile({
         <>
           {word.text.slice(0, at)}
           {askWord ? (
-            // The same Tooltip as the reading switch (owner), with a down arrow in Deep dive: the question goes into the
-            // Ask field below.
-            <Tooltip content={`Ask about ${askWord}`} icon={arrow ? <ArrowDownIcon /> : undefined}>
-              <button type="button" className={ASK_WORD} onClick={() => openAsk({ question: asks[askWord] })}>
-                {inner}
-              </button>
-            </Tooltip>
+            // No bubble (owner, work polish: it covered the underline); the hover (ultramarine and a wiggle) says it
+            // is pressable, and the accessible name says what it does.
+            <button
+              type="button"
+              aria-label={`Ask about ${askWord}`}
+              className={ASK_WORD}
+              onClick={() => openAsk({ question: asks[askWord] })}
+            >
+              {inner}
+            </button>
           ) : (
             <span className="relative inline-block">{inner}</span>
           )}
@@ -265,7 +263,7 @@ export function HeroSwap({ headlines, underlined, asks = {}, extras, above, shap
           {words[shown].map((w, i) => (
             <span key={w.key}>
               {i > 0 && " "}
-              <Tile word={w} underlined={underlined} asks={asks} arrow={shown === "deep"} register={register} />
+              <Tile word={w} underlined={underlined} asks={asks} register={register} />
             </span>
           ))}
         </Heading>
