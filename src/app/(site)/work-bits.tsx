@@ -14,6 +14,7 @@ import { Text } from "@/components/Text";
 import type { WorkIntro } from "@/lib/content";
 import { groupByYear, moreWork, type CaseSummary } from "@/lib/work";
 import { HighlightVisual } from "./case-visuals";
+import { HandDrawnArrowUp } from "./hero-arrow";
 import { PointerCursor } from "./pointer-cursor";
 import { swapTiming } from "./swap-timing";
 import { ContentImageView } from "./content-image";
@@ -676,6 +677,14 @@ export function WorkList({ cases: all }: { cases: CaseSummary[] }) {
     >
       {/* The timeline cursor (owner, work polish): a dot over the timeline, "Read case →" over a case link. */}
       <PointerCursor dot />
+      {/* The rail starts with a hand-drawn arrow up, towards now (owner, work polish: a bare line looked stark); in the
+          hero arrow's hand and vermilion. Desktop only, like the rail. Decorative. */}
+      <div className="hidden breakpoint-desktop:flex" aria-hidden="true">
+        <div className={YEAR_COLUMN} />
+        <div className={`${RAIL_CELL} text-shape-color-2`}>
+          <HandDrawnArrowUp />
+        </div>
+      </div>
       {groups.map((group) => {
         const first = rowKind(group.cases[0]);
         return (
@@ -731,10 +740,13 @@ export function WorkList({ cases: all }: { cases: CaseSummary[] }) {
             <span className={`relative ${timelineDot}`} />
           </div>
           <div className="flex-1 min-w-[0] breakpoint-desktop:pl-space-stack-md breakpoint-desktop:py-space-stack-md">
-            <div className="flex flex-col items-start gap-space-stack-md breakpoint-desktop:flex-row breakpoint-desktop:items-center breakpoint-desktop:justify-between rounded-card-radius border-solid border-(length:--border-width-default) border-color-border-hairline px-card-padding py-space-stack-md">
+            {/* Frosted paper with a hairline (owner). The button spans the band on mobile, goes under the line below
+                breakpoint.wide, and sits beside it from there. */}
+            <div className="flex flex-col items-stretch breakpoint-desktop:items-start breakpoint-wide:flex-row breakpoint-wide:items-center breakpoint-wide:justify-between gap-space-stack-md rounded-card-radius border-solid border-(length:--border-width-default) border-color-border-hairline bg-color-background-translucent backdrop-blur-blur-translucent px-card-padding py-space-stack-md">
               <Text tone="secondary">Want to see more cases and the full story of each?</Text>
               <Button
                 variant="secondary"
+                className="flex-none"
                 onClick={(e) => {
                   // detail is 0 for a press from the keyboard (Enter or Space), the click count otherwise.
                   focusArriving.current = e.detail === 0 ? "keyboard" : "pointer";
