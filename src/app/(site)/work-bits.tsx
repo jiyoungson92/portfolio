@@ -333,7 +333,7 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
  * A small card (owner, work polish: an open row on the sand band read as plain text): the card surface and hairline of
  * the Selected cards, low, with the title and the disciplines under it (no period: the timeline already shows the
  * year); 8px between cards (WorkList). The card links as a whole to the case page, with an arrow; on hover its border
- * (card.linked.border-color.hover, like Card linked), title and arrow take the link hover color. Protected cases link to their public summary page.
+ * darkens to a neutral (card.linked.border-color.hover, like Card linked); title and arrow take the link hover color. Protected cases link to their public summary page.
  */
 function CaseRow({ c }: { c: CaseSummary }) {
   return (

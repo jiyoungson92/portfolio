@@ -16,7 +16,7 @@ export type CardProps = HTMLAttributes<HTMLElement> & {
   as?: CardElement;
   /**
    * The card sits inside a link that is the whole card (the link wraps the card and carries the focus ring): on the
-   * link's hover the border takes the link hover color. Default: false.
+   * link's hover the border darkens to a neutral (`color.border.hover`). Default: false.
    */
   linked?: boolean;
   ref?: Ref<HTMLElement & HTMLDivElement & HTMLLIElement>;
@@ -57,7 +57,7 @@ const BODY_VARIANT: Record<CardVariant, string> = { stacked: "", horizontal: "fl
  * Use **horizontal** for a featured item in a single-column list, e.g. a Selected case on the Work timeline.
  *
  * When the whole card is a link, wrap the card in the link (the link is named by the card's text and draws the focus
- * ring) and set **linked**: its border then takes the link hover color on hover.
+ * ring) and set **linked**: its border then darkens to a neutral on hover.
  *
  * **Don't use when** you only want spacing or a background (use layout CSS instead), or when the card holds other links
  * or buttons and should be a link too (nested interactive elements).

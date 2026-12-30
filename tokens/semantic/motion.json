@@ -62,6 +62,13 @@
         "$description": "How small the large name gets as it folds away. TEMPORARY."
       }
     },
+    "cursor": {
+      "scale": {
+        "$type": "number",
+        "$value": "{motion.scale.115}",
+        "$description": "The site's cursor dot over something clickable, as a factor of its size (owner: 10 to 20% larger), with motion.interaction timing. Off under reduced motion. TEMPORARY."
+      }
+    },
     "highlight": {
       "duration": {
         "$type": "duration",

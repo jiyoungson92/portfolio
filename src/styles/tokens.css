@@ -74,6 +74,7 @@
   --motion-easing-in-out: cubic-bezier(0.45, 0, 0.2, 1); /** Starts softly and settles: something going back to where it came from. */
   --motion-easing-linear: cubic-bezier(0, 0, 1, 1); /** Constant speed, for continuous loops. */
   --motion-scale-60: 0.6;
+  --motion-scale-115: 1.15;
   --motion-scale-120: 1.2;
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -165,11 +166,14 @@
   --color-text-label: var(--color-warm-800); /** Text and icon of a soft label (Tag soft), on background.label. TEMPORARY. */
   --color-border-strong: var(--color-warm-900); /** Borders of things you can operate (buttons, controller, header pill): ink. Must be at least 3:1 against backgrounds. */
   --color-border-subtle: var(--color-warm-300); /** Structure: section dividers, list and metric rules, card borders */
+  --color-border-hover: var(--color-warm-400); /** Border of a hovered card link (Card linked, the small case cards; owner, work polish: ultramarine was too much, a neutral instead). Decorative: the title and arrow change too. TEMPORARY. */
   --color-border-hairline: var(--color-overlay-10); /** 1px hairline around the translucent header pill. Decorative: the controls inside carry their own contrast. TEMPORARY. */
   --color-border-rail: var(--color-overlay-20); /** The Work timeline rail line, on the sand band (owner, work polish: the rail must be visible). Decorative: the rows carry their own text. TEMPORARY. */
   --color-border-label: var(--color-warm-400); /** Outline of a soft label (Tag soft). Decorative: the label is not operable. TEMPORARY. */
   --color-interactive-default: var(--color-warm-900); /** Interactive element, resting. Ink: buttons stay ink at rest (docs/tokens.md, color roles). */
   --color-interactive-hover: var(--color-ultramarine-500); /** Interactive element, hovered. Ultramarine. */
+  --color-interactive-hover-vermilion: var(--color-vermilion-500); /** Hover color of a large display word, e.g. the hero's "data" (owner, work polish). Large text only (3:1). TEMPORARY. */
+  --color-interactive-hover-viridian: var(--color-viridian-500); /** Hover color of a large display word, e.g. the hero's "purpose" (owner, work polish). Large text only (3:1). TEMPORARY. */
   --color-interactive-disabled: var(--color-warm-300); /** Interactive element, disabled */
   --color-interactive-inverse-default: var(--color-warm-50); /** Interactive text on color.background.accent (surface color). */
   --color-interactive-inverse-hover: var(--color-lemon-500); /** Hover on color.background.accent (lemon, spec v3 §3). */
@@ -194,6 +198,7 @@
   --motion-fold-duration: var(--motion-duration-medium); /** Header name folding into the pill on scroll. Under reduced motion only the fade runs. */
   --motion-fold-easing: var(--motion-easing-standard);
   --motion-fold-scale: var(--motion-scale-60); /** How small the large name gets as it folds away. TEMPORARY. */
+  --motion-cursor-scale: var(--motion-scale-115); /** The site's cursor dot over something clickable, as a factor of its size (owner: 10 to 20% larger), with motion.interaction timing. Off under reduced motion. TEMPORARY. */
   --motion-highlight-duration: var(--motion-duration-medium); /** Lemon highlighter filling from the left (spec v3: 0.35s) */
   --motion-highlight-easing: var(--motion-easing-standard);
   --motion-movement-duration: var(--motion-duration-medium-long); /** Moving a thing to a new place (reading switch selection). Off under reduced motion. */
@@ -493,7 +498,7 @@
   --card-padding: var(--space-container-padding);
   --card-gap: var(--space-stack-md);
   --card-media-background: var(--color-background-subtle);
-  --card-linked-border-color-hover: var(--color-interactive-hover);
+  --card-linked-border-color-hover: var(--color-border-hover);
   --card-horizontal-border-color: var(--color-border-hairline);
   --card-horizontal-media-width: var(--layout-card-media-width);
   --card-horizontal-media-aspect: var(--layout-aspect-media); /** The stacked media box (below breakpoint.wide): 16:9, the covers' own ratio, so the cover fills it without bands (owner, work polish; was 16:10). */
@@ -679,11 +684,14 @@
   --color-text-label: var(--color-warm-800);
   --color-border-strong: var(--color-warm-900);
   --color-border-subtle: var(--color-warm-300);
+  --color-border-hover: var(--color-warm-400); /** Border of a hovered card link (Card linked, the small case cards; owner, work polish: ultramarine was too much, a neutral instead). Decorative: the title and arrow change too. TEMPORARY. */
   --color-border-hairline: var(--color-overlay-10);
   --color-border-rail: var(--color-overlay-20);
   --color-border-label: var(--color-warm-400);
   --color-interactive-default: var(--color-warm-900);
   --color-interactive-hover: var(--color-ultramarine-500);
+  --color-interactive-hover-vermilion: var(--color-vermilion-500); /** Hover color of a large display word, e.g. the hero's "data" (owner, work polish). Large text only (3:1). TEMPORARY. */
+  --color-interactive-hover-viridian: var(--color-viridian-500); /** Hover color of a large display word, e.g. the hero's "purpose" (owner, work polish). Large text only (3:1). TEMPORARY. */
   --color-interactive-disabled: var(--color-warm-300);
   --color-interactive-inverse-default: var(--color-warm-50);
   --color-interactive-inverse-hover: var(--color-lemon-500);

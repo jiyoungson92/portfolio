@@ -79,6 +79,13 @@ const ASK_WORDS = {
   purpose: "[placeholder] What gives your work purpose?",
 };
 
+// Hover colors of the ask words (owner, work polish): curiosity keeps ultramarine (its underline), data vermilion,
+// purpose viridian. Large text only (3:1, checks/contrast-pairs.json).
+const ASK_COLORS = {
+  data: "hover:text-color-interactive-hover-vermilion",
+  purpose: "hover:text-color-interactive-hover-viridian",
+};
+
 export default async function Home() {
   const [hero, cases, workIntro, sideProjects, homeHowIWork, about, contact] = await Promise.all([
     getHero(),
@@ -106,6 +113,7 @@ export default async function Home() {
           headlines={{ deep: hero.headline, highlights: hero.highlightsHeadline }}
           underlined={UNDERLINED_WORD}
           asks={ASK_WORDS}
+          askColors={ASK_COLORS}
           above={<HeroSun place="inline" />}
           className={`${container} grid grid-cols-layout-grid-columns gap-layout-card-gap pt-layout-section-gap max-breakpoint-wide:pt-space-stack-lg`}
           textClassName="relative z-10 col-span-(--layout-grid-columns) col-start-1 row-start-1 flex flex-col items-start gap-space-stack-md pointer-events-none [&>*]:pointer-events-auto"

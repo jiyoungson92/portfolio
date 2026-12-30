@@ -31,11 +31,11 @@
       }
     },
     "linked": {
-      "$description": "A card inside a link that is the whole card (prop linked; owner ran /add-component Card hover): on the link's hover the border takes the link hover color, like the title and arrow inside.",
+      "$description": "A card inside a link that is the whole card (prop linked; owner ran /add-component Card hover): on the link's hover the border darkens to a neutral (owner, work polish: ultramarine was too much); the title and arrow inside take the link hover color.",
       "border-color": {
         "hover": {
           "$type": "color",
-          "$value": "{color.interactive.hover}"
+          "$value": "{color.border.hover}"
         }
       }
     },

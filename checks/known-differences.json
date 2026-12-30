@@ -2575,6 +2575,61 @@
       "code": "linked prop: border in the link hover color on the hover of the link around the card",
       "figma": "Not created yet",
       "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-semantic-border-hover",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "color/border/hover"
+      },
+      "code": "Semantic variable color/border/hover (Card linked hover)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-semantic-interactive-hover-vermilion",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "color/interactive/hover-vermilion"
+      },
+      "code": "Semantic variable color/interactive/hover-vermilion (hero \"data\")",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-semantic-interactive-hover-viridian",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "color/interactive/hover-viridian"
+      },
+      "code": "Semantic variable color/interactive/hover-viridian (hero \"purpose\")",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-primitive-motion-scale-115",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "motion/scale/115"
+      },
+      "code": "Primitive variable motion/scale/115",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-semantic-motion-cursor-scale",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "motion/cursor/scale"
+      },
+      "code": "Semantic variable motion/cursor/scale (cursor dot over clickables)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
     }
   ]
 }

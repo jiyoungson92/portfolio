@@ -7,7 +7,7 @@ How interactive components look and behave in each state. Token names for states
 | State | CSS (Tailwind variant) | Rule | Token `state` segment |
 | --- | --- | --- | --- |
 | Default | — | Resting look | `default` |
-| Hover | `:hover:not(:disabled)` (`not-disabled:hover:`; it also matches links, `enabled:` does not) | Must be visibly different from default; never applies to disabled controls. The exact look per variant is a design decision (existing: Button primary → darker fill, secondary → subtle fill + darker border/text; Card `linked` → border in the link hover color, on the hover of the link around it). For a new variant, ask. | `hover` |
+| Hover | `:hover:not(:disabled)` (`not-disabled:hover:`; it also matches links, `enabled:` does not) | Must be visibly different from default; never applies to disabled controls. The exact look per variant is a design decision (existing: Button primary → darker fill, secondary → subtle fill + darker border/text; Card `linked` → darker neutral border, on the hover of the link around it). For a new variant, ask. | `hover` |
 | Focus (keyboard) | `:focus-visible` (`focus-visible:`) | Adds the focus ring only; colors stay as they are. No separate `focus` color tokens. | — (ring uses `focus.ring.*`) |
 | Disabled | `:disabled` (native attribute, `disabled:`) | Faded colors, `cursor: not-allowed`, skipped by Tab, no hover. | `disabled` |
 

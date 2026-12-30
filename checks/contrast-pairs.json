@@ -52,6 +52,20 @@
       "rule": "Hovered interactive text is at least 4.5:1 on every background."
     },
     {
+      "id": "interactive-hover-display-vermilion",
+      "fg": "color.interactive.hover-vermilion",
+      "bg": "$backgrounds",
+      "kind": "large-text",
+      "rule": "Hover colors of large display words (hero headline) are at least 3:1 on every background; never for normal-size text."
+    },
+    {
+      "id": "interactive-hover-display-viridian",
+      "fg": "color.interactive.hover-viridian",
+      "bg": "$backgrounds",
+      "kind": "large-text",
+      "rule": "Hover colors of large display words (hero headline) are at least 3:1 on every background; never for normal-size text."
+    },
+    {
       "id": "accent-default",
       "fg": "color.accent.default",
       "bg": "$backgrounds",

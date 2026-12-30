@@ -82,6 +82,10 @@
         "$value": "{color.warm.300}",
         "$description": "Structure: section dividers, list and metric rules, card borders"
       },
+      "hover": {
+        "$value": "{color.warm.400}",
+        "$description": "Border of a hovered card link (Card linked, the small case cards; owner, work polish: ultramarine was too much, a neutral instead). Decorative: the title and arrow change too. TEMPORARY."
+      },
       "hairline": {
         "$value": "{color.overlay.10}",
         "$description": "1px hairline around the translucent header pill. Decorative: the controls inside carry their own contrast. TEMPORARY."
@@ -103,6 +107,14 @@
       "hover": {
         "$value": "{color.ultramarine.500}",
         "$description": "Interactive element, hovered. Ultramarine."
+      },
+      "hover-vermilion": {
+        "$value": "{color.vermilion.500}",
+        "$description": "Hover color of a large display word, e.g. the hero's \"data\" (owner, work polish). Large text only (3:1). TEMPORARY."
+      },
+      "hover-viridian": {
+        "$value": "{color.viridian.500}",
+        "$description": "Hover color of a large display word, e.g. the hero's \"purpose\" (owner, work polish). Large text only (3:1). TEMPORARY."
       },
       "disabled": {
         "$value": "{color.warm.300}",

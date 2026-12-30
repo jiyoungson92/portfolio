@@ -43,9 +43,10 @@ function pairWords(deep: string, highlights: string): Record<ReadingMode, Word[]
   };
 }
 
-// A headline word that opens Ask (owner, Ask redesign): it turns ultramarine and wiggles like a shape on hover, and
+// A headline word that opens Ask (owner, Ask redesign): it takes a color (ultramarine, or its own from askColors) and
+// wiggles like a shape on hover, and
 // Ask opens with a question about it in the field. The wiggle is off under reduced motion.
-const ASK_WORD = `relative inline-block cursor-pointer rounded-radius-control hover:text-color-interactive-hover motion-safe:hover:animate-shape-wiggle transition-colors duration-(--motion-interaction-duration) ease-motion-interaction-easing ${focusRing}`;
+const ASK_WORD = `relative inline-block cursor-pointer rounded-radius-control motion-safe:hover:animate-shape-wiggle transition-colors duration-(--motion-interaction-duration) ease-motion-interaction-easing ${focusRing}`;
 
 /**
  * One word. The underlined word carries the wavy ribbon line (Pattern ribbon-line), hidden from assistive technology.
@@ -55,12 +56,14 @@ function Tile({
   word,
   underlined,
   asks,
+  askColors,
   arrow,
   register,
 }: {
   word: Word;
   underlined: string;
   asks: Record<string, string>;
+  askColors: Record<string, string>;
   /** The down arrow in the ask word's cursor label: Deep dive only (owner, work polish: not needed in TL;DR). */
   arrow: boolean;
   register: (key: string, el: HTMLSpanElement | null) => void;
@@ -99,7 +102,7 @@ function Tile({
               aria-label={`Ask about ${askWord}`}
               data-cursor-label={`Ask about ${askWord}`}
               data-cursor-icon={arrow ? "down" : undefined}
-              className={ASK_WORD}
+              className={`${ASK_WORD} ${askColors[askWord] ?? "hover:text-color-interactive-hover"}`}
               onClick={() => openAsk({ question: asks[askWord] })}
             >
               {inner}
@@ -121,6 +124,8 @@ export type HeroSwapProps = {
   underlined: string;
   /** Headline words that open Ask, each with the question it puts in the field. Default: none. */
   asks?: Record<string, string>;
+  /** Hover color class per ask word (owner, work polish: data vermilion, purpose viridian); others ultramarine. */
+  askColors?: Record<string, string>;
   /** What follows the headline in each mode; it fades out before the swap and in after it. */
   extras: Record<ReadingMode, ReactNode>;
   /** Shown above the headline (the inline sun). */
@@ -136,7 +141,7 @@ export type HeroSwapProps = {
  * The hero section. It carries `data-mode` (the mode it shows, which lags the reading mode while the words leave),
  * so its parts can style themselves with `group-data-[mode=highlights]:`.
  */
-export function HeroSwap({ headlines, underlined, asks = {}, extras, above, shapes, className, textClassName, shapesClassName }: HeroSwapProps) {
+export function HeroSwap({ headlines, underlined, asks = {}, askColors = {}, extras, above, shapes, className, textClassName, shapesClassName }: HeroSwapProps) {
   const { mode } = useReading();
   const [shown, setShown] = useState<ReadingMode>(mode);
   const words = useMemo(() => pairWords(headlines.deep, headlines.highlights), [headlines.deep, headlines.highlights]);
@@ -253,7 +258,7 @@ export function HeroSwap({ headlines, underlined, asks = {}, extras, above, shap
           {words[shown].map((w, i) => (
             <span key={w.key}>
               {i > 0 && " "}
-              <Tile word={w} underlined={underlined} asks={asks} arrow={shown === "deep"} register={register} />
+              <Tile word={w} underlined={underlined} asks={asks} askColors={askColors} arrow={shown === "deep"} register={register} />
             </span>
           ))}
         </Heading>

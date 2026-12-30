@@ -79,7 +79,7 @@ export const AllVariants: Story = {
 const CARD_LINK =
   "group block no-underline text-color-text-primary rounded-card-radius outline-color-focus-ring focus-visible:outline-solid focus-visible:outline-(length:--focus-ring-width) focus-visible:outline-offset-(--focus-ring-offset)";
 
-/** linked: the card inside a link that is the whole card. On the link's hover the border takes the link hover color. */
+/** linked: the card inside a link that is the whole card. On the link's hover the border darkens to a neutral (`color.border.hover`). */
 export const Linked: Story = {
   args: { variant: "horizontal", media: <MediaPlaceholder />, linked: true },
   render: (args) => (
@@ -94,7 +94,7 @@ export const Linked: Story = {
   ),
 };
 
-/** Linked, hover forced with the pseudo-states addon: the border (and here the title) in the link hover color. */
+/** Linked, hover forced with the pseudo-states addon: the border darker (neutral), here the title in the link hover color. */
 export const LinkedHover: Story = { ...Linked, parameters: { pseudo: { hover: true } } };
 
 /** Linked, focus forced: the link draws the focus ring around the card. */

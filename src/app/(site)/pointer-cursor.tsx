@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 import { ArrowDownIcon, ArrowRightIcon } from "@/components/icons";
 
 /**
- * A pointer cursor in a dark frosted tone (owner, work polish): ink at 72% with blur, so what is under it shows through,
- * blurred. Place it inside an element marked `data-cursor-area`. Over an element in that area marked
+ * The site's pointer cursor (owner, work polish): a small dot that shows a negative of what is under it (difference
+ * blend), and a label in a dark frosted tone (ink at 72% with blur). Place it inside an element marked `data-cursor-area`. Over an element in that area marked
  * `data-cursor-label="…"` the pointer becomes that label, just below and right of the pointer, with an arrow when the
  * element also has `data-cursor-icon="right" | "down"`. With `dot`, the pointer is a small round dot everywhere else in
  * the area (the whole site: AppShell); without it the native pointer stays there. Text fields and the modal dialog
@@ -17,15 +17,22 @@ import { ArrowDownIcon, ArrowRightIcon } from "@/components/icons";
  * pointer exactly; it only fades, so nothing changes under prefers-reduced-motion. Decorative: the element under it
  * carries the name.
  */
+// What counts as clickable for the dot's hover size.
+const CLICKABLE = 'a[href], button:not(:disabled), [role="button"], summary, label[for], select';
+
 export function PointerCursor({ dot = false }: { dot?: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
+  const dotRef = useRef<HTMLSpanElement>(null);
+  const labelRef = useRef<HTMLSpanElement>(null);
   const textRef = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const el = ref.current;
+    const dotEl = dotRef.current;
+    const labelEl = labelRef.current;
     const text = textRef.current;
     // The area it sits in (its DOM parent; on screen it is fixed to the viewport).
     const zone = el?.closest<HTMLElement>("[data-cursor-area]");
-    if (!el || !text || !zone) return;
+    if (!el || !dotEl || !labelEl || !text || !zone) return;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
     const ready = () => {
       zone.dataset.cursorReady = fine.matches ? "true" : "false";
@@ -45,8 +52,12 @@ export function PointerCursor({ dot = false }: { dot?: boolean }) {
         text.textContent = target.dataset.cursorLabel ?? "";
         el.dataset.icon = target.dataset.cursorIcon ?? "none";
       }
-      el.dataset.state = target ? "label" : inZone && dot ? "dot" : "off";
-      el.style.transform = `matrix(1, 0, 0, 1, ${x}, ${y})`;
+      // Over something clickable (that has no label) the dot grows a little (owner: 10 to 20%).
+      const clickable = inZone && !target && !!under.closest(CLICKABLE);
+      el.dataset.state = target ? "label" : !inZone || !dot ? "off" : clickable ? "hover" : "dot";
+      const move = `matrix(1, 0, 0, 1, ${x}, ${y})`;
+      dotEl.style.transform = move;
+      labelEl.style.transform = move;
     };
     const onMove = (e: PointerEvent) => {
       mouse = e.pointerType === "mouse";
@@ -72,15 +83,18 @@ export function PointerCursor({ dot = false }: { dot?: boolean }) {
   }, [dot]);
   const fade = "transition-opacity duration-(--motion-interaction-duration) ease-motion-interaction-easing opacity-[0]";
   const frosted = "bg-color-background-inverse-translucent backdrop-blur-blur-translucent";
+  // Each part is fixed to the viewport and moved by the effect; display: contents keeps the state on one element.
+  const fixed = "fixed left-[0] top-[0] z-40 w-[0] h-[0] pointer-events-none";
   return (
-    <span
-      ref={ref}
-      aria-hidden="true"
-      data-state="off"
-      data-icon="none"
-      className="group/cursor fixed left-[0] top-[0] z-40 w-[0] h-[0] flex items-center justify-center pointer-events-none"
-    >
-      <span className={`flex-none size-size-cursor rounded-radius-control ${frosted} ${fade} group-data-[state=dot]/cursor:opacity-[100%]`} />
+    <span ref={ref} aria-hidden="true" data-state="off" data-icon="none" className="group/cursor contents">
+      {/* The dot: a negative of what is under it (owner, like the earlier portfolio): a light disc in difference blend,
+          so the page turns dark and ink turns light inside it. Grows over something clickable. */}
+      <span ref={dotRef} className={`${fixed} flex items-center justify-center mix-blend-difference`}>
+        <span
+          className={`flex-none size-size-cursor rounded-radius-control bg-color-background-surface opacity-[0] transition duration-(--motion-interaction-duration) ease-motion-interaction-easing group-data-[state=dot]/cursor:opacity-[100%] group-data-[state=hover]/cursor:opacity-[100%] motion-safe:group-data-[state=hover]/cursor:scale-(--motion-cursor-scale)`}
+        />
+      </span>
+      <span ref={labelRef} className={fixed}>
       <span
         className={`absolute left-layout-timeline-cursor-offset top-layout-timeline-cursor-offset inline-flex items-center whitespace-nowrap gap-space-inline-sm rounded-radius-label py-space-control-padding-y-sm px-space-control-padding-x-sm ${frosted} text-color-text-on-interactive font-text-font-family font-text-font-weight text-text-size-sm leading-text-line-height-sm tracking-font-letter-spacing-body ${fade} group-data-[state=label]/cursor:opacity-[100%]`}
       >
@@ -91,6 +105,7 @@ export function PointerCursor({ dot = false }: { dot?: boolean }) {
         <span className="hidden group-data-[icon=down]/cursor:flex">
           <ArrowDownIcon />
         </span>
+      </span>
       </span>
     </span>
   );
