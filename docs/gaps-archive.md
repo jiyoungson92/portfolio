@@ -2,6 +2,24 @@
 
 Resolved items and past check results moved out of `gaps.md` (Step 5). Open questions stay in `gaps.md`; current rules are in the topic docs.
 
+## Resolved items (work polish)
+
+| What | Resolution |
+| --- | --- |
+| Tag soft details (mine) | Owner (work polish review): confirmed as built. |
+| TL;DR card columns (mine) | Owner (work polish review): confirmed as built. |
+| Button overlay and icon-only (mine) | Owner (work polish review): confirmed as built. |
+| Pointer label (mine) | Owner (work polish review): confirmed; later the label opens out of the vermilion cursor dot. |
+| Work timeline swap details (mine) | Owner (work polish review): confirmed as built. |
+| TL;DR closing row (mine) | Owner (work polish review): confirmed as built; copy stays in code. |
+| Hand-drawn rail (mine) | Owner (work polish review): confirmed as built. |
+| Card linked (mine) | Owner (work polish review): keep `linked` as a prop; a link mode (`href`) on `Card` waits until another page needs clickable cards (`docs/decisions.md` → Whole card as a link). Hover border is the neutral `color.border.hover`. |
+| Site-wide pointer cursor (mine) | Owner (work polish review): keep the 16px dot; change only the size token if it feels small in use. Dot: difference blend showing vermilion on the page, 40% larger over clickables, head of the label. |
+| Hero word hover colors (mine) | Owner (work polish review): keep `color.interactive.hover-vermilion` / `-viridian` as tokens for large text only; the 3:1 rule in `checks/contrast-pairs.json` guards it. |
+| Card copy drafts (mine) | Owner (work polish review): confirmed as built. |
+| Tooltip details (mine) | Owner (work polish review): confirmed as built. |
+| Work polish details (mine) | Owner (work polish review): confirmed as built. |
+
 ## Resolved items (Step 8.5 content migration)
 
 | What | Resolution |
