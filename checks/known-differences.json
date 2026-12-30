@@ -2509,6 +2509,17 @@
       "code": "Semantic variable color/background/inverse-translucent-hover",
       "figma": "Not created yet",
       "reason": "Button overlay / icon-only (owner, /add-component Button icon-only, work polish): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-semantic-radius-inset",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "radius/inset"
+      },
+      "code": "Semantic variable radius/inset (media inside a padded container)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
     }
   ]
 }

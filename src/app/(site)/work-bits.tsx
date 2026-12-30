@@ -297,12 +297,14 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
           )}
         </div>
         <div className={`${column} breakpoint-wide:col-start-1 breakpoint-wide:self-stretch`}>
-          {/* Below breakpoint.wide the visual keeps its larger gap to the text (card-gap + this margin = layout.card-gap). */}
-          <div className="order-1 min-w-[0] max-breakpoint-wide:mb-space-stack-md">
+          {/* Below breakpoint.wide the visual keeps its larger gap to the text (card-gap + this margin = layout.card-gap).
+              Its corners use radius.inset, smaller than the card's (owner, work polish: the same radius inside a padded
+              card looked rounder than the card). */}
+          <div className="order-1 min-w-[0] max-breakpoint-wide:mb-space-stack-md [&_img]:rounded-radius-inset [&_video]:rounded-radius-inset [&_[role=img]]:rounded-radius-inset">
             {visual ? (
               <HighlightVisual visual={visual} />
             ) : (
-              <div className="overflow-hidden rounded-radius-container aspect-layout-aspect-media-feature [&>*]:w-full [&>*]:h-full [&>img]:object-cover">
+              <div className="overflow-hidden rounded-radius-inset aspect-layout-aspect-media-feature [&>*]:w-full [&>*]:h-full [&>img]:object-cover">
                 <CaseMedia c={c} index={index} fill />
               </div>
             )}

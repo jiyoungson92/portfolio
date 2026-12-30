@@ -13,6 +13,10 @@
       "$value": "{radius.sm}",
       "$description": "Corners of a company logo next to an Experience entry (owner, after 8.5: 4px)."
     },
+    "inset": {
+      "$value": "{radius.md}",
+      "$description": "Media inside a padded container, e.g. the TL;DR card visual (owner, work polish): smaller than radius.container, so the inner and outer corners read as one curve. TEMPORARY."
+    },
     "label": {
       "$value": "{radius.md}",
       "$description": "Small labels: the soft Tag and the \"Read case\" label beside the mouse pointer on the Work timeline (owner: a slightly rounded rectangle, not a pill). TEMPORARY."

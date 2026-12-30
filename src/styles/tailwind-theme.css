@@ -107,6 +107,7 @@
   --radius-radius-control: var(--radius-control);
   --radius-radius-container: var(--radius-container);
   --radius-radius-logo: var(--radius-logo);
+  --radius-radius-inset: var(--radius-inset);
   --radius-radius-label: var(--radius-label);
   --shadow-shadow-md: var(--shadow-md);
   --shadow-shadow-floating: var(--shadow-floating);

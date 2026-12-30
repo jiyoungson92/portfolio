@@ -214,6 +214,7 @@
   --radius-control: var(--radius-pill); /** Small interactive controls such as buttons: pill (fully rounded ends) */
   --radius-container: var(--radius-lg); /** Large containers such as cards */
   --radius-logo: var(--radius-sm); /** Corners of a company logo next to an Experience entry (owner, after 8.5: 4px). */
+  --radius-inset: var(--radius-md); /** Media inside a padded container, e.g. the TL;DR card visual (owner, work polish): smaller than radius.container, so the inner and outer corners read as one curve. TEMPORARY. */
   --radius-label: var(--radius-md); /** Small labels: the soft Tag and the "Read case" label beside the mouse pointer on the Work timeline (owner: a slightly rounded rectangle, not a pill). TEMPORARY. */
   --shadow-floating: var(--shadow-md); /** Floating surfaces. Not used by the header pill since spec v3 (no shadow). */
   --size-control-min-height-sm: var(--size-32); /** Minimum touch target for small controls */
