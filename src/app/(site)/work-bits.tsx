@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Card } from "@/components/Card";
 import { Heading, type HeadingLevel } from "@/components/Heading";
 import { ArrowRightIcon } from "@/components/icons";
 import { Pattern } from "@/components/Pattern";
-import { useReading } from "@/components/ReadingController";
+import { useReading, type ReadingMode } from "@/components/ReadingController";
 import { Shape, SHAPE_COLORS } from "@/components/Shape";
 import { Tag } from "@/components/Tag";
 import { Text } from "@/components/Text";
@@ -14,6 +14,7 @@ import type { WorkIntro } from "@/lib/content";
 import { groupByYear, moreWork, type CaseSummary } from "@/lib/work";
 import { HighlightVisual } from "./case-visuals";
 import { PointerCursor } from "./pointer-cursor";
+import { swapTiming } from "./swap-timing";
 import { ContentImageView } from "./content-image";
 import { cardGridLarge, focusRing, plainList, textLink, timelineDot, timelineLabel, timelineRailLine } from "./layout-classes";
 
@@ -227,6 +228,7 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
         <Card
           as="div"
           variant="horizontal"
+          data-swap-card=""
           media={<CaseMedia c={c} index={index} fill />}
         >
           <div className="flex items-start justify-between gap-space-stack-md">
@@ -237,7 +239,7 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
           </div>
           {meta}
           {s ? (
-            <Text>{s.outcome}</Text>
+            <Text data-swap-part="">{s.outcome}</Text>
           ) : (
             <Text tone="secondary">{PROTECTED_LINE}</Text>
           )}
@@ -255,14 +257,14 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
   // columns are placed with col-start / row-start.
   const numbers = s && s.metrics.length > 0 && (
     // Under a thin rule, so the numbers stand apart from the features above (owner, work polish).
-    <div className={`order-6 ${RULE}`}>
+    <div data-swap-part="" className={`order-6 ${RULE}`}>
       <Metrics metrics={s.metrics} />
     </div>
   );
   // The award, a small sun before it (owner, work polish: back on the card). From breakpoint.wide it sits at the bottom
   // of the left column, level with the end of the text column (the column stretches, the award takes the free space).
   const award = s?.award && (
-    <p className="order-7 m-[0] flex items-start gap-space-inline-sm breakpoint-wide:mt-auto">
+    <p data-swap-part="" className="order-7 m-[0] flex items-start gap-space-inline-sm breakpoint-wide:mt-auto">
       <span className={`${SMALL_LINE} flex items-center h-lh`} aria-hidden="true">
         <Shape name="sun" color="color.shape.2" className="size-size-icon-sm" />
       </span>
@@ -273,7 +275,7 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
   );
   const column = "contents breakpoint-wide:flex breakpoint-wide:flex-col breakpoint-wide:gap-card-gap breakpoint-wide:min-w-[0] breakpoint-wide:row-start-1";
   return (
-    <Card as="div" variant="horizontal">
+    <Card as="div" variant="horizontal" data-swap-card="">
       <div className="flex flex-col gap-card-gap breakpoint-wide:grid breakpoint-wide:grid-cols-2 breakpoint-wide:gap-layout-card-gap breakpoint-wide:items-start">
         <div className={`${column} breakpoint-wide:col-start-2`}>
           <div className="order-2 flex flex-col gap-space-stack-xs">
@@ -282,9 +284,11 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
           </div>
           {s ? (
             <>
-              <Text className="order-4">{s.context}</Text>
+              <Text data-swap-part="" className="order-4">
+                {s.context}
+              </Text>
               {(s.solution || s.features.length > 0) && (
-                <div className={`order-5 flex flex-col gap-space-stack-md ${RULE}`}>
+                <div data-swap-part="" className={`order-5 flex flex-col gap-space-stack-md ${RULE}`}>
                   <Features slug={c.slug} solution={s.solution} features={s.features} />
                 </div>
               )}
@@ -310,7 +314,7 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
             )}
           </div>
           {s && (c.client || c.role) && (
-            <dl className="order-3 m-[0] grid grid-cols-1 breakpoint-desktop:grid-cols-2 gap-space-stack-md">
+            <dl data-swap-part="" className="order-3 m-[0] grid grid-cols-1 breakpoint-desktop:grid-cols-2 gap-space-stack-md">
               {c.client && <Fact label="Client">{c.client}</Fact>}
               {c.role && <Fact label="Role">{c.role}</Fact>}
             </dl>
@@ -362,8 +366,42 @@ export function WorkHeader({ intro, cases }: { intro: WorkIntro; cases: CaseSumm
   const total = cases.length;
   const since = cases.length > 0 ? Math.min(...cases.map((c) => c.timelineYear)) : null;
   const fill = (t: string) => t.replaceAll("{selected}", String(selected)).replaceAll("{total}", String(total));
+  // On a mode switch the new title and labels fade in with the list's swap (owner, work polish; `motion.swap.*`);
+  // not under reduced motion, not off screen, not on the first render.
+  // When the header is above the screen, a change in its height (the title wraps differently) is made up in the scroll
+  // position, so the timeline on screen does not jump before its own swap.
+  const headerRef = useRef<HTMLDivElement>(null);
+  const firstMode = useRef(mode);
+  const headerHeight = useRef(0);
+  // Kept current on resizes too; read below before the switch's own resize is observed.
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver(() => {
+      headerHeight.current = el.getBoundingClientRect().height;
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  useLayoutEffect(() => {
+    const el = headerRef.current;
+    if (!el) return;
+    const box = el.getBoundingClientRect();
+    const before = headerHeight.current;
+    headerHeight.current = box.height;
+    if (mode === firstMode.current) return;
+    firstMode.current = mode;
+    if (before > 0 && box.bottom < 0 && Math.abs(box.height - before) >= 1) {
+      window.scrollTo({ top: window.scrollY + box.height - before, behavior: "instant" });
+      return;
+    }
+    if (box.bottom < 0 || box.top > window.innerHeight || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = swapTiming();
+    const fade = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: t.duration, easing: t.exitEasing });
+    return () => fade.cancel();
+  }, [mode]);
   return (
-    <div className="flex flex-col gap-space-stack-md">
+    <div ref={headerRef} className="flex flex-col gap-space-stack-md">
       <Heading id="work-title" level={2} size="section">
         {fill(deep ? intro.titleDeepDive : intro.titleHighlights)}
       </Heading>
@@ -426,14 +464,185 @@ const MARKER: Record<Exclude<RowKind, "selected">, string> = {
 };
 const PEBBLE_MARKER = "size-size-marker-lg transform-fill origin-center motion-safe:group-hover/row:animate-shape-wiggle";
 
+/** The cases each reading mode shows: Highlights the Selected cases only (owner, 8.3b), Deep dive every case. */
+const casesFor = (all: CaseSummary[], mode: ReadingMode) => (mode === "deep" ? all : all.filter((c) => c.featuredOrder !== null));
+
+/** The swap keys a mode shows: a row per case and the year label of each year group (desktop and mobile apiece). */
+function swapKeys(all: CaseSummary[], mode: ReadingMode) {
+  const keys = new Set<string>();
+  for (const g of groupByYear(casesFor(all, mode))) {
+    keys.add(`year:${g.label}`);
+    keys.add(`year-m:${g.label}`);
+    for (const c of g.cases) keys.add(c.slug);
+  }
+  return keys;
+}
+
+const drawn = (el: Element) => {
+  const r = el.getBoundingClientRect();
+  return r.width > 0 || r.height > 0;
+};
+const byPlace = (a: Element, b: Element) => {
+  const ra = a.getBoundingClientRect();
+  const rb = b.getBoundingClientRect();
+  return ra.top - rb.top || ra.left - rb.left;
+};
+/** The rows and year labels on screen now (hidden ones, like the year label of the other breakpoint, left out). */
+const keyed = (root: HTMLElement) =>
+  new Map(
+    Array.from(root.querySelectorAll<HTMLElement>("[data-swap-key]"))
+      .filter(drawn)
+      .map((el) => [el.dataset.swapKey ?? "", el]),
+  );
+/** The parts a card shows in one mode only (the TL;DR card's details, the Deep dive card's outcome), in screen order. */
+const parts = (root: HTMLElement) => Array.from(root.querySelectorAll<HTMLElement>("[data-swap-part]")).filter(drawn).sort(byPlace);
+
+type Snapshot = {
+  /** Page positions (scroll included) and heights of the rows and year labels that stay. */
+  rects: Map<string, { left: number; top: number; height: number }>;
+  height: number;
+  /** The first staying row on screen and its viewport top: the page is scrolled so it stays put. */
+  anchor: { key: string; top: number } | null;
+};
+
 /**
  * Home Work section body: one timeline, newest first, grouped by year ("Now" for current work).
  * Highlights shows the Selected cases only (owner, 8.3b); Deep dive shows every case.
+ *
+ * Switching modes swaps it like the hero headline, a brick wall rebuilt (owner, work polish; `motion.swap.*`): the
+ * parts that leave fold away one by one from the bottom (the rows only Deep dive shows, the card details only one mode
+ * shows); then the rows that stay slide to their new places, a Selected card that grows reveals downwards, and the new
+ * rows and card details click in one by one from the top while the list eases to its new height. The first row on
+ * screen stays where it was. Instant under reduced motion and when the list is off screen. Only the look moves: the
+ * content, focus order and accessible names switch as before.
  */
 export function WorkList({ cases: all }: { cases: CaseSummary[] }) {
   const { mode } = useReading();
-  const deep = mode === "deep";
-  const cases = deep ? all : all.filter((c) => c.featuredOrder !== null);
+  const [shown, setShown] = useState<ReadingMode>(mode);
+  const listRef = useRef<HTMLDivElement>(null);
+  const running = useRef<Animation[]>([]);
+  const swapTimer = useRef<number | undefined>(undefined);
+  const generation = useRef(0);
+  const shownRef = useRef(shown);
+  const pending = useRef<Snapshot | null>(null);
+  const keysFor = useMemo(() => ({ deep: swapKeys(all, "deep"), highlights: swapKeys(all, "highlights") }), [all]);
+
+  const stopRunning = () => {
+    running.current.forEach((a) => a.cancel());
+    running.current = [];
+    window.clearTimeout(swapTimer.current);
+    if (listRef.current) listRef.current.style.overflow = "";
+  };
+
+  useEffect(() => {
+    shownRef.current = shown;
+  }, [shown]);
+
+  // Step 1: what leaves folds away, last first; then the swap.
+  useEffect(() => {
+    const current = shownRef.current;
+    generation.current++;
+    stopRunning();
+    pending.current = null;
+    if (mode === current) return;
+    const list = listRef.current;
+    const box = list?.getBoundingClientRect();
+    const offScreen = !list || !box || box.bottom < 0 || box.top > window.innerHeight;
+    if (offScreen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShown(mode);
+      return;
+    }
+    const gen = generation.current;
+    const t = swapTiming();
+    const next = keysFor[mode];
+    const before = keyed(list);
+    const leaving = Array.from(before).filter(([key]) => !next.has(key)).map(([, el]) => el);
+    const folding = [...leaving, ...parts(list)].sort(byPlace).reverse();
+    const fold: Keyframe[] = [{ opacity: 1, transform: "none" }, { opacity: 0, transform: `scale(${t.scale})` }];
+    running.current = folding.map((el, i) => el.animate(fold, { duration: t.exitDuration, delay: i * t.stagger, easing: t.exitEasing, fill: "forwards" }));
+    // A timer, not the animations' finished promises: a browser that stops drawing frames (a hidden tab) must still
+    // swap the content.
+    const exitTotal = folding.length > 0 ? t.exitDuration + (folding.length - 1) * t.stagger : 0;
+    swapTimer.current = window.setTimeout(() => {
+      if (gen !== generation.current || !listRef.current) return;
+      const rects: Snapshot["rects"] = new Map();
+      // The anchor: the first staying row that starts on screen, else the one the screen starts in (a card above it may
+      // grow or shrink off screen).
+      let anchor: Snapshot["anchor"] = null;
+      let partly: Snapshot["anchor"] = null;
+      for (const [key, el] of keyed(listRef.current)) {
+        if (!next.has(key)) continue;
+        const r = el.getBoundingClientRect();
+        rects.set(key, { left: r.left + window.scrollX, top: r.top + window.scrollY, height: r.height });
+        if (key.startsWith("year")) continue;
+        if (!anchor && r.top >= 0 && r.top < window.innerHeight) anchor = { key, top: r.top };
+        if (!partly && r.bottom > 0) partly = { key, top: r.top };
+      }
+      anchor ??= partly;
+      pending.current = { rects, height: listRef.current.getBoundingClientRect().height, anchor };
+      setShown(mode);
+    }, exitTotal);
+  }, [mode, keysFor]);
+
+  // Step 2, before paint: keep the anchor row in place, slide what stays, reveal a growing card, click in what is new,
+  // ease the list to its new height.
+  useLayoutEffect(() => {
+    const from = pending.current;
+    const list = listRef.current;
+    pending.current = null;
+    if (!from || !list) return;
+    // Finish step 1's folds (their fill would keep the new parts hidden) before starting step 2.
+    running.current.forEach((a) => a.cancel());
+    const now = keyed(list);
+    if (from.anchor) {
+      const el = now.get(from.anchor.key);
+      const shift = el ? el.getBoundingClientRect().top - from.anchor.top : 0;
+      if (Math.abs(shift) >= 1) window.scrollTo({ top: window.scrollY + shift, behavior: "instant" });
+    }
+    const t = swapTiming();
+    const animations: Animation[] = [];
+    const arriving: HTMLElement[] = [];
+    for (const [key, el] of now) {
+      const old = from.rects.get(key);
+      if (!old) {
+        arriving.push(el);
+        continue;
+      }
+      const r = el.getBoundingClientRect();
+      const dx = old.left - (r.left + window.scrollX);
+      const dy = old.top - (r.top + window.scrollY);
+      if (Math.abs(dx) >= 1 || Math.abs(dy) >= 1) {
+        animations.push(el.animate([{ transform: `matrix(1, 0, 0, 1, ${dx}, ${dy})` }, { transform: "none" }], { duration: t.duration, easing: t.enterEasing }));
+      }
+      // A card that grows opens downwards from its old height (a clip, so nothing around it is laid out again).
+      const card = el.querySelector<HTMLElement>("[data-swap-card]");
+      const cut = r.height - old.height;
+      if (card && cut >= 1) {
+        const clip = (px: number) => `inset(0 0 ${px}px 0 round var(--card-radius))`;
+        animations.push(card.animate([{ clipPath: clip(cut) }, { clipPath: clip(0) }], { duration: t.duration, easing: t.enterEasing }));
+      }
+    }
+    const clicking = [...arriving, ...parts(list)].sort(byPlace);
+    const click: Keyframe[] = [{ opacity: 0, transform: `scale(${t.scale})` }, { opacity: 1, transform: "none" }];
+    clicking.forEach((el, i) => animations.push(el.animate(click, { duration: t.duration, delay: i * t.stagger, easing: t.enterEasing, fill: "backwards" })));
+    // Measured heights, not design values: the list eases between the two layouts' natural heights, clipped meanwhile.
+    const height = list.getBoundingClientRect().height;
+    if (Math.abs(height - from.height) >= 1) {
+      const gen = generation.current;
+      list.style.overflow = "clip";
+      const grow = list.animate([{ height: `${from.height}px` }, { height: `${height}px` }], { duration: t.duration, easing: t.exitEasing });
+      grow.finished
+        .catch(() => undefined)
+        .then(() => {
+          if (gen === generation.current && listRef.current) listRef.current.style.overflow = "";
+        });
+      animations.push(grow);
+    }
+    running.current = animations;
+  }, [shown]);
+
+  const deep = shown === "deep";
+  const cases = casesFor(all, shown);
   if (cases.length === 0) return <Text tone="secondary">No cases yet.</Text>;
   let selectedIndex = 0;
   // Linked rows that follow another linked row (across years too) get a hairline above them.
@@ -442,6 +651,7 @@ export function WorkList({ cases: all }: { cases: CaseSummary[] }) {
   const divided = new Set(ordered.filter((c, i) => i > 0 && rowKind(c) === "linked" && rowKind(ordered[i - 1]) === "linked").map((c) => c.slug));
   return (
     <div
+      ref={listRef}
       data-cursor-area=""
       className="flex flex-col gap-layout-card-gap breakpoint-desktop:gap-[0] data-[cursor-ready=true]:cursor-none data-[cursor-ready=true]:[&_*]:cursor-none"
     >
@@ -454,7 +664,7 @@ export function WorkList({ cases: all }: { cases: CaseSummary[] }) {
             {/* Desktop: the year beside the rail. Mobile: the same heading above the rows. Only one is ever
                 displayed, so assistive technology meets the year once. */}
             <div className={YEAR_COLUMN}>
-              <div className={`flex justify-end ${LINE_PAD[first]} ${LINE[first]}`}>
+              <div data-swap-key={`year:${group.label}`} className={`flex justify-end ${LINE_PAD[first]} ${LINE[first]}`}>
                 <div className={`flex items-center h-lh ${LINE_GAP[first]}`}>
                   <h3 className={YEAR_LABEL}>
                     {group.label}
@@ -463,12 +673,14 @@ export function WorkList({ cases: all }: { cases: CaseSummary[] }) {
               </div>
             </div>
             <div className="flex-1 min-w-[0] flex flex-col gap-space-stack-md breakpoint-desktop:gap-[0]">
-              <h3 className={`breakpoint-desktop:hidden ${YEAR_LABEL}`}>{group.label}</h3>
+              <h3 data-swap-key={`year-m:${group.label}`} className={`breakpoint-desktop:hidden ${YEAR_LABEL}`}>
+                {group.label}
+              </h3>
               <ol className={`${plainList} flex flex-col`}>
                 {group.cases.map((c) => {
                   const kind = rowKind(c);
                   return (
-                    <li key={c.slug} className="group/row flex gap-space-stack-md">
+                    <li key={c.slug} data-swap-key={c.slug} className="group/row flex gap-space-stack-md">
                       <div className={`${RAIL_CELL} items-start ${LINE_PAD[kind]} ${LINE[kind]}`} aria-hidden="true">
                         <span className={RAIL_LINE} />
                         <span className={`relative flex items-center h-lh ${LINE_GAP[kind]}`}>

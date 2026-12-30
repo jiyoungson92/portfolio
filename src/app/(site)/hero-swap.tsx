@@ -7,6 +7,7 @@ import { useReading, type ReadingMode } from "@/components/ReadingController";
 import { useOpenAsk } from "./ask";
 import { focusRing } from "./layout-classes";
 import { PointerCursor } from "./pointer-cursor";
+import { swapTiming } from "./swap-timing";
 
 // Hero headline swap between reading modes (owner, after 8.5). Deep dive shows the long headline, Highlights a short
 // one. Switching modes rebuilds the headline like a brick wall: the words that leave fold away one by one from the
@@ -40,24 +41,6 @@ function pairWords(deep: string, highlights: string): Record<ReadingMode, Word[]
   return {
     deep: a.map((text, i) => ({ key: deepKeys[i], text })),
     highlights: b.map((text, j) => ({ key: highlightsKeys[j], text })),
-  };
-}
-
-/** Motion values from the tokens (motion.swap.*), read when a swap starts. */
-function swapTiming() {
-  const style = getComputedStyle(document.documentElement);
-  const read = (name: string) => style.getPropertyValue(name).trim();
-  const ms = (name: string) => {
-    const value = read(name);
-    return value.endsWith("ms") ? parseFloat(value) : parseFloat(value) * 1000;
-  };
-  return {
-    duration: ms("--motion-swap-duration"),
-    exitDuration: ms("--motion-swap-exit-duration"),
-    stagger: ms("--motion-swap-stagger"),
-    exitEasing: read("--motion-swap-exit-easing"),
-    enterEasing: read("--motion-swap-enter-easing"),
-    scale: read("--motion-swap-scale"),
   };
 }
 
