@@ -5,8 +5,8 @@ import { ArrowDownIcon, ArrowRightIcon } from "@/components/icons";
 
 /**
  * The site's pointer cursor (owner, work polish): a small dot that shows a negative of what is under it (difference
- * blend), and a label in a dark frosted tone (ink at 72% with blur). Place it inside an element marked `data-cursor-area`. Over an element in that area marked
- * `data-cursor-label="…"` the pointer becomes that label, just below and right of the pointer, with an arrow when the
+ * blend), and a label in a dark frosted tone (ink at 72% with blur) that opens out of a vermilion dot in its place. Place it inside an element marked `data-cursor-area`. Over an element in that area marked
+ * `data-cursor-label="…"` the pointer becomes that label, opening to the right of the pointer, with an arrow when the
  * element also has `data-cursor-icon="right" | "down"`. With `dot`, the pointer is a small round dot everywhere else in
  * the area (the whole site: AppShell); without it the native pointer stays there. Text fields and the modal dialog
  * always keep the native pointer.
@@ -94,18 +94,27 @@ export function PointerCursor({ dot = false }: { dot?: boolean }) {
           className={`flex-none size-size-cursor rounded-radius-control bg-color-background-cursor opacity-[0] transition duration-(--motion-interaction-duration) ease-motion-interaction-easing group-data-[state=dot]/cursor:opacity-[100%] group-data-[state=hover]/cursor:opacity-[100%] motion-safe:group-data-[state=hover]/cursor:scale-(--motion-cursor-scale)`}
         />
       </span>
-      <span ref={labelRef} className={fixed}>
-      <span
-        className={`absolute left-layout-timeline-cursor-offset top-layout-timeline-cursor-offset inline-flex items-center whitespace-nowrap gap-space-inline-sm rounded-radius-label py-space-control-padding-y-sm px-space-control-padding-x-sm ${frosted} text-color-text-on-interactive font-text-font-family font-text-font-weight text-text-size-sm leading-text-line-height-sm tracking-font-letter-spacing-body ${fade} group-data-[state=label]/cursor:opacity-[100%]`}
-      >
-        <span ref={textRef} />
-        <span className="hidden group-data-[icon=right]/cursor:flex">
-          <ArrowRightIcon />
+      {/* The label (owner, work polish): the dot becomes its head. A solid vermilion dot sits where the cursor dot was
+          (same place and size, and on the page the same color), and the dark frosted label opens out to its right, with
+          the dot inside its left end. Under reduced motion it only fades. */}
+      <span ref={labelRef} className={`${fixed} flex items-center justify-center`}>
+        <span
+          className={`relative flex-none size-size-cursor rounded-radius-control bg-shape-color-2 ${fade} group-data-[state=label]/cursor:opacity-[100%]`}
+        >
+          <span
+            className={`absolute -z-1 -left-space-inline-sm top-1/2 -translate-y-1/2 inline-flex items-center whitespace-nowrap gap-space-inline-sm rounded-radius-label py-space-control-padding-y-sm pl-space-inline-sm pr-space-control-padding-x-sm ${frosted} text-color-text-on-interactive font-text-font-family font-text-font-weight text-text-size-sm leading-text-line-height-sm tracking-font-letter-spacing-body origin-left transition duration-(--motion-interaction-duration) ease-motion-interaction-easing opacity-[0] motion-safe:scale-x-(--motion-fold-scale) group-data-[state=label]/cursor:opacity-[100%] group-data-[state=label]/cursor:scale-x-[100%]`}
+          >
+            {/* Room for the head, which is drawn over this spot. */}
+            <span className="flex-none size-size-cursor" />
+            <span ref={textRef} />
+            <span className="hidden group-data-[icon=right]/cursor:flex">
+              <ArrowRightIcon />
+            </span>
+            <span className="hidden group-data-[icon=down]/cursor:flex">
+              <ArrowDownIcon />
+            </span>
+          </span>
         </span>
-        <span className="hidden group-data-[icon=down]/cursor:flex">
-          <ArrowDownIcon />
-        </span>
-      </span>
       </span>
     </span>
   );

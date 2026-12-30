@@ -271,10 +271,6 @@
         "$value": "{space.24}",
         "$description": "From breakpoint.desktop: how far below the viewport top a year label stops while its year scrolls past (clears the header pill: 16px offset + 48px pill + room). TEMPORARY."
       },
-      "cursor-offset": {
-        "$value": "{space.4}",
-        "$description": "From the mouse pointer's tip to the \"Read case\" label on the Work timeline, right and down, so the pointer stays visible. TEMPORARY."
-      },
       "arrow-shift": {
         "$value": "{space.1}",
         "$description": "How far a case's arrow moves right on hover. TEMPORARY."

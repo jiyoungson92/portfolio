@@ -2389,17 +2389,6 @@
       "reason": "Work timeline polish (feat/work-timeline-polish): code changed first; the owner chose to record it here with no Figma calls in this PR. One batch Figma sync follows before Step 9a (docs/decisions.md → Figma sync plan)."
     },
     {
-      "id": "polish-semantic-layout-timeline-cursor-offset",
-      "match": {
-        "type": "variable-code-only",
-        "collection": "Semantic",
-        "variable": "layout/timeline/cursor-offset"
-      },
-      "code": "Semantic variable layout/timeline/cursor-offset (new in the work polish)",
-      "figma": "Not created yet",
-      "reason": "Work timeline polish (feat/work-timeline-polish): code changed first; the owner chose to record it here with no Figma calls in this PR. One batch Figma sync follows before Step 9a (docs/decisions.md → Figma sync plan)."
-    },
-    {
       "id": "polish-semantic-layout-timeline-arrow-shift",
       "match": {
         "type": "variable-code-only",

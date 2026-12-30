@@ -335,7 +335,6 @@
   --layout-timeline-year-width: var(--size-72); /** Year label column, labels right-aligned. TEMPORARY. */
   --layout-timeline-rail-width: var(--size-32); /** Column the rail line and its markers sit in. TEMPORARY. */
   --layout-timeline-sticky-top: var(--space-24); /** From breakpoint.desktop: how far below the viewport top a year label stops while its year scrolls past (clears the header pill: 16px offset + 48px pill + room). TEMPORARY. */
-  --layout-timeline-cursor-offset: var(--space-4); /** From the mouse pointer's tip to the "Read case" label on the Work timeline, right and down, so the pointer stays visible. TEMPORARY. */
   --layout-timeline-arrow-shift: var(--space-1); /** How far a case's arrow moves right on hover. TEMPORARY. */
   --layout-timeline-dot: var(--size-12); /** The plain dot of a case on the Work timeline rail (owner, work polish: larger than size.marker, which got lost on the hand-drawn rail). TEMPORARY. */
   --layout-timeline-pebble: var(--size-28); /** The lemon pebble of a Selected case on the Work timeline rail (owner, work polish: larger than size.marker-lg). TEMPORARY. */
