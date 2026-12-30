@@ -79,10 +79,11 @@ export function Metrics({ metrics }: { metrics: { value: string; label: string }
     <ul className={`${plainList} grid grid-cols-2 breakpoint-desktop:grid-cols-4 gap-space-stack-md`}>
       {metrics.map((m) => (
         <li key={`${m.value}-${m.label}`} className="flex flex-col">
-          <p className={FIGURE}>{m.value}</p>
+          {/* Label above the number, like the case page (owner, work polish). */}
           <Text tone="secondary" size="sm">
             {m.label}
           </Text>
+          <p className={FIGURE}>{m.value}</p>
         </li>
       ))}
     </ul>
@@ -229,7 +230,8 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
  * Highlights (the one-pager to skim; owner, 8.4b): a full-width card that fits one laptop screen. From
  * breakpoint.wide (owner, work polish; was breakpoint.desktop) the one visual (the "Show in Highlights" block, else the cover or its pattern) fills the left
  * half at 16:10 and the text sits right of it; below it the visual is on top. Text (owner, work polish): title, meta,
- * the client, the context; under a thin rule the features in one line each and the numbers; then the role. No link.
+ * the client and role side by side, the context in ink; under a thin rule the features in one line each and the numbers
+ * (label above number). No link.
  * Deep dive (case by case): a horizontal card, cover left and a short body right (owner, work polish): title, meta,
  * the outcome with its key numbers written in (no role: owner, work polish). The whole card links to the case page,
  * with an arrow.
@@ -286,22 +288,18 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
           </div>
           {s ? (
             <>
-              {c.client && (
-                <dl className="m-[0]">
-                  <Fact label="Client">{c.client}</Fact>
+              {(c.client || c.role) && (
+                <dl className="m-[0] grid grid-cols-1 breakpoint-desktop:grid-cols-2 gap-space-stack-md">
+                  {c.client && <Fact label="Client">{c.client}</Fact>}
+                  {c.role && <Fact label="Role">{c.role}</Fact>}
                 </dl>
               )}
-              <Text tone="secondary">{s.context}</Text>
+              <Text>{s.context}</Text>
               {(s.features.length > 0 || s.metrics.length > 0) && (
                 <div className={`flex flex-col gap-space-stack-md ${RULE}`}>
                   <Features features={s.features} />
                   <Metrics metrics={s.metrics} />
                 </div>
-              )}
-              {c.role && (
-                <dl className={`m-[0] ${RULE}`}>
-                  <Fact label="Role">{c.role}</Fact>
-                </dl>
               )}
             </>
           ) : (
