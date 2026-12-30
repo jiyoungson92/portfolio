@@ -74,11 +74,14 @@ function Tile({
   word,
   underlined,
   asks,
+  arrow,
   register,
 }: {
   word: Word;
   underlined: string;
   asks: Record<string, string>;
+  /** The down arrow in the ask word's tooltip: Deep dive only (owner, work polish: not needed in TL;DR). */
+  arrow: boolean;
   register: (key: string, el: HTMLSpanElement | null) => void;
 }) {
   const openAsk = useOpenAsk();
@@ -107,8 +110,9 @@ function Tile({
         <>
           {word.text.slice(0, at)}
           {askWord ? (
-            // The same Tooltip as the reading switch (owner), with a down arrow: the question goes into the Ask field.
-            <Tooltip content={`Ask about ${askWord}`} icon={<ArrowDownIcon />}>
+            // The same Tooltip as the reading switch (owner), with a down arrow in Deep dive: the question goes into the
+            // Ask field below.
+            <Tooltip content={`Ask about ${askWord}`} icon={arrow ? <ArrowDownIcon /> : undefined}>
               <button type="button" className={ASK_WORD} onClick={() => openAsk({ question: asks[askWord] })}>
                 {inner}
               </button>
@@ -261,7 +265,7 @@ export function HeroSwap({ headlines, underlined, asks = {}, extras, above, shap
           {words[shown].map((w, i) => (
             <span key={w.key}>
               {i > 0 && " "}
-              <Tile word={w} underlined={underlined} asks={asks} register={register} />
+              <Tile word={w} underlined={underlined} asks={asks} arrow={shown === "deep"} register={register} />
             </span>
           ))}
         </Heading>
