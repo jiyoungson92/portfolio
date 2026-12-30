@@ -31,7 +31,7 @@
       }
     },
     "horizontal": {
-      "$description": "Variant horizontal (spec v3 §5, Selected cases): media left, body right from breakpoint.desktop; stacked below it. A 1px hairline border like the header pill (owner, work polish: the transparent border let the white card show around the media), no shadow.",
+      "$description": "Variant horizontal (spec v3 §5, Selected cases): media left, body right from breakpoint.wide (owner, work polish; was breakpoint.desktop); stacked below it. A 1px hairline border like the header pill (owner, work polish: the transparent border let the white card show around the media), no shadow.",
       "border-color": {
         "$type": "color",
         "$value": "{color.border.hairline}"

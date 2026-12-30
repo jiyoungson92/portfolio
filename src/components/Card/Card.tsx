@@ -5,10 +5,10 @@ export type CardElement = "div" | "article" | "section" | "li";
 export type CardVariant = "stacked" | "horizontal";
 
 export type CardProps = HTMLAttributes<HTMLElement> & {
-  /** Optional image area: at the top (stacked), or on the left from breakpoint.desktop (horizontal), e.g. an `<img>` or `next/image`. */
+  /** Optional image area: at the top (stacked), or on the left from breakpoint.wide (horizontal), e.g. an `<img>` or `next/image`. */
   media?: ReactNode;
   /**
-   * Layout. stacked: media on top, with a border. horizontal: media left (40%) and body right from breakpoint.desktop,
+   * Layout. stacked: media on top, with a border. horizontal: media left (40%) and body right from breakpoint.wide,
    * media on top at 16:10 below it; a 1px hairline border. Default: "stacked".
    */
   variant?: CardVariant;
@@ -23,7 +23,7 @@ const CARD = "m-[0] flex flex-col overflow-hidden bg-card-background border-soli
 // over the page, not the card (background clipped to the padding box).
 const VARIANT: Record<CardVariant, string> = {
   stacked: "border-card-border-color",
-  horizontal: "border-card-horizontal-border-color bg-clip-padding breakpoint-desktop:flex-row",
+  horizontal: "border-card-horizontal-border-color bg-clip-padding breakpoint-wide:flex-row",
 };
 const MEDIA_BASE = "bg-card-media-background [&>:is(img,svg,video)]:block [&>:is(img,svg,video)]:w-full";
 // Stacked: the media keeps its own height. Horizontal: a 16:10 box on top, then a 40% column the full height of the
@@ -31,7 +31,7 @@ const MEDIA_BASE = "bg-card-media-background [&>:is(img,svg,video)]:block [&>:is
 const MEDIA: Record<CardVariant, string> = {
   stacked: "[&>:is(img,svg,video)]:h-auto",
   horizontal:
-    "flex-none overflow-hidden aspect-card-horizontal-media-aspect breakpoint-desktop:aspect-auto breakpoint-desktop:w-card-horizontal-media-width " +
+    "flex-none overflow-hidden aspect-card-horizontal-media-aspect breakpoint-wide:aspect-auto breakpoint-wide:w-card-horizontal-media-width " +
     "[&>*]:w-full [&>*]:h-full [&>img]:object-cover",
 };
 const BODY = "flex flex-col gap-card-gap p-card-padding";
@@ -40,8 +40,9 @@ const BODY_VARIANT: Record<CardVariant, string> = { stacked: "", horizontal: "fl
 /**
  * A static container with a surface background, border, rounded corners and inner padding.
  * An optional `media` area sits edge to edge at the top.
- * Variant **horizontal**: media on the left (40%) and the body on the right from `breakpoint.desktop`, stacked below it
- * (media 16:10 on top); a 1px hairline border, like the header pill.
+ * Variant **horizontal**: media on the left (40%) and the body on the right from `breakpoint.wide`, stacked below it
+ * (media 16:10 on top; owner, work polish: on tablet and small laptop widths the 40% column made the image small);
+ * a 1px hairline border, like the header pill.
  *
  * **Use when** grouping related content into one visual unit, e.g. a project preview.
  * Use `as` to pick the right element (`article` for standalone content, `li` inside a list).

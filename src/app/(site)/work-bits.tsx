@@ -227,7 +227,7 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
 /**
  * A Selected case (owner, 8.3b).
  * Highlights (the one-pager to skim; owner, 8.4b): a full-width card that fits one laptop screen. From
- * breakpoint.desktop the one visual (the "Show in Highlights" block, else the cover or its pattern) fills the left
+ * breakpoint.wide (owner, work polish; was breakpoint.desktop) the one visual (the "Show in Highlights" block, else the cover or its pattern) fills the left
  * half at 16:10 and the text sits right of it; below it the visual is on top. Text (owner, work polish): title, meta,
  * the client, the context; under a thin rule the features in one line each and the numbers; then the role. No link.
  * Deep dive (case by case): a horizontal card, cover left and a short body right (owner, work polish): title, meta,
@@ -276,7 +276,7 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
   // Card horizontal without its media slot: the same borderless surface as before; the two columns are laid out here.
   return (
     <Card as="div" variant="horizontal">
-      <div className="grid grid-cols-1 breakpoint-desktop:grid-cols-2 gap-layout-card-gap items-start">
+      <div className="grid grid-cols-1 breakpoint-wide:grid-cols-2 gap-layout-card-gap items-start">
         <div className="min-w-[0]">
           {visual ? (
             <HighlightVisual visual={visual} />
