@@ -443,16 +443,17 @@ const LINE: Record<RowKind, string> = { selected: TITLE_LINE, linked: TITLE_LINE
 // Split in two (work polish): the row's padding goes on the cell, the card or container padding on the marker or label
 // alone, so the rail line (absolute, full height) is never pushed down and the rail runs unbroken.
 const LINE_PAD: Record<RowKind, string> = {
-  selected: "pt-space-stack-lg",
+  selected: "pt-space-stack-md",
   linked: "pt-space-stack-xs",
 };
 const LINE_GAP: Record<RowKind, string> = {
   selected: "mt-card-padding",
   linked: "mt-space-stack-md",
 };
-// Linked rows keep a small padding (work polish): their hover surface stops short of the hairline dividers.
+// Linked rows keep a small padding (work polish): their hover surface stops short of the hairline dividers. Selected
+// cards: 12px above and below from breakpoint.desktop, so 24px between two cards (owner, work polish; was 48px).
 const ROW_CELL: Record<RowKind, string> = {
-  selected: "flex-1 min-w-[0] py-space-stack-xs breakpoint-desktop:py-space-stack-lg",
+  selected: "flex-1 min-w-[0] py-space-stack-xs breakpoint-desktop:py-space-stack-md",
   linked: "flex-1 min-w-[0] py-space-stack-xs",
 };
 /** Hairline above a linked row that follows another linked row. */
