@@ -19,7 +19,7 @@ import { cardGridLarge, focusRing, plainList, textLink, timelineDot, timelineLab
 // Work lists that follow the reading switch (design/prototype-spec.md §4–5).
 // One timeline with every case; Selected cases are large cards inside it, the others thin rows.
 // Highlights: Selected cards show the case summary, no links. Deep dive: short cards whose titles link to the case pages.
-// Look (Step 8.3b): a sand band (page.tsx), one continuous rail, sticky year labels beside it, a lemon pebble for
+// Look (Step 8.3b): a sand band (page.tsx), one continuous rail, year labels beside it, a lemon pebble for
 // Selected cases and a small muted dot for the others; no rail on mobile.
 
 /** Line shown instead of the summary for a protected (NDA) case. */
@@ -364,9 +364,10 @@ export function WorkHeader({ intro, cases }: { intro: WorkIntro; cases: CaseSumm
   );
 }
 
-// Timeline (spec v3 §5; owner 8.3b: the year follows the reader).
-// From breakpoint.desktop: each year is a group of [year column | rail | rows]. The year label is sticky inside its
-// group, so it stays beside the rows while that year scrolls past and the next year's group pushes it out.
+// Timeline (spec v3 §5).
+// From breakpoint.desktop: each year is a group of [year column | rail | rows]. The year label sits on its group's
+// first line and scrolls with it (owner, work polish: a label that followed the reader made a year read as one long
+// project, since cases are grouped by the year they ended).
 // The rail is one continuous line: each row draws its own piece edge to edge, and rows and groups have no gaps.
 // Markers and the label sit on the first line of a row's title (`h-lh` is one line of the item title: the cells carry
 // the title's font size and line height); in a Selected row that line is inside the card, below its padding.
@@ -430,10 +431,10 @@ export function WorkList({ cases: all }: { cases: CaseSummary[] }) {
         const first = rowKind(group.cases[0]);
         return (
           <div key={group.label} className="flex">
-            {/* Desktop: the sticky year beside the rail. Mobile: the same heading above the rows. Only one is ever
+            {/* Desktop: the year beside the rail. Mobile: the same heading above the rows. Only one is ever
                 displayed, so assistive technology meets the year once. */}
             <div className={YEAR_COLUMN}>
-              <div className={`sticky top-layout-timeline-sticky-top flex justify-end ${LINE_PAD[first]} ${LINE[first]}`}>
+              <div className={`flex justify-end ${LINE_PAD[first]} ${LINE[first]}`}>
                 <div className={`flex items-center h-lh ${LINE_GAP[first]}`}>
                   <h3 className={YEAR_LABEL}>
                     {group.label}
