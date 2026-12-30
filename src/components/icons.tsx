@@ -60,6 +60,15 @@ export function ArrowRightIcon(props: IconProps) {
   );
 }
 
+/** Arrow down: "it goes below", e.g. a hero word whose question goes into the Ask field under the headline. */
+export function ArrowDownIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M10 4v12M5 11l5 5 5-5" />
+    </Icon>
+  );
+}
+
 /** Chat bubble. */
 export function ChatIcon(props: IconProps) {
   return (

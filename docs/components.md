@@ -182,11 +182,12 @@ A two-option switch, **Deep dive** (default, first) / **Highlights** (spec v3 §
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
 | `content` | `string` | | One line of plain text; also the control's accessible description (`aria-describedby`) |
+| `icon` | `ReactNode` | none | Small decorative icon after the text (`tooltip.icon-size`, `aria-hidden`), e.g. `ArrowDownIcon` on the hero words |
 | `children` | `ReactElement` | | The one focusable control it describes; it gets `aria-describedby` (an existing one is kept) |
 | `placement` | `"bottom" \| "top"` | `"bottom"` | Side the bubble opens on, centered on the control |
 | `className` | `string` | | Layout only, on the wrapper (`inline-flex`, `relative`) |
 
-A short hint beside a control (owner ran `/add-component Tooltip new`): a dark frosted bubble, ink at 72% with blur and light text, 8px corners, like the Work timeline's Read case label. It fades in (`motion.tooltip.*`, opacity only) after the pointer rests on the control for a short pause (250ms) and at once on keyboard focus (`:focus-visible`); it stays while the pointer moves onto it (the gap is padding of the bubble's layer, WCAG 1.4.13); Escape hides an open one until the pointer or focus leaves. Not drawn below `breakpoint.desktop` (touch screens; the owner's choice), where the text stays the description. Not interactive itself: no links or controls inside. First use: the reading switch's Deep dive / TL;DR.
+A short hint beside a control (owner ran `/add-component Tooltip new`): a dark frosted bubble, ink at 72% with blur and light text, 8px corners, like the Work timeline's Read case label. It fades in (`motion.tooltip.*`, opacity only) after the pointer rests on the control for a short pause (250ms) and at once on keyboard focus (`:focus-visible`); it stays while the pointer moves onto it (the gap is padding of the bubble's layer, WCAG 1.4.13); Escape hides an open one until the pointer or focus leaves. Not drawn below `breakpoint.desktop` (touch screens; the owner's choice), where the text stays the description. Not interactive itself: no links or controls inside. Used on the reading switch's Deep dive / TL;DR and on the hero words that open Ask ("Ask about curiosity" with a down arrow; owner, replacing the browser `title` tooltip).
 
 ### Color token combinations (`tooltip.*`)
 
@@ -263,7 +264,7 @@ Ask about me in the page flow (owner, Ask redesign): a pill with the moon, "Ask 
 
 ## Shared icons
 
-`src/components/icons.tsx`: `CloseIcon`, `MenuIcon`, `SendIcon`, `ChatIcon`. Inline SVG, `currentColor`, `size.icon.md`, always `aria-hidden`; the control that holds one carries the label. Not a component in Storybook.
+`src/components/icons.tsx`: `CloseIcon`, `MenuIcon`, `SendIcon`, `ArrowRightIcon`, `ArrowDownIcon`, `ChatIcon`. Inline SVG, `currentColor`, `size.icon.md`, always `aria-hidden`; the control that holds one carries the label. Not a component in Storybook.
 
 ## Storybook
 

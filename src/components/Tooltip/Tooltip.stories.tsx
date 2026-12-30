@@ -1,5 +1,6 @@
 import type { Decorator, Meta, StoryObj } from "@storybook/nextjs-vite";
 import { Button } from "../Button";
+import { ArrowDownIcon } from "../icons";
 import { Tooltip } from "./Tooltip";
 
 // Room around the control so the open tooltip is not clipped by the story frame.
@@ -20,6 +21,7 @@ const meta = {
     children: <Button variant="secondary">Deep dive</Button>,
   },
   argTypes: {
+    icon: { control: false },
     placement: { control: "inline-radio", options: ["bottom", "top"] },
     children: { control: false },
   },
@@ -43,6 +45,12 @@ export const FocusVisible: Story = { parameters: { pseudo: { focusVisible: true 
 
 /** Placement top, hover forced. */
 export const TopHover: Story = { args: { placement: "top" }, parameters: { pseudo: { hover: true } } };
+
+/** With an icon after the text, hover forced: the hero words' "Ask about …" with a down arrow (the question goes into the Ask field). */
+export const WithIconHover: Story = {
+  args: { content: "Ask about curiosity", icon: <ArrowDownIcon />, children: <Button variant="text">curiosity</Button> },
+  parameters: { pseudo: { hover: true } },
+};
 
 /**
  * Both placements at rest, hovered and focused. A tooltip has no disabled state of its own: on a disabled control,

@@ -538,6 +538,8 @@
   --spacing-tooltip-padding-x: var(--tooltip-padding-x);
   --spacing-tooltip-padding-y: var(--tooltip-padding-y);
   --spacing-tooltip-offset: var(--tooltip-offset);
+  --spacing-tooltip-gap: var(--tooltip-gap);
+  --spacing-tooltip-icon-size: var(--tooltip-icon-size);
   --font-tooltip-font-family: var(--tooltip-font-family);
   --font-weight-tooltip-font-weight: var(--tooltip-font-weight);
   --text-tooltip-font-size: var(--tooltip-font-size);

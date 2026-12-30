@@ -635,6 +635,8 @@
   --tooltip-padding-x: var(--space-control-padding-x-sm);
   --tooltip-padding-y: var(--space-control-padding-y-sm);
   --tooltip-offset: var(--space-stack-xs); /** Gap between the control and the tooltip; the pointer can cross it without the tooltip closing (WCAG 1.4.13 hoverable). TEMPORARY. */
+  --tooltip-gap: var(--space-inline-sm); /** Between the text and an optional icon after it (owner: the hero words' down arrow). Like Tag. */
+  --tooltip-icon-size: var(--size-icon-sm);
   --tooltip-font-family: var(--font-family-body);
   --tooltip-font-weight: var(--font-weight-body);
   --tooltip-font-size: var(--font-size-body-sm);

@@ -2,8 +2,10 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Heading } from "@/components/Heading";
+import { ArrowDownIcon } from "@/components/icons";
 import { Pattern } from "@/components/Pattern";
 import { useReading, type ReadingMode } from "@/components/ReadingController";
+import { Tooltip } from "@/components/Tooltip";
 import { useOpenAsk } from "./ask";
 import { focusRing } from "./layout-classes";
 
@@ -105,14 +107,12 @@ function Tile({
         <>
           {word.text.slice(0, at)}
           {askWord ? (
-            <button
-              type="button"
-              title={`Ask about ${askWord}`}
-              className={ASK_WORD}
-              onClick={() => openAsk({ question: asks[askWord] })}
-            >
-              {inner}
-            </button>
+            // The same Tooltip as the reading switch (owner), with a down arrow: the question goes into the Ask field.
+            <Tooltip content={`Ask about ${askWord}`} icon={<ArrowDownIcon />}>
+              <button type="button" className={ASK_WORD} onClick={() => openAsk({ question: asks[askWord] })}>
+                {inner}
+              </button>
+            </Tooltip>
           ) : (
             <span className="relative inline-block">{inner}</span>
           )}

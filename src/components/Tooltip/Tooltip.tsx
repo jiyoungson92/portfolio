@@ -1,6 +1,6 @@
 "use client";
 
-import { cloneElement, useEffect, useId, useRef, useState, type ReactElement } from "react";
+import { cloneElement, useEffect, useId, useRef, useState, type ReactElement, type ReactNode } from "react";
 import { cx } from "../cx";
 
 export type TooltipPlacement = "bottom" | "top";
@@ -8,6 +8,8 @@ export type TooltipPlacement = "bottom" | "top";
 export type TooltipProps = {
   /** The short description: one line of plain text. Also becomes the control's accessible description. */
   content: string;
+  /** A small decorative icon after the text, e.g. `<ArrowDownIcon />` from `@/components/icons`. Sized to `tooltip.icon-size` and hidden from assistive technology. */
+  icon?: ReactNode;
   /** The one control it describes: a single focusable element such as a button or link. It gets `aria-describedby`. */
   children: ReactElement<{ "aria-describedby"?: string }>;
   /** Side of the control the tooltip opens on. Default: "bottom". */
@@ -31,7 +33,7 @@ const PLACEMENT: Record<TooltipPlacement, string> = {
   top: "bottom-full pb-tooltip-offset",
 };
 const BUBBLE =
-  "block whitespace-nowrap px-tooltip-padding-x py-tooltip-padding-y rounded-tooltip-radius " +
+  "flex items-center gap-tooltip-gap whitespace-nowrap px-tooltip-padding-x py-tooltip-padding-y rounded-tooltip-radius " +
   "bg-tooltip-background backdrop-blur-tooltip-backdrop-blur text-tooltip-text " +
   "font-tooltip-font-family font-tooltip-font-weight text-tooltip-font-size leading-tooltip-line-height";
 
@@ -48,7 +50,7 @@ const BUBBLE =
  *
  * @import import { Tooltip } from "@/components/Tooltip";
  */
-export function Tooltip({ content, children, placement = "bottom", className }: TooltipProps) {
+export function Tooltip({ content, icon, children, placement = "bottom", className }: TooltipProps) {
   const id = useId();
   const [dismissed, setDismissed] = useState(false);
   const wrapper = useRef<HTMLSpanElement>(null);
@@ -75,8 +77,14 @@ export function Tooltip({ content, children, placement = "bottom", className }: 
     >
       {cloneElement(children, { "aria-describedby": describedBy })}
       <span className={cx(LAYER, PLACEMENT[placement])}>
-        <span id={id} role="tooltip" className={BUBBLE}>
-          {content}
+        <span role="tooltip" className={BUBBLE}>
+          {/* The description is the text alone, so the icon is never read out. */}
+          <span id={id}>{content}</span>
+          {icon ? (
+            <span aria-hidden="true" className="flex [&>svg]:size-tooltip-icon-size">
+              {icon}
+            </span>
+          ) : null}
         </span>
       </span>
     </span>
