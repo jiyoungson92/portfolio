@@ -259,9 +259,10 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
       <Metrics metrics={s.metrics} />
     </div>
   );
-  // The award, a small sun before it (owner, work polish: back on the card; bottom left from breakpoint.wide).
+  // The award, a small sun before it (owner, work polish: back on the card). From breakpoint.wide it sits at the bottom
+  // of the left column, level with the end of the text column (the column stretches, the award takes the free space).
   const award = s?.award && (
-    <p className="order-7 m-[0] flex items-start gap-space-inline-sm">
+    <p className="order-7 m-[0] flex items-start gap-space-inline-sm breakpoint-wide:mt-auto">
       <span className={`${SMALL_LINE} flex items-center h-lh`} aria-hidden="true">
         <Shape name="sun" color="color.shape.2" className="size-size-icon-sm" />
       </span>
@@ -295,7 +296,7 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
             </Text>
           )}
         </div>
-        <div className={`${column} breakpoint-wide:col-start-1`}>
+        <div className={`${column} breakpoint-wide:col-start-1 breakpoint-wide:self-stretch`}>
           {/* Below breakpoint.wide the visual keeps its larger gap to the text (card-gap + this margin = layout.card-gap). */}
           <div className="order-1 min-w-[0] max-breakpoint-wide:mb-space-stack-md">
             {visual ? (
