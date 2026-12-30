@@ -544,6 +544,7 @@
   --font-weight-tooltip-font-weight: var(--tooltip-font-weight);
   --text-tooltip-font-size: var(--tooltip-font-size);
   --leading-tooltip-line-height: var(--tooltip-line-height);
+  --tracking-tooltip-letter-spacing: var(--tooltip-letter-spacing);
   --ease-tooltip-transition-easing: var(--tooltip-transition-easing);
 }
 

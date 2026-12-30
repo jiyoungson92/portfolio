@@ -35,7 +35,7 @@ const PLACEMENT: Record<TooltipPlacement, string> = {
 const BUBBLE =
   "flex items-center gap-tooltip-gap whitespace-nowrap px-tooltip-padding-x py-tooltip-padding-y rounded-tooltip-radius " +
   "bg-tooltip-background backdrop-blur-tooltip-backdrop-blur text-tooltip-text " +
-  "font-tooltip-font-family font-tooltip-font-weight text-tooltip-font-size leading-tooltip-line-height";
+  "font-tooltip-font-family font-tooltip-font-weight text-tooltip-font-size leading-tooltip-line-height tracking-tooltip-letter-spacing";
 
 /**
  * A short description beside a control: a dark frosted bubble (ink at 72% with blur, light text) that fades in

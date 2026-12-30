@@ -641,6 +641,7 @@
   --tooltip-font-weight: var(--font-weight-body);
   --tooltip-font-size: var(--font-size-body-sm);
   --tooltip-line-height: var(--font-line-height-control);
+  --tooltip-letter-spacing: var(--font-letter-spacing-body); /** Set, not inherited: a tooltip inside a heading (the hero words) would otherwise take the heading's letter spacing. */
   --tooltip-transition-delay: var(--motion-tooltip-delay);
   --tooltip-transition-duration: var(--motion-tooltip-duration);
   --tooltip-transition-easing: var(--motion-tooltip-easing);

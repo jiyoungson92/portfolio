@@ -55,6 +55,11 @@
       "$type": "number",
       "$value": "{font.line-height.control}"
     },
+    "letter-spacing": {
+      "$type": "dimension",
+      "$value": "{font.letter-spacing.body}",
+      "$description": "Set, not inherited: a tooltip inside a heading (the hero words) would otherwise take the heading's letter spacing."
+    },
     "transition": {
       "delay": {
         "$type": "duration",
