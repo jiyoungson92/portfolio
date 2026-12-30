@@ -276,8 +276,9 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
  * Highlights (the one-pager to skim; owner, 8.4b): a full-width card that fits one laptop screen. From
  * breakpoint.wide (owner, work polish; was breakpoint.desktop) the one visual (the "Show in Highlights" block, else the cover or its pattern) fills the left
  * half at 16:10 and the text sits right of it; below it the visual is on top. Text (owner, work polish): title, meta,
- * the client and role side by side, the context in ink; under a thin rule the features in one line each and the numbers
- * (label above number), then the award with a small sun. No link.
+ * the client and role side by side, the context in ink; under a thin rule the solution and the features in one line
+ * each; the numbers (label above number), then the award with a small sun. From breakpoint.wide the facts, numbers and
+ * award sit under the visual on the left. No link.
  * Deep dive (case by case): a horizontal card, cover left and a short body right (owner, work polish): title, meta,
  * the outcome with its key numbers written in (no role: owner, work polish). The whole card links to the case page,
  * with an arrow.
@@ -315,52 +316,65 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
   }
   const visual = c.visuals[0];
   // Card horizontal without its media slot: the same borderless surface as before; the two columns are laid out here.
+  // From breakpoint.wide (owner, work polish): left the visual, then client and role, then the numbers and the award;
+  // right the title, the context and the solution. Below it one column in reading order: the two column wrappers are
+  // `display: contents` there and `order` interleaves their parts (visual, title, facts, context, solution, numbers).
+  const numbers = s && (s.metrics.length > 0 || s.award) && (
+    <div className="order-6 flex flex-col gap-space-stack-md">
+      <Metrics metrics={s.metrics} />
+      {s.award && (
+        // The award closes the numbers, a small sun before it (owner, work polish: back on the card).
+        <p className="m-[0] flex items-start gap-space-inline-sm">
+          <span className={`${SMALL_LINE} flex items-center h-lh`} aria-hidden="true">
+            <Shape name="sun" color="color.shape.2" className="size-size-icon-sm" />
+          </span>
+          <Text tone="secondary" size="sm" as="span">
+            {s.award}
+          </Text>
+        </p>
+      )}
+    </div>
+  );
   return (
     <Card as="div" variant="horizontal">
-      <div className="grid grid-cols-1 breakpoint-wide:grid-cols-2 gap-layout-card-gap items-start">
-        <div className="min-w-[0]">
-          {visual ? (
-            <HighlightVisual visual={visual} />
-          ) : (
-            <div className="overflow-hidden rounded-radius-container aspect-layout-aspect-media-feature [&>*]:w-full [&>*]:h-full [&>img]:object-cover">
-              <CaseMedia c={c} index={index} fill />
-            </div>
+      <div className="flex flex-col gap-card-gap breakpoint-wide:grid breakpoint-wide:grid-cols-2 breakpoint-wide:gap-layout-card-gap breakpoint-wide:items-start">
+        <div className="contents breakpoint-wide:flex breakpoint-wide:flex-col breakpoint-wide:gap-card-gap breakpoint-wide:min-w-[0]">
+          {/* Below breakpoint.wide the visual keeps its larger gap to the text (card-gap + this margin = layout.card-gap). */}
+          <div className="order-1 min-w-[0] max-breakpoint-wide:mb-space-stack-md">
+            {visual ? (
+              <HighlightVisual visual={visual} />
+            ) : (
+              <div className="overflow-hidden rounded-radius-container aspect-layout-aspect-media-feature [&>*]:w-full [&>*]:h-full [&>img]:object-cover">
+                <CaseMedia c={c} index={index} fill />
+              </div>
+            )}
+          </div>
+          {s && (c.client || c.role) && (
+            <dl className="order-3 m-[0] grid grid-cols-1 breakpoint-desktop:grid-cols-2 gap-space-stack-md">
+              {c.client && <Fact label="Client">{c.client}</Fact>}
+              {c.role && <Fact label="Role">{c.role}</Fact>}
+            </dl>
           )}
+          {numbers}
         </div>
-        <div className="min-w-[0] flex flex-col gap-card-gap">
-          <div className="flex flex-col gap-space-stack-xs">
+        <div className="contents breakpoint-wide:flex breakpoint-wide:flex-col breakpoint-wide:gap-card-gap breakpoint-wide:min-w-[0]">
+          <div className="order-2 flex flex-col gap-space-stack-xs">
             <CaseTitle c={c} level={4} linked={false} />
             {meta}
           </div>
           {s ? (
             <>
-              {(c.client || c.role) && (
-                <dl className="m-[0] grid grid-cols-1 breakpoint-desktop:grid-cols-2 gap-space-stack-md">
-                  {c.client && <Fact label="Client">{c.client}</Fact>}
-                  {c.role && <Fact label="Role">{c.role}</Fact>}
-                </dl>
-              )}
-              <Text>{s.context}</Text>
-              {(s.solution || s.features.length > 0 || s.metrics.length > 0 || s.award) && (
-                <div className={`flex flex-col gap-space-stack-md ${RULE}`}>
+              <Text className="order-4">{s.context}</Text>
+              {(s.solution || s.features.length > 0) && (
+                <div className={`order-5 flex flex-col gap-space-stack-md ${RULE}`}>
                   <Features slug={c.slug} solution={s.solution} features={s.features} />
-                  <Metrics metrics={s.metrics} />
-                  {s.award && (
-                    // The award closes the card, a small sun before it (owner, work polish: back on the card).
-                    <p className="m-[0] flex items-start gap-space-inline-sm">
-                      <span className={`${SMALL_LINE} flex items-center h-lh`} aria-hidden="true">
-                        <Shape name="sun" color="color.shape.2" className="size-size-icon-sm" />
-                      </span>
-                      <Text tone="secondary" size="sm" as="span">
-                        {s.award}
-                      </Text>
-                    </p>
-                  )}
                 </div>
               )}
             </>
           ) : (
-            <Text tone="secondary">{PROTECTED_LINE}</Text>
+            <Text tone="secondary" className="order-4">
+              {PROTECTED_LINE}
+            </Text>
           )}
         </div>
       </div>
