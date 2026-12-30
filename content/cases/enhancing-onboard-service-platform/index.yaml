@@ -21,11 +21,16 @@ visibility:
       image: /images/cases/enhancing-onboard-service-platform/00-cover.webp
       alt: "Pre-order shopping on a seatback screen and a phone: a skincare catalogue on the screen, and on the phone a message sent to the Business, Economy Comfort and Economy cabins"
     summary:
-      outcome: SkyControl lets cabin crew handle onboard orders and payments from their phones, so they can spend more time with passengers.
+      outcome: SkyControl lets cabin crew handle onboard orders and payments from their phones, freeing time for passengers and lifting onboard shopping sales by an estimated 20%.
       context: On an A350 long-haul flight, about 280 Economy passengers are served by 4 to 6 of the 7 to 9 cabin crew. Juggling payments, terminals and other tasks left crew only a few minutes per passenger.
       metrics:
         - value: +20%
-          label: onboard shopping sales (estimated)
+          label: onboard shopping sales
           description: ""
+          estimated: true
       award: "Red Dot Award: Brands & Communication Design 2019"
-      keyDecision: New and past orders in one view
+      solution: "This service platform ecosystem integrates crew smartphones (SkyControl, formerly the Crew App), onboard seatback screens (IFE), and the passengers' device-based WiFi portal (Nordic Sky) for scalability and efficiency."
+      features:
+        - New and past orders in one view, with an alert for each new order
+        - Partial refunds of paid items in a few taps
+        - Seatback ordering paused and resumed as the flight requires

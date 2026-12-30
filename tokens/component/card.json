@@ -1,19 +1,60 @@
 {
   "card": {
-    "background": { "$type": "color", "$value": "{color.background.surface}" },
-    "border-color": { "$type": "color", "$value": "{color.border.subtle}" },
-    "border-width": { "$type": "dimension", "$value": "{border-width.default}" },
-    "radius": { "$type": "dimension", "$value": "{radius.container}" },
-    "padding": { "$type": "dimension", "$value": "{space.container.padding}" },
-    "gap": { "$type": "dimension", "$value": "{space.stack.md}" },
+    "background": {
+      "$type": "color",
+      "$value": "{color.background.surface}"
+    },
+    "border-color": {
+      "$type": "color",
+      "$value": "{color.border.subtle}"
+    },
+    "border-width": {
+      "$type": "dimension",
+      "$value": "{border-width.default}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.container}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.container.padding}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.stack.md}"
+    },
     "media": {
-      "background": { "$type": "color", "$value": "{color.background.subtle}" }
+      "background": {
+        "$type": "color",
+        "$value": "{color.background.subtle}"
+      }
+    },
+    "linked": {
+      "$description": "A card inside a link that is the whole card (prop linked; owner ran /add-component Card hover): on the link's hover the border darkens to a neutral (owner, work polish: ultramarine was too much); the title and arrow inside take the link hover color.",
+      "border-color": {
+        "hover": {
+          "$type": "color",
+          "$value": "{color.border.hover}"
+        }
+      }
     },
     "horizontal": {
-      "$description": "Variant horizontal (spec v3 §5, Selected cases): media left, body right from breakpoint.desktop; stacked below it. No border, no shadow.",
-      "media-width": { "$type": "dimension", "$value": "{layout.card.media-width}" },
+      "$description": "Variant horizontal (spec v3 §5, Selected cases): media left, body right from breakpoint.wide (owner, work polish; was breakpoint.desktop); stacked below it. A 1px hairline border like the header pill (owner, work polish: the transparent border let the white card show around the media), no shadow.",
+      "border-color": {
+        "$type": "color",
+        "$value": "{color.border.hairline}"
+      },
+      "media-width": {
+        "$type": "dimension",
+        "$value": "{layout.card.media-width}"
+      },
       "media": {
-        "aspect": { "$type": "number", "$value": "{layout.aspect.media-feature}" }
+        "aspect": {
+          "$type": "number",
+          "$description": "The stacked media box (below breakpoint.wide): 16:9, the covers' own ratio, so the cover fills it without bands (owner, work polish; was 16:10).",
+          "$value": "{layout.aspect.media}"
+        }
       }
     }
   }

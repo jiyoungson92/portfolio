@@ -2267,6 +2267,380 @@
       "code": "Semantic variable scallop/bulge (new in the Ask redesign)",
       "figma": "Not created yet",
       "reason": "Ask redesign (feat/ask-morph): code changed first; the owner accepted recording it here so the MVP can merge, and the Figma Library is synced in a later step."
+    },
+    {
+      "id": "polish-tooltip-component",
+      "match": {
+        "type": "component-code-only",
+        "component": "Tooltip"
+      },
+      "code": "Tooltip component (new in the work polish)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (feat/work-timeline-polish): code changed first; the owner chose to record it here with no Figma calls in this PR. One batch Figma sync follows before Step 9a (docs/decisions.md → Figma sync plan)."
+    },
+    {
+      "id": "polish-readingcontroller-hints",
+      "match": {
+        "type": "prop-code-only",
+        "component": "ReadingController",
+        "prop": "hints"
+      },
+      "code": "ReadingController hints prop (a Tooltip per option)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (feat/work-timeline-polish): code changed first; the owner chose to record it here with no Figma calls in this PR. One batch Figma sync follows before Step 9a (docs/decisions.md → Figma sync plan)."
+    },
+    {
+      "id": "polish-primitive-color-warm-400",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "color/warm/400"
+      },
+      "code": "Primitive variable color/warm/400 (new in the work polish)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (feat/work-timeline-polish): code changed first; the owner chose to record it here with no Figma calls in this PR. One batch Figma sync follows before Step 9a (docs/decisions.md → Figma sync plan)."
+    },
+    {
+      "id": "polish-primitive-color-warm-800",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "color/warm/800"
+      },
+      "code": "Primitive variable color/warm/800 (new in the work polish)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (feat/work-timeline-polish): code changed first; the owner chose to record it here with no Figma calls in this PR. One batch Figma sync follows before Step 9a (docs/decisions.md → Figma sync plan)."
+    },
+    {
+      "id": "polish-primitive-color-overlay-20",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "color/overlay/20"
+      },
+      "code": "Primitive variable color/overlay/20 (new in the work polish)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (feat/work-timeline-polish): code changed first; the owner chose to record it here with no Figma calls in this PR. One batch Figma sync follows before Step 9a (docs/decisions.md → Figma sync plan)."
+    },
+    {
+      "id": "polish-primitive-color-overlay-72",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "color/overlay/72"
+      },
+      "code": "Primitive variable color/overlay/72 (new in the work polish)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (feat/work-timeline-polish): code changed first; the owner chose to record it here with no Figma calls in this PR. One batch Figma sync follows before Step 9a (docs/decisions.md → Figma sync plan)."
+    },
+    {
+      "id": "polish-semantic-color-background-inverse-translucent",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "color/background/inverse-translucent"
+      },
+      "code": "Semantic variable color/background/inverse-translucent (new in the work polish)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (feat/work-timeline-polish): code changed first; the owner chose to record it here with no Figma calls in this PR. One batch Figma sync follows before Step 9a (docs/decisions.md → Figma sync plan)."
+    },
+    {
+      "id": "polish-semantic-color-background-label",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "color/background/label"
+      },
+      "code": "Semantic variable color/background/label (new in the work polish)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (feat/work-timeline-polish): code changed first; the owner chose to record it here with no Figma calls in this PR. One batch Figma sync follows before Step 9a (docs/decisions.md → Figma sync plan)."
+    },
+    {
+      "id": "polish-semantic-color-text-label",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "color/text/label"
+      },
+      "code": "Semantic variable color/text/label (new in the work polish)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (feat/work-timeline-polish): code changed first; the owner chose to record it here with no Figma calls in this PR. One batch Figma sync follows before Step 9a (docs/decisions.md → Figma sync plan)."
+    },
+    {
+      "id": "polish-semantic-color-border-rail",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "color/border/rail"
+      },
+      "code": "Semantic variable color/border/rail (new in the work polish)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (feat/work-timeline-polish): code changed first; the owner chose to record it here with no Figma calls in this PR. One batch Figma sync follows before Step 9a (docs/decisions.md → Figma sync plan)."
+    },
+    {
+      "id": "polish-semantic-color-border-label",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "color/border/label"
+      },
+      "code": "Semantic variable color/border/label (new in the work polish)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (feat/work-timeline-polish): code changed first; the owner chose to record it here with no Figma calls in this PR. One batch Figma sync follows before Step 9a (docs/decisions.md → Figma sync plan)."
+    },
+    {
+      "id": "polish-semantic-layout-timeline-arrow-shift",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/timeline/arrow-shift"
+      },
+      "code": "Semantic variable layout/timeline/arrow-shift (new in the work polish)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (feat/work-timeline-polish): code changed first; the owner chose to record it here with no Figma calls in this PR. One batch Figma sync follows before Step 9a (docs/decisions.md → Figma sync plan)."
+    },
+    {
+      "id": "polish-semantic-motion-tooltip-delay",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "motion/tooltip/delay"
+      },
+      "code": "Semantic variable motion/tooltip/delay (new in the work polish)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (feat/work-timeline-polish): code changed first; the owner chose to record it here with no Figma calls in this PR. One batch Figma sync follows before Step 9a (docs/decisions.md → Figma sync plan)."
+    },
+    {
+      "id": "polish-semantic-motion-tooltip-duration",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "motion/tooltip/duration"
+      },
+      "code": "Semantic variable motion/tooltip/duration (new in the work polish)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (feat/work-timeline-polish): code changed first; the owner chose to record it here with no Figma calls in this PR. One batch Figma sync follows before Step 9a (docs/decisions.md → Figma sync plan)."
+    },
+    {
+      "id": "polish-semantic-motion-tooltip-easing",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "motion/tooltip/easing"
+      },
+      "code": "Semantic variable motion/tooltip/easing (new in the work polish)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (feat/work-timeline-polish): code changed first; the owner chose to record it here with no Figma calls in this PR. One batch Figma sync follows before Step 9a (docs/decisions.md → Figma sync plan)."
+    },
+    {
+      "id": "polish-semantic-radius-label",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "radius/label"
+      },
+      "code": "Semantic variable radius/label (new in the work polish)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (feat/work-timeline-polish): code changed first; the owner chose to record it here with no Figma calls in this PR. One batch Figma sync follows before Step 9a (docs/decisions.md → Figma sync plan)."
+    },
+    {
+      "id": "polish-semantic-size-cursor",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "size/cursor"
+      },
+      "code": "Semantic variable size/cursor (new in the work polish)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (feat/work-timeline-polish): code changed first; the owner chose to record it here with no Figma calls in this PR. One batch Figma sync follows before Step 9a (docs/decisions.md → Figma sync plan)."
+    },
+    {
+      "id": "polish-button-overlay-variant",
+      "match": {
+        "type": "variant-code-only",
+        "component": "Button",
+        "prop": "variant",
+        "value": "overlay"
+      },
+      "code": "variant: … | overlay",
+      "figma": "No overlay variant",
+      "reason": "Button overlay / icon-only (owner, /add-component Button icon-only, work polish): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-button-icononly-prop",
+      "match": {
+        "type": "prop-code-only",
+        "component": "Button",
+        "prop": "iconOnly"
+      },
+      "code": "iconOnly: boolean (a circle with one icon)",
+      "figma": "Not created yet",
+      "reason": "Button overlay / icon-only (owner, /add-component Button icon-only, work polish): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-primitive-color-overlay-88",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "color/overlay/88"
+      },
+      "code": "Primitive variable color/overlay/88",
+      "figma": "Not created yet",
+      "reason": "Button overlay / icon-only (owner, /add-component Button icon-only, work polish): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-semantic-color-background-inverse-translucent-hover",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "color/background/inverse-translucent-hover"
+      },
+      "code": "Semantic variable color/background/inverse-translucent-hover",
+      "figma": "Not created yet",
+      "reason": "Button overlay / icon-only (owner, /add-component Button icon-only, work polish): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-semantic-radius-inset",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "radius/inset"
+      },
+      "code": "Semantic variable radius/inset (media inside a padded container)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-primitive-size-12",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "size/12"
+      },
+      "code": "Primitive size 12px (timeline dot)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-semantic-layout-timeline-dot",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/timeline/dot"
+      },
+      "code": "Semantic variable layout/timeline/dot (timeline case dot, 12px)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-semantic-layout-timeline-pebble",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/timeline/pebble"
+      },
+      "code": "Semantic variable layout/timeline/pebble (Selected case pebble, 28px)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-component-card-linked-border-color-hover",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Component",
+        "variable": "card/linked/border-color/hover"
+      },
+      "code": "Component variable card/linked/border-color/hover (Card linked)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-card-linked-prop",
+      "match": {
+        "type": "prop-code-only",
+        "component": "Card",
+        "prop": "linked"
+      },
+      "code": "linked prop: border in the link hover color on the hover of the link around the card",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-semantic-border-hover",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "color/border/hover"
+      },
+      "code": "Semantic variable color/border/hover (Card linked hover)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-semantic-interactive-hover-vermilion",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "color/interactive/hover-vermilion"
+      },
+      "code": "Semantic variable color/interactive/hover-vermilion (hero \"data\")",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-semantic-interactive-hover-viridian",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "color/interactive/hover-viridian"
+      },
+      "code": "Semantic variable color/interactive/hover-viridian (hero \"purpose\")",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-primitive-motion-scale-140",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "motion/scale/140"
+      },
+      "code": "Primitive variable motion/scale/140",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-semantic-motion-cursor-scale",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "motion/cursor/scale"
+      },
+      "code": "Semantic variable motion/cursor/scale (cursor dot over clickables)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-primitive-color-teal-500",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "color/teal/500"
+      },
+      "code": "Primitive variable color/teal/500 (cursor dot negative)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-semantic-background-cursor",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "color/background/cursor"
+      },
+      "code": "Semantic variable color/background/cursor",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
     }
   ]
 }

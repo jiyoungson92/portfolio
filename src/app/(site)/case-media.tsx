@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/Button";
+import { PauseIcon, PlayIcon } from "@/components/icons";
 import { Text } from "@/components/Text";
 import type { CaseVisual, ContentImage } from "@/lib/work";
 import { MEDIA_SIZES, type MediaSizes } from "@/styles/media-sizes";
@@ -70,10 +71,18 @@ export function CaseVideo({ src, poster, alt, fit = "own" }: { src: string; post
   }, [playing, onScreen]);
 
   return (
-    <div className="flex flex-col items-start gap-space-stack-xs">
+    <div className="relative">
       <video ref={ref} className={`${MEDIA_FRAME} ${FIT[fit]}`} src={src} poster={poster ?? undefined} aria-label={alt} muted loop playsInline preload="metadata" />
-      <Button variant="text" size="sm" onClick={() => setChoice(!playing)}>
-        {playing ? "Pause video" : "Play video"}
+      {/* Inside the video, bottom left (owner, work polish): a small dark frosted icon button. */}
+      <Button
+        variant="overlay"
+        size="sm"
+        iconOnly
+        aria-label={playing ? "Pause video" : "Play video"}
+        onClick={() => setChoice(!playing)}
+        className="absolute bottom-space-stack-md left-space-stack-md"
+      >
+        {playing ? <PauseIcon /> : <PlayIcon />}
       </Button>
     </div>
   );

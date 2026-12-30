@@ -87,6 +87,27 @@
         }
       }
     },
+    "overlay": {
+      "$type": "color",
+      "$description": "Dark frosted button over images and videos, e.g. the video pause/play button (owner, /add-component Button icon-only). Always with button.overlay.backdrop-blur behind it.",
+      "background": {
+        "default": {
+          "$value": "{color.background.inverse-translucent}"
+        },
+        "hover": {
+          "$value": "{color.background.inverse-translucent-hover}"
+        }
+      },
+      "text": {
+        "default": {
+          "$value": "{color.text.on-interactive}"
+        }
+      },
+      "backdrop-blur": {
+        "$type": "dimension",
+        "$value": "{blur.translucent}"
+      }
+    },
     "min-height": {
       "$type": "dimension",
       "sm": {
@@ -166,6 +187,11 @@
         "$type": "cubicBezier",
         "$value": "{motion.interaction.easing}"
       }
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$description": "The icon in an icon-only button (owner, /add-component Button icon-only).",
+      "$value": "{size.icon.sm}"
     }
   }
 }

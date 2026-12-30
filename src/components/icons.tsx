@@ -60,11 +60,38 @@ export function ArrowRightIcon(props: IconProps) {
   );
 }
 
+/** Arrow down: "it goes below", e.g. a hero word whose question goes into the Ask field under the headline. */
+export function ArrowDownIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M10 4v12M5 11l5 5 5-5" />
+    </Icon>
+  );
+}
+
 /** Chat bubble. */
 export function ChatIcon(props: IconProps) {
   return (
     <Icon {...props}>
       <path d="M4 4.5h12a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H9l-4 3v-3H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1z" />
+    </Icon>
+  );
+}
+
+/** Pause (two bars): the pause state of a media toggle. */
+export function PauseIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M7 5v10M13 5v10" />
+    </Icon>
+  );
+}
+
+/** Play (a triangle pointing right): the play state of a media toggle. */
+export function PlayIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M7 5l8 5-8 5z" />
     </Icon>
   );
 }

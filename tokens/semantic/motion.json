@@ -62,6 +62,13 @@
         "$description": "How small the large name gets as it folds away. TEMPORARY."
       }
     },
+    "cursor": {
+      "scale": {
+        "$type": "number",
+        "$value": "{motion.scale.140}",
+        "$description": "The site's cursor dot over something clickable, as a factor of its size (owner: 40% larger, so the change shows; was 15%), with motion.interaction timing. Off under reduced motion. TEMPORARY."
+      }
+    },
     "highlight": {
       "duration": {
         "$type": "duration",
@@ -142,6 +149,22 @@
         "$type": "duration",
         "$value": "{motion.duration.extra-long}",
         "$description": "How long each word stays."
+      }
+    },
+    "tooltip": {
+      "$description": "A tooltip fading in after a short hover pause and out at once (owner, Tooltip). Keyboard focus shows it without the pause. Opacity only, so it stays under reduced motion.",
+      "delay": {
+        "$type": "duration",
+        "$value": "{motion.duration.medium-short}",
+        "$description": "How long the pointer rests before the tooltip shows (owner: a short pause). TEMPORARY."
+      },
+      "duration": {
+        "$type": "duration",
+        "$value": "{motion.duration.short}"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{motion.easing.standard}"
       }
     }
   }

@@ -12,6 +12,14 @@
     "logo": {
       "$value": "{radius.sm}",
       "$description": "Corners of a company logo next to an Experience entry (owner, after 8.5: 4px)."
+    },
+    "inset": {
+      "$value": "{radius.md}",
+      "$description": "Media inside a padded container, e.g. the TL;DR card visual (owner, work polish): smaller than radius.container, so the inner and outer corners read as one curve. TEMPORARY."
+    },
+    "label": {
+      "$value": "{radius.md}",
+      "$description": "Small labels: the soft Tag and the \"Read case\" label beside the mouse pointer on the Work timeline (owner: a slightly rounded rectangle, not a pill). TEMPORARY."
     }
   },
   "size": {
@@ -67,6 +75,10 @@
         "$value": "{measure.3-6}",
         "$description": "Length of that accent at the text size it sits under: about the width of \"Ask me\" in the heading font (owner)."
       }
+    },
+    "cursor": {
+      "$value": "{size.16}",
+      "$description": "The round cursor that replaces the mouse pointer over the Work timeline (owner). TEMPORARY."
     }
   },
   "border-width": {

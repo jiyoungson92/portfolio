@@ -33,6 +33,22 @@
       "band": {
         "$value": "{color.viridian.500}",
         "$description": "Full-width colour band at the top of a page, e.g. About (spec v3 §8: one token, viridian for now). Text on it: text.on-band."
+      },
+      "inverse-translucent": {
+        "$value": "{color.overlay.72}",
+        "$description": "Dark frosted surface over the page, always with blur.translucent behind it: the Work timeline cursor dot and its \"Read case\" label (owner: negative tone, the case shows through blurred). Text on it: text.on-interactive. TEMPORARY."
+      },
+      "inverse-translucent-hover": {
+        "$value": "{color.overlay.88}",
+        "$description": "Hover of the dark frosted surface when it is a control, e.g. Button overlay (owner). Text on it: text.on-interactive. TEMPORARY."
+      },
+      "cursor": {
+        "$value": "{color.teal.500}",
+        "$description": "The site's cursor dot, always in difference blend (owner: a negative that is vermilion on the page): it shows vermilion on the page, teal on ink, other colors over shapes. Decorative: never seen as its own color. TEMPORARY."
+      },
+      "label": {
+        "$value": "{color.warm.100}",
+        "$description": "Soft fill of a non-interactive label, e.g. Tag soft (owner, work polish: warm neutral). Text on it: text.label. TEMPORARY."
       }
     },
     "text": {
@@ -55,6 +71,10 @@
       "on-band": {
         "$value": "{color.warm.50}",
         "$description": "Large text on color.background.band (surface color). At least 3:1, so large text only."
+      },
+      "label": {
+        "$value": "{color.warm.800}",
+        "$description": "Text and icon of a soft label (Tag soft), on background.label. TEMPORARY."
       }
     },
     "border": {
@@ -66,9 +86,21 @@
         "$value": "{color.warm.300}",
         "$description": "Structure: section dividers, list and metric rules, card borders"
       },
+      "hover": {
+        "$value": "{color.warm.400}",
+        "$description": "Border of a hovered card link (Card linked, the small case cards; owner, work polish: ultramarine was too much, a neutral instead). Decorative: the title and arrow change too. TEMPORARY."
+      },
       "hairline": {
         "$value": "{color.overlay.10}",
         "$description": "1px hairline around the translucent header pill. Decorative: the controls inside carry their own contrast. TEMPORARY."
+      },
+      "rail": {
+        "$value": "{color.overlay.20}",
+        "$description": "The Work timeline rail line, on the sand band (owner, work polish: the rail must be visible). Decorative: the rows carry their own text. TEMPORARY."
+      },
+      "label": {
+        "$value": "{color.warm.400}",
+        "$description": "Outline of a soft label (Tag soft). Decorative: the label is not operable. TEMPORARY."
       }
     },
     "interactive": {
@@ -79,6 +111,14 @@
       "hover": {
         "$value": "{color.ultramarine.500}",
         "$description": "Interactive element, hovered. Ultramarine."
+      },
+      "hover-vermilion": {
+        "$value": "{color.vermilion.500}",
+        "$description": "Hover color of a large display word, e.g. the hero's \"data\" (owner, work polish). Large text only (3:1). TEMPORARY."
+      },
+      "hover-viridian": {
+        "$value": "{color.viridian.500}",
+        "$description": "Hover color of a large display word, e.g. the hero's \"purpose\" (owner, work polish). Large text only (3:1). TEMPORARY."
       },
       "disabled": {
         "$value": "{color.warm.300}",

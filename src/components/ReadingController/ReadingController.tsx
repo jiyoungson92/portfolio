@@ -2,17 +2,20 @@
 
 import { useRef, type KeyboardEvent } from "react";
 import { cx } from "../cx";
+import { Tooltip } from "../Tooltip";
 import { READING_MODES, READING_MODE_LABEL, READING_MODE_NAME, type ReadingMode } from "./reading";
 import { useReading } from "./ReadingProvider";
 
 export type ReadingControllerProps = {
+  /** A one-line hint per option, shown in a `Tooltip` below it on hover and keyboard focus (and read as its description). Options without one have no tooltip. */
+  hints?: Partial<Record<ReadingMode, string>>;
   /** Extra classes for the switch (layout only). */
   className?: string;
 };
 
 // Tailwind classes from tokens/component/reading-controller.json (docs/tokens.md → Tailwind).
 const OPTION = cx(
-  "relative z-10 inline-flex items-center justify-center whitespace-nowrap cursor-pointer",
+  "relative z-10 w-full inline-flex items-center justify-center whitespace-nowrap cursor-pointer",
   "min-h-reading-controller-option-min-height-touch breakpoint-desktop:min-h-reading-controller-option-min-height-compact px-reading-controller-option-padding-x rounded-reading-controller-option-radius",
   "font-reading-controller-font-family text-reading-controller-font-size font-reading-controller-font-weight",
   "transition-colors duration-(--reading-controller-transition-duration) ease-reading-controller-transition-easing",
@@ -29,7 +32,8 @@ const INDICATOR_POSITION: Record<ReadingMode, string> = { deep: "left-[0]", high
  * The reading switch: one control, shared by every page, with two options, **Deep dive** (short cards that
  * link to the full case pages; first and the default) and **Highlights**, labelled "TL;DR" (owner, after 8.5; the case summaries on the home cards).
  * A radio group: Tab reaches the selected option, the arrow keys move and select. The selected option
- * sits on a sand pill that slides between the two (no movement under reduced motion).
+ * sits on a sand pill that slides between the two (no movement under reduced motion). With `hints`, each option gets a
+ * `Tooltip` below it that says what the mode shows (owner).
  *
  * Reads and writes the mode from `ReadingProvider` (put the provider in the site layout so the mode
  * persists across navigation). It has no frame of its own: `SiteHeader` places it in the header pill.
@@ -40,7 +44,7 @@ const INDICATOR_POSITION: Record<ReadingMode, string> = { deep: "left-[0]", high
  *
  * @import import { ReadingController } from "@/components/ReadingController";
  */
-export function ReadingController({ className }: ReadingControllerProps) {
+export function ReadingController({ hints, className }: ReadingControllerProps) {
   const { mode, setMode } = useReading();
   const refs = useRef(new Map<ReadingMode, HTMLButtonElement>());
 
@@ -67,7 +71,7 @@ export function ReadingController({ className }: ReadingControllerProps) {
       />
       {READING_MODES.map((option) => {
         const checked = option === mode;
-        return (
+        const button = (
           <button
             key={option}
             ref={(el) => {
@@ -85,6 +89,14 @@ export function ReadingController({ className }: ReadingControllerProps) {
           >
             {READING_MODE_LABEL[option]}
           </button>
+        );
+        const hint = hints?.[option];
+        return hint ? (
+          <Tooltip key={option} content={hint} className="z-10">
+            {button}
+          </Tooltip>
+        ) : (
+          button
         );
       })}
     </div>

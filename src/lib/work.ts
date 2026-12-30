@@ -5,11 +5,16 @@
 export type CaseSummaryGroup = {
   outcome: string;
   context: string;
-  /** Up to 4. `description` is shown on the case page only. */
-  metrics: { value: string; label: string; description: string }[];
+  /**
+   * Up to 4. `description` is shown on the case page only. `estimated`: the label gets a * and a "* Estimated" note
+   * follows the numbers (owner, work polish).
+   */
+  metrics: { value: string; label: string; description: string; estimated: boolean }[];
   award: string | null;
-  /** One line for the Deep dive card. */
-  keyDecision: string;
+  /** One sentence on the solution as a whole, before the features on the Highlights card (owner, work polish). */
+  solution: string | null;
+  /** Up to 3 one-line summaries of the case's features, for the Highlights card (owner, work polish). */
+  features: string[];
 };
 
 /**
@@ -38,6 +43,8 @@ export type CaseSummary = {
   isProtected: boolean;
   /** Public cases only (null for protected). */
   role: string | null;
+  /** Public cases only (null for protected). Shown on the Highlights card. */
+  client: string | null;
   summary: CaseSummaryGroup | null;
   /** The Highlights visual: the body image or video block marked "Show in Highlights" (one at most; public cases only). */
   visuals: CaseVisual[];

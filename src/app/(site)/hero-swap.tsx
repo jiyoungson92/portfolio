@@ -6,6 +6,7 @@ import { Pattern } from "@/components/Pattern";
 import { useReading, type ReadingMode } from "@/components/ReadingController";
 import { useOpenAsk } from "./ask";
 import { focusRing } from "./layout-classes";
+import { swapTiming } from "./swap-timing";
 
 // Hero headline swap between reading modes (owner, after 8.5). Deep dive shows the long headline, Highlights a short
 // one. Switching modes rebuilds the headline like a brick wall: the words that leave fold away one by one from the
@@ -42,27 +43,10 @@ function pairWords(deep: string, highlights: string): Record<ReadingMode, Word[]
   };
 }
 
-/** Motion values from the tokens (motion.swap.*), read when a swap starts. */
-function swapTiming() {
-  const style = getComputedStyle(document.documentElement);
-  const read = (name: string) => style.getPropertyValue(name).trim();
-  const ms = (name: string) => {
-    const value = read(name);
-    return value.endsWith("ms") ? parseFloat(value) : parseFloat(value) * 1000;
-  };
-  return {
-    duration: ms("--motion-swap-duration"),
-    exitDuration: ms("--motion-swap-exit-duration"),
-    stagger: ms("--motion-swap-stagger"),
-    exitEasing: read("--motion-swap-exit-easing"),
-    enterEasing: read("--motion-swap-enter-easing"),
-    scale: read("--motion-swap-scale"),
-  };
-}
-
-// A headline word that opens Ask (owner, Ask redesign): it turns ultramarine and wiggles like a shape on hover, and
+// A headline word that opens Ask (owner, Ask redesign): it takes a color (ultramarine, or its own from askColors) and
+// wiggles like a shape on hover, and
 // Ask opens with a question about it in the field. The wiggle is off under reduced motion.
-const ASK_WORD = `relative inline-block cursor-pointer rounded-radius-control hover:text-color-interactive-hover motion-safe:hover:animate-shape-wiggle transition-colors duration-(--motion-interaction-duration) ease-motion-interaction-easing ${focusRing}`;
+const ASK_WORD = `relative inline-block cursor-pointer rounded-radius-control motion-safe:hover:animate-shape-wiggle transition-colors duration-(--motion-interaction-duration) ease-motion-interaction-easing ${focusRing}`;
 
 /**
  * One word. The underlined word carries the wavy ribbon line (Pattern ribbon-line), hidden from assistive technology.
@@ -72,11 +56,16 @@ function Tile({
   word,
   underlined,
   asks,
+  askColors,
+  arrow,
   register,
 }: {
   word: Word;
   underlined: string;
   asks: Record<string, string>;
+  askColors: Record<string, string>;
+  /** The down arrow in the ask word's cursor label: Deep dive only (owner, work polish: not needed in TL;DR). */
+  arrow: boolean;
   register: (key: string, el: HTMLSpanElement | null) => void;
 }) {
   const openAsk = useOpenAsk();
@@ -105,10 +94,15 @@ function Tile({
         <>
           {word.text.slice(0, at)}
           {askWord ? (
+            // No bubble (owner, work polish: it covered the underline): over the word the pointer becomes an
+            // "Ask about …" label like the timeline's "Read case" (PointerCursor), with a down arrow in Deep dive only.
+            // The accessible name says the same.
             <button
               type="button"
-              title={`Ask about ${askWord}`}
-              className={ASK_WORD}
+              aria-label={`Ask about ${askWord}`}
+              data-cursor-label={`Ask about ${askWord}`}
+              data-cursor-icon={arrow ? "down" : undefined}
+              className={`${ASK_WORD} ${askColors[askWord] ?? "hover:text-color-interactive-hover"}`}
               onClick={() => openAsk({ question: asks[askWord] })}
             >
               {inner}
@@ -130,6 +124,8 @@ export type HeroSwapProps = {
   underlined: string;
   /** Headline words that open Ask, each with the question it puts in the field. Default: none. */
   asks?: Record<string, string>;
+  /** Hover color class per ask word (owner, work polish: data vermilion, purpose viridian); others ultramarine. */
+  askColors?: Record<string, string>;
   /** What follows the headline in each mode; it fades out before the swap and in after it. */
   extras: Record<ReadingMode, ReactNode>;
   /** Shown above the headline (the inline sun). */
@@ -145,7 +141,7 @@ export type HeroSwapProps = {
  * The hero section. It carries `data-mode` (the mode it shows, which lags the reading mode while the words leave),
  * so its parts can style themselves with `group-data-[mode=highlights]:`.
  */
-export function HeroSwap({ headlines, underlined, asks = {}, extras, above, shapes, className, textClassName, shapesClassName }: HeroSwapProps) {
+export function HeroSwap({ headlines, underlined, asks = {}, askColors = {}, extras, above, shapes, className, textClassName, shapesClassName }: HeroSwapProps) {
   const { mode } = useReading();
   const [shown, setShown] = useState<ReadingMode>(mode);
   const words = useMemo(() => pairWords(headlines.deep, headlines.highlights), [headlines.deep, headlines.highlights]);
@@ -253,6 +249,7 @@ export function HeroSwap({ headlines, underlined, asks = {}, extras, above, shap
   }, [shown, words]);
 
   return (
+    // Over an ask word the site's pointer cursor becomes its label (PointerCursor in AppShell, data-cursor-label).
     <section ref={sectionRef} aria-labelledby="hero-title" data-mode={shown} className={`group ${className}`}>
       <div className={textClassName}>
         {above}
@@ -261,7 +258,7 @@ export function HeroSwap({ headlines, underlined, asks = {}, extras, above, shap
           {words[shown].map((w, i) => (
             <span key={w.key}>
               {i > 0 && " "}
-              <Tile word={w} underlined={underlined} asks={asks} register={register} />
+              <Tile word={w} underlined={underlined} asks={asks} askColors={askColors} arrow={shown === "deep"} register={register} />
             </span>
           ))}
         </Heading>

@@ -14,7 +14,7 @@ import { HeroComposition, HeroSun } from "./hero-composition";
 import { HeroSwap } from "./hero-swap";
 import { ModeGate, SideProjectsGate } from "./reading-bits";
 import { cardGridLarge, container, dividedSection, focusRing, plainList, sections, textLink } from "./layout-classes";
-import { WorkIntroText, WorkList } from "./work-bits";
+import { WorkHeader, WorkList } from "./work-bits";
 
 // Home (design/prototype-spec.md §1). Content comes from content/ (docs/content.md).
 // Sections sit in the page container, except the full-width bands (Work's sand background, Contact's ribbon).
@@ -79,6 +79,13 @@ const ASK_WORDS = {
   purpose: "[placeholder] What gives your work purpose?",
 };
 
+// Hover colors of the ask words (owner, work polish): curiosity keeps ultramarine (its underline), data vermilion,
+// purpose viridian. Large text only (3:1, checks/contrast-pairs.json).
+const ASK_COLORS = {
+  data: "hover:text-color-interactive-hover-vermilion",
+  purpose: "hover:text-color-interactive-hover-viridian",
+};
+
 export default async function Home() {
   const [hero, cases, workIntro, sideProjects, homeHowIWork, about, contact] = await Promise.all([
     getHero(),
@@ -90,7 +97,6 @@ export default async function Home() {
     getContact(),
   ]);
   const highlighted = sideProjects.filter((p) => p.highlight);
-  const selectedCount = cases.filter((c) => c.featuredOrder !== null).length;
 
   return (
     // overflow-x-clip: the hero shapes may run off the right edge of the screen without a sideways scroll.
@@ -98,7 +104,7 @@ export default async function Home() {
       <div className={sections}>
         {/* Hero (owner, after 8.5). Deep dive: the headline across the full width, the supporting line, Ask about me
             and the arrow to Work under it on the left; from breakpoint.desktop the shapes sit in the same grid row on
-            the right, behind the text. Highlights: a short headline and one line with a link to the selected cases;
+            the right, behind the text. Highlights: a short headline and one line (where you are now);
             only the lake stays, smaller, and the shapes take no height, so the cases show on the first screen.
             Switching modes rebuilds the headline word by word (HeroSwap). The text column lets clicks through to the
             sun button except on its own content. No eyebrow on screen (owner); content/hero.yaml keeps the value.
@@ -107,6 +113,7 @@ export default async function Home() {
           headlines={{ deep: hero.headline, highlights: hero.highlightsHeadline }}
           underlined={UNDERLINED_WORD}
           asks={ASK_WORDS}
+          askColors={ASK_COLORS}
           above={<HeroSun place="inline" />}
           className={`${container} grid grid-cols-layout-grid-columns gap-layout-card-gap pt-layout-section-gap max-breakpoint-wide:pt-space-stack-lg`}
           textClassName="relative z-10 col-span-(--layout-grid-columns) col-start-1 row-start-1 flex flex-col items-start gap-space-stack-md pointer-events-none [&>*]:pointer-events-auto"
@@ -132,27 +139,15 @@ export default async function Home() {
                 </a>
               </>
             ),
-            // Highlights (owner, after 8.5): where you are now, then the selected cases right below.
-            highlights: (
-              <Text size="lg">
-                {hero.highlightsLine} ·{" "}
-                <a href="#work" className={textLink}>
-                  {selectedCount} selected cases ↓
-                </a>
-              </Text>
-            ),
+            // Highlights (owner, after 8.5): where you are now. No link to the cases: they start right below (owner).
+            highlights: <Text size="lg">{hero.highlightsLine}</Text>,
           }}
         />
 
         {/* relative: the band paints over the hero lake where it runs below the hero (Highlights). */}
         <section id="work" aria-labelledby="work-title" className="relative bg-color-background-subtle py-layout-section-gap">
           <div className={`${container} flex flex-col gap-layout-card-gap`}>
-            <div className="flex flex-col gap-space-stack-xs">
-              <Heading id="work-title" level={2} size="section">
-                Work, 2018 to now
-              </Heading>
-              <WorkIntroText intro={workIntro} />
-            </div>
+            <WorkHeader intro={workIntro} cases={cases} />
             <WorkList cases={cases} />
           </div>
         </section>

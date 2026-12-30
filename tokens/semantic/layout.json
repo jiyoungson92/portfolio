@@ -270,6 +270,18 @@
       "sticky-top": {
         "$value": "{space.24}",
         "$description": "From breakpoint.desktop: how far below the viewport top a year label stops while its year scrolls past (clears the header pill: 16px offset + 48px pill + room). TEMPORARY."
+      },
+      "arrow-shift": {
+        "$value": "{space.1}",
+        "$description": "How far a case's arrow moves right on hover. TEMPORARY."
+      },
+      "dot": {
+        "$value": "{size.12}",
+        "$description": "The plain dot of a case on the Work timeline rail (owner, work polish: larger than size.marker, which got lost on the hand-drawn rail). TEMPORARY."
+      },
+      "pebble": {
+        "$value": "{size.28}",
+        "$description": "The lemon pebble of a Selected case on the Work timeline rail (owner, work polish: larger than size.marker-lg). TEMPORARY."
       }
     },
     "divider": {

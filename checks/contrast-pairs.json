@@ -52,6 +52,20 @@
       "rule": "Hovered interactive text is at least 4.5:1 on every background."
     },
     {
+      "id": "interactive-hover-display-vermilion",
+      "fg": "color.interactive.hover-vermilion",
+      "bg": "$backgrounds",
+      "kind": "large-text",
+      "rule": "Hover colors of large display words (hero headline) are at least 3:1 on every background; never for normal-size text."
+    },
+    {
+      "id": "interactive-hover-display-viridian",
+      "fg": "color.interactive.hover-viridian",
+      "bg": "$backgrounds",
+      "kind": "large-text",
+      "rule": "Hover colors of large display words (hero headline) are at least 3:1 on every background; never for normal-size text."
+    },
+    {
       "id": "accent-default",
       "fg": "color.accent.default",
       "bg": "$backgrounds",
@@ -233,6 +247,25 @@
       ],
       "kind": "non-text",
       "rule": "The inverse focus ring is at least 3:1 against the accent surface it sits on."
+    },
+    {
+      "id": "on-inverse-translucent",
+      "fg": "color.text.on-interactive",
+      "bg": [
+        "color.background.inverse-translucent",
+        "color.background.inverse-translucent-hover"
+      ],
+      "kind": "text",
+      "rule": "Text on the dark frosted cursor label is at least 4.5:1 (alpha ignored: checked against solid ink; at 72% over the sand band it stays well above); the 88% hover (Button overlay) is darker still."
+    },
+    {
+      "id": "text-label",
+      "fg": "color.text.label",
+      "bg": [
+        "color.background.label"
+      ],
+      "kind": "text",
+      "rule": "Text on a soft label (Tag soft) is at least 4.5:1."
     }
   ]
 }

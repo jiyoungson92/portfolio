@@ -9,8 +9,9 @@ Import with the alias: `import { Button } from "@/components/Button";`
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `variant` | `"primary" \| "secondary" \| "text" \| "text-inverse"` | `"primary"` | Filled / outlined / underlined label without fill or visible border / the same text button on a dark accent surface (`color.background.accent`, e.g. the hero lake): surface label, lemon on hover, surface focus ring, no disabled look |
+| `variant` | `"primary" \| "secondary" \| "text" \| "text-inverse" \| "overlay"` | `"primary"` | Overlay (owner, `/add-component Button icon-only`): dark frosted over images and videos, ink at 72% with blur, light label, 88% ink on hover, no disabled look. Others: filled / outlined / underlined label without fill or visible border / the same text button on a dark accent surface (`color.background.accent`, e.g. the hero lake): surface label, lemon on hover, surface focus ring, no disabled look |
 | `size` | `"sm" \| "md"` | `"md"` | Touch target: md by default, sm for dense layouts (minimum heights: `docs/accessibility.md`) |
+| `iconOnly` | `boolean` | `false` | A circle as wide as the size's min height (32 / 44px), holding one icon (`button.icon-size`, 16px). Needs an `aria-label`. Any variant; in use: overlay `sm` as the video pause/play button inside case videos (owner) |
 | `type` | `"button" \| "submit" \| "reset"` | `"button"` | Never submits a form by accident. Ignored in link mode |
 | `disabled` | `boolean` | `false` | Native attribute. Ignored in link mode (a link has no disabled state) |
 | `href` | `string` | — | **Link mode** (owner, after 8.5): renders `<a href>` with the same variant and size look, e.g. the CV PDF. A plain `<a>`, not `next/link` |
@@ -41,6 +42,11 @@ States: default, hover, focus-visible, disabled (`docs/states.md`); link mode ha
 | `text-inverse.focus-ring.color` | ✓ | Surface ring (owner, 8.3b) via `color.focus.ring-inverse`: the ultramarine ring would vanish on the lake (7.83:1). Not a `{property}.{state}` color; the only per-variant ring |
 | `text-inverse.text.disabled` | ✗ | No disabled look (owner, 8.3b): the variant is only for actions that are never disabled. The `AllStates` grid leaves that cell empty |
 | `text-inverse.background.*` / `border.*` | ✗ | No fill; transparent border, as `text` |
+| `overlay.background.default / hover` | ✓ | `color.background.inverse-translucent` (ink 72%) / `color.background.inverse-translucent-hover` (ink 88%, new), with `overlay.backdrop-blur` (`blur.translucent`) behind it |
+| `overlay.text.default` | ✓ | `color.text.on-interactive`; checked against solid ink (rule `on-inverse-translucent`) |
+| `overlay.text.hover` | ✗ | The label stays light; only the background darkens |
+| `overlay.*.disabled` | ✗ | No disabled look (not needed yet); the `AllStates` grid leaves that cell empty |
+| `overlay.border.*` | ✗ | Transparent border, only to keep the same size as the other variants |
 
 ## Heading
 
@@ -64,25 +70,27 @@ Default size per level: 1 → `page`, 2 → `section`, 3 → `item`, 4–6 → `
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `media` | `ReactNode` | none | Optional image area, edge to edge: at the top (stacked), or on the left from `breakpoint.desktop` (horizontal) |
-| `variant` | `"stacked" \| "horizontal"` | `"stacked"` | stacked: media on top, subtle border. horizontal (Selected cases): media left at 40% (`card.horizontal.media-width`) filling the card's height, body right; below `breakpoint.desktop` stacked with the media at 16:10 (`card.horizontal.media.aspect`); no visible border (transparent, so sizes match) and no shadow |
+| `media` | `ReactNode` | none | Optional image area, edge to edge: at the top (stacked), or on the left from `breakpoint.wide` (horizontal; owner, work polish: was `breakpoint.desktop`) |
+| `variant` | `"stacked" \| "horizontal"` | `"stacked"` | stacked: media on top, subtle border. horizontal (Selected cases): media left at 40% (`card.horizontal.media-width`) filling the card's height, body right; below `breakpoint.wide` stacked with the media at 16:9, the covers' ratio (`card.horizontal.media.aspect`); a 1px hairline border (`card.horizontal.border-color` = `border.hairline`, owner: the transparent border showed the white card around the media) and no shadow |
 | `as` | `"div" \| "article" \| "section" \| "li"` | `"div"` | Pick the element that fits the meaning |
+| `linked` | `boolean` | `false` | The card sits inside a link that is the whole card (the link wraps it, is named by its text and draws the focus ring). On the link's hover the border darkens to a neutral (`card.linked.border-color.hover` → `color.border.hover`, warm.400; owner: ultramarine was too much), fading with `motion.interaction` (owner ran `/add-component Card hover`) |
 | `children` | `ReactNode` | | Goes in the padded body |
 
-Static container only. A fully clickable card is a deferred decision (`docs/decisions.md`).
+A static container; for a whole card as a link, wrap it in the link and set `linked`. A link mode on `Card` itself is still a deferred decision (`docs/decisions.md`).
 
-Color tokens: no new colors. `horizontal` reuses `card.background` and `card.media.background`; `card.border-color` is not used by it (transparent border, spec v3 §5: no border).
+Color tokens: `linked` adds one state, `card.linked.border-color.hover` (`color.border.hover`, a neutral warm gray; on both variants; no default or disabled token: the resting border is the variant's own, and a card link has no disabled state). `horizontal` reuses `card.background` and `card.media.background`, and has its own `card.horizontal.border-color` (`border.hairline`; spec v3 §5 said no border, replaced by the owner in the work polish).
 
 ## Tag
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `shape` | `ShapeName` | none | Decorative shape before the label (`size.icon.sm`, `color.shape.1`, `aria-hidden`). Use the small round shapes: pebble, leaf, sun, moon, drop |
+| `variant` | `"quiet" \| "soft"` | `"quiet"` | quiet: pill, thin subtle border, no fill. soft: warm neutral chip, paper fill, warm outline, dark warm text, lemon icon, 8px corners (owner ran `/add-component Tag inverse`, then chose this warm neutral look over the dark one) |
+| `shape` | `ShapeName` | none | Decorative shape before the label (`size.icon.sm`, `aria-hidden`; `color.shape.1` on quiet, `color.shape.3` on soft). Use the small round shapes: pebble, leaf, sun, moon, drop |
 | `as` | `"span" \| "li"` | `"span"` | `li` inside a `<ul>` |
 | `children` | `ReactNode` | | The label |
 | …rest | native props | | `aria-*`, `className` (layout only), `ref` |
 
-A quiet label (spec v3 home "How I work": 1px subtle border, no fill, pill corners). Not interactive: no hover, focus or disabled state, never a filter or link. Used for the skills on the home page (`about.whatIDo`).
+A label with pill corners. Variant quiet (spec v3 home "How I work": 1px subtle border, no fill): the skills on the home page (`about.whatIDo`). Variant soft is a warm neutral chip (paper fill, warm outline, dark warm text, lemon icon, 8px corners): the facts under the home Work title. Not interactive: no hover, focus or disabled state, never a filter or link.
 
 ### Color token combinations (`tag.*`)
 
@@ -90,9 +98,12 @@ A quiet label (spec v3 home "How I work": 1px subtle border, no fill, pill corne
 | --- | --- | --- |
 | `border-color` | ✓ | `border.subtle` (structure, not something you operate: spec §10) |
 | `text-color` | ✓ | `text.primary` |
-| `background` | ✗ | No fill (`bg-transparent`) |
+| `background` | ✗ | Quiet has no fill (`bg-transparent`) |
+| `soft.background` | ✓ | `background.label` (paper) |
+| `soft.text` | ✓ | `text.label` (warm.800); contrast rule `text-label` |
+| `soft.border` | ✓ | `border.label` (warm.400), decorative: the tag is not operable |
 | `*.hover` / `*.disabled` | ✗ | Not interactive, so no states |
-| icon color | ✗ | The icon is a `Shape`; its color comes from `shape.color.1` |
+| icon color | ✗ | The icon is a `Shape`; its color comes from `shape.color.1` (quiet) or `shape.color.3` (soft), set in the component |
 
 ## Shape
 
@@ -157,6 +168,7 @@ Spec v3 (`design/prototype-spec.md` §2):
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
+| `hints` | `Partial<Record<ReadingMode, string>>` | none | One line per option, shown in a `Tooltip` below it and read as its description (owner). The site passes them from `content/reading.yaml` |
 | `className` | `string` | | Layout only |
 
 A two-option switch, **Deep dive** (default, first) / **Highlights** (spec v3 §4; after 8.5 the owner swapped the order and the default), labelled **TL;DR** on screen (owner, after 8.5) with the accessible name "TL;DR, short version" (the visible label first, WCAG 2.5.3; "TL;DR" alone can be read out letter by letter). The mode keeps the name `highlights` in code, docs and the content fields ("Show in Highlights"), placed in the header pill by `SiteHeader` (no frame of its own). Mode comes from `ReadingProvider` (`useReading()` → `mode`, `setMode`), in the site layout so it persists across navigation. Model: `src/components/ReadingController/reading.ts` (`READING_MODES`, `READING_MODE_LABEL`, `READING_MODE_NAME`).
@@ -171,6 +183,27 @@ A two-option switch, **Deep dive** (default, first) / **Highlights** (spec v3 §
 | `text.selected / default / hover` | ✓ | Ink / muted / ultramarine |
 | `background.selected` | ✓ | Sand pill, the same as the header's current page |
 | `background.default / hover` | ✗ | Options sit on the pill's own surface; hover changes only the text |
+
+## Tooltip
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `content` | `string` | | One line of plain text; also the control's accessible description (`aria-describedby`) |
+| `icon` | `ReactNode` | none | Small decorative icon after the text (`tooltip.icon-size`, `aria-hidden`), e.g. `ArrowDownIcon` on the hero words |
+| `children` | `ReactElement` | | The one focusable control it describes; it gets `aria-describedby` (an existing one is kept) |
+| `placement` | `"bottom" \| "top"` | `"bottom"` | Side the bubble opens on, centered on the control |
+| `className` | `string` | | Layout only, on the wrapper (`inline-flex`, `relative`) |
+
+A short hint beside a control (owner ran `/add-component Tooltip new`): a dark frosted bubble, ink at 72% with blur and light text, 8px corners, like the Work timeline's Read case label. It fades in (`motion.tooltip.*`, opacity only) after the pointer rests on the control for a short pause (250ms) and at once on keyboard focus (`:focus-visible`); it stays while the pointer moves onto it (the gap is padding of the bubble's layer, WCAG 1.4.13); Escape hides an open one until the pointer or focus leaves. Not drawn below `breakpoint.desktop` (touch screens; the owner's choice), where the text stays the description. Not interactive itself: no links or controls inside. Used on the reading switch's Deep dive / TL;DR. The hero words that open Ask had it for a while; over one the pointer now becomes an "Ask about …" label like the Work timeline's "Read case" (`src/app/(site)/pointer-cursor.tsx`, a down arrow in Deep dive only), with the same words as the accessible name (owner, work polish: the bubble covered the underline).
+
+### Color token combinations (`tooltip.*`)
+
+| Token | Created? | Why |
+| --- | --- | --- |
+| `background` | ✓ | `background.inverse-translucent` (ink at 72%), shared with the Read case label |
+| `text` | ✓ | `text.on-interactive` (paper); contrast rule `on-inverse-translucent` |
+| `border` | ✗ | The dark bubble stands out on every light surface without one |
+| `*.hover` / `*.disabled` | ✗ | Not interactive, so no states; on a disabled control it never shows |
 
 ## Dialog
 
@@ -238,7 +271,7 @@ Ask about me in the page flow (owner, Ask redesign): a pill with the moon, "Ask 
 
 ## Shared icons
 
-`src/components/icons.tsx`: `CloseIcon`, `MenuIcon`, `SendIcon`, `ChatIcon`. Inline SVG, `currentColor`, `size.icon.md`, always `aria-hidden`; the control that holds one carries the label. Not a component in Storybook.
+`src/components/icons.tsx`: `CloseIcon`, `MenuIcon`, `SendIcon`, `ArrowRightIcon`, `ArrowDownIcon`, `ChatIcon`, `PauseIcon`, `PlayIcon`. Inline SVG, `currentColor`, `size.icon.md`, always `aria-hidden`; the control that holds one carries the label. Not a component in Storybook.
 
 ## Storybook
 

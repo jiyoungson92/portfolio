@@ -73,7 +73,8 @@ function summaryGroup(summary: PublicCase["summary"]): CaseSummaryGroup {
     context: summary.context,
     metrics: summary.metrics.map((m) => ({ ...m })),
     award: summary.award || null,
-    keyDecision: summary.keyDecision,
+    solution: summary.solution || null,
+    features: [...summary.features],
   };
 }
 
@@ -89,6 +90,7 @@ async function summarise(slug: string, entry: CaseEntry): Promise<CaseSummary> {
     featuredOrder: entry.featured.discriminant ? entry.featured.value.order : null,
     isProtected: pub === null,
     role: pub?.role ?? null,
+    client: pub?.client ?? null,
     summary: pub ? summaryGroup(pub.summary) : null,
     cover: pub ? await image(pub.cover) : null,
     visuals: pub ? highlightsOf(await renderTree(entry.body)) : [],
@@ -275,8 +277,8 @@ async function getHowIWorkCached(version: string): Promise<HowIWork> {
   return { body: how.body, markers: [...how.markers] };
 }
 
-/** Home Work section intro, one line per reading mode. */
-export type WorkIntro = { highlights: string; deepDive: string };
+/** Home Work section title, one per reading mode. Titles may hold {selected} and {total}. */
+export type WorkIntro = { titleHighlights: string; titleDeepDive: string };
 
 export async function getWorkIntro(): Promise<WorkIntro> {
   return getWorkIntroCached(contentVersion());
@@ -287,7 +289,22 @@ async function getWorkIntroCached(version: string): Promise<WorkIntro> {
   cacheLife("max");
   void version; // only part of the cache key (contentVersion)
   const work = await reader().singletons.work.readOrThrow();
-  return { highlights: work.introHighlights, deepDive: work.introDeepDive };
+  return { titleHighlights: work.titleHighlights, titleDeepDive: work.titleDeepDive };
+}
+
+/** Reading switch hints: one line per mode, shown in a tooltip on the header switch. */
+export type ReadingHints = { deep: string; highlights: string };
+
+export async function getReadingHints(): Promise<ReadingHints> {
+  return getReadingHintsCached(contentVersion());
+}
+
+async function getReadingHintsCached(version: string): Promise<ReadingHints> {
+  "use cache";
+  cacheLife("max");
+  void version; // only part of the cache key (contentVersion)
+  const reading = await reader().singletons.reading.readOrThrow();
+  return { deep: reading.hintDeepDive, highlights: reading.hintHighlights };
 }
 
 /** Contact copy. The email is not here: see src/lib/contact-email.ts. */

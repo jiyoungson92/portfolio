@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
+import { PauseIcon } from "../icons";
 import { Button, type ButtonSize, type ButtonVariant } from "./Button";
 
 const meta = {
@@ -7,7 +8,8 @@ const meta = {
   component: Button,
   args: { children: "Button", variant: "primary", size: "md", disabled: false },
   argTypes: {
-    variant: { control: "inline-radio", options: ["primary", "secondary", "text", "text-inverse"] },
+    variant: { control: "inline-radio", options: ["primary", "secondary", "text", "text-inverse", "overlay"] },
+    iconOnly: { control: "boolean" },
     size: { control: "inline-radio", options: ["md", "sm"] },
     type: { control: "inline-radio", options: ["button", "submit", "reset"] },
     onClick: { action: "clicked" },
@@ -42,6 +44,35 @@ export const TextInverseFocusVisible: Story = {
   parameters: { pseudo: { focusVisible: true } },
 };
 
+/** Over media only: shown on the card media background, the surface case videos and images sit on. */
+const onMedia: Story["decorators"] = [
+  (Story) => (
+    <div className="inline-flex p-space-container-padding bg-card-media-background">
+      <Story />
+    </div>
+  ),
+];
+
+export const Overlay: Story = { args: { variant: "overlay" }, decorators: onMedia };
+
+/** Icon-only (owner): a circle with one icon and an `aria-label`, e.g. the video pause button. */
+export const OverlayIconOnly: Story = {
+  args: { variant: "overlay", size: "sm", iconOnly: true, "aria-label": "Pause video", children: <PauseIcon /> },
+  decorators: onMedia,
+  play: async ({ canvas }) => {
+    const button = canvas.getByRole("button", { name: "Pause video" });
+    const box = button.getBoundingClientRect();
+    await expect(Math.round(box.width)).toBe(Math.round(box.height));
+  },
+};
+
+export const OverlayIconOnlyHover: Story = { ...OverlayIconOnly, play: undefined, parameters: { pseudo: { hover: true } } };
+
+export const OverlayIconOnlyFocusVisible: Story = { ...OverlayIconOnly, play: undefined, parameters: { pseudo: { focusVisible: true } } };
+
+/** Icon-only in another variant, to show the shape is not tied to overlay. */
+export const SecondaryIconOnly: Story = { args: { variant: "secondary", iconOnly: true, "aria-label": "Pause video", children: <PauseIcon /> } };
+
 export const Small: Story = { args: { size: "sm" } };
 
 export const Disabled: Story = { args: { disabled: true } };
@@ -69,20 +100,29 @@ export const LinkHover: Story = { ...Link, play: undefined, parameters: { pseudo
 /** Link mode, keyboard focus forced with the pseudo-states addon. */
 export const LinkFocusVisible: Story = { ...Link, play: undefined, parameters: { pseudo: { focusVisible: true } } };
 
-const VARIANTS: ButtonVariant[] = ["primary", "secondary", "text", "text-inverse"];
-/** Variants that sit on the accent surface, and variants without a disabled look (owner, 8.3b). */
+const VARIANTS: ButtonVariant[] = ["primary", "secondary", "text", "text-inverse", "overlay"];
+/** Variants that sit on the accent surface or on media, and variants without a disabled look (owner, 8.3b). */
 const ON_ACCENT: ButtonVariant[] = ["text-inverse"];
-const NO_DISABLED: ButtonVariant[] = ["text-inverse"];
+const ON_MEDIA: ButtonVariant[] = ["overlay"];
+const NO_DISABLED: ButtonVariant[] = ["text-inverse", "overlay"];
+const surface = (v: ButtonVariant) =>
+  ON_ACCENT.includes(v)
+    ? "p-space-control-padding-y-md bg-color-background-accent"
+    : ON_MEDIA.includes(v)
+      ? "p-space-control-padding-y-md bg-card-media-background"
+      : undefined;
 const SIZES: ButtonSize[] = ["md", "sm"];
 const STATES = ["default", "hover", "focus-visible", "disabled"] as const;
+/** Icon-only rows in the grid: overlay (its use) and secondary (any variant can be icon-only). */
+const ICON_VARIANTS: ButtonVariant[] = ["overlay", "secondary"];
 const id = (v: string, s: string, st: string) => `btn-${v}-${s}-${st}`;
 
 /** Every variant × size × state. Hover and focus are forced per button. */
 export const AllStates: Story = {
   parameters: {
     pseudo: {
-      hover: VARIANTS.flatMap((v) => SIZES.map((s) => `#${id(v, s, "hover")}`)),
-      focusVisible: VARIANTS.flatMap((v) => SIZES.map((s) => `#${id(v, s, "focus-visible")}`)),
+      hover: [...VARIANTS, ...ICON_VARIANTS.map((v) => `${v}-icon`)].flatMap((v) => SIZES.map((s) => `#${id(v, s, "hover")}`)),
+      focusVisible: [...VARIANTS, ...ICON_VARIANTS.map((v) => `${v}-icon`)].flatMap((v) => SIZES.map((s) => `#${id(v, s, "focus-visible")}`)),
     },
     controls: { disable: true },
   },
@@ -106,10 +146,28 @@ export const AllStates: Story = {
                 {v} / {s}
               </th>
               {STATES.map((st) => (
-                <td key={st} className={ON_ACCENT.includes(v) ? "p-space-control-padding-y-md bg-color-background-accent" : undefined}>
+                <td key={st} className={surface(v)}>
                   {st === "disabled" && NO_DISABLED.includes(v) ? null : (
                     <Button id={id(v, s, st)} variant={v} size={s} disabled={st === "disabled"}>
                       Button
+                    </Button>
+                  )}
+                </td>
+              ))}
+            </tr>
+          )),
+        )}
+        {ICON_VARIANTS.flatMap((v) =>
+          SIZES.map((s) => (
+            <tr key={`${v}-icon-${s}`}>
+              <th scope="row" className="text-left text-font-size-body-sm">
+                {v} icon-only / {s}
+              </th>
+              {STATES.map((st) => (
+                <td key={st} className={surface(v)}>
+                  {st === "disabled" && NO_DISABLED.includes(v) ? null : (
+                    <Button id={id(`${v}-icon`, s, st)} variant={v} size={s} iconOnly aria-label="Pause video" disabled={st === "disabled"}>
+                      <PauseIcon />
                     </Button>
                   )}
                 </td>
@@ -154,7 +212,7 @@ export const LinkAllStates: Story = {
                 {v} / {s}
               </th>
               {LINK_STATES.map((st) => (
-                <td key={st} className={ON_ACCENT.includes(v) ? "p-space-control-padding-y-md bg-color-background-accent" : undefined}>
+                <td key={st} className={surface(v)}>
                   <Button id={linkId(v, s, st)} href="#" variant={v} size={s}>
                     Link
                   </Button>

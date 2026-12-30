@@ -171,6 +171,10 @@ export default config({
                       value: fields.text({ label: "Value", ...required }),
                       label: fields.text({ label: "Label", ...required }),
                       description: fields.text({ label: "Description", description: "Case page only.", multiline: true }),
+                      estimated: fields.checkbox({
+                        label: "Estimated",
+                        description: "Marks the label with * and adds a \"* Estimated\" note under the numbers.",
+                      }),
                     }),
                     {
                       label: "Results (metrics)",
@@ -180,9 +184,23 @@ export default config({
                     },
                   ),
                   award: fields.text({ label: "Award", description: "One line, e.g. Red Dot Award: Brands & Communication Design 2019." }),
-                  keyDecision: fields.text({ label: "Key decision", description: "One line for the Deep dive card.", ...required }),
+                  solution: fields.text({
+                    label: "Solution in one sentence",
+                    description: "The solution as a whole, from the case page's Solution section. Highlights card, above the features.",
+                    multiline: true,
+                  }),
+                  features: fields.array(fields.text({ label: "Feature", ...required }), {
+                    label: "Features in one line each",
+                    description: "Up to 3, in the order of the case page's features. Highlights card only.",
+                    itemLabel: (props) => props.value,
+                    validation: { length: { max: 3 } },
+                  }),
                 },
-                { label: "Summary", description: "Highlights: the home card. Deep dive: outcome and key decision on the card; all of it at the top of the case page." },
+                {
+                  label: "Summary",
+                  description:
+                    "Deep dive card: the outcome (write the key numbers into it). Highlights card: client, role, context, features, numbers and award. The top of the case page uses outcome, context, numbers and award.",
+                },
               ),
             }),
           },
@@ -246,16 +264,16 @@ export default config({
           multiline: true,
           ...required,
         }),
-        highlightsLine: fields.text({ label: "Line under it in Highlights", description: "Where you are now. The number of selected cases and a link to them follow it.", ...required }),
+        highlightsLine: fields.text({ label: "Line under it in Highlights", description: "Where you are now.", ...required }),
       },
     }),
     work: singleton({
-      label: "Work (home section intro)",
+      label: "Work (home section titles)",
       path: "content/work",
       format: { data: "yaml" },
       schema: {
-        introHighlights: fields.text({ label: "Intro in Highlights", description: "One or two sentences under \"Work, 2018 to now\".", multiline: true, ...required }),
-        introDeepDive: fields.text({ label: "Intro in Deep dive", description: "One or two sentences under \"Work, 2018 to now\".", multiline: true, ...required }),
+        titleDeepDive: fields.text({ label: "Title in Deep dive", description: "The section title in Deep dive. {selected} becomes the number of selected cases, {total} the number of all cases.", ...required }),
+        titleHighlights: fields.text({ label: "Title in Highlights (TL;DR)", description: "The section title in TL;DR. {selected} becomes the number of selected cases, {total} the number of all cases.", ...required }),
       },
     }),
     howIWork: singleton({
@@ -269,6 +287,15 @@ export default config({
           description: "Short lines shown as a list with pebble bullets.",
           itemLabel: (props) => props.value,
         }),
+      },
+    }),
+    reading: singleton({
+      label: "Reading switch hints",
+      path: "content/reading",
+      format: { data: "yaml" },
+      schema: {
+        hintDeepDive: fields.text({ label: "Hint for Deep dive", description: "One short line in the tooltip on the header's Deep dive option.", ...required }),
+        hintHighlights: fields.text({ label: "Hint for TL;DR", description: "One short line in the tooltip on the header's TL;DR option.", ...required }),
       },
     }),
     contact: singleton({

@@ -20,7 +20,9 @@ export const viewport: Viewport = {
 // is in (site)/layout.tsx, so the content editor at /keystatic (development only) renders without it.
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={fontVariables}>
+    // In-page jumps (the hero arrow, the header's Work and Contact) glide instead of jumping (owner); instant under
+    // reduced motion. data-scroll-behavior: Next.js still jumps straight to the top when changing pages (Next 16).
+    <html lang="en" data-scroll-behavior="smooth" className={`${fontVariables} motion-safe:scroll-smooth`}>
       <body className={bodyClassName}>{children}</body>
     </html>
   );
