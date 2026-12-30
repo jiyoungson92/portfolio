@@ -18,7 +18,7 @@ import { HandRail } from "./hand-rail";
 import { PointerCursor } from "./pointer-cursor";
 import { swapTiming } from "./swap-timing";
 import { ContentImageView } from "./content-image";
-import { cardGridLarge, focusRing, plainList, textLink, timelineDot, timelineLabel } from "./layout-classes";
+import { cardGridLarge, focusRing, plainList, textLink, timelineLabel } from "./layout-classes";
 
 // Work lists that follow the reading switch (design/prototype-spec.md §4–5).
 // One timeline with every case; Selected cases are large cards inside it, the others thin rows.
@@ -461,8 +461,11 @@ const ROW_CELL: Record<RowKind, string> = {
 const ROW_DIVIDER = "border-t-solid border-t-(length:--border-width-default) border-t-color-border-hairline";
 // Markers answer the row's hover (work polish): the dot takes the link hover color, the pebble wiggles (mouse only,
 // none under reduced motion).
+// The dots are ultramarine like the hand-drawn rail they sit on (owner, work polish: grey dots got lost on it); on hover
+// they turn ink, since the link hover color is the rail's own.
+const DOT = "block size-size-marker rounded-radius-control bg-shape-color-1";
 const MARKER: Record<Exclude<RowKind, "selected">, string> = {
-  linked: `${timelineDot} transition-colors duration-(--motion-interaction-duration) ease-motion-interaction-easing group-hover/row:bg-color-interactive-hover`,
+  linked: `${DOT} transition-colors duration-(--motion-interaction-duration) ease-motion-interaction-easing group-hover/row:bg-color-text-primary`,
 };
 const PEBBLE_MARKER = "size-size-marker-lg transform-fill origin-center motion-safe:group-hover/row:animate-shape-wiggle";
 
@@ -732,7 +735,7 @@ export function WorkList({ cases: all }: { cases: CaseSummary[] }) {
         <div data-swap-key={MORE_KEY} className="flex">
           <div className={YEAR_COLUMN} />
           <div className={`${RAIL_CELL} items-center`} aria-hidden="true">
-            <span className={`relative ${timelineDot}`} />
+            <span className={`relative ${DOT}`} />
           </div>
           <div className="flex-1 min-w-[0] breakpoint-desktop:pl-space-stack-md breakpoint-desktop:py-space-stack-md">
             {/* Frosted paper with a hairline (owner). The button spans the band on mobile, goes under the line below
