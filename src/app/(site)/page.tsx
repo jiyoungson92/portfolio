@@ -90,7 +90,6 @@ export default async function Home() {
     getContact(),
   ]);
   const highlighted = sideProjects.filter((p) => p.highlight);
-  const selectedCount = cases.filter((c) => c.featuredOrder !== null).length;
 
   return (
     // overflow-x-clip: the hero shapes may run off the right edge of the screen without a sideways scroll.
@@ -98,7 +97,7 @@ export default async function Home() {
       <div className={sections}>
         {/* Hero (owner, after 8.5). Deep dive: the headline across the full width, the supporting line, Ask about me
             and the arrow to Work under it on the left; from breakpoint.desktop the shapes sit in the same grid row on
-            the right, behind the text. Highlights: a short headline and one line with a link to the selected cases;
+            the right, behind the text. Highlights: a short headline and one line (where you are now);
             only the lake stays, smaller, and the shapes take no height, so the cases show on the first screen.
             Switching modes rebuilds the headline word by word (HeroSwap). The text column lets clicks through to the
             sun button except on its own content. No eyebrow on screen (owner); content/hero.yaml keeps the value.
@@ -132,15 +131,8 @@ export default async function Home() {
                 </a>
               </>
             ),
-            // Highlights (owner, after 8.5): where you are now, then the selected cases right below.
-            highlights: (
-              <Text size="lg">
-                {hero.highlightsLine} ·{" "}
-                <a href="#work" className={textLink}>
-                  {selectedCount} selected cases ↓
-                </a>
-              </Text>
-            ),
+            // Highlights (owner, after 8.5): where you are now. No link to the cases: they start right below (owner).
+            highlights: <Text size="lg">{hero.highlightsLine}</Text>,
           }}
         />
 

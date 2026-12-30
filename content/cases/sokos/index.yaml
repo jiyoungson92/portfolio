@@ -35,7 +35,7 @@ visibility:
           label: conversion rate
           description: Conversion rate on the new site
         - value: 4.5/5
-          label: ease of booking (customer rating)
+          label: ease of booking
           description: Customers found the information they needed to make a reservation
       award: Finalist, Grand One 2025, Best User Experience (Paras Käyttökokemus)
       keyDecision: Complex flows folded into one booking flow

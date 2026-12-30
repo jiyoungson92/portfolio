@@ -246,7 +246,7 @@ export default config({
           multiline: true,
           ...required,
         }),
-        highlightsLine: fields.text({ label: "Line under it in Highlights", description: "Where you are now. The number of selected cases and a link to them follow it.", ...required }),
+        highlightsLine: fields.text({ label: "Line under it in Highlights", description: "Where you are now.", ...required }),
       },
     }),
     work: singleton({

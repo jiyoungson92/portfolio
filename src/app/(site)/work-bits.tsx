@@ -259,7 +259,7 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
   // Card horizontal without its media slot: the same borderless surface as before; the two columns are laid out here.
   return (
     <Card as="div" variant="horizontal">
-      <div className="grid grid-cols-1 breakpoint-desktop:grid-cols-2 gap-layout-card-gap items-center">
+      <div className="grid grid-cols-1 breakpoint-desktop:grid-cols-2 gap-layout-card-gap items-start">
         <div className="min-w-[0]">
           {visual ? (
             <HighlightVisual visual={visual} />
