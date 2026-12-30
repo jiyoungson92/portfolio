@@ -52,7 +52,7 @@ export function PointerCursor({ dot = false }: { dot?: boolean }) {
         text.textContent = target.dataset.cursorLabel ?? "";
         el.dataset.icon = target.dataset.cursorIcon ?? "none";
       }
-      // Over something clickable (that has no label) the dot grows a little (owner: 10 to 20%).
+      // Over something clickable (that has no label) the dot grows a little (owner: 40%, motion.cursor.scale).
       const clickable = inZone && !target && !!under.closest(CLICKABLE);
       el.dataset.state = target ? "label" : !inZone || !dot ? "off" : clickable ? "hover" : "dot";
       const move = `matrix(1, 0, 0, 1, ${x}, ${y})`;

@@ -74,8 +74,8 @@
   --motion-easing-in-out: cubic-bezier(0.45, 0, 0.2, 1); /** Starts softly and settles: something going back to where it came from. */
   --motion-easing-linear: cubic-bezier(0, 0, 1, 1); /** Constant speed, for continuous loops. */
   --motion-scale-60: 0.6;
-  --motion-scale-115: 1.15;
   --motion-scale-120: 1.2;
+  --motion-scale-140: 1.4;
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 16px;
@@ -198,7 +198,7 @@
   --motion-fold-duration: var(--motion-duration-medium); /** Header name folding into the pill on scroll. Under reduced motion only the fade runs. */
   --motion-fold-easing: var(--motion-easing-standard);
   --motion-fold-scale: var(--motion-scale-60); /** How small the large name gets as it folds away. TEMPORARY. */
-  --motion-cursor-scale: var(--motion-scale-115); /** The site's cursor dot over something clickable, as a factor of its size (owner: 10 to 20% larger), with motion.interaction timing. Off under reduced motion. TEMPORARY. */
+  --motion-cursor-scale: var(--motion-scale-140); /** The site's cursor dot over something clickable, as a factor of its size (owner: 40% larger, so the change shows; was 15%), with motion.interaction timing. Off under reduced motion. TEMPORARY. */
   --motion-highlight-duration: var(--motion-duration-medium); /** Lemon highlighter filling from the left (spec v3: 0.35s) */
   --motion-highlight-easing: var(--motion-easing-standard);
   --motion-movement-duration: var(--motion-duration-medium-long); /** Moving a thing to a new place (reading switch selection). Off under reduced motion. */
