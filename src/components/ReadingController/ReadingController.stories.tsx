@@ -80,7 +80,7 @@ export const KeyboardFlow: Story = {
   },
 };
 
-const HINTS = { deep: "Every case, with the full story behind it", highlights: "Three selected cases, results at a glance" };
+const HINTS = { deep: "The full story behind the work", highlights: "A quick read of the highlights" };
 
 /** With `hints`: each option gets a Tooltip below it, and the hint is the option's accessible description. */
 export const WithHints: Story = {

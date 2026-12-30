@@ -16,7 +16,7 @@ const meta = {
   title: "Components/Tooltip",
   component: Tooltip,
   args: {
-    content: "Every case, with the full story behind it",
+    content: "The full story behind the work",
     placement: "bottom",
     children: <Button variant="secondary">Deep dive</Button>,
   },
@@ -67,7 +67,7 @@ export const AllStates: Story = {
   decorators: [],
   render: () => {
     const cell = (placement: "bottom" | "top", state: "Rest" | "Hover" | "Focus") => {
-      const content = placement === "bottom" ? "Every case, with the full story behind it" : "Three selected cases, results at a glance";
+      const content = placement === "bottom" ? "The full story behind the work" : "A quick read of the highlights";
       const tooltip = (
         <Tooltip content={content} placement={placement}>
           <Button variant="secondary">{`${state}, ${placement}`}</Button>
