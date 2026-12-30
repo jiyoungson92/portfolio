@@ -279,8 +279,8 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
  * breakpoint.wide (owner, work polish; was breakpoint.desktop) the one visual (the "Show in Highlights" block, else the cover or its pattern) fills the left
  * half at 16:10 and the text sits right of it; below it the visual is on top. Text (owner, work polish): title, meta,
  * the client and role side by side, the context in ink; under a thin rule the solution and the features in one line
- * each; the numbers (label above number), then the award with a small sun. From breakpoint.wide the facts, numbers and
- * award sit under the visual on the left. No link.
+ * each; the numbers (label above number), then the award with a small sun. From breakpoint.wide the client and role
+ * sit under the visual on the left, the numbers and award under the solution on the right. No link.
  * Deep dive (case by case): a horizontal card, cover left and a short body right (owner, work polish): title, meta,
  * the outcome with its key numbers written in (no role: owner, work polish). The whole card links to the case page,
  * with an arrow.
@@ -318,11 +318,13 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
   }
   const visual = c.visuals[0];
   // Card horizontal without its media slot: the same borderless surface as before; the two columns are laid out here.
-  // From breakpoint.wide (owner, work polish): left the visual, then client and role, then the numbers and the award;
-  // right the title, the context and the solution. Below it one column in reading order: the two column wrappers are
+  // From breakpoint.wide (owner, work polish): left the visual, then client and role; right the title, the context, the
+  // solution, then the numbers and the award. Below it one column in reading order: the two column wrappers are
   // `display: contents` there and `order` interleaves their parts (visual, title, facts, context, solution, numbers).
+  // The text column comes first in the HTML, so assistive technology meets the title first; from breakpoint.wide the
+  // columns are placed with col-start / row-start.
   const numbers = s && (s.metrics.length > 0 || s.award) && (
-    // Under a thin rule, so the numbers stand apart from the client and role above (owner, work polish).
+    // Under a thin rule, so the numbers stand apart from the features above (owner, work polish).
     <div className={`order-6 flex flex-col gap-space-stack-md ${RULE}`}>
       <Metrics metrics={s.metrics} />
       {s.award && (
@@ -338,10 +340,32 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
       )}
     </div>
   );
+  const column = "contents breakpoint-wide:flex breakpoint-wide:flex-col breakpoint-wide:gap-card-gap breakpoint-wide:min-w-[0] breakpoint-wide:row-start-1";
   return (
     <Card as="div" variant="horizontal">
       <div className="flex flex-col gap-card-gap breakpoint-wide:grid breakpoint-wide:grid-cols-2 breakpoint-wide:gap-layout-card-gap breakpoint-wide:items-start">
-        <div className="contents breakpoint-wide:flex breakpoint-wide:flex-col breakpoint-wide:gap-card-gap breakpoint-wide:min-w-[0]">
+        <div className={`${column} breakpoint-wide:col-start-2`}>
+          <div className="order-2 flex flex-col gap-space-stack-xs">
+            <CaseTitle c={c} level={4} linked={false} />
+            {meta}
+          </div>
+          {s ? (
+            <>
+              <Text className="order-4">{s.context}</Text>
+              {(s.solution || s.features.length > 0) && (
+                <div className={`order-5 flex flex-col gap-space-stack-md ${RULE}`}>
+                  <Features slug={c.slug} solution={s.solution} features={s.features} />
+                </div>
+              )}
+              {numbers}
+            </>
+          ) : (
+            <Text tone="secondary" className="order-4">
+              {PROTECTED_LINE}
+            </Text>
+          )}
+        </div>
+        <div className={`${column} breakpoint-wide:col-start-1`}>
           {/* Below breakpoint.wide the visual keeps its larger gap to the text (card-gap + this margin = layout.card-gap). */}
           <div className="order-1 min-w-[0] max-breakpoint-wide:mb-space-stack-md">
             {visual ? (
@@ -357,27 +381,6 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
               {c.client && <Fact label="Client">{c.client}</Fact>}
               {c.role && <Fact label="Role">{c.role}</Fact>}
             </dl>
-          )}
-          {numbers}
-        </div>
-        <div className="contents breakpoint-wide:flex breakpoint-wide:flex-col breakpoint-wide:gap-card-gap breakpoint-wide:min-w-[0]">
-          <div className="order-2 flex flex-col gap-space-stack-xs">
-            <CaseTitle c={c} level={4} linked={false} />
-            {meta}
-          </div>
-          {s ? (
-            <>
-              <Text className="order-4">{s.context}</Text>
-              {(s.solution || s.features.length > 0) && (
-                <div className={`order-5 flex flex-col gap-space-stack-md ${RULE}`}>
-                  <Features slug={c.slug} solution={s.solution} features={s.features} />
-                </div>
-              )}
-            </>
-          ) : (
-            <Text tone="secondary" className="order-4">
-              {PROTECTED_LINE}
-            </Text>
           )}
         </div>
       </div>
