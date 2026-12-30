@@ -238,13 +238,15 @@ function Features({ slug, solution, features }: { slug: string; solution: string
   if (features.length === 0 && !solution) return null;
   const labelId = `${slug}-solution`;
   return (
-    <div className="flex flex-col gap-space-stack-xs">
+    <div className="flex flex-col gap-space-stack-md">
       {/* The case page's section label for its features (owner, work polish), in the caps label style, then one
-          sentence on the solution as a whole. */}
-      <p id={labelId} className={`m-[0] ${CAPS_LABEL}`}>
-        Solution
-      </p>
-      {solution && <Text>{solution}</Text>}
+          sentence on the solution as a whole; a paragraph's space before the features (owner). */}
+      <div className="flex flex-col gap-space-stack-xs">
+        <p id={labelId} className={`m-[0] ${CAPS_LABEL}`}>
+          Solution
+        </p>
+        {solution && <Text>{solution}</Text>}
+      </div>
       <ol aria-labelledby={labelId} className={`${plainList} flex flex-col gap-space-stack-xs`}>
         {features.map((f, i) => (
           <li key={f} className="flex items-baseline gap-space-inline-sm">
@@ -320,7 +322,8 @@ function SelectedCard({ c, index, deep }: { c: CaseSummary; index: number; deep:
   // right the title, the context and the solution. Below it one column in reading order: the two column wrappers are
   // `display: contents` there and `order` interleaves their parts (visual, title, facts, context, solution, numbers).
   const numbers = s && (s.metrics.length > 0 || s.award) && (
-    <div className="order-6 flex flex-col gap-space-stack-md">
+    // Under a thin rule, so the numbers stand apart from the client and role above (owner, work polish).
+    <div className={`order-6 flex flex-col gap-space-stack-md ${RULE}`}>
       <Metrics metrics={s.metrics} />
       {s.award && (
         // The award closes the numbers, a small sun before it (owner, work polish: back on the card).
