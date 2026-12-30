@@ -112,6 +112,7 @@
   --shadow-shadow-md: var(--shadow-md);
   --shadow-shadow-floating: var(--shadow-floating);
   --spacing-size-8: var(--size-8);
+  --spacing-size-12: var(--size-12);
   --spacing-size-16: var(--size-16);
   --spacing-size-20: var(--size-20);
   --spacing-size-28: var(--size-28);
@@ -274,6 +275,8 @@
   --spacing-layout-timeline-sticky-top: var(--layout-timeline-sticky-top);
   --spacing-layout-timeline-cursor-offset: var(--layout-timeline-cursor-offset);
   --spacing-layout-timeline-arrow-shift: var(--layout-timeline-arrow-shift);
+  --spacing-layout-timeline-dot: var(--layout-timeline-dot);
+  --spacing-layout-timeline-pebble: var(--layout-timeline-pebble);
   --spacing-layout-divider-ribbon-height: var(--layout-divider-ribbon-height);
   --aspect-layout-aspect-media: var(--layout-aspect-media);
   --aspect-layout-aspect-media-feature: var(--layout-aspect-media-feature);

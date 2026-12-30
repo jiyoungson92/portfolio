@@ -463,11 +463,11 @@ const ROW_DIVIDER = "border-t-solid border-t-(length:--border-width-default) bor
 // none under reduced motion).
 // The dots are ultramarine like the hand-drawn rail they sit on (owner, work polish: grey dots got lost on it); on hover
 // they turn ink, since the link hover color is the rail's own.
-const DOT = "block size-size-marker rounded-radius-control bg-shape-color-1";
+const DOT = "block size-layout-timeline-dot rounded-radius-control bg-shape-color-1";
 const MARKER: Record<Exclude<RowKind, "selected">, string> = {
   linked: `${DOT} transition-colors duration-(--motion-interaction-duration) ease-motion-interaction-easing group-hover/row:bg-color-text-primary`,
 };
-const PEBBLE_MARKER = "size-size-marker-lg transform-fill origin-center motion-safe:group-hover/row:animate-shape-wiggle";
+const PEBBLE_MARKER = "size-layout-timeline-pebble transform-fill origin-center motion-safe:group-hover/row:animate-shape-wiggle";
 
 /** The swap key of the TL;DR closing row that points to Deep dive. */
 const MORE_KEY = "more";

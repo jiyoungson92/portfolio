@@ -2520,6 +2520,39 @@
       "code": "Semantic variable radius/inset (media inside a padded container)",
       "figma": "Not created yet",
       "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-primitive-size-12",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Primitive",
+        "variable": "size/12"
+      },
+      "code": "Primitive size 12px (timeline dot)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-semantic-layout-timeline-dot",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/timeline/dot"
+      },
+      "code": "Semantic variable layout/timeline/dot (timeline case dot, 12px)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
+    },
+    {
+      "id": "polish-semantic-layout-timeline-pebble",
+      "match": {
+        "type": "variable-code-only",
+        "collection": "Semantic",
+        "variable": "layout/timeline/pebble"
+      },
+      "code": "Semantic variable layout/timeline/pebble (Selected case pebble, 28px)",
+      "figma": "Not created yet",
+      "reason": "Work timeline polish (owner): code changed first, recorded with no Figma calls per docs/decisions.md → Figma sync plan."
     }
   ]
 }

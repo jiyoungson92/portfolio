@@ -81,6 +81,7 @@
   --radius-pill: 999px;
   --shadow-md: 0px 8px 24px 0px #1e1a161f; /** Soft lift: ink at 12%. */
   --size-8: 8px;
+  --size-12: 12px;
   --size-16: 16px;
   --size-20: 20px;
   --size-28: 28px;
@@ -329,6 +330,8 @@
   --layout-timeline-sticky-top: var(--space-24); /** From breakpoint.desktop: how far below the viewport top a year label stops while its year scrolls past (clears the header pill: 16px offset + 48px pill + room). TEMPORARY. */
   --layout-timeline-cursor-offset: var(--space-4); /** From the mouse pointer's tip to the "Read case" label on the Work timeline, right and down, so the pointer stays visible. TEMPORARY. */
   --layout-timeline-arrow-shift: var(--space-1); /** How far a case's arrow moves right on hover. TEMPORARY. */
+  --layout-timeline-dot: var(--size-12); /** The plain dot of a case on the Work timeline rail (owner, work polish: larger than size.marker, which got lost on the hand-drawn rail). TEMPORARY. */
+  --layout-timeline-pebble: var(--size-28); /** The lemon pebble of a Selected case on the Work timeline rail (owner, work polish: larger than size.marker-lg). TEMPORARY. */
   --layout-divider-ribbon-height: var(--size-72); /** Height of the full-width ribbon band above Contact (spec v3 §9). TEMPORARY. */
   --layout-aspect-media: var(--ratio-16-9); /** Card and case header media without an image of their own (patterns, shape treatments): 16:9. TEMPORARY. */
   --layout-aspect-media-feature: var(--ratio-16-10); /** Featured media stacked on top of a card below breakpoint.desktop (spec v3 §5: Selected cards, 16:10). */
