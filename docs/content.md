@@ -74,7 +74,7 @@ Fields in **bold** are the listing stub: the only fields a protected case may ha
 | Section label (`{% label %}`) | text | right after a `##` or `###`: a `##` label shows small on the left and moves the heading to the right; a `###` label shows small above it |
 | Image (`{% figure %}`) | image, **alt** ✓, caption, wide, Show in Highlights | one image at its own aspect ratio, caption under it |
 | Two images side by side (`{% figure-pair %}`) | first image + **alt** ✓, second image + **alt** ✓, caption, wide | side by side from `breakpoint.desktop`, stacked on mobile |
-| Video (`{% video %}`) | video (MP4), poster image, **description** ✓ (the alt), caption, wide, Show in Highlights | muted, looped, plays only while on screen, Pause/Play button (WCAG 2.2.2), starts paused under reduced motion; the poster shows until it plays |
+| Video (`{% video %}`) | video (MP4), poster image, **description** ✓ (the alt), caption, wide, Show in Highlights | muted, looped, plays only while on screen, Pause/Play button (WCAG 2.2.2) inside the video at the bottom left, a small dark frosted icon button (Button overlay, `sm`, icon-only; owner, work polish), starts paused under reduced motion; the poster shows until it plays |
 
 **Show in Highlights** (owner, 8.4a): the home card's Highlights media is picked from the body, not kept in a separate field. Tick "Show in Highlights" on one Image or Video block (owner, 8.4b: the card has one visual); the card shows it at 16:10, cropped to fill (a video plays muted with a pause button, an image is a still, an empty file shows the placeholder). Without one, the card shows the cover. The content check fails more than one and warns on a ticked Two-images block (not shown on the card).
 
