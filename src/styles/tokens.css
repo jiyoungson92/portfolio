@@ -20,6 +20,7 @@
   --color-overlay-20: rgba(30, 26, 22, 0.2); /** ink at 20% (the Work timeline rail). TEMPORARY. */
   --color-overlay-40: rgba(30, 26, 22, 0.4); /** ink at 40%. TEMPORARY. */
   --color-overlay-72: rgba(30, 26, 22, 0.72); /** ink at 72% (the Work timeline cursor, a dark frosted label). TEMPORARY. */
+  --color-overlay-88: rgba(30, 26, 22, 0.88); /** Ink at 88%: the hover of the dark frosted button over media (owner, Button overlay). */
   --color-surface-alpha-72: rgba(251, 247, 240, 0.72); /** surface at 72% (spec v3: header pill, with a backdrop blur). TEMPORARY. */
   --percent-6: 6%;
   --percent-8: 8%;
@@ -153,6 +154,7 @@
   --color-background-accent: var(--color-ultramarine-500); /** Ultramarine surface that inverse controls sit on, e.g. the hero lake (spec v3 §3). */
   --color-background-band: var(--color-viridian-500); /** Full-width colour band at the top of a page, e.g. About (spec v3 §8: one token, viridian for now). Text on it: text.on-band. */
   --color-background-inverse-translucent: var(--color-overlay-72); /** Dark frosted surface over the page, always with blur.translucent behind it: the Work timeline cursor dot and its "Read case" label (owner: negative tone, the case shows through blurred). Text on it: text.on-interactive. TEMPORARY. */
+  --color-background-inverse-translucent-hover: var(--color-overlay-88); /** Hover of the dark frosted surface when it is a control, e.g. Button overlay (owner). Text on it: text.on-interactive. TEMPORARY. */
   --color-background-label: var(--color-warm-100); /** Soft fill of a non-interactive label, e.g. Tag soft (owner, work polish: warm neutral). Text on it: text.label. TEMPORARY. */
   --color-text-primary: var(--color-warm-900); /** Default text */
   --color-text-secondary: var(--color-warm-600); /** Supporting text */
@@ -457,6 +459,10 @@
   --button-text-inverse-text-default: var(--color-interactive-inverse-default);
   --button-text-inverse-text-hover: var(--color-interactive-inverse-hover);
   --button-text-inverse-focus-ring-color: var(--color-focus-ring-inverse);
+  --button-overlay-background-default: var(--color-background-inverse-translucent);
+  --button-overlay-background-hover: var(--color-background-inverse-translucent-hover);
+  --button-overlay-text-default: var(--color-text-on-interactive);
+  --button-overlay-backdrop-blur: var(--blur-translucent);
   --button-min-height-sm: var(--size-control-min-height-sm);
   --button-min-height-md: var(--size-control-min-height-md);
   --button-padding-x-sm: var(--space-control-padding-x-sm);
@@ -475,6 +481,7 @@
   --button-focus-ring-offset: var(--focus-ring-offset);
   --button-transition-duration: var(--motion-interaction-duration);
   --button-transition-easing: var(--motion-interaction-easing);
+  --button-icon-size: var(--size-icon-sm); /** The icon in an icon-only button (owner, /add-component Button icon-only). */
   --card-background: var(--color-background-surface);
   --card-border-color: var(--color-border-subtle);
   --card-border-width: var(--border-width-default);
@@ -657,6 +664,7 @@
   --color-background-accent: var(--color-ultramarine-500);
   --color-background-band: var(--color-viridian-500); /** Full-width colour band at the top of a page, e.g. About (spec v3 §8: one token, viridian for now). Text on it: text.on-band. */
   --color-background-inverse-translucent: var(--color-overlay-72);
+  --color-background-inverse-translucent-hover: var(--color-overlay-88);
   --color-background-label: var(--color-warm-100);
   --color-text-primary: var(--color-warm-900);
   --color-text-secondary: var(--color-warm-600);

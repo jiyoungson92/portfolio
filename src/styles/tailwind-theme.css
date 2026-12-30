@@ -23,6 +23,7 @@
   --color-color-overlay-20: var(--color-overlay-20);
   --color-color-overlay-40: var(--color-overlay-40);
   --color-color-overlay-72: var(--color-overlay-72);
+  --color-color-overlay-88: var(--color-overlay-88);
   --color-color-surface-alpha-72: var(--color-surface-alpha-72);
   --color-color-background-page: var(--color-background-page);
   --color-color-background-surface: var(--color-background-surface);
@@ -33,6 +34,7 @@
   --color-color-background-accent: var(--color-background-accent);
   --color-color-background-band: var(--color-background-band);
   --color-color-background-inverse-translucent: var(--color-background-inverse-translucent);
+  --color-color-background-inverse-translucent-hover: var(--color-background-inverse-translucent-hover);
   --color-color-background-label: var(--color-background-label);
   --color-color-text-primary: var(--color-text-primary);
   --color-color-text-secondary: var(--color-text-secondary);
@@ -388,6 +390,10 @@
   --color-button-text-inverse-text-default: var(--button-text-inverse-text-default);
   --color-button-text-inverse-text-hover: var(--button-text-inverse-text-hover);
   --color-button-text-inverse-focus-ring-color: var(--button-text-inverse-focus-ring-color);
+  --color-button-overlay-background-default: var(--button-overlay-background-default);
+  --color-button-overlay-background-hover: var(--button-overlay-background-hover);
+  --color-button-overlay-text-default: var(--button-overlay-text-default);
+  --blur-button-overlay-backdrop-blur: var(--button-overlay-backdrop-blur);
   --spacing-button-min-height-sm: var(--button-min-height-sm);
   --spacing-button-min-height-md: var(--button-min-height-md);
   --spacing-button-padding-x-sm: var(--button-padding-x-sm);
@@ -402,6 +408,7 @@
   --radius-button-radius: var(--button-radius);
   --color-button-focus-ring-color: var(--button-focus-ring-color);
   --ease-button-transition-easing: var(--button-transition-easing);
+  --spacing-button-icon-size: var(--button-icon-size);
   --color-card-background: var(--card-background);
   --color-card-border-color: var(--card-border-color);
   --radius-card-radius: var(--card-radius);

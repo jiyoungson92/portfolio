@@ -238,10 +238,11 @@
       "id": "on-inverse-translucent",
       "fg": "color.text.on-interactive",
       "bg": [
-        "color.background.inverse-translucent"
+        "color.background.inverse-translucent",
+        "color.background.inverse-translucent-hover"
       ],
       "kind": "text",
-      "rule": "Text on the dark frosted cursor label is at least 4.5:1 (alpha ignored: checked against solid ink; at 72% over the sand band it stays well above)."
+      "rule": "Text on the dark frosted cursor label is at least 4.5:1 (alpha ignored: checked against solid ink; at 72% over the sand band it stays well above); the 88% hover (Button overlay) is darker still."
     },
     {
       "id": "text-label",

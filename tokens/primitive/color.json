@@ -62,6 +62,10 @@
       }
     },
     "overlay": {
+      "88": {
+        "$value": "#1e1a16e0",
+        "$description": "Ink at 88%: the hover of the dark frosted button over media (owner, Button overlay)."
+      },
       "72": {
         "$value": "#1e1a16b8",
         "$description": "ink at 72% (the Work timeline cursor, a dark frosted label). TEMPORARY."

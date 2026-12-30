@@ -9,8 +9,9 @@ Import with the alias: `import { Button } from "@/components/Button";`
 
 | Prop | Type | Default | Notes |
 | --- | --- | --- | --- |
-| `variant` | `"primary" \| "secondary" \| "text" \| "text-inverse"` | `"primary"` | Filled / outlined / underlined label without fill or visible border / the same text button on a dark accent surface (`color.background.accent`, e.g. the hero lake): surface label, lemon on hover, surface focus ring, no disabled look |
+| `variant` | `"primary" \| "secondary" \| "text" \| "text-inverse" \| "overlay"` | `"primary"` | Overlay (owner, `/add-component Button icon-only`): dark frosted over images and videos, ink at 72% with blur, light label, 88% ink on hover, no disabled look. Others: filled / outlined / underlined label without fill or visible border / the same text button on a dark accent surface (`color.background.accent`, e.g. the hero lake): surface label, lemon on hover, surface focus ring, no disabled look |
 | `size` | `"sm" \| "md"` | `"md"` | Touch target: md by default, sm for dense layouts (minimum heights: `docs/accessibility.md`) |
+| `iconOnly` | `boolean` | `false` | A circle as wide as the size's min height (32 / 44px), holding one icon (`button.icon-size`, 16px). Needs an `aria-label`. Any variant; in use: overlay `sm` as the video pause/play button inside case videos (owner) |
 | `type` | `"button" \| "submit" \| "reset"` | `"button"` | Never submits a form by accident. Ignored in link mode |
 | `disabled` | `boolean` | `false` | Native attribute. Ignored in link mode (a link has no disabled state) |
 | `href` | `string` | — | **Link mode** (owner, after 8.5): renders `<a href>` with the same variant and size look, e.g. the CV PDF. A plain `<a>`, not `next/link` |
@@ -41,6 +42,11 @@ States: default, hover, focus-visible, disabled (`docs/states.md`); link mode ha
 | `text-inverse.focus-ring.color` | ✓ | Surface ring (owner, 8.3b) via `color.focus.ring-inverse`: the ultramarine ring would vanish on the lake (7.83:1). Not a `{property}.{state}` color; the only per-variant ring |
 | `text-inverse.text.disabled` | ✗ | No disabled look (owner, 8.3b): the variant is only for actions that are never disabled. The `AllStates` grid leaves that cell empty |
 | `text-inverse.background.*` / `border.*` | ✗ | No fill; transparent border, as `text` |
+| `overlay.background.default / hover` | ✓ | `color.background.inverse-translucent` (ink 72%) / `color.background.inverse-translucent-hover` (ink 88%, new), with `overlay.backdrop-blur` (`blur.translucent`) behind it |
+| `overlay.text.default` | ✓ | `color.text.on-interactive`; checked against solid ink (rule `on-inverse-translucent`) |
+| `overlay.text.hover` | ✗ | The label stays light; only the background darkens |
+| `overlay.*.disabled` | ✗ | No disabled look (not needed yet); the `AllStates` grid leaves that cell empty |
+| `overlay.border.*` | ✗ | Transparent border, only to keep the same size as the other variants |
 
 ## Heading
 
@@ -264,7 +270,7 @@ Ask about me in the page flow (owner, Ask redesign): a pill with the moon, "Ask 
 
 ## Shared icons
 
-`src/components/icons.tsx`: `CloseIcon`, `MenuIcon`, `SendIcon`, `ArrowRightIcon`, `ArrowDownIcon`, `ChatIcon`. Inline SVG, `currentColor`, `size.icon.md`, always `aria-hidden`; the control that holds one carries the label. Not a component in Storybook.
+`src/components/icons.tsx`: `CloseIcon`, `MenuIcon`, `SendIcon`, `ArrowRightIcon`, `ArrowDownIcon`, `ChatIcon`, `PauseIcon`, `PlayIcon`. Inline SVG, `currentColor`, `size.icon.md`, always `aria-hidden`; the control that holds one carries the label. Not a component in Storybook.
 
 ## Storybook
 

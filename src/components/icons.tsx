@@ -77,3 +77,21 @@ export function ChatIcon(props: IconProps) {
     </Icon>
   );
 }
+
+/** Pause (two bars): the pause state of a media toggle. */
+export function PauseIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M7 5v10M13 5v10" />
+    </Icon>
+  );
+}
+
+/** Play (a triangle pointing right): the play state of a media toggle. */
+export function PlayIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M7 5l8 5-8 5z" />
+    </Icon>
+  );
+}

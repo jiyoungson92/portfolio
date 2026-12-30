@@ -38,6 +38,10 @@
         "$value": "{color.overlay.72}",
         "$description": "Dark frosted surface over the page, always with blur.translucent behind it: the Work timeline cursor dot and its \"Read case\" label (owner: negative tone, the case shows through blurred). Text on it: text.on-interactive. TEMPORARY."
       },
+      "inverse-translucent-hover": {
+        "$value": "{color.overlay.88}",
+        "$description": "Hover of the dark frosted surface when it is a control, e.g. Button overlay (owner). Text on it: text.on-interactive. TEMPORARY."
+      },
       "label": {
         "$value": "{color.warm.100}",
         "$description": "Soft fill of a non-interactive label, e.g. Tag soft (owner, work polish: warm neutral). Text on it: text.label. TEMPORARY."

@@ -30,6 +30,9 @@
       "inverse-translucent": {
         "$value": "{color.overlay.72}"
       },
+      "inverse-translucent-hover": {
+        "$value": "{color.overlay.88}"
+      },
       "label": {
         "$value": "{color.warm.100}"
       }
